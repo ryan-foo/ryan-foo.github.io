@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryan Foo · Research</title>
+  <meta name="description" content="Research notes on code-as-policy agents playing real-time multiplayer RPGs: AzerothBench (live World of Warcraft) and MMObench (World of ClaudeCraft)." />
+  <link rel="canonical" href="https://ryan-foo.github.io/" />
+  <meta property="og:title" content="Ryan Foo · Research" />
+  <meta property="og:description" content="AzerothBench and MMObench: code-as-policy agents in real-time multiplayer RPGs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ryan-foo.github.io/" />
+  <meta property="og:image" content="https://ryan-foo.github.io/assets/azerothbench-hero.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #ffffff;
+      --paper-raised: #f8f9fa;
+      --ink: #111111;
+      --ink-soft: #374151;
+      --muted: #6b7280;
+      --rule: rgba(17, 17, 17, 0.1);
+      --rule-strong: rgba(17, 17, 17, 0.2);
+      --accent: #1d4ed8;
+      --accent-deep: #1e3a8a;
+      --warm: #f3f4f6;
+      --font-sans: 'Hanken Grotesk', -apple-system, 'Helvetica Neue', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--warm);
+      color: var(--ink);
+    }
+
+    .shell {
+      width: min(100% - 32px, 920px);
+      margin: 0 auto;
+      padding: clamp(1.75rem, 5vw, 4rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+      font-size: 0.875rem;
+    }
+
+    a.link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.22em;
+      transition: color 160ms ease, text-decoration-color 160ms ease;
+    }
+
+    a.link:hover {
+      color: var(--accent-deep);
+      text-decoration-color: currentColor;
+    }
+
+    .nav a.current {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .intro {
+      padding: 2.5rem 0 2rem;
+      max-width: 44rem;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 1rem;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: 1.03rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .projects {
+      border-top: 1px solid var(--rule);
+      padding-top: 2rem;
+      display: grid;
+      gap: 2.75rem;
+    }
+
+    .project {
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.45rem;
+    }
+
+    .project h2 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.75rem;
+    }
+
+    .project h2 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .project h2 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+    }
+
+    .project-copy {
+      max-width: 44rem;
+      font-size: 0.97rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin: 0 0 1.25rem;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 0 0 1.2rem;
+    }
+
+    @media (max-width: 640px) {
+      .shots {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .shot {
+      display: block;
+      margin: 0;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--paper-raised);
+      transition: border-color 160ms ease;
+    }
+
+    .shot:hover {
+      border-color: var(--rule-strong);
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .shot figcaption {
+      padding: 0.5rem 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--paper);
+      text-decoration: none;
+      transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .pill:hover {
+      background: var(--paper-raised);
+      border-color: var(--ink);
+    }
+
+    .pill.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .pill.primary:hover {
+      background: #27272a;
+      border-color: #27272a;
+    }
+
+    .site-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="site-header">
+      <a href="https://ryan-foo.github.io/" class="brand">Ryan Foo</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="https://ryan-foo.github.io/" class="link current">Research</a>
+        <a href="https://ryan-foo.github.io/azerothbench/" class="link">AzerothBench</a>
+        <a href="https://ryan-foo.github.io/mmobench/" class="link">MMObench</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <p class="kicker">experiments in ai x gaming</p>
+      <h1>Writing programs that play live multiplayer RPGs</h1>
+      <p class="lead">
+        Two studies testing what happens when a language model authors and iterates a 20&nbsp;Hz
+        controller ahead of time instead of pressing buttons directly — first in a controlled
+        open-source lab (<strong>MMObench</strong>), then on a live commercial World of Warcraft
+        server with no memory reading or navmeshes (<strong>AzerothBench</strong>).
+      </p>
+    </section>
+
+    <section class="projects" aria-label="Research papers">
+      <article class="project">
+        <p class="project-meta">Part 2 · Live commercial server · 173+ hours · 6 classes</p>
+        <h2>
+          <a href="https://ryan-foo.github.io/azerothbench/">
+            AzerothBench: playing World of Warcraft live with no special access
+          </a>
+        </h2>
+        <p class="project-copy">
+          A 20&nbsp;Hz Rust controller written and revised with Claude levels characters on a live
+          Classic-era server from a strip of coloured pixels and key presses — reaching level 16
+          across 26 hours of agent control on warlock, and 1.0 → 9.5 in a 6.4-hour filmed overnight
+          rogue run (450 kills, 1 death). Open-ground combat works in code and survives a 12-hour
+          API outage; 93% of jams are walking into walls, doors, and stairs the strip cannot see.
+        </p>
+        <div class="shots">
+          <a class="shot" href="https://ryan-foo.github.io/azerothbench/" style="text-decoration:none">
+            <img src="./assets/azerothbench-hero.png" alt="Annotated live World of Warcraft screen showing the 142-byte pixel telemetry strip at the top" />
+            <figcaption>142-byte coloured pixel strip · no memory hooks</figcaption>
+          </a>
+          <a class="shot" href="https://ryan-foo.github.io/azerothbench/" style="text-decoration:none">
+            <img src="./assets/azerothbench-fight.jpg" alt="Filmed overnight Rogue run fighting mobs in Elwynn Forest" />
+            <figcaption>Filmed Rogue 1.0 → 9.5 · 450 kills, 1 death, 192 jams</figcaption>
+          </a>
+        </div>
+        <div class="pills">
+          <a class="pill primary" href="https://ryan-foo.github.io/azerothbench/">Read writeup →</a>
+          <a class="pill" href="https://ryan-foo.github.io/azerothbench/papers/azerothbench.pdf" target="_blank" rel="noopener noreferrer">Working paper (PDF) ↗</a>
+          <a class="pill" href="https://ryan-foo.github.io/azerothbench/limits/">Follow-up: rule limits →</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <p class="project-meta">Part 1 · Deterministic 20 Hz lab · World of ClaudeCraft</p>
+        <h2>
+          <a href="https://ryan-foo.github.io/mmobench/">
+            MMObench: the model writes the bot, it doesn&rsquo;t play the game
+          </a>
+        </h2>
+        <p class="project-copy">
+          Benchmarking iterative policy authoring in an open-source 20&nbsp;Hz multiplayer RPG
+          simulating 30 minutes of play in 15 seconds. Blind single-shot edits went 0/9; an agentic
+          coding workbench went 3/3 to level 18/20 solo; one ~300-line written program ran a
+          five-character party through an elite dungeon on 5 of 5 unseen seeds.
+        </p>
+        <div class="shots">
+          <a class="shot" href="https://ryan-foo.github.io/mmobench/" style="text-decoration:none">
+            <img src="./assets/mmobench-gameplay.jpg" alt="World of ClaudeCraft gameplay view in MMObench" />
+            <figcaption>World of ClaudeCraft · 120× headless simulation</figcaption>
+          </a>
+          <a class="shot" href="https://ryan-foo.github.io/mmobench/" style="text-decoration:none">
+            <img src="./assets/mmobench-dungeon.jpg" alt="Five-hero party clearing the final dungeon boss in MMObench" />
+            <figcaption>5-hero elite dungeon clear · 5 of 5 unseen seeds</figcaption>
+          </a>
+        </div>
+        <div class="pills">
+          <a class="pill primary" href="https://ryan-foo.github.io/mmobench/">Read writeup →</a>
+          <a class="pill" href="https://ryan-foo.github.io/mmobench/papers/mmobench.pdf" target="_blank" rel="noopener noreferrer">Working paper (PDF) ↗</a>
+          <a class="pill" href="https://github.com/levy-street/world-of-claudecraft" target="_blank" rel="noopener noreferrer">Game engine (MIT) ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>Ryan Foo · Research</span>
+      <div class="footer-links">
+        <a href="https://github.com/ryan-foo" target="_blank" rel="noopener noreferrer" class="link">GitHub</a>
+        <a href="https://twitter.com/ryzemew" target="_blank" rel="noopener noreferrer" class="link">X</a>
+        <a href="https://linkedin.com/in/ryanmyfoo" target="_blank" rel="noopener noreferrer" class="link">LinkedIn</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
