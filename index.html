@@ -12,24 +12,20 @@
   <meta property="og:url" content="https://ryan-foo.github.io/" />
   <meta property="og:image" content="https://ryan-foo.github.io/assets/azerothbench-hero.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
   <style>
+    @font-face {font-family:Newsreader;font-weight:200 800;font-display:swap;src:url(/azerothbench/_next/static/media/d38f3bca7db33566-s.p.0op912u62qdhl.woff2)}
+    @font-face {font-family:'Hanken Grotesk';font-weight:100 900;font-display:swap;src:url(/azerothbench/_next/static/media/c47649aa31f9e140-s.p.3lxpqujs87tck.woff2)}
     :root {
       --paper: #ffffff;
-      --paper-raised: #f8f9fa;
       --ink: #111111;
       --ink-soft: #374151;
       --muted: #6b7280;
       --rule: rgba(17, 17, 17, 0.1);
-      --rule-strong: rgba(17, 17, 17, 0.2);
       --accent: #1d4ed8;
       --accent-deep: #1e3a8a;
-      --warm: #f3f4f6;
       --font-sans: 'Hanken Grotesk', -apple-system, 'Helvetica Neue', sans-serif;
       --font-serif: 'Newsreader', Georgia, serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
     *, *::before, *::after {
@@ -103,37 +99,11 @@
       font-weight: 500;
     }
 
-    .intro {
-      padding: 2.5rem 0 2rem;
-      max-width: 44rem;
-    }
-
-    .kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 0.75rem;
-    }
-
-    h1 {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(1.85rem, 4vw, 2.5rem);
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      margin: 0 0 1rem;
-      color: var(--ink);
-    }
-
-    .lead {
-      font-size: 1.03rem;
-      line-height: 1.65;
-      color: var(--ink-soft);
-      margin: 0;
-    }
-
+    .intro {margin:2.5rem 0}
+    h1 {font:500 clamp(2.1rem,5vw,3.4rem)/1.05 var(--font-serif);letter-spacing:-.03em;max-width:44rem}
+    .feature {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+    .feature img {display:block;width:100%}
+    @media(max-width:700px){.feature{grid-template-columns:1fr;gap:16px}}
     .projects {
       border-top: 1px solid var(--rule);
       padding-top: 2rem;
@@ -151,15 +121,7 @@
       padding-bottom: 0;
     }
 
-    .project-meta {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 0.45rem;
-    }
-
+    .project-meta {color:var(--ink-soft);font-size:0.95rem;margin:0 0 .5rem}
     .project h2 {
       font-family: var(--font-serif);
       font-weight: 500;
@@ -201,72 +163,10 @@
       }
     }
 
-    .shot {
-      display: block;
-      margin: 0;
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--paper-raised);
-      transition: border-color 160ms ease;
-    }
-
-    .shot:hover {
-      border-color: var(--rule-strong);
-    }
-
-    .shot img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-    }
-
-    .shot figcaption {
-      padding: 0.5rem 0.7rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      border-top: 1px solid var(--rule);
-      background: var(--paper);
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.42rem 0.82rem;
-      border-radius: 999px;
-      border: 1px solid var(--rule-strong);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--ink);
-      background: var(--paper);
-      text-decoration: none;
-      transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
-    }
-
-    .pill:hover {
-      background: var(--paper-raised);
-      border-color: var(--ink);
-    }
-
-    .pill.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-
-    .pill.primary:hover {
-      background: #27272a;
-      border-color: #27272a;
-    }
-
+    .shot img {display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+    .shot figcaption {margin-top:6px;font-size:.89rem;color:var(--ink-soft)}
+    .links {display:flex;flex-wrap:wrap;gap:.6rem 1rem}
+    .links a {font-size:.96rem;color:var(--accent);text-underline-offset:3px}
     .site-footer {
       margin-top: 3.5rem;
       padding-top: 1.25rem;
@@ -292,50 +192,37 @@
     <header class="site-header">
       <a href="https://ryan-foo.github.io/" class="brand">Ryan Foo</a>
       <nav class="nav" aria-label="Primary">
-        <a href="https://ryan-foo.github.io/" class="link current">Research</a>
-        <a href="https://ryan-foo.github.io/azerothbench/" class="link">AzerothBench</a>
+        <a href="/azerothbench/v2/" class="link">AzerothBench v2</a>
         <a href="https://ryan-foo.github.io/mmobench/" class="link">MMObench</a>
       </nav>
     </header>
 
     <section class="intro">
-      <p class="kicker">experiments in ai x gaming</p>
-      <h1>Writing programs that play multiplayer RPGs</h1>
-      <p class="lead">
-        A program that could level a rogue to 9 kept getting stuck at doorways.
-        In the latest experiment, two controllers get a view of the same inn and a chance
-        to correct a wrong turn.
-      </p>
+      <h1>Teaching programs to play multiplayer RPGs</h1>
     </section>
 
     <section class="projects" aria-label="Research papers">
-      <article class="project">
-        <p class="project-meta">AzerothBench v2 · Pixel navigation · 13 December 2026</p>
-        <h2><a href="/azerothbench/v2/">Can a game agent recover from a wrong turn?</a></h2>
-        <p class="project-copy">
-          After the first screenshot, we turn the character without warning. One controller
-          sticks to its plan. The other looks again. On two attempts at the same right turn,
-          the second controller finished 1.34 yards from the target, then 8.96 yards away.
-        </p>
-        <div class="pills">
-          <a class="pill primary" href="/azerothbench/v2/">Read AzerothBench v2 →</a>
-          <a class="pill" href="/azerothbench/v2/recovery.mp4">Watch the trials · 29 s</a>
+      <article class="project feature">
+        <a href="/azerothbench/v2/"><img src="/azerothbench/rogue-inn-zoom.jpg" alt="The trainer’s name appears above the wall blocking the rogue at the inn"></a>
+        <div>
+          <p class="project-meta">AzerothBench v2 · 13 December 2026</p>
+          <h2><a href="/azerothbench/v2/">Six yards from the trainer</a></h2>
+          <p class="project-copy">A rogue killed 450 enemies and reached level 9 with its starting abilities. I went back to the inn to see why the program could find the trainer’s name but couldn’t find the stairs.</p>
+          <div class="links"><a href="/azerothbench/v2/">Read the study</a><a href="/azerothbench/v2/#film">Watch the doorway trials</a></div>
         </div>
       </article>
 
       <article class="project">
-        <p class="project-meta">Part 2 · Live commercial server · 173+ hours · 6 classes</p>
+        <p class="project-meta">AzerothBench · Original study</p>
         <h2>
           <a href="https://ryan-foo.github.io/azerothbench/">
             AzerothBench: playing World of Warcraft live with no special access
           </a>
         </h2>
         <p class="project-copy">
-          A 20&nbsp;Hz Rust controller written and revised with Claude levels characters on a live
-          Classic-era server from a strip of coloured pixels and key presses — reaching level 16
-          across 26 hours of agent control on warlock, and 1.0 → 9.5 in a 6.4-hour filmed overnight
-          rogue run (450 kills, 1 death). Open-ground combat works in code and survives a 12-hour
-          API outage; 93% of jams are walking into walls, doors, and stairs the strip cannot see.
+          A Rust program reads a strip of colored pixels twenty times a second and presses keys
+          in World of Warcraft. A warlock reached level 16 in 25.9 hours of play.
+          The controller could keep fighting through a 12-hour API outage, but it couldn’t see walls.
         </p>
         <div class="shots">
           <a class="shot" href="https://ryan-foo.github.io/azerothbench/" style="text-decoration:none">
@@ -347,15 +234,15 @@
             <figcaption>Filmed Rogue 1.0 → 9.5 · 450 kills, 1 death, 192 jams</figcaption>
           </a>
         </div>
-        <div class="pills">
-          <a class="pill primary" href="https://ryan-foo.github.io/azerothbench/">Read writeup →</a>
-          <a class="pill" href="https://ryan-foo.github.io/azerothbench/papers/azerothbench.pdf" target="_blank" rel="noopener noreferrer">Working paper (PDF) ↗</a>
-          <a class="pill" href="https://ryan-foo.github.io/azerothbench/limits/">Follow-up: rule limits →</a>
+        <div class="links">
+          <a href="https://ryan-foo.github.io/azerothbench/">Read the original</a>
+          <a href="https://ryan-foo.github.io/azerothbench/papers/azerothbench.pdf" target="_blank" rel="noopener noreferrer">Working paper (PDF) ↗</a>
+          <a href="https://ryan-foo.github.io/azerothbench/limits/">Where rules break down</a>
         </div>
       </article>
 
       <article class="project">
-        <p class="project-meta">Part 1 · Deterministic 20 Hz lab · World of ClaudeCraft</p>
+        <p class="project-meta">MMObench · World of ClaudeCraft</p>
         <h2>
           <a href="https://ryan-foo.github.io/mmobench/">
             MMObench: the model writes the bot, it doesn&rsquo;t play the game
@@ -377,10 +264,10 @@
             <figcaption>5-hero elite dungeon clear · 5 of 5 unseen seeds</figcaption>
           </a>
         </div>
-        <div class="pills">
-          <a class="pill primary" href="https://ryan-foo.github.io/mmobench/">Read writeup →</a>
-          <a class="pill" href="https://ryan-foo.github.io/mmobench/papers/mmobench.pdf" target="_blank" rel="noopener noreferrer">Working paper (PDF) ↗</a>
-          <a class="pill" href="https://github.com/levy-street/world-of-claudecraft" target="_blank" rel="noopener noreferrer">Game engine (MIT) ↗</a>
+        <div class="links">
+          <a href="https://ryan-foo.github.io/mmobench/">Read MMObench</a>
+          <a href="https://ryan-foo.github.io/mmobench/papers/mmobench.pdf" target="_blank" rel="noopener noreferrer">Working paper (PDF) ↗</a>
+          <a href="https://github.com/levy-street/world-of-claudecraft" target="_blank" rel="noopener noreferrer">Game engine (MIT) ↗</a>
         </div>
       </article>
     </section>
