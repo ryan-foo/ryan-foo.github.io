@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ryan Foo · Research</title>
-  <meta name="description" content="Research notes on code-as-policy agents playing real-time multiplayer RPGs: AzerothBench (live World of Warcraft) and MMObench (World of ClaudeCraft)." />
+  <meta name="description" content="Research notes on code-as-policy agents playing real-time multiplayer RPGs: AzerothBench v2 (pixel navigation), AzerothBench (live World of Warcraft) and MMObench (World of ClaudeCraft)." />
   <link rel="canonical" href="https://ryan-foo.github.io/" />
   <meta property="og:title" content="Ryan Foo · Research" />
   <meta property="og:description" content="AzerothBench and MMObench: code-as-policy agents in real-time multiplayer RPGs." />
@@ -300,16 +300,29 @@
 
     <section class="intro">
       <p class="kicker">experiments in ai x gaming</p>
-      <h1>Writing programs that play live multiplayer RPGs</h1>
+      <h1>Writing programs that play multiplayer RPGs</h1>
       <p class="lead">
-        Two studies testing what happens when a language model authors and iterates a 20&nbsp;Hz
-        controller ahead of time instead of pressing buttons directly — first in a controlled
-        open-source lab (<strong>MMObench</strong>), then on a live commercial World of Warcraft
-        server with no memory reading or navmeshes (<strong>AzerothBench</strong>).
+        A program that could level a rogue to 9 kept getting stuck at doorways.
+        In the latest experiment, two controllers get a view of the same inn and a chance
+        to correct a wrong turn.
       </p>
     </section>
 
     <section class="projects" aria-label="Research papers">
+      <article class="project">
+        <p class="project-meta">AzerothBench v2 · Pixel navigation · 13 December 2026</p>
+        <h2><a href="/azerothbench/v2/">Can a game agent recover from a wrong turn?</a></h2>
+        <p class="project-copy">
+          After the first screenshot, we turn the character without warning. One controller
+          sticks to its plan. The other looks again. On two attempts at the same right turn,
+          the second controller finished 1.34 yards from the target, then 8.96 yards away.
+        </p>
+        <div class="pills">
+          <a class="pill primary" href="/azerothbench/v2/">Read AzerothBench v2 →</a>
+          <a class="pill" href="/azerothbench/v2/recovery.mp4">Watch the trials · 29 s</a>
+        </div>
+      </article>
+
       <article class="project">
         <p class="project-meta">Part 2 · Live commercial server · 173+ hours · 6 classes</p>
         <h2>
