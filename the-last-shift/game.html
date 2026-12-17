@@ -10,7 +10,11 @@
       --gold: #e7a948;
       --ink: #101522;
       --rule: 1px solid rgba(239, 232, 216, 0.14);
-      --serif: Georgia, "Times New Roman", serif;
+      --display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --lit: #f5d07a;
+      --print: #c84b36;
     }
     * {
       box-sizing: border-box;
@@ -19,11 +23,7 @@
       margin: 0;
       background: #0c1018;
       color: var(--cream);
-      font:
-        14px -apple-system,
-        BlinkMacSystemFont,
-        "Helvetica Neue",
-        sans-serif;
+      font: 14px/1.35 var(--sans);
       font-variant-numeric: tabular-nums;
     }
     main {
@@ -32,8 +32,7 @@
       padding: 8px;
     }
     article {
-      background: #131924;
-      border: var(--rule);
+      background: #101522;
       padding: 0 10px 10px;
     }
     header,
@@ -44,23 +43,37 @@
       gap: 7px;
     }
     header {
-      padding: 8px 0;
-      font: bold 17px var(--serif);
-      border-bottom: var(--rule);
+      padding: 6px 0 0;
+      font: 400 22px/1 var(--display);
     }
     header span,
     header button {
       margin-left: auto;
     }
     header span {
-      font: italic 14px var(--serif);
+      font: italic 18px var(--display);
     }
     nav {
-      padding: 7px 0;
+      padding: 2px 0 9px;
       flex-wrap: wrap;
     }
     #date {
-      font: bold 20px var(--serif);
+      font: 400 34px/1 var(--display);
+    }
+    article > header button, nav button, #atlas header button {
+      border: 0;
+      padding: 6px 5px;
+      font: 500 13px var(--sans);
+      color: #dfd5c0;
+    }
+    :is(article > header, nav, #atlas header) button:hover:enabled {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: var(--lit);
+      background: transparent;
+    }
+    #remaining, #ticker, #math, #goal, #modal dd, .ledger div, #guide header span {
+      font-family: var(--mono);
     }
     #remaining {
       margin-right: auto;
@@ -73,14 +86,14 @@
       border: 1px solid #efe8d840;
       padding: 6px 10px;
       font-size: 13px;
-      font-family: inherit;
+      font-family: var(--sans);
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
     button:hover:enabled,
     #quick:hover {
       border-color: var(--gold);
-      background: #2d4152;
+      background-color: #2d4152;
     }
     button:disabled {
       cursor: default;
@@ -111,7 +124,8 @@
       text-align: left;
       gap: 10px;
       padding: 4px 12px 4px 5px;
-      background: #182032;
+      background: #111723;
+      border-color: transparent;
     }
     .person canvas {
       width: 42px;
@@ -121,21 +135,35 @@
       font-weight: 400;
     }
     .person b {
-      font: bold 20px var(--serif);
+      font: 400 25px/1 var(--display);
     }
     .person strong {
       margin-left: auto;
-      font-size: 17px;
+      font: 500 16px var(--mono);
+      color: #c5cfdd;
     }
-    .person[aria-pressed="true"],
-    .dest[aria-pressed="true"] span {
-      background: #f5d07a;
-      border-color: var(--gold);
-      color: var(--ink);
-      box-shadow: inset 3px 0 #c84b36;
+    #people { background: #141b29; gap: 1px }
+    .person + .person { border-left: var(--rule) }
+    .person[aria-pressed="true"], .person[aria-pressed="true"]:hover:enabled {
+      background: linear-gradient(var(--print) 40%, var(--lit) 40%) left / 3px 100% no-repeat #1f2738;
+      border-color: #e7a94866;
     }
-    .person[aria-pressed="true"]:hover:enabled {
-      background: var(--cream);
+    .person[aria-pressed="true"] strong { color: var(--lit) }
+    .person[aria-pressed="true"] canvas {
+      box-shadow: 0 0 0 1px #e7a94888, 0 0 12px #e7a94838;
+    }
+    .person canvas { border-radius: 50%; margin-inline: 3px }
+    #scene::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      aspect-ratio: 42/19;
+      border: 1px solid rgba(239,232,216,.16);
+      box-sizing: border-box;
+      outline: 1px solid #efe8d82b;
+      outline-offset: -4px;
+      background: radial-gradient(ellipse at center, transparent 57%, #080f2044);
+      pointer-events: none;
     }
     [data-person] {
       touch-action: none;
@@ -177,29 +205,28 @@
     }
     .dest span {
       display: block;
-      min-height: 51px;
-      background: #1a2436;
-      font: bold 17px var(--serif);
-      padding: 6px 0;
-      border: var(--rule);
+      min-height: 53px;
+      background: #141b29;
+      font: 400 21px/1 var(--display);
+      padding: 7px 0 5px;
+      box-shadow: inset 1px 0 #efe8d820;
+    }
+    .dest[aria-pressed="true"] span {
+      background: linear-gradient(90deg,var(--print) 26%,var(--lit) 26%) top / 100% 2px no-repeat #253145;
+      color: var(--lit);
     }
     .dest small {
       display: block;
-      font:
-        600 13px -apple-system,
-        BlinkMacSystemFont,
-        "Helvetica Neue",
-        sans-serif;
-      margin-top: 2px;
+      font: 500 clamp(10px, 1.6vw, 13px)/1.2 var(--mono);
+      margin-top: 4px;
+      white-space: nowrap;
     }
     .dest:enabled[aria-pressed="false"]:not(:hover, :focus-visible, .over, .spot) small {
       color: var(--gold);
     }
     .dest:disabled span {
       background: repeating-linear-gradient(-45deg, #0d121d 0 5px, #131a29 5px 10px);
-      border: 1px dashed #344255;
-      color: #68798a;
-      opacity: 0.78;
+      color: #90a0b2;
     }
     .dest:disabled small {
       color: #b1bdcb;
@@ -252,7 +279,9 @@
       margin: 5px 0;
       display: grid;
       grid-template-columns: 1.18fr 1fr minmax(136px, 0.66fr);
-      gap: 5px;
+      gap: 0;
+      background: #141b29;
+      border-block: var(--rule);
     }
     #quick,
     #project {
@@ -452,12 +481,10 @@
       }
     }
 
-    #quick,
-    #project,
-    .news {
-      border: var(--rule);
-      background: var(--ink);
-    }
+    #quick, #project { border: 0; font-weight: 500 }
+    #project { border-left: var(--rule) }
+    #summary strong { font-family: var(--mono); font-weight: 500 }
+    #summary small { font-size: 11px }
     #summary strong {
       text-align: right;
       font-size: clamp(17px, 2vw, 21px);
@@ -472,21 +499,41 @@
       display: flex;
       grid-column: 1/-1;
       gap: 2px;
+      background: #080d17;
+      padding: 4px 2px;
     }
     #reel i {
       flex: 1;
-      height: 7px;
-      background: #2d4152;
+      height: 8px;
+      background: #324052;
+      position: relative;
     }
-    #reel .done {
-      background: #dfd5c0;
+    #reel i::before, #reel i::after {
+      content: "";
+      position: absolute;
+      inset: -3px 28% auto;
+      height: 2px;
+      background: #c6aa77;
     }
-    #reel .planned {
-      background: var(--gold);
+    #reel i::after { top: auto; bottom: -3px }
+    #reel .done { background: var(--lit); box-shadow: 0 0 5px #e7a94888 }
+    #reel .planned { background: var(--gold) }
+    @media (prefers-reduced-motion: no-preference) {
+      #reel .planned { animation: expose 1.6s ease-in-out infinite alternate }
     }
+    @keyframes expose { from { background: var(--print) } to { background: var(--lit) } }
     #month {
-      font: bold 18px var(--serif);
+      margin: 5px;
+      font: bold 20px/1.05 var(--display);
+      border: 0;
+      background-image: radial-gradient(circle at 0 50%, #141b29 4px, transparent 4.5px),
+        radial-gradient(circle at 100% 50%, #141b29 4px, transparent 4.5px);
+      outline: 1px dashed #10152266;
+      outline-offset: -6px;
     }
+    #month:not(.spot):hover:enabled { box-shadow: 2px 2px 0 var(--print) }
+    #month:not(.spot):focus-visible { outline: 2px solid var(--cream); outline-offset: 1px }
+    #month.spot { outline: 3px solid var(--gold); outline-offset: 1px }
     #moment {
       color: var(--ink);
       border: 1px solid var(--ink);
@@ -561,7 +608,7 @@
       border-color: #141926;
     }
     h2 {
-      font: bold 25px/1.12 var(--serif);
+      font: 400 29px/1.04 var(--display);
       margin: 0;
     }
     p {
@@ -661,7 +708,7 @@
       text-align: center;
       color: var(--cream);
       background: radial-gradient(ellipse at 55% 100%, #985046, #29364c 48%, #101522 93%);
-      font: italic clamp(13px, 2.6vw, 20px)/1.3 var(--serif);
+      font: italic clamp(13px, 2.6vw, 20px)/1.3 var(--display);
     }
     #cover svg {
       z-index: -1;
@@ -671,20 +718,20 @@
       pointer-events: none;
     }
     #cover small {
-      font: 600 clamp(10px, 1.6vw, 13px) sans-serif;
+      font: 600 clamp(10px, 1.6vw, 13px) var(--mono);
       letter-spacing: 0.24em;
       color: #f5d07a;
     }
     #cover h1 {
-      font: bold clamp(28px, 9.6vw, 77px)/1 var(--serif);
-      letter-spacing: -0.045em;
+      font: 400 clamp(28px, 10vw, 83px)/.98 var(--display);
+      letter-spacing: -.015em;
       margin: 1.4% 0;
       text-shadow: 0.032em 0.025em #c84b36;
     }
     #atlas .pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      font: bold clamp(14px, 2vw, 20px) var(--serif);
+      font: 400 clamp(18px, 3vw, 26px)/1 var(--display);
       padding: 4px 10px;
       color: #101522;
       background: #efe8d8;
@@ -693,13 +740,13 @@
     }
     .pin b {
       display: block;
-      font: 600 10px sans-serif;
+      font: 600 10px var(--mono);
       letter-spacing: 0.1em;
       margin: 4px 0;
     }
     #atlas .pin[aria-pressed="true"],
     #atlas .pin:hover:enabled {
-      background: #e7a948;
+      background-color: #e7a948;
       box-shadow: 3px 3px #c84b36;
     }
     #brief {
@@ -715,7 +762,7 @@
     }
     #briefing strong {
       color: var(--cream);
-      font: bold 22px var(--serif);
+      font: 400 28px var(--display);
     }
     #briefing p {
       margin: 4px 0;
@@ -724,7 +771,7 @@
     #advance,
     #choices button:first-child,
     #atlas .primary {
-      background: #e7a948;
+      background-color: #e7a948;
       color: #101522;
       border-color: #101522;
     }
@@ -732,26 +779,16 @@
     #advance:hover,
     #choices button:first-child:hover,
     #atlas .primary:hover:enabled {
-      background: #f5d07a;
+      background-color: #f5d07a;
     }
     @media (max-width: 680px) {
       header {
         padding: 5px;
         font-size: 15px;
       }
-      #date {
-        font-size: 15px;
-      }
       #summary strong {
         text-align: left;
         font-size: 18px;
-      }
-      #month {
-        font-size: 17px;
-        padding: 9px;
-      }
-      .dest span {
-        font-family: inherit;
       }
     }
     @media (max-width: 520px) {
@@ -812,7 +849,7 @@
     #inspect span {
       background: var(--ink);
       color: var(--cream);
-      font: bold 12px system-ui;
+      font: 500 12px var(--mono);
       padding: 3px 9px;
       border-radius: 20px;
     }
@@ -822,15 +859,15 @@
     #modal:has(#ending) { width: 690px }
     #modal header {
       padding: 14px 22px 10px;
-      font: bold 11px system-ui;
+      font: 600 11px var(--mono);
       text-transform: uppercase;
       letter-spacing: .16em;
       color: #495566;
       border-bottom: 3px solid #c84b36;
     }
     #modal section { padding: 18px clamp(14px, 4vw, 24px) 22px }
-    #modal h2 { font-size: clamp(25px, 4vw, 32px); letter-spacing: -.025em }
-    #modal p { font: 17px/1.48 var(--serif) }
+    #modal h2 { font-size: clamp(30px, 5vw, 40px); letter-spacing: -.025em }
+    #modal p { font: 16px/1.5 var(--sans) }
     #modal dl { font-variant-numeric: tabular-nums }
     #modal dt:last-of-type, #modal dd:last-of-type {
       border-top: 2px solid var(--ink);
@@ -840,7 +877,7 @@
     #choices button { padding: 12px }
     #ending { margin-top: 12px }
     .ledger { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px }
-    .ledger div { border: 1px solid #10152244; padding: 7px; font-weight: bold }
+    .ledger div { border-top: 1px solid #10152266; padding: 7px 0; font-weight: 600 }
     .ledger small { display: block; text-transform: uppercase; letter-spacing: .07em; font-size: 10px; color: #374953 }
     .timeline { display: flex; gap: 1px; margin: 14px 0 4px; height: 15px }
     .timeline i { flex: 1; background: #1015221c }
@@ -854,6 +891,41 @@
       .ledger { grid-template-columns: repeat(2, 1fr) }
       #modal p { font-size: 16px }
     }
+    #inspect header { font-size: 25px }
+    #inspect span { border-radius: 0 }
+    #atlas { border: 0 }
+    #atlas button { border-radius: 0 }
+    #cover div { font: 400 clamp(12px, 2.3vw, 17px)/1.3 var(--sans) }
+    #atlas .row button { font: 600 15px var(--sans) }
+    #briefing b, #feed p { font-family: var(--mono); font-size: 13px }
+    @media (max-width: 680px) {
+      article > header { font-size: 19px; padding: 2px 0 }
+      #locality { display: inline; font-size: 15px }
+      #date { font-size: 23px }
+      nav button, article > header button { font-size: 12px; padding: 6px 4px }
+      .person b { font-size: 19px }
+      .person strong { font-size: 13px }
+      .dest span { font-size: clamp(14px, 4.2vw, 19px) }
+      .dest small, .dest:disabled small { font-size: clamp(9px, 2.65vw, 12px) }
+      #summary { gap: 0; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      #summary strong { font-size: 16px }
+      #month { margin: 2px 4px 6px; font-size: 19px; padding: 12px }
+      #prompt { min-height: 34px }
+      #guide header, #guide header span { font-size: 13px }
+      #atlas .row button { padding-inline: 10px; font-size: 14px }
+    }
+    #cover div { max-width: min(90%, 535px); margin: auto; text-wrap: balance; text-shadow: 0 1px 3px #101522 }
+    #cover h1 { font-size: min(9vw, 72px) }
+    @media (max-width: 520px) {
+      #sea:has(#cover:not([hidden])) > svg { min-height: 234px }
+    }
+    .person svg { margin-left: 3px; color: var(--lit) }
+    .pip { margin-left: 1px; fill: var(--gold); vertical-align: middle }
+    #choices .tag { display: block; font: 500 12px/1.4 var(--mono); margin-top: 4px }
+    #choices button:has(.tag) { flex: 1 1 180px; font-size: 15px }
+    .result, .tip { padding: 9px 12px; margin-top: 10px; background: #101522; color: var(--cream); font: 600 13px/1.4 var(--mono) }
+    .tip { background: #e7a94844; color: var(--ink); border-left: 3px solid var(--print); font-family: var(--sans) }
+    @media(max-width: 420px) { .person span span { margin-left: 2px; font-size: 11px } }
   </style>
   <main>
     <article>
@@ -880,7 +952,7 @@
             height="72"
             aria-hidden="true"
           ></canvas
-          ><span><b>Jo</b><span id="plan0"></span></span
+          ><span><b>Jo<svg width="13" height="13" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.6"><title>People knack</title><path d="M1 5H12V9Q12 14 7 14H6Q1 14 1 9ZM12 6H14Q17 10 12 10M4 3L3 1M8 3L7 1M1 16H13"/></svg></b><span id="plan0"></span></span
           ><strong id="pay0"></strong>
         </button>
         <button
@@ -895,7 +967,7 @@
             height="72"
             aria-hidden="true"
           ></canvas
-          ><span><b>Kit</b><span id="plan1"></span></span
+          ><span><b>Kit<svg width="13" height="13" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.6"><title>Hands knack</title><path d="M14 7A5 5 0 0 1 9 8L4 14A2 2 0 0 1 1 11L7 6Q6 1 11 1L9 4L12 7L15 4Z"/></svg></b><span id="plan1"></span></span
           ><strong id="pay1"></strong>
         </button>
       </div>
@@ -1040,7 +1112,7 @@
           fill="none"
         />
         <g
-          font-family="Georgia,serif"
+          font-family="'Instrument Serif',Georgia,serif"
           font-weight="bold"
           fill="#dfd5c0"
           letter-spacing="4"
@@ -1072,7 +1144,7 @@
           <path fill="#c84b36" d="M104 241H345V278H104Z" />
           <path fill="#f5d07a" d="M110 247H339V272H110ZM155 328H294L393 337H139Z" />
           <path stroke="#efe8d8" stroke-width="3" stroke-dasharray="3 6" d="M108 244H342M108 275H342" />
-          <text x="225" y="267" text-anchor="middle" fill="#101522" font-family="Georgia,serif" font-size="22" font-style="normal" font-weight="bold" letter-spacing="7">CINEMA</text>
+          <text x="225" y="267" text-anchor="middle" fill="#101522" font-family="'Instrument Serif',Georgia,serif" font-size="22" font-style="normal" font-weight="bold" letter-spacing="7">CINEMA</text>
           <path stroke="#090d16" stroke-width="6" d="M186 285V328M224 285V328M261 285V328M155 298H294" />
           <path stroke="#e7a948" stroke-width="4" d="M22 271H34M43 271H55M510 253H525M630 249H642M681 269H696" />
           <path stroke="#090d16" stroke-width="4" d="M449 337V207M432 215H466M675 337V184M660 192H690" />
@@ -1080,7 +1152,7 @@
         </svg>
         <small>BELL STREET · 2028</small>
         <h1>THE LAST SHIFT</h1>
-        <div>Keep the flat. Reopen the neighborhood cinema.</div>
+        <div>Just married. New town, new AI data center across the river. Two years to keep the flat and reopen the neighborhood cinema.</div>
       </div>
     </div>
     <section id="landing">
@@ -1130,7 +1202,7 @@
         x: 48,
         y: 67,
         need: 1,
-        rate: 11,
+        rate: 9,
         aid: 10,
         bill: 4,
         story:
@@ -1145,7 +1217,7 @@
         x: 74,
         y: 27,
         need: 2,
-        rate: 11,
+        rate: 9,
         aid: 6,
         bill: 8,
         story:
@@ -1160,7 +1232,7 @@
         x: 20,
         y: 27,
         need: 3,
-        rate: 11,
+        rate: 9,
         aid: 2,
         bill: 12,
         story:
@@ -1246,45 +1318,217 @@
             c.aid,
         );
       }
-      if (s.m === 8) {
-        const text = [
-          "A polyclinic sends Jo to the public hospital. Resident insurance covers $10 of the $14 bill.",
-          "Jo gets free hospital care, but the last train home has gone. A cab costs $8.",
-          "Jo needs treatment during the monsoon. The district ward is full. A local clinic charges $10 after the state subsidy.",
-        ][countries.indexOf(c)];
-        popup(
-          c.name + " • Hospital visit",
-          "<h2>Jo has a fever</h2><p>" +
-            text +
-            "</p><p>Jo gets treated either way. Pay $" +
-            c.bill +
-            " from savings now or split the same cost over the next two months.</p>",
+    }
+
+    // Keep one free month between draws. If rush has gone, save trunk
+    // for the fifth window. Rebate guarantees a final choice even when
+    // nobody has worked Care or started the cinema.
+    function schedule(random) {
+      const dates = [
+        2 + random(2),
+        5 + random(2),
+        8 + random(2),
+        13 + random(2),
+        16 + random(2),
+        random(2) ? 19 : 21,
+      ];
+      if (random(2)) dates.splice(random(dates.length), 1);
+      return dates.map((m) => ({ m, roll: random(1000000) / 1000000 }));
+    }
+
+    function drawEvent() {
+      const slot = s.deck.find((d) => d.m === s.m);
+      if (!slot) return;
+      const risk = 1 + countries.indexOf(country) + Number(s.cash < 12);
+      const building = s.film < 18;
+      const cards = [
+        ["fever", 5, 11, risk],
+        ["petition", 2, 7, 2],
+        ["surplus", 3, 9, 2],
+        ["boiler", 4, 15, risk],
+        ["permit", 4, 16, s.months[MARKET] ? 4 : 1],
+        ["rush", 6, 18, s.cash < 15 ? 4 : 1],
+        ["leak", 5, 19, building && s.film >= 3 ? risk : 0],
+        ["trunk", 11, 18, s.m < 16 && s.events.includes("rush") ? 0 : 3],
+        ["vale", 8, 19, s.months[CARE] >= 2 ? 4 : 0],
+        ["crew", 9, 21, building && s.film >= 6 ? 3 : 0],
+        ["developer", 13, 21, building && s.film >= 8 ? risk : 0],
+        ["rebate", 6, 21, slot === s.deck.at(-1) ? 2 : 0],
+      ].filter(([id, lo, hi, weight]) => weight && s.m >= lo && s.m <= hi && !s.events.includes(id));
+      let roll = slot.roll * cards.reduce((sum, card) => sum + card[3], 0);
+      const [id] = cards.find((card) => (roll -= card[3]) < 0);
+      s.events.push(id);
+      dilemma(id);
+    }
+
+    function dilemma(id) {
+      const cash = (n) => () => {
+        s.cash += n;
+      };
+      const repair = (n) => {
+        s.film = Math.min(18, s.film + n);
+        if (s.film === 18) s.openedAt ??= s.m;
+      };
+      const fix = (title, n, extra = "", effect = () => {}) => {
+        const count = Math.min(n, 18 - s.film);
+        return [
+          title,
+          () => {
+            repair(count);
+            effect();
+          },
+          (count ? "+" + count + (count === 1 ? " repair" : " repairs") : "Already open") + extra,
+        ];
+      };
+      const cards = {
+        fever: [
+          "Clinic visit",
+          "Jo has a fever",
+          "Kit takes Jo to the night clinic. Treatment costs the same either way.",
+          ["Pay in full", cash(-country.bill), money(-country.bill) + " now"],
           [
-            [
-              "Pay $" + c.bill + " now",
-              () => {
-                s.cash -= c.bill;
-                news(
-                  "Jo is back home • Family paid $" +
-                    c.bill +
-                    " for the hospital trip",
-                );
-              },
-            ],
-            [
-              "Two payments of $" + c.bill / 2,
-              () => {
-                s.installments = 2;
-                news(
-                  "Public payment plan covers Jo’s visit • $" +
-                    c.bill / 2 +
-                    " due each month for two months",
-                );
-              },
-            ],
+            "Split the bill",
+            () => {
+              s.installments = 2;
+            },
+            money(-country.bill / 2) + "/mo × 2",
           ],
-        );
-      }
+        ],
+        petition: [
+          "Rent freeze petition",
+          "One more signature",
+          "The landlord wants more for the view of the server towers. The tenants need flyers by dawn.",
+          [
+            "Sign and print flyers",
+            () => {
+              s.cash -= 4;
+              s.rentDiscount = 2;
+            },
+            "−$4 now · Rent −$2/mo from July",
+          ],
+          ["Stay home", cash(0), "$0 · Normal rent"],
+        ],
+        surplus: [
+          "Midnight dough surplus",
+          "Forty loaves left",
+          "The last ferry left early. The bread is still warm.",
+          ["Sell at the curb", cash(7), "+$7 cash"],
+          fix("Host a stoop breakfast", 2),
+        ],
+        boiler: [
+          "Leaking flat boiler",
+          "Hot water on the tiles",
+          "The super can patch the pipe tonight. Otherwise the meter runs until the winter overhaul.",
+          ["Patch the pipe", cash(-6), "−$6 cash"],
+          [
+            "Put a bucket under it",
+            () => {
+              s.boilerMonths = 6;
+            },
+            "+$1/mo bills × 6",
+          ],
+        ],
+        permit: [
+          "Market stall inspection",
+          "A counter too low",
+          "Raise the counter and serve the lunch queue twice as fast. Otherwise the inspector seals the stall.",
+          [
+            "Upgrade the counter",
+            () => {
+              s.cash -= 5;
+              s.stallUpgrade = 2;
+            },
+            "−$5 now · Market +$2/mo for good",
+          ],
+          [
+            "Close for inspection",
+            () => {
+              s.stallClosedUntil = s.m + 2;
+              s.roles = s.roles.map((j) => (j === MARKET ? CINEMA : j));
+            },
+            "Market closed 2 months · Workers move to Cinema",
+          ],
+        ],
+        rush: [
+          "Data center overnight rush",
+          "The night bus is waiting",
+          "The AI center needs hands to rack servers all weekend. The clinic checks everyone after a double shift.",
+          [
+            "Take the night bus",
+            () => {
+              s.cash += 14;
+              s.fatigue = 3;
+            },
+            "+$14 now · Next month +$3 clinic bills",
+          ],
+          fix("Spend Sunday at the cinema", 1),
+        ],
+        leak: [
+          "Cinema roof leak",
+          "Rain in row six",
+          "Water pours through the rafters. Two rows of fresh upholstery are in its path.",
+          ["Buy tarps", cash(-6), "−$6 cash · Keep repairs"],
+          ["Wait out the storm", () => repair(-2), "−2 repairs"],
+        ],
+        trunk: [
+          "The projectionist’s trunk",
+          "Follow the stray cat",
+          "Behind a loose panel, Kit finds a trunk of rare 35mm prints. The ferry reel still smells of salt.",
+          fix("Keep the reels", 2, " · Tickets +$1/mo once open", () => {
+            s.ticketBonus = 1;
+          }),
+          ["Auction the prints", cash(15), "+$15 cash"],
+        ],
+        vale: [
+          "Mrs. Vale’s patronage",
+          "Save me the aisle",
+          "Mrs. Vale wants her name on a seat. Her grandson has a van full of speaker cable.",
+          ["Engrave her seat", cash(12), "+$12 cash"],
+          fix("Invite him to wire speakers", 2),
+        ],
+        crew: [
+          "Film student crew",
+          "One night on location",
+          "The students want the lobby for a chase scene. They can pay or stay to rig the lights.",
+          fix("Put the crew to work", 2),
+          ["Charge a location fee", cash(10), "+$10 cash"],
+        ],
+        developer: [
+          "Developer’s offer",
+          "Three rows for a hotel",
+          "A developer wants the vintage seats for a rooftop bar. The neighbors have already formed a moving line.",
+          [
+            "Sell three rows",
+            () => {
+              s.cash += 18;
+              repair(-3);
+            },
+            "+$18 cash · −3 repairs",
+          ],
+          fix("Rally the neighbors", 1),
+        ],
+        rebate: [
+          country === countries[0] ? "Port rebate" : "District rebate",
+          "A check under the door",
+          "The district returns part of the data center’s connection fee to every flat on Bell Street.",
+          ["Bank the check", cash(7), "+$7 cash"],
+          fix("Buy bulbs and wiring", 2),
+        ],
+      };
+      const [heading, title, copy, ...options] = cards[id];
+      popup(
+        heading,
+        `<h2>${title}</h2><p>${copy}</p><b>${money(s.cash)} saved · ${s.film}/18 repairs</b>`,
+        options.map(([label, apply, tag]) => [
+          label,
+          () => {
+            apply();
+            news(heading + " · " + label + " · " + tag);
+          },
+          tag,
+        ]),
+        id,
+      );
     }
     function reset(k) {
       seed = k;
@@ -1308,7 +1552,12 @@
         }
         return season;
       }).flat();
+      r ^= Math.imul(countries.indexOf(country) + 1, 0x9e3779b9);
       s = {
+        deck: schedule(random), events: [],
+        mastery: people.map(() => places.map(() => 0)),
+        kitRepairs: 0, rentDiscount: 0, boilerMonths: 0,
+        stallUpgrade: 0, stallClosedUntil: 0, fatigue: 0, ticketBonus: 0,
         m: 0,
         seen: 0,
         cuts,
@@ -1340,6 +1589,7 @@
       news(country.name + " • " + country.headline);
       news("Cinema needs 18 repairs by December 2029 • Volunteers welcome");
       news("Bakery orders an automatic oven • Two shifts until November");
+      news("Newlyweds Jo and Kit move above Bell Street Bakery as the AI data center opens across the river");
       resetMotion();
       show();
     }
@@ -1379,7 +1629,7 @@
       };
       if (headlines[s.m]) news(headlines[s.m]);
     }
-    const marketBase = 8, garageBase = 7;
+    const marketBase = 6, garageBase = 5;
     function market(m = s.m) {
       const [weather, trade, calls] = [
         ["Rain", -3, 3],
@@ -1393,30 +1643,50 @@
       const crowd = s.film === 18 ? 4 : 0;
       return {
         weather, trade, calls, growth, machines, crowd,
-        food: marketBase + trade + growth + crowd,
+        food: marketBase + trade + growth + crowd + s.stallUpgrade,
         service: garageBase + machines + calls,
       };
     }
     function capacity(job) {
-      if (s.m < opens[job]) return 0;
+      if (s.m < opens[job] || (job === MARKET && s.m < s.stallClosedUntil)) return 0;
       if (job === BAKERY) return s.m < 10 ? 2 : s.m < 20 ? 1 : 0;
       return job === CARE || job === MARKET || job === GARAGE ? 1 : 2;
     }
     function available(job, i) {
       return capacity(job) > Number(s.roles[1 - i] === job);
     }
+    const labNeed = (i) => Math.max(1, country.need - i);
+    const knack = (i, job) => Number(i ? job === GARAGE : job === CARE || job === MARKET);
+    const talents = [
+      "People · Care & Market +$1/mo",
+      "Hands · Garage +$1/mo · Lab 1 month sooner (min 1) · Every 4th Cinema shift +1 repair",
+    ];
+    function rank(i, job) {
+      if (job === BAKERY || job === CINEMA) return 0;
+      const m = s.mastery[i][job];
+      return m >= 6 ? 3 : m >= 3 ? 2 : 1;
+    }
+    function pips(i, job) {
+      return '<svg class="pip" width="7" height="9" viewBox="0 0 8 10" aria-hidden="true"><path d="M4 0L8 5L4 10L0 5Z"/></svg>'.repeat(
+        Math.max(0, rank(i, job) - 1),
+      );
+    }
     function pay(job, i) {
+      if (!capacity(job)) return 0;
+      return basePay(job, i) + knack(i, job) + Math.max(0, rank(i, job) - 1);
+    }
+    function basePay(job, i) {
       switch (job) {
         case BAKERY:
           return s.m < 5 ? 11 : s.m < 10 ? 10 : 8;
         case CARE:
-          return [6, 8, 10, 11][s.streak[i]];
+          return [6, 7, 8, 9][s.streak[i]];
         case CINEMA:
           return 0;
         case MARKET:
           return market().food;
         case LAB:
-          return s.xp[i] >= country.need ? country.rate : 8;
+          return s.xp[i] >= labNeed(i) ? country.rate : 7;
         case GARAGE:
           return market().service;
       }
@@ -1424,25 +1694,30 @@
     // One calculation for both the preview and the settlement. Only completed
     // repairs earn ticket income. No signup fees or separate investment screen.
     function rentAt(m) {
-      return m < 6 ? 9 : m < 15 ? 12 : 15;
+      return m < 6 ? 9 : (m < 12 ? 13 : m < 18 ? 16 : 19) - s.rentDiscount;
+    }
+    function repairCount(i, roles = s.roles) {
+      const left = 18 - s.film - Number(i === 1 && roles[0] === CINEMA);
+      return Math.max(0, Math.min(left, i && s.kitRepairs % 4 === 3 ? 2 : 1));
+    }
+    function plannedRepairs(roles) {
+      return roles.reduce((n, job, i) => n + (job === CINEMA ? repairCount(i, roles) : 0), 0);
     }
     function calc() {
       const earnings = s.roles.map(pay);
       const wages = earnings[0] + earnings[1];
-      const repairs = Math.min(
-        18 - s.film,
-        s.roles.filter((j) => j === CINEMA).length,
-      );
+      const repairs = plannedRepairs(s.roles);
       const rent = rentAt(s.m);
       const food = 7 - s.cuts.filter((cut) => cut <= s.m).length;
       const aid = [6, 18].includes(s.m) ? country.aid : 0;
       const hospital = s.installments ? country.bill / 2 : 0;
       const div = s.share ? 2 : 0;
-      const tickets = s.film === 18 ? 3 : 0;
-      const cost = rent + food + hospital;
+      const tickets = s.film === 18 ? 3 + s.ticketBonus : 0;
+      const boiler = Number(s.boilerMonths > 0), fatigue = s.fatigue;
+      const cost = rent + food + hospital + boiler + fatigue;
       const income = wages + aid + div + tickets;
       return {
-        earnings,
+        earnings, boiler, fatigue,
         wages,
         repairs,
         rent,
@@ -1470,6 +1745,7 @@
         ["Rent", -b.rent],
         ["Food", -b.food],
         ["Hospital visit", -b.hospital],
+        ["Boiler leak", -b.boiler], ["Overnight clinic", -b.fatigue],
         ["After bills", s.cash + b.net],
       ];
       popup(
@@ -1479,12 +1755,12 @@
           "</h2><dl>" +
           lines
             .map(([name, n], i) =>
-              !n && i > 2 && i < 9
+              !n && i > 2 && i < lines.length - 1
                 ? ""
                 : "<dt>" +
                   name +
                   "</dt><dd>" +
-                  (i === 0 || i === 9 ? money(n) : plus(n)) +
+                  (i === 0 || i === lines.length - 1 ? money(n) : plus(n)) +
                   "</dd>",
             )
             .join("") +
@@ -1494,13 +1770,11 @@
     }
     function destination(job, i) {
       if (s.m < opens[job]) return "Opens " + months[opens[job]].slice(0, 3);
-      if (!capacity(job)) return "No jobs";
+      if (!capacity(job)) return job === MARKET ? "Closed" : "No jobs";
       if (!available(job, i)) return "Taken";
       if (job === CINEMA) {
         if (s.film === 18) return "Time off";
-        if (s.film === 17 && s.roles[1 - i] === CINEMA)
-          return s.roles[i] !== CINEMA || i === 1 ? "No pay" : "+1 repair";
-        return "+1 repair";
+        return ["No pay", "+1 repair", "+2 repairs"][repairCount(i)];
       }
       return plus(pay(job, i));
     }
@@ -1511,15 +1785,15 @@
             ? "Both ovens run automatically now. No paid shifts remain."
             : "Wages fall from $11 to $10 in Jun, then $8 in Nov. Oven 1 cuts a shift in Nov 2028. Oven 2 ends the last shift in Sep 2029.";
         case CARE:
-          return "Visit Mrs. Vale each month. Pay climbs $6 → $8 → $10 → $11 and resets to $6 if you skip a month.";
+          return "Visit Mrs. Vale each month. Pay climbs $6 → $7 → $8 → $9 and resets to $6 if you skip a month.";
         case CINEMA:
           return s.film === 18
-            ? "Tickets earn $3 a month even if nobody stays. Host a screening and watch a film for a night off in your Yearbook."
-            : "Each sibling can do one unpaid repair a month. Finish 18 to earn $3 a month in tickets and add $4 to Market pay.";
+            ? "Tickets earn $" + (3 + s.ticketBonus) + " a month even if nobody stays. Host a screening and watch a film for a night off in your Yearbook."
+            : "Kit gets an extra repair every fourth shift (" + s.kitRepairs % 4 + "/4). Finish 18 for $" + (3 + s.ticketBonus) + "/mo in tickets and +$4 at Market.";
         case MARKET:
           return "Run the food stall for " + money(marketBase) + " plus $1 every 10 months. Weather ranges from −$3 in rain to +$5 at festivals. An open cinema adds $4.";
         case LAB:
-          return `Both siblings can label training data for $8 a month. After ${country.need} ${country.need === 1 ? "month" : "months"} each can write AI tasks for ${money(country.rate)} a month.`;
+          return `Label data for $7. ${people[i]} unlocks $${country.rate} AI tasks after ${labNeed(i)} mo. Kit trains one month faster (minimum one).`;
         case GARAGE:
           return "Fix automated machines for " + money(garageBase) + " plus $1 every 6 months as more arrive. Rain adds $3 and a lunch rush adds $2.";
       }
@@ -1528,42 +1802,51 @@
       const wait = opens[job] - s.m;
       if (wait > 0)
         return "Closed until " + months[opens[job]] + " 2028 · opens in " + wait + (wait === 1 ? " month" : " months");
+      if (job === MARKET && !capacity(job)) return "Inspection · closed for " + (s.stallClosedUntil - s.m) + " mo";
       if (!capacity(job)) return "No paid shifts left · both ovens run automatically";
       const { weather, trade, calls, growth, machines, crowd } = market();
       const term = (n, label) => n ? " " + (n < 0 ? "− " : "+ ") + money(Math.abs(n)) + " " + label : "";
       const wage = money(pay(job, i));
+      const total = term(s.stallUpgrade * Number(job === MARKET), "counter") +
+        term(knack(i, job), people[i] + " knack") + term(Math.max(0, rank(i, job) - 1), "mastery") + " = " + wage;
       switch (job) {
         case MARKET:
           return "This month · " + money(marketBase) + " base" + term(growth, "growth") + term(trade, weather) +
-            (trade ? "" : " + $0 Quiet") + term(crowd, "cinema") + " = " + wage;
+            (trade ? "" : " + $0 Quiet") + term(crowd, "cinema") + total;
         case GARAGE:
-          return "This month · " + money(garageBase) + " base" + term(machines, "machines") + term(calls, weather) + " = " + wage;
+          return "This month · " + money(garageBase) + " base" + term(machines, "machines") + term(calls, weather) + total;
         case CARE:
-          return `${people[i]} · Care streak · month ${s.streak[i] + 1} of 4 (${wage})`;
+          return `This month · ${money(basePay(job, i))} streak (mo ${s.streak[i]+1}/4)${total}`;
         case LAB:
-          return `${people[i]} · ${s.xp[i]}/${country.need} months complete · ${s.xp[i] === country.need ? "AI tasks" : "Labels"} ${wage}`;
+          return `This month · ${money(basePay(job, i))} ${s.xp[i] >= labNeed(i) ? "AI tasks" : "labels"} (${s.xp[i]}/${labNeed(i)} mo)${total}`;
         case BAKERY:
           return `${capacity(job)} paid shift${capacity(job) === 1 ? "" : "s"} at ${wage} this month`;
         case CINEMA:
           if (s.film === 18) return `No wages · ${s.nights} ${s.nights === 1 ? "night" : "nights"} off so far`;
           if (s.film === 17) return "One repair left. A second volunteer adds nothing.";
-          return `${s.film}/18 complete · +${1 + Number(s.roles[1 - i] === job)} this month with ${people[i]}`;
+          const plan = [...s.roles];
+          plan[i] = CINEMA;
+          return `${s.film}/18 complete · +${plannedRepairs(plan)} this month with ${people[i]}`;
       }
     }
     function statusFor(i, job) {
       if (s.m < opens[job]) return "Closed · " + destination(job, i);
+      if (job === MARKET && !capacity(job)) return "Inspection";
       if (!capacity(job)) return "Automated · No shifts";
       if (!available(job, i)) return "Taken by " + people[1 - i];
       if (job !== CINEMA) return plus(pay(job, i)) + " this month";
       return s.film === 18 ? "Time off · Screening" : destination(job, i);
     }
     function fieldText(i, job) {
-      return describe(i, job) + " <strong>" + breakdown(i, job) + "</strong>";
+      const lv = rank(i, job);
+      const progress = lv ? ` · Lv ${lv} (+$${lv - 1})` +
+        (lv < 3 ? ` · ${s.mastery[i][job]}/${lv * 3} mo to Lv ${lv + 1}` : " · Max") : "";
+      return `${describe(i, job)}<br>${people[i]} · ${talents[i]}${progress}<strong>${breakdown(i, job)}</strong>`;
     }
-    function inspect(job) {
+    function inspect(job, mouse = false) {
       const card = $("inspect");
       card.hidden = job == null || !!drag || !!practice || s.end ||
-        $("modal").open || $("atlas").open || matchMedia("(max-width: 680px) and (any-pointer: coarse)").matches;
+        $("modal").open || $("atlas").open || (!mouse && matchMedia("(max-width: 680px) and (any-pointer: coarse)").matches);
       if (card.hidden) return;
       const i = s.selected;
       card.dataset.job = job;
@@ -1591,18 +1874,25 @@
       )
         return false;
       s.selected = i;
-      sound("assign");
+      sound("place:" + job);
+      if (walkers[i]) {
+        walkers[i].badgeAt = lastFrame;
+        walkers[i].badgeJob = job;
+      }
       s.roles[i] = job;
       s.moved = true;
       s.notice = "";
       show();
       return true;
     }
+    let streetWeather, projectedDebt;
     function show() {
       const i = s.selected,
         b = calc(),
         left = 24 - s.m,
         after = s.cash + b.net;
+      streetWeather = market().weather;
+      projectedDebt = after < 0;
       $("date").textContent = date();
       $("remaining").textContent =
         left === 1 ? "Last month" : left + " months left";
@@ -1612,10 +1902,11 @@
         $("who" + p).setAttribute("aria-pressed", i === p);
         $("plan" + p).textContent =
           job === LAB
-            ? s.xp[p] === country.need
+            ? s.xp[p] === labNeed(p)
               ? "AI tasks"
               : "Labels"
             : places[job];
+        $("plan" + p).insertAdjacentHTML("beforeend", pips(p, job));
         $("pay" + p).textContent = destination(job, p);
       }
       for (const [job, name] of places.entries()) {
@@ -1623,7 +1914,7 @@
           value = destination(job, i);
         btn.disabled = !available(job, i);
         btn.setAttribute("aria-pressed", s.roles[i] === job);
-        btn.querySelector("small").textContent = value;
+        btn.querySelector("small").innerHTML = value + (btn.disabled ? "" : pips(i, job));
         const slot = btn.parentElement;
         slot.tabIndex = btn.disabled ? 0 : -1;
         const label = [name, statusFor(i, job), describe(i, job), breakdown(i, job)].join(". ");
@@ -1653,7 +1944,7 @@
           '"></i>',
       ).join("");
       $("goal").textContent =
-        s.film === 18 ? "Tickets +$3 each month" : "18 repairs by Dec 2029";
+        s.film === 18 ? `Tickets +$${b.tickets} each month` : "18 repairs by Dec 2029";
       const danger = s.debt || after < 0;
       let warning = "";
       if (left === 1 && after < 0)
@@ -1682,15 +1973,15 @@
       let hint = "";
       if (s.m <= 1 && !b.repairs)
         hint = "Tap Cinema to " + (s.film ? "continue" : "start") + " repairs." +
-          "<span> The other sibling can earn $11.</span>";
+          "<span> The other partner can earn $11.</span>";
       else if (after < b.rent && b.net < 0 && left > 1)
         hint = "Savings are low. Tap After bills.";
-      const guidance = warning || s.notice || hint;
+      const guidance = warning || s.notice || (hint && !s.moved ? hint : "");
       const assignment = destination(job, i);
-      const summary = assignment === "+1 repair" ? "+1 repair/mo (no wages)" : assignment;
+      const summary = assignment.includes("repair") ? assignment + " (no wages)" : assignment;
       $("prompt").innerHTML = guidance
-        ? `<b class="selected">${people[i]} selected.</b> ${guidance}`
-        : `<b>${people[i]} · ${places[job]}</b> ${summary}<span> · Hover any building for details.</span>`;
+        ? `<b class="selected">${people[i]} selected.</b> ${guidance}${hint === guidance ? " · " + talents[i] : ""}`
+        : `<b>${people[i]} · ${places[job]}</b> ${summary} · ${talents[i]}`;
       $("prompt").classList.toggle("bad", !!danger && after < 0);
       note.hidden = !s.moment;
       note.innerHTML = s.moment
@@ -1713,21 +2004,25 @@
       }
     }
 
-    function popup(title, html, choices) {
+    function popup(title, html, choices, scene) {
       inspect();
       sound("paper");
       show();
       $("modal").innerHTML =
         "<header>" +
         title +
-        "</header><section>" +
+        "</header>" +
+        (scene ? `<canvas id="vignette" width="640" height="148" data-scene="${scene}" aria-hidden="true"></canvas>` : "") +
+        "<section>" +
         html +
         "<div id=choices></div></section>";
-      choices.forEach(([label, fn]) => {
+      choices.forEach(([label, fn, tag]) => {
         let b = document.createElement("button");
         b.textContent = label;
+        if (tag) b.insertAdjacentHTML("beforeend", `<span class="tag">${tag}</span>`);
         b.onclick = () => {
           $("modal").close();
+          if (scene) for (const stamp of floats) stamp.t = lastFrame;
           fn?.();
           milestone();
           show();
@@ -1739,6 +2034,7 @@
       $("modal").showModal();
       $("choices").firstElementChild.focus({ preventScroll: true });
       $("modal").scrollTop = 0;
+      if (scene) vignette(lastFrame);
       if ($("ending")) draw(lastFrame);
     }
     $("modal").oncancel = (e) => e.preventDefault();
@@ -1761,7 +2057,8 @@
       popup(
         "Bell Street • Rules",
         "<h2>Keep the flat. Reopen the cinema.</h2><p>Pick Jo or Kit, then a building. You can also drag them there. Each person stays on that job until you move them or the job disappears.</p>" +
-          "<p>Work brings in money. The cinema pays no wages. Each person there makes one repair a month. Finish 18 repairs and ticket sales bring in $3 a month. Each sibling who stays after opening takes a night off. The Yearbook counts those nights and the ones you spent together.</p>" +
+          "<p>Work brings in money. The cinema pays no wages. Kit adds a bonus repair every fourth repair shift. Finish 18 to earn $3/mo in tickets, $4 with rare reels. Each partner who stays after opening takes a night off. The Yearbook counts those nights and the ones you spent together.</p>" +
+          "<p>" + talents.join(". ") + ". Work 3 or 6 months at Care, Market, Lab or Garage for +$1 or +$2 per shift. Mastery stays when you switch.</p>" +
           "<p>Check <b>After bills</b> before finishing the month. Click it for the numbers · another month in debt costs the flat. Finish December 2029 with at least $0.</p>" +
           "<p>The first automatic oven replaces a shift in November 2028. The other shift lasts until September 2029. New jobs open along the street.</p>",
         [["Back to the street"]],
@@ -1774,7 +2071,7 @@
       s.moment = null;
       const title =
         s.debt === 2
-          ? "Moving day"
+          ? "The flat is lost"
           : s.win
             ? "The house is full"
             : s.cash < 0
@@ -1793,9 +2090,16 @@
       ];
       const work = s.months[CINEMA] - s.nights;
       const shifts = s.timeline.length - s.months[CINEMA];
-      const jobs = places.flatMap((name, job) =>
-        job !== CINEMA && s.months[job] ? [name + " " + s.months[job]] : []);
-
+      const status = s.win
+        ? `Victory · Cinema opened ${opened} ${2028 + Math.floor(s.openedAt / 12)} with ${savings} saved at year’s end`
+        : s.debt === 2 ? `Evicted in ${date()} · 2 consecutive months below $0`
+        : s.cash < 0 ? `December debt · ${money(-s.cash)} short of rent`
+        : `Time ran out · ${18 - s.film} repairs left`;
+      const tip = s.debt === 2 && s.m < 12
+        ? "Keep one partner earning. If savings dip below $15, put both on paid shifts until you’re back above it."
+        : s.cash < 0 ? "Build a cushion before the April 2029 rent hike. Check After bills before taking time off."
+        : s.projectorChoice === "sold" ? "Install Dad’s projector for up to four repairs. Keep Kit on the booth for a bonus every fourth shift."
+        : "Start repairs before November 2028. Put both partners on Cinema when repairs outnumber months left.";
       const legend = [
         [dusk, shifts, shifts === 1 ? "paid shift" : "paid shifts"],
         [gold, work, work === 1 ? "repair shift" : "repair shifts"],
@@ -1819,14 +2123,16 @@
       popup(
         "Yearbook / " + country.name + " / " + date(),
         `<h2>${title}</h2>
+        <div class="result">${status}</div>
+        ${s.win ? "" : `<div class="tip"><b>Next-run tip</b> · ${tip}</div>`}
         <canvas id="ending" width="640" height="168" aria-label="${s.win ? "Jo and Kit in the back row" : "Boxes outside the dark cinema in the rain"}"></canvas>
         <div class="ledger">${stats.map(([label, value]) => `<div><small>${label}</small>${value}</div>`).join("")}</div>
         <div class="timeline" aria-label="24 months, Jo then Kit each month">${Array.from({length: 48}, (_, n) => `<i class="${s.timeline[n] || ""}"></i>`).join("")}</div>
         <div class="legend">${legend.map(([color, n, label]) => `<b style="--swatch:${color}">${n} ${label}</b>`).join("")}</div>
-        <p>${epilogue}</p><small>${[...jobs, note].filter(Boolean).join(" · ")}</small>`,
+        <p>${epilogue} ${s.win ? "Their wedding photo hangs beside the ticket window." : "Jo slips their wedding photo back into its envelope."}</p><small>${note}</small>`,
         [
-          ["Replay same block", () => reset(seed)],
-          ["World map", world],
+          ["Replay same block", () => reset(seed), "Same weather and event rolls"],
+          ["World map", world, "Choose a country · New seed"],
         ],
       );
     }
@@ -1845,7 +2151,7 @@
             people[lost] +
             " anywhere else.";
       // Update pay immediately, but wait for the player to close the offer
-      // before the displaced sibling walks across the street.
+      // before the displaced partner walks across the street.
       if (lost !== null) {
         walkers[lost].waiting = true;
         s.roles[lost] = CINEMA;
@@ -1853,88 +2159,67 @@
       }
       const move = () => {
         if (lost !== null) walkers[lost].waiting = false;
-        news(
-          (first ? "One shift left at the bakery" : "Last baker clocks out") +
-            " • " +
-            change,
-        );
+        news((first ? "One shift left at the bakery" : "Last baker clocks out") + " • " + change);
       };
-      if (first) {
-        popup(
-          "Bell Street Bakery",
-          "<h2>The bakery cuts a shift</h2><p>The new oven can bake on its own. " +
-            change +
-            "</p><p>The bakery offers Jo and Kit <b>" +
-            money(severance) +
-            " today</b> or one share in the business. The share pays <b>$2 each month</b> for the next 14 months, $28 in all.</p><p>Savings today &nbsp; <b>" +
-            money(s.cash) +
-            "</b></p>",
-          [
+      const options = first
+        ? [
             [
-              "Take " + money(severance) + " now",
+              "Take the payout",
               () => {
                 move();
                 s.cash += severance;
                 s.payout = severance;
-                s.notice =
-                  "The bakery paid " + money(severance) + " into savings.";
-                news(
-                  "Family takes the bakery’s " + money(severance) + " payout",
-                );
+                news("Jo and Kit bank the $24 payout");
               },
+              "+$24 today",
             ],
             [
-              "Share · $2 a month",
+              "Take one share",
               () => {
                 move();
                 s.share = true;
-                s.notice = "The bakery now pays you $2 every month.";
-                news("One bakery share pays the family $2 a month");
+                news("Bakery share · $2 a month for 14 months");
               },
+              "+$2/mo × 14 · $28 total",
             ],
-          ],
-        );
-      } else if (lost !== null) {
-        popup(
-          "Bell Street Bakery",
-          "<h2>The last shift</h2><p>The second oven starts up. " +
-            change +
-            "</p>",
-          [["Back to the street", move]],
-        );
-      } else {
-        move();
-        s.notice = "Both ovens now run automatically.";
-      }
+          ]
+        : [["Back to the street", move, "Bakery · 0 shifts left"]];
+      popup(
+        "Bell Street Bakery · Automatic oven " + (first ? 1 : 2),
+        `<h2>${first ? "One shift left" : "The last shift"}</h2>
+            <p>The new oven turns out its first loaf. ${change}</p>
+            <b>${money(s.cash)} saved</b>`,
+        options,
+        "oven",
+      );
     }
     function projector() {
       const repairs = Math.min(4, 18 - s.film);
       popup(
         "A letter from Dad",
-        "<h2>Found your projector</h2><p>It was under the camping gear. I’ve run the first reel of your school play through it. The sound works. Sorry.</p><p>Put it in the booth to finish " +
-          repairs +
-          " " +
-          (repairs === 1 ? "repair" : "repairs") +
-          " now, or sell it to the film school for $15.</p>",
+        "<h2>Dad’s projector</h2><p>Found it under the camping gear. Ran the first reel of your school play through it. The sound works. Sorry.</p>",
         [
           [
-            "Install it · +" + repairs,
+            "Install it",
             () => {
               s.projectorChoice = "installed";
               s.film += repairs;
-              if (s.film === 18) s.openedAt = s.m;
-              news("The old projector is back on Bell Street");
+              if (s.film === 18) s.openedAt ??= s.m;
+              news("Dad’s projector is back on Bell Street");
             },
+            repairs ? "+" + repairs + (repairs === 1 ? " repair" : " repairs") : "Cinema already open",
           ],
           [
-            "Sell for $15",
+            "Sell to the film school",
             () => {
               s.projectorChoice = "sold";
               s.cash += 15;
-              news("Local film school pays $15 for the family projector");
+              news("Film school buys Dad’s projector for $15");
             },
+            "+$15 cash",
           ],
         ],
+        "projector",
       );
     }
     function screening(count) {
@@ -1971,22 +2256,33 @@
         screening(s.roles.filter((j) => j === CINEMA).length);
       if (b.repairs) {
         sound("repair");
+        if (s.roles[1] === CINEMA && repairCount(1)) s.kitRepairs++;
         s.film += b.repairs;
         if (s.film === 18) s.openedAt = s.m;
       }
       s.debt = s.cash < 0 ? s.debt + 1 : 0;
+      s.boilerMonths = Math.max(0, s.boilerMonths - 1);
+      s.fatigue = 0;
       s.installments = Math.max(0, s.installments - 1);
       s.notice = "";
       s.roles.forEach((job, i) => {
         s.months[job]++;
+        const old = rank(i, job);
+        s.mastery[i][job]++;
+        const level = rank(i, job);
+        if (level > old) {
+          news(`${people[i]} · ${places[job]} Lv ${level}! +$${level - 1}/mo mastery`);
+          floats.push({ x: targetX(i), text: "Lv " + level + "!", t: lastFrame, level });
+          sound("rank");
+        }
         s.streak[i] = job === CARE ? Math.min(3, s.streak[i] + 1) : 0;
-        if (job === LAB && s.xp[i] < country.need) {
+        if (job === LAB && s.xp[i] < labNeed(i)) {
           s.xp[i]++;
-          if (s.xp[i] === country.need)
+          if (s.xp[i] === labNeed(i))
             s.notice =
               people[i] +
               " can now write AI tasks for " +
-              money(country.rate) +
+              money(pay(job, i)) +
               ".";
         }
       });
@@ -2020,14 +2316,13 @@
       if (s.m >= 2)
         news(
           market().weather +
-            " • Food stall " +
-            money(market().food) +
+            (capacity(MARKET) ? " • Market before bonuses " + money(market().food) : " • Market closed") +
             (s.m >= 6 ? " • Garage " + money(market().service) : ""),
         );
       localNews();
       if (s.m === 10 || s.m === 20) oven();
-      else if (s.m === 12 && s.film < 18) projector();
-      else government();
+      else if (s.m === 12) projector();
+      else { government(); drawEvent(); }
       milestone();
       show();
     }
@@ -2052,7 +2347,7 @@
       ctx.fillRect(x, y, w, h);
     }
     function label(x, y, t, c) {
-      ctx.font = "bold 8px sans-serif";
+      ctx.font = "600 8px 'IBM Plex Sans',sans-serif";
       ctx.textAlign = "center";
       ctx.fillStyle = c;
       ctx.fillText(t, x, y);
@@ -2069,6 +2364,9 @@
       return 20 + 70 * s.roles[i] + 30 * i;
     }
     function resetMotion() {
+      catX = 282;
+      curl = 0;
+      catFacing = 1;
       floats = [];
       walkers = [
         { x: 105, facing: -1 },
@@ -2082,9 +2380,8 @@
           ? plus(b.earnings[i])
           : s.film === 18
             ? "Off"
-            : i === 1 && s.roles[0] === CINEMA && b.repairs === 1
-              ? ""
-              : " +1 ",
+            : ["", "+1 repair", "+2 repairs"][repairCount(i)],
+        row: i && s.roles[0] === CINEMA && !b.earnings[i],
         t: lastFrame,
       }));
     }
@@ -2112,7 +2409,7 @@
       grid.addEventListener("pointermove", (e) => {
         if (e.pointerType === "touch") return;
         const job = slotAt(e);
-        if ($("inspect").hidden || +$("inspect").dataset.job !== job) inspect(job);
+        if ($("inspect").hidden || +$("inspect").dataset.job !== job) inspect(job, true);
       });
       grid.addEventListener("pointerleave", () => inspect());
       grid.addEventListener("focusin", (e) => {
@@ -2171,7 +2468,7 @@
             c.width = 32;
             c.height = 36;
             c.id = "ghost";
-            sibling(c.getContext("2d"), drag.i, 16, 35, 0, "calm", "walk");
+            partner(c.getContext("2d"), drag.i, 16, 35, 0, "calm", "walk");
             document.body.append(c);
             document.body.classList.add("dragging");
           }
@@ -2227,10 +2524,10 @@
       c.fill();
     }
     function sign(x, y, name, color, size = 7) {
-      ctx.font = "bold " + size + "px Georgia,serif";
+      ctx.font = (size + 1) + "px 'Instrument Serif',Georgia,serif";
       ctx.textAlign = "center";
       ctx.fillStyle = color;
-      ctx.fillText(name, x, y);
+      ctx.fillText(name, x, y, size === 10 ? 70 : 55);
     }
     // One plate of stipple, independent of the game's random stream.
     function makeGrain() {
@@ -2256,7 +2553,7 @@
       c.fillRect(0, 0, c.canvas.width, c.canvas.height);
       c.restore();
     }
-    function sibling(
+    function partner(
       c,
       i,
       x,
@@ -2273,7 +2570,7 @@
       c.save();
       c.translate(x, floor);
       c.scale(facing * scale, scale);
-      for (const side of [-1, 1]) {
+      for (let side = -1; side <= 1; side += 2) {
         const foot = side * (2.5 + gait * 5),
           lift = Math.max(0, side * gait) * 2;
         shape(
@@ -2292,7 +2589,8 @@
         );
         stroke(c, slate, 0.7, side, -13, foot, -3 - lift);
       }
-      c.translate(0, -Math.abs(gait) * 1.3);
+      const breeze = Math.sin(t * 2.8 + i);
+      c.translate(0, -Math.abs(gait) * 1.3 + .46 * breeze);
       c.rotate(
         mood === "worry"
           ? 0.16
@@ -2301,7 +2599,7 @@
             : 0.025 * Math.sin(t * 2 + i),
       );
       shape(c, ink, -4, -23, 1, -26, 4, -24, 6, -11, -6, -11);
-      shape(c, coat, -4, -22, 0, -25, 3, -23, 5, -12, -5, -13);
+      shape(c, coat, -4, -22, 0, -25, 3, -23, 5 + breeze * .5, -12, -5 + breeze * .5, -13);
       shape(c, shadow + "99", -4, -22, -1, -21, 1, -13, -5, -13);
       stroke(c, trim, 0.8, 2, -23, 4, -13);
       // Side-lit profiles, cut out against the collar.
@@ -2360,9 +2658,9 @@
           -4,
           -24,
           -10,
-          -20 + gait,
+          -20 + gait + breeze,
           -9,
-          -23 + gait,
+          -23 + gait + breeze,
         );
         oval(c, gold, -4, -30, 1);
       } else {
@@ -2409,10 +2707,39 @@
       }
       c.restore();
     }
+    // Reuse each plume's phase instead of spawning particles.
+    function steam(x, y, t, height, width, machine = false) {
+      for (let k = 0; k < 7; k++) {
+        const u = (t * (machine ? .65 : .32) + k / 7) % 1;
+        const drift = machine ? 0 : u * (Math.sin(8 * u - t) - .8);
+        ctx.globalAlpha = (1 - u) * .52;
+        oval(ctx, machine ? ice : paper, x + drift * width, y - height * u,
+          machine ? .65 : width * (.19 + u), height * .095);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function sparks(x, y, phase) {
+      if (phase > .38) return;
+      ctx.globalAlpha = 1 - phase / .38;
+      for (let k = -2; k <= 2; k++) {
+        const dx = k * 13, dy = -28 + k * k * 4 + phase * 56;
+        stroke(ctx, k ? light : paper, .85, x + dx * phase, y + dy * phase,
+          x + dx * (phase + .07), y + dy * (phase + .07));
+      }
+      ctx.globalAlpha = 1;
+    }
     function skyline(t, wet) {
       const c = ctx;
       rect(0, 0, 420, 100, slate);
       shape(c, dusk, 0, 42, 85, 23, 138, 31, 264, 15, 420, 37, 420, 96, 0, 96);
+      rect(0, 0, 420, 62, twilight);
+      if (!wet) {
+        for (let k = 0; k < 35; k++) {
+          c.globalAlpha = .45 + .31 * Math.sin(k * 39 + t * (1 + k % 3 * .31));
+          oval(c, pale, k * 109 % 420, 2 + k * 31 % 26, k % 4 ? .39 : .72);
+        }
+        c.globalAlpha = 1;
+      }
       oval(c, paper, 257, 25, 15);
       for (let k = 0; k < 8; k++) {
         const x = ((k * 143 + t * 1.6) % 550) - 110,
@@ -2439,8 +2766,15 @@
           stroke(c, shadow, 0.6, x + 32, 26, x + 32, 41);
           rect(x + 30, 41, 4, 2, shadow);
         }
-        const beam = 27 + Math.sin(t * 0.45) * 14;
-        shape(c, paper + "30", 301, 34, 166, beam - 11, 166, beam + 10);
+        const sweep = Math.cos(t * .32), beam = 301 - sweep * 152;
+        shape(c, "#efe8d82c", 301, 34, beam, 18 + sweep * 3, beam, 46);
+        for (let k = 0; k < 3; k++) {
+          const x = (t * 7 + 151 + k * 13) % 450 - 10;
+          const y = 24 + Math.sin(t * .55 + k) * 4 - k * 3;
+          const wing = Math.sin(t * 2.3 + k) * 1.3;
+          stroke(c, shadow, .85, x - 4, y + wing, x, y + 1, -2);
+          stroke(c, shadow, .85, x, y + 1, x + 4, y + wing, -2);
+        }
         shape(c, shadow, 296, 52, 299, 35, 304, 35, 307, 52);
         rect(298, 32, 7, 4, paper);
         shape(c, ink, 296, 32, 302, 28, 307, 32);
@@ -2469,8 +2803,9 @@
         rect(81, 27, 19, 38, shadow);
         shape(c, shadow, 78, 27, 90, 6, 103, 27);
         oval(c, pale, 90, 36, 6);
-        stroke(c, ink, 1, 90, 36, 90, 31);
-        stroke(c, ink, 1, 90, 36, 94, 38);
+        steam(222, 10, t, 13, 7);
+        stroke(c, ink, .8, 90, 36, 90 + 5 * Math.sin(t * .23), 36 - 5 * Math.cos(t * .23));
+        stroke(c, ink, 1, 90, 36, 90 + 3 * Math.cos(t * .019), 36 + 3 * Math.sin(t * .019));
       } else {
         for (let k = 0; k < 35; k++) {
           const x = k * 13,
@@ -2484,6 +2819,7 @@
         for (let j = 0; j < 4; j++) {
           const x = ((t * 22) % 620) - 192 + j * 48;
           rect(x, 33, 47, 11, shadow);
+          sparks(x + 39, 44, (t + j * 2.61) % 5.7);
           rect(x, 41, 47, 1, gold);
           for (let k = 0; k < 7; k++) rect(x + 3 + k * 6, 35, 4, 4, light);
         }
@@ -2569,19 +2905,7 @@
           auto = s.m >= 10 * (k + 1);
         rect(x + 6, 47, 8, 19, shadow);
         rect(x + 5, 46, 10, 3, ink);
-        if (!auto)
-          shape(
-            c,
-            paper + "29",
-            x + 7,
-            46,
-            x - 18,
-            24 + Math.sin(t) * 3,
-            x + 2,
-            32,
-            x + 12,
-            46,
-          );
+        steam(x + 10, 46, t + k * 1.47, auto ? 14 : 26, 6, auto);
         rect(x, 91, 26, 35, ink);
         rect(x + 2, 94, 22, 26, auto ? steel : gold);
         if (auto) {
@@ -2589,8 +2913,13 @@
           rect(x + 6, 102, 14, 6, ice);
           oval(c, Math.sin(t * 5) > 0 ? ice : ink, x + 20, 96, 1);
         } else {
+          c.globalAlpha = .74 + .21 * Math.sin(t * 2.6 + k);
           oval(c, light, x + 13, 106, 10, 10);
           rect(x + 3, 106, 20, 10, light);
+          c.globalAlpha = 1;
+          if (s.roles.includes(BAKERY)) {
+            oval(c, paper, x + 13, 111, 10, 2.6 + .65 * Math.sin(t * 3));
+          }
           for (let j = 0; j < 3; j++) oval(c, red, x + 6 + j * 7, 112, 3.5, 2);
           rect(x + 1, 114, 24, 2, shadow);
         }
@@ -2629,15 +2958,25 @@
         rect(x + 7, 96, 1, 18, slate);
         rect(x, 102, 15, 1, slate);
       }
+      for (let x = 82; x < 94; x += 7) {
+        rect(x - 2, 113, 4, 3, red);
+        const sway = Math.sin(t * 2 + x) * .85;
+        stroke(c, slate, 1.7, x, 113, x - 2 + sway, 110, -2);
+        stroke(c, slate, 1.5, x, 113, x + 1 + sway, 108, 1);
+      }
       if (s.roles.includes(CARE)) {
+        const lift = 111 - 3.6 * Math.max(0, Math.sin(t * 1.55));
         oval(c, ink, 124, 106, 3);
         oval(c, shadow, 126, 103, 1.5);
         oval(c, ink, 124, 114, 4, 5);
-        stroke(c, ink, 1.3, 122, 112, 119 + Math.sin(t * 5), 106);
+        stroke(c, ink, 1.4, 126, 112, 128 + Math.sin(t * 5), 106, 2);
+        stroke(c, ink, 1.5, 123, 112, 120, lift, 2);
+        rect(118, lift - 1, 3, 2, red);
+        steam(119, lift - 1, t, 6, 1.3);
       }
       sign(104, 91, "C A R E", paper);
       // Opening dates control facade lighting independently of shift availability.
-      const marketOpen = s.m >= opens[MARKET],
+      const marketOpen = capacity(MARKET) > 0,
         labOpen = s.m >= opens[LAB],
         garageOpen = s.m >= opens[GARAGE];
       // Market.
@@ -2652,6 +2991,7 @@
       rect(213, 67, 62, 12, shadow);
       if (marketOpen) {
         for (let j = 0; j < 3; j++) {
+          steam(226 + j * 16, 108, t + j, 10, 2);
           const x = 220 + j * 16;
           for (let k = 0; k < 6; k++)
             oval(c, j === 1 ? red : gold, x + 2 + k * 2.2, 111 - (k % 3) * 2, 2);
@@ -2668,7 +3008,15 @@
       for (let y = 47; y < 54; y += 2) rect(296, y, 12, 0.6, dusk);
       stroke(c, ink, 1, 337, 55, 337, 17);
       stroke(c, ink, 0.7, 332, 24, 342, 24);
-      oval(c, paper, 337, 17, 0.9);
+      oval(c, red, 337, 17, 1.45);
+      c.globalAlpha = .5 + .5 * Math.cos(t * 2);
+      oval(c, light, 337, 17, 1);
+      c.globalAlpha = 1;
+      oval(c, ink, 302, 49, 4);
+      for (let k = 0; k < 3; k++) {
+        const angle = t * 1.4 + k * 2.0944;
+        stroke(c, steel, 1.3, 302, 49, 302 + 3 * Math.cos(angle), 49 + 3 * Math.sin(angle));
+      }
       rect(288, 62, 59, 15, ink);
       for (let x = 290; x < 345; x += 11) {
         rect(x, 64, 9, 11, dusk);
@@ -2680,13 +3028,12 @@
           rect(x, 97, 19, 15, steel);
           rect(x + 2, 99, 15, 11, shadow);
           for (let k = 0; k < 3; k++)
-            rect(
-              x + 4,
-              101 + k * 3,
-              3 + ((k * 9 + Math.floor(t * 2)) % 10),
-              1,
-              ice,
-            );
+            rect(x + 3, 104 - (k * 2 + t * 2) % 6, 3 + (x + k * 5) % 10, .7, ice);
+          const pulse = (t * 5 + x) % 14;
+          for (let j = 0; j < 14; j++) {
+            const d = j - pulse;
+            rect(x + 3 + j, 107 - 2 * Math.sin(d * 2) * Math.exp(-d * d * .6), 1, 1, ice);
+          }
           rect(x + 8, 112, 3, 6, steel);
         }
       }
@@ -2697,12 +3044,23 @@
       }
       rect(355, 91, 62, 35, ink);
       rect(358, 94, 56, 29, dusk);
-      if (garageOpen) car(362, 117 + Math.sin(t), false);
-      rect(362, 119, 44, 3, shadow);
+      if (garageOpen) {
+        const y = 115 + 3 * Math.sin(t * .75);
+        rect(381, y, 6, 123 - y, steel);
+        rect(362, y + 1, 44, 3, shadow);
+        car(362, y, false);
+        if (s.roles.includes(GARAGE)) sparks(399, y - 5, t % 3.7);
+      }
       if (marketOpen) {
-        stroke(c, ink, 0.65, 210, 90, 279, 90, 13);
-        for (let k = 1; k < 10; k++)
-          oval(c, light, 210 + 6.9 * k, 91 + 2.6 * k * (1 - k / 10), 1);
+        for (let k = 0; k < 8; k++)
+          oval(c, k % 2 ? dusk : slate, 213 + k * 9, 90, 4.6, 3 + Math.sin(t * 2 + k * .65));
+        stroke(c, ink, .65, 210, 90, 279, 90, 13);
+        for (let k = 1; k < 10; k++) {
+          const x = 210 + 6.9 * k, y = 90 + 2.6 * k * (1 - k / 10);
+          const swing = 1.2 * Math.sin(t * 2.2 + k * .41);
+          stroke(c, ink, .6, x, y, x + swing, y + 2);
+          oval(c, light, x + swing, y + 2, 1.25);
+        }
       }
       if (labOpen)
         shape(c, ice + "26", 292, 119, 340, 119, 361, 155, 300, 155);
@@ -2727,7 +3085,7 @@
       c.save();
       c.textAlign = "center";
       for (const [job, center, width] of [[MARKET, 244, 50], [LAB, 317, 50], [GARAGE, 386, 60]]) {
-        if (s.m >= opens[job]) continue;
+        if (capacity(job)) continue;
         const x = center - width / 2;
         rect(x, 93, width, 33, ink);
         for (let y = 94; y < 126; y += 4) {
@@ -2739,10 +3097,10 @@
         rect(center - 22, 95, 44, 20, paper);
         rect(center - 22, 95, 44, 2, red);
         c.fillStyle = ink;
-        c.font = "bold 9px Arial,sans-serif";
+        c.font = "bold 9px 'IBM Plex Sans',sans-serif";
         c.fillText("CLOSED", center, 105, 42);
-        c.font = "bold 6.5px Arial,sans-serif";
-        c.fillText("OPENS " + months[opens[job]].slice(0, 3).toUpperCase(), center, 113, 42);
+        c.font = "bold 6.5px 'IBM Plex Sans',sans-serif";
+        c.fillText("OPENS " + months[Math.max(opens[job], job === MARKET ? s.stallClosedUntil : 0) % 12].slice(0, 3).toUpperCase(), center, 113, 42);
         oval(c, light, center, 119, 3);
         oval(c, ink, center, 119, 1.7);
         rect(center - 4, 119, 8, 6, gold);
@@ -2752,9 +3110,9 @@
         rect(7, 97, 53, 21, ink);
         rect(8, 98, 51, 19, ice);
         c.fillStyle = ink;
-        c.font = "bold 10px Arial,sans-serif";
+        c.font = "bold 10px 'IBM Plex Sans',sans-serif";
         c.fillText("AUTO", 33, 107);
-        c.font = "bold 7px Arial,sans-serif";
+        c.font = "bold 7px 'IBM Plex Sans',sans-serif";
         c.fillText("NO SHIFTS", 33, 115);
       }
       c.restore();
@@ -2827,9 +3185,12 @@
         shape(c, light + "27", 164, 92, 193, 92, 232, 160, 192, 160);
       }
       if (open) {
+        c.globalAlpha = .24 + .07 * Math.sin(t * 16) + .04 * Math.sin(t * 21);
+        rect(162, 97, 26, 28, paper);
+        c.globalAlpha = 1;
         oval(c, gold + "55", 188, 158, 61, 6);
         for (let k = 0; k < 8; k++) {
-          const x = 169 + k * 6.8,
+          const x = 169 + k * 6.8 + .84 * Math.sin(t * 1.7 + k),
             y = 110 + Math.sin(k * 4) * 3;
           oval(c, ink, x, y, 2.4, 3);
           shape(c, ink, x - 2, y + 3, x + 2, y + 2, x + 3, 131, x - 4, 131);
@@ -2844,6 +3205,11 @@
         for (let y = 96; y < 126; y += 5)
           rect(142 + (127 - y) * 0.19, y, 9, 1, pale);
         shape(c, light + "44", 155, 120, 192, 95, 199, 125);
+        for (let k = 0; k < 16; k++) {
+          const u = (k * .37 + t * .077) % 1;
+          oval(c, light, 155 + u * 38, 120 + u * (4 - k * 1.78) + Math.sin(t + k), .53);
+        }
+        sparks(181, 115, t % 3.1);
         oval(c, light, 155, 120, 2);
       }
       shape(c, ink, 132, 88, 216, 88, 206, 95, 142, 95);
@@ -2851,8 +3217,10 @@
       rect(137, 74, 76, 13, on ? light : slate);
       sign(175, 84, "C I N E M A", on ? ink : pale, 10);
       for (let x = 136; x < 217; x += 4)
-        for (const y of [72.5, 88.5])
-          oval(c, on ? paper : dusk, x, y, open ? 1.25 : 0.82);
+        for (let y = 72.5; y <= 88.5; y += 16) {
+          const chase = .5 + .5 * Math.cos(x * .21 + (y < 80 ? -1 : 1) * t * 4);
+          oval(c, on ? paper : dusk, x, y, on ? .7 + chase * (open ? .86 : .58) : .82);
+        }
       if (wet || open) {
         for (const x of [19, 47, 178, 316]) {
           if (
@@ -2875,6 +3243,45 @@
             );
         }
       }
+    }
+    // The last walk ends in the pool of light, even mid-stride at repair 12.
+    let catX = 282, curl = 0, catFacing = 1;
+    function streetCat(t) {
+      const dt = Math.max(0, Math.min(.08, t - lastFrame));
+      const phase = t % 28, home = s.film >= 12;
+      if (reduceMotion.matches) {
+        catX = home ? 224 : 282;
+        curl = home ? 1 : 0;
+      }
+      const goal = home ? 224 : phase >= 7 && phase < 21 ? 253 : 282;
+      const dx = goal - catX;
+      const moving = Math.abs(dx) > .01;
+      if (moving) catFacing = Math.sign(-dx);
+      catX += Math.sign(dx) * Math.min(Math.abs(dx), dt * 7);
+      curl += ((home && !moving ? 1 : 0) - curl) * dt * 3;
+      const stretch = !home && phase % 14 > 5 ? Math.sin((phase % 14 - 5) * Math.PI / 2) : 0;
+      const step = moving ? Math.sin(t * 9) : 0;
+      const c = ctx;
+      c.save();
+      c.translate(catX, 164);
+      c.scale(catFacing, 1);
+      for (let k = 0; k < 4; k++) {
+        const x = k < 2 ? -4 : 4, stride = k % 2 ? step : -step;
+        stroke(c, ink, 1.6, x, -4, x + stride * 2 - (x < 0 ? stretch * 4 : 0),
+          -Math.max(0, stride) * 1.4);
+      }
+      oval(c, ink, 0, -4 - stretch - Math.abs(step), 7, 4 + stretch);
+      stroke(c, ink, 1.8, 4, -3, 12 - 16 * curl,
+        -8 + Math.sin(t * 2) * 2 + curl * 6, 6 - curl * 4);
+      c.translate(-6 - stretch * 2 + curl * 2, -7 + stretch * 3 + curl * 3);
+      const twitch = t % 4.7 < .26 ? Math.sin(t % 4.7 * 12) * 1.8 : 0;
+      oval(c, ink, 0, 0, 4);
+      shape(c, ink, -4, 0, -4, -6, 0, -2, 4 + twitch, -6, 4, 0);
+      if (curl < .5 && t % 4 > .22) {
+        oval(c, light, -1.6, 0, .72, .56);
+        oval(c, light, 1.5, 0, .72, .56);
+      } else stroke(c, gold, .55, -2, 0, 1, 0, 1);
+      c.restore();
     }
     function foreground(t, wet, festival) {
       const c = ctx;
@@ -2907,13 +3314,19 @@
           }
       }
       car(((t * 31) % 630) - 133, 184, true);
-      // Cat on the kerb.
-      oval(c, ink, 282, 160, 7, 4);
-      oval(c, ink, 276, 157, 4);
-      shape(c, ink, 272, 157, 272, 151, 276, 155, 280, 151, 280, 157);
-      if (t % 4 > 0.22)
-        for (const x of [274.5, 277.5]) oval(c, light, x, 157, 0.75, 0.5);
-      stroke(c, ink, 1.8, 286, 162, 294, 156 + Math.sin(t * 2) * 3, 6);
+      streetCat(t);
+      if (wet) {
+        for (let k = 0; k < 32; k++) {
+          const u = (t * 1.65 + k * .317) % 1;
+          c.globalAlpha = .52 * (1 - u);
+          c.beginPath();
+          c.ellipse(k * 137 % 420, 145 + k * 23 % 44, .4 + 5 * u, .2 + u, 0, 0, 6.283);
+          c.strokeStyle = ice;
+          c.lineWidth = .52;
+          c.stroke();
+        }
+        c.globalAlpha = 1;
+      }
       if (wet)
         for (let k = 0; k < (country === countries[2] ? 230 : 134); k++) {
           const x = (k * 167 + 420 - ((t * 29) % 420)) % 420,
@@ -2938,7 +3351,7 @@
         c.fillRect(x, y, w, h);
       };
       c.textAlign = "center";
-      c.font = "bold 10px Georgia, serif";
+      c.font = "11px 'Instrument Serif',Georgia,serif";
       block(ink, 0, 0, 320, 84);
       if (s.win) {
         // Scalloped curtains, a strip of aisle lights and a two-reel booth.
@@ -2975,8 +3388,8 @@
             oval(c, color, x, y + 11, 9 + row, 9);
           }
         }
-        sibling(c, 0, 91, 99, t, "calm", "rest", 1.6, 1);
-        sibling(c, 1, 116, 99, t, "calm", "rest", 1.5, 1);
+        partner(c, 0, 91, 99, t, "calm", "rest", 1.6, 1);
+        partner(c, 1, 116, 99, t, "calm", "rest", 1.5, 1);
         for (const x of [91, 116]) {
           oval(c, red, x, 83, 12, 10);
           oval(c, shadow, x, 85, 12, 11);
@@ -3014,18 +3427,60 @@
       c.restore();
       overlayGrain(c);
     }
+    function jobStamp(job, x, y, age) {
+      const c = ctx;
+      c.save();
+      c.globalAlpha = Math.min(1, age * 14, (1.1 - age) * 4);
+      c.translate(x, y - 15 * age);
+      c.rotate(-.12);
+      oval(c, red, 1, 1, 10);
+      oval(c, paper, 0, 0, 10);
+      oval(c, ink, 0, 0, 8.8);
+      if (job === BAKERY) {
+        oval(c, gold, 0, 0, 6, 3.6);
+        for (let k = -3; k <= 3; k += 3) stroke(c, paper, 1, k - 1, -2, k + 1, 1);
+      } else if (job === CARE || job === MARKET) {
+        if (job === CARE) {
+          oval(c, paper, 4, 2, 2.3);
+          oval(c, ink, 4, 2, 1.2);
+          rect(-5, 0, 8, 5, gold);
+        } else {
+          shape(c, red, -6, 0, 6, 0, 3, 5, -3, 5);
+          rect(-6, -1, 12, 1.5, light);
+        }
+        for (let k = -2; k <= 2; k += 3) stroke(c, pale, 1, k, -2, k + 1, -6, -2);
+      } else if (job === CINEMA) {
+        oval(c, light, 0, 0, 6.3);
+        for (let k = 0; k < 5; k++)
+          oval(c, ink, 3.6 * Math.sin(k * 1.257), 3.6 * Math.cos(k * 1.257), 1.35);
+      } else if (job === LAB) {
+        rect(-6, -5, 12, 9, ice);
+        rect(-5, -4, 10, 7, slate);
+        stroke(c, paper, 1, -3, -2, -1, 0);
+        stroke(c, paper, 1, -1, 0, -3, 2);
+        rect(0, 1, 4, 1, ice);
+      } else {
+        stroke(c, pale, 2.6, -4, 5, 3, -3);
+        oval(c, pale, 3, -3, 3.4);
+        oval(c, ink, 4, -4, 2.2);
+      }
+      c.restore();
+    }
+    const activities = ["bake", "care", "repair", "stall", "task", "repair"];
     function familyScene(t) {
+      if ($("modal").open && $("vignette")) vignette(t);
       const ending = $("ending");
       if (ending && $("modal").open) finale(ending.getContext("2d"), t);
       const mood =
         s.moment?.[0] || s.win
           ? "cheer"
-          : s.debt || s.cash + calc().net < 0
+          : s.debt || projectedDebt
             ? "worry"
             : "calm";
       const dt = Math.min(0.07, Math.max(0, t - lastFrame));
       lastFrame = t;
-      for (const [i, w] of walkers.entries()) {
+      for (let i = 0; i < walkers.length; i++) {
+        const w = walkers[i];
         const target = w.waiting ? w.x : targetX(i);
         const dx = target - w.x;
         const distance = Math.min(
@@ -3041,20 +3496,12 @@
         }
         const walking = w.x !== target;
         const job = w.waiting ? BAKERY : s.roles[i];
-        const activity = walking
-          ? "walk"
-          : [
-              "bake",
-              "care",
-              s.film < 18 ? "repair" : "rest",
-              "stall",
-              "task",
-              "repair",
-            ][job];
+        const activity = walking ? "walk"
+          : job === CINEMA && s.film === 18 ? "rest" : activities[job];
         const floor = walking ? 149 + (i ? 2 : -3) : 151,
           x = w.x;
         oval(ctx, ink + "88", x, floor, 11, 2.3);
-        sibling(
+        partner(
           ctx,
           i,
           x,
@@ -3089,32 +3536,361 @@
           shape(ctx, ink, x - 6, y - 1, x + 6, y - 1, x, y + 6);
           shape(ctx, gold, x - 4, y, x + 4, y, x, y + 5);
         }
-        $("walker" + i).style.left = w.x / 4.2 + "%";
+        const age = t - w.badgeAt;
+        if (!reduceMotion.matches && age >= 0 && age < 1.1 && w.badgeJob === job)
+          jobStamp(w.badgeJob, x, floor - 54, age);
+        if (w.drawnX !== w.x) {
+          $("walker" + i).style.left = w.x / 4.2 + "%";
+          w.drawnX = w.x;
+        }
         const portrait = $("portrait" + i).getContext("2d");
         portrait.save();
         portrait.scale(2, 2);
         portrait.fillStyle = i ? slate : shadow;
         portrait.fillRect(0, 0, 32, 36);
         oval(portrait, i ? gold : pale, 16, 18, 14);
-        sibling(portrait, i, 16, 77, t, mood, "still", 2.12);
+        partner(portrait, i, 16, 77, t, mood, "still", 2.12);
         portrait.restore();
         overlayGrain(portrait);
       }
       for (const f of floats) {
         const age = t - f.t;
         if (reduceMotion.matches || age < 0 || age > 1.15 || !f.text) continue;
-        const y = 99 - age * 17;
-        rect(f.x - 13, y, 26, 12, ink);
-        label(f.x, y + 9, f.text, light);
+        const y = Math.round(99 - age * 17) - (f.level || f.row ? 15 : 0);
+        const width = f.text.includes("repair") ? 46 : 28;
+        rect(f.x - width/2 + 1, y + 1, width, 12, red);
+        rect(f.x - width/2, y, width, 12, f.level ? light : ink);
+        label(f.x, y + 9, f.text, f.level ? ink : light);
       }
     }
+    function neighbors(t, wet) {
+      for (let i = 0; i < 3; i++) {
+        const dir = i === 1 ? -1 : 1;
+        const pause = s.film >= 6 ? 24 : 0;
+        const u = (t * (9 + i) + i * 151) % (460 + pause);
+        const stop = dir > 0 ? 172 : 242;
+        const waiting = u >= stop && u < stop + pause;
+        const x = (dir > 0 ? -20 : 440) + dir * (u - Math.min(pause, Math.max(0, u - stop)));
+        const y = 133 + i * 2,
+          gait = waiting ? 0 : Math.sin(4 * t + i) * 3;
+        oval(ctx, ink + "77", x, y, 6, 1);
+        for (const d of [-1, 1]) stroke(ctx, ink, 1.6, x, y - 8, x + d * (1 + gait), y);
+        shape(ctx, ink, x - 2, y - 15, x + 2, y - 15, x + 4, y - 5, x - 3, y - 5);
+        oval(ctx, ink, x, y - 17, 2.6);
+        oval(ctx, waiting ? gold : dusk, x + dir * 2, y - (waiting ? 18 : 16), 0.9);
+        stroke(ctx, i ? dusk : red, 1, x - 2, y - 14, x + 2, y - 14);
+      }
+      if (!wet && s.film >= 6)
+        for (let k = 0; k < s.film; k++) {
+          const u = (t * 0.066 + k * 0.381) % 1;
+          const x = 175 + (k % 2 ? 1 : -1) * (1 - u) * (70 + k * 5) + Math.sin(t + k) * 5;
+          const y = 120 - 50 * u + Math.cos(t * 1.5 + k * 3) * 8;
+          ctx.globalAlpha = Math.sin(u * Math.PI) * (0.65 + 0.3 * Math.sin(3 * t + k));
+          oval(ctx, gold + "44", x, y, 2.3);
+          oval(ctx, light, x, y, 0.85);
+        }
+      ctx.globalAlpha = 1;
+    }
+
+    // Print at double resolution, using the same ink and grain as the street.
+    function vignette(t) {
+      const plate = $("vignette"),
+        id = plate.dataset.scene;
+      const c = plate.getContext("2d");
+      c.save();
+      c.scale(2, 2);
+      const box = (color, x, y, w, h) => {
+        c.fillStyle = color;
+        c.fillRect(x, y, w, h);
+      };
+      const dot = (color, ...p) => oval(c, color, ...p);
+      const line = (color, ...p) => stroke(c, color, ...p);
+      const cut = (color, ...p) => shape(c, color, ...p);
+      const type = (text, x, y, size, color) => {
+        c.textAlign = "center";
+        c.fillStyle = color;
+        c.font = "bold " + size + "px Georgia,serif";
+        c.fillText(text, x, y);
+      };
+      const glow = (x, y, r, color = gold) => {
+        const g = c.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, color + "a0");
+        g.addColorStop(1, color + "00");
+        box(g, x - r, y - r, 2 * r, 2 * r);
+      };
+      const wave = Math.sin(t * 2);
+      function reel(x, y, r, speed) {
+        dot(ink, x + 1, y + 1, r + 1);
+        dot(pale, x, y, r);
+        dot(slate, x, y, r * 0.88);
+        dot(light, x, y, 1.4);
+        for (let k = 0; k < 5; k++) {
+          const a = k * 1.257 + t * speed;
+          dot(ink, x + Math.cos(a) * r * 0.54, y + Math.sin(a) * r * 0.54, r * 0.25);
+        }
+      }
+      function vapor(x, y, r) {
+        for (let j = 0; j < 9; j++) {
+          const u = (t * 0.52 + j / 9) % 1;
+          c.globalAlpha = 0.52 * (1 - u);
+          dot(paper, x + Math.sin(u * 9 + t) * r * 0.6 + u * r, y - u * 34, 1 + u * r, 3 + u * r * 0.6);
+        }
+        c.globalAlpha = 1;
+      }
+      function lantern(x, y) {
+        line(ink, 1, x, 0, x, y);
+        glow(x, y, 31 + wave * 2);
+        dot(red, x, y, 7, 9);
+        dot(light, x, y, 5, 8);
+        for (const d of [-9, 8]) box(ink, x - 4, y + d, 8, 2);
+      }
+      box(shadow, 0, 0, 320, 74);
+      box(slate, 0, 21, 320, 38);
+      for (let k = 0; k < 24; k++) {
+        const y = 27 + Math.sin(k * 74) * 12;
+        box(ink, k * 14, y, 14, 40);
+        if (k % 3) box(gold, k * 14 + 4, y + 5, 3, 2);
+      }
+      box(ink, 0, 58, 320, 16);
+      switch (id) {
+        case "oven": {
+          box(red, 15, 17, 122, 45);
+          box(light, 23, 30, 106, 28);
+          for (let x = 26; x < 130; x += 21) box(ink, x, 30, 3, 29);
+          type("B A K E R Y", 76, 27, 9, paper);
+          box(ink, 271, 0, 11, 65);
+          line(ink, 5, 148, 6, 300, 6);
+          line(ink, 3, 216, 6, 276, 35);
+          const y = 31 - 10 * Math.cos(t * 0.9);
+          line(ink, 2, 188, 5, 188, y - 8);
+          for (const x of [168, 208]) line(ink, 1, 188, y - 8, x, y);
+          glow(188, y + 10, 46, ice);
+          box(steel, 163, y, 50, 22);
+          box(ice, 163, y, 48, 3);
+          box(ink, 166, y + 5, 34, 14);
+          for (let k = 0; k < 3; k++) box(steel, 168, y + 8 + k * 4, 30, 1);
+          dot(ice, 206, y + 7, 2);
+          break;
+        }
+        case "projector":
+        case "crew": {
+          if (id === "crew") {
+            box(red, 160, 6, 142, 31);
+            box(light, 164, 10, 134, 23);
+            type("C I N E M A", 231, 27, 15, ink);
+            for (let k = 0; k < 19; k++) dot(Math.sin(k + t * 5) > 0 ? light : paper, 166 + k * 7, 8, 1.4);
+          } else {
+            box(slate, 204, 0, 91, 74);
+            line(ink, 5, 0, 40, 110, -5);
+          }
+          cut(light + "66", 98, 34, 320, 0, 320, 74, 98, 41);
+          glow(111, 37, 29 + Math.sin(t * 23) * 3);
+          box(ink, 56, 27, 39, 22);
+          cut(ink, 91, 34, 102, 30, 102, 44, 91, 40);
+          for (const x of [55, 76, 97]) line(ink, 3, 76, 46, x, 75);
+          reel(65, 20, 11, 1);
+          reel(87, 19, 10, 1);
+          for (let k = 0; k < 46; k++) {
+            const u = (k * 0.317 + t * 0.04) % 1;
+            dot(paper + "aa", 107 + u * 210, 37 + Math.sin(k * 8 + t * 0.6) * u * 32, 0.62);
+          }
+          break;
+        }
+        case "fever":
+        case "vale":
+          box(dusk, 62, 0, 196, 59);
+          for (let x = 62; x <= 258; x += 49) box(ink, x, 0, 4, 60);
+          box(ink, 62, 14, 196, 3);
+          if (id === "fever") {
+            glow(160, 31, 48 + wave * 2);
+            box(light, 154, 10, 12, 41);
+            box(light, 140, 24, 40, 13);
+            type("N I G H T   C L I N I C", 160, 70, 9, paper);
+          } else {
+            for (const x of [0, 320]) {
+              const d = x ? -1 : 1;
+              cut(red, x, 0, x + 108 * d, 0, x + 72 * d, 41, x + 91 * d, 74, x, 74);
+              line(shadow, 6, x + 85 * d, 0, x + 61 * d, 74);
+            }
+            box(gold, 76, 58, 168, 3);
+            glow(162, 49, 44);
+            dot(ink, 181, 45, 11);
+            dot(dusk, 181, 45, 7);
+            cut(ink, 156, 53, 132, 33, 140, 33, 155, 41);
+            dot(ink, 162, 46, 16, 13);
+            box(ink, 151, 31, 22, 3);
+            dot(gold, 162, 29, 3);
+            vapor(136, 32, 5);
+          }
+          break;
+        case "petition":
+        case "developer": {
+          box(ink, 0, 0, 320, 74);
+          cut(gold + "66", 67, 7, 87, 7, 300, 74, 101, 74);
+          glow(80, 10, 45);
+          cut(red, 55, 0, 82, 0, 93, 10, 60, 18);
+          c.save();
+          c.translate(151, 41);
+          c.rotate(-0.13);
+          if (id === "petition") {
+            box(pale, -55, -23, 112, 53);
+            box(paper, -50, -26, 109, 52);
+            type("BELL STREET", 5, -11, 11, ink);
+            for (let k = 0; k < 4; k++) {
+              box(dusk, -41, k * 7, 91, 0.6);
+              line(red, 1, -36, k * 7, -12, k * 7 - 4, 6);
+              line(ink, 1, 3, k * 7, 23, k * 7 - 3, -5);
+            }
+            line(red, 4, 37, 12, 67 + wave * 2, -14);
+          } else {
+            box(dusk, -69, -29, 133, 57);
+            for (let k = 0; k < 13; k++) box(ice, -63 + 10 * k, -26, 0.45, 51);
+            for (let k = 0; k < 6; k++) box(ice, -63, -26 + k * 10, 120, 0.45);
+            box(paper, -75, -31, 15, 63);
+            dot(slate, -68, 31, 7, 3);
+            for (let k = 0; k < 3; k++) {
+              const x = 4 + k * 31;
+              dot(gold, x, 7, 14, 10);
+              glow(x, 5, 10 + 5 * Math.sin(t * 2 + k));
+              type("B" + (k + 6), x, 11, 11, ink);
+            }
+          }
+          c.restore();
+          break;
+        }
+        case "surplus":
+        case "permit":
+          for (let k = 0; k < 3; k++) box(slate, 38 - k * 15, 57 + k * 7, 246 + k * 30, 4);
+          if (id === "permit") {
+            for (let k = 0; k < 12; k++) {
+              const x = 34 + k * 21,
+                dx = wave * 3;
+              cut(k % 2 ? paper : red, x, 0, x + 21, 0, x + 21 + dx, 17, x + dx, 17);
+              dot(k % 2 ? paper : red, x + 10 + dx, 17, 10.5, 5);
+            }
+            lantern(76, 32);
+            lantern(244, 32);
+            box(red, 45, 49, 230, 20);
+            box(light, 42, 47, 236, 3);
+          } else {
+            line(ink, 4, 72, 63, 72, 0);
+            cut(gold + "44", 69, 12, 86, 12, 225, 66, 28, 66);
+            lantern(81, 12);
+          }
+          for (const x of [110, 157, 204]) {
+            for (let j = -1; j <= 1; j++) {
+              dot(gold, x + j * 11, 43, 7, 10);
+              line(paper, 1, x + j * 11 - 3, 41, x + j * 11 + 3, 37);
+            }
+            cut(shadow, x - 22, 44, x + 22, 44, x + 18, 56, x - 18, 56);
+            box(red, x - 22, 44, 44, 3);
+            if (id === "surplus") vapor(x, 35, 5);
+          }
+          break;
+        case "boiler":
+          box(shadow, 0, 0, 320, 74);
+          for (const x of [32, 85, 246]) box(dusk, x, 0, 11, 74);
+          box(steel, 0, 38, 320, 17);
+          box(ice, 0, 39, 320, 2);
+          for (const x of [55, 154, 169, 263]) box(ink, x, 34, 6, 26);
+          dot(red, 110, 39, 18);
+          dot(slate, 110, 39, 13);
+          for (let k = 0; k < 3; k++) {
+            const a = k * 1.047;
+            line(
+              red,
+              3,
+              110 - 15 * Math.cos(a),
+              39 - 15 * Math.sin(a),
+              110 + 15 * Math.cos(a),
+              39 + 15 * Math.sin(a),
+            );
+          }
+          vapor(164, 38, 18);
+          break;
+        case "rush":
+        case "rebate":
+          dot(pale, 65, 17, 12);
+          if (id === "rush") {
+            for (let k = 0; k < 3; k++) {
+              const x = 91 + k * 57,
+                y = k === 1 ? 2 : 13;
+              box(steel, x, y, 55, 58);
+              box(ink, x + 1, y + 2, 53, 55);
+              for (let j = 0; j < 48; j++)
+                box(
+                  Math.sin(j * 42 + k + t * 3) > 0.15 ? ice : slate,
+                  x + 5 + (j % 8) * 6,
+                  y + 6 + Math.floor(j / 8) * 6,
+                  3,
+                  2,
+                );
+            }
+          } else {
+            const x = 44 + Math.sin(t * 0.25) * 29;
+            box(paper, x, 40, 58, 13);
+            for (let k = 0; k < 6; k++) box(gold, x + 3 + k * 9, 43, 6, 4);
+            cut(red, x - 8, 51, x + 67, 51, x + 58, 59, x, 59);
+            glow(206, 35, 61);
+            box(paper, 165, 9, 83, 48);
+            cut(pale, 165, 9, 248, 9, 206, 40);
+            line(gold, 1, 165, 9, 206, 40);
+            line(gold, 1, 248, 9, 206, 40);
+            dot(red, 206, 38, 6);
+          }
+          box(slate, 0, 58, 320, 16);
+          for (let k = 0; k < 60; k++)
+            box(k % 3 ? steel : gold, ((k * 47) % 320) + wave * 3, 59 + ((k * 7) % 15), 4 + (k % 9), 1);
+          break;
+        case "leak":
+          for (let x = 0; x < 320; x += 60) line(ink, 7, x, 0, x + 38, 25);
+          box(ink, 0, 20, 320, 5);
+          box(dusk, 0, 47, 320, 27);
+          for (const x of [132, 145, 181]) {
+            const u = (t * 1.9 + x * 0.13) % 1;
+            line(ice, 1, x, 21, x, 21 + u * 35);
+            dot(ice, x, 57, u * 12, u * 3);
+            dot(dusk, x, 57, u * 10, u * 2);
+          }
+          for (let x = 0; x < 330; x += 27) {
+            if (x > 110 && x < 210) continue;
+            dot(red, x, 52, 13, 12);
+            box(ink, x - 12, 52, 24, 23);
+          }
+          break;
+        case "trunk":
+          lantern(240, 23);
+          box(red, 142, 12, 85, 51);
+          box(shadow, 146, 16, 77, 32);
+          reel(171, 34, 16, 0.28);
+          reel(201, 33, 13, 0.28);
+          box(ink, 140, 41, 89, 25);
+          for (const x of [146, 215]) box(gold, x, 41, 6, 25);
+          box(light, 181, 43, 8, 7);
+          line(ink, 6, 107, 60, 69, 44 + wave * 5, 23);
+          dot(ink, 108, 48, 15, 21);
+          dot(ink, 112, 29, 14, 12);
+          cut(ink, 98, 30, 99, 10, 112, 23, 126, 10, 125, 31);
+          for (const x of [106, 118]) dot(light, x, 29, 2, Math.sin(t * 2) > 0.97 ? 0.3 : 2);
+          break;
+      }
+      if (["leak", "vale", "fever"].includes(id))
+        for (let k = 0; k < 58; k++) {
+          const x = (k * 79) % 320,
+            y = (k * 31 + t * 82) % 82;
+          line(ice + "77", 0.65, x, y, x - 2, y + 6);
+        }
+      c.restore();
+      overlayGrain(c);
+    }
     function draw(t) {
-      const weather = market().weather,
+      const weather = streetWeather,
         wet = weather === "Rain";
       ctx.save();
       ctx.scale(2, 2);
       skyline(t, wet);
       storefronts(t, wet);
+      neighbors(t, wet);
       foreground(t, wet, weather === "Festival");
       familyScene(t);
       ctx.restore();
@@ -3135,7 +3911,7 @@
         [
           18,
           "Opening night",
-          "The neighbors line up outside. Tickets bring in $3 a month.",
+          `The neighbors line up outside. Tickets bring in $${3 + s.ticketBonus} a month.`,
         ],
       ];
       const reached = levels
@@ -3156,7 +3932,7 @@
     function frame(now) {
       let dt = now - last;
       if (dt >= 40) {
-        last = now;
+        last = now - dt % 40;
         if (!$("atlas").open && !document.hidden)
           draw(reduceMotion.matches ? 1 : now / 1000);
       }
@@ -3236,24 +4012,24 @@
       const pages = [
         [
           "#people",
-          "Jo and Kit share a flat",
-          "They want to reopen the cinema in two years. Each sibling can do one thing each month. Both earn $11 at the bakery right now.",
+          "Welcome to Bell Street",
+          "Jo and Kit just got married and moved above Bell Street Bakery. A new AI data center opened across the river — automated ovens are coming, rent is climbing, and the old cinema down the street has been dark for years.",
           "Plan January",
         ],
         [
           "#who1",
           "Pick Kit",
-          "Leave Jo at the bakery. Tap Kit’s portrait to change where Kit goes.",
+          "Jo’s cup means People. Care and Market pay Jo $1 extra. Kit’s wrench means Hands. Garage pays Kit $1 extra and Lab training is a month faster (minimum one). Tap Kit.",
         ],
         [
           "#dest2",
           "Send Kit to the cinema",
-          "Tap the cinema. Kit will give up $11 to fix a row of seats.",
+          "Tap Cinema. Kit trades $11 for one repair. Every fourth repair shift earns Kit a bonus repair.",
         ],
         [
           ".map",
           "Watch where they go",
-          "Kit walks over with a hammer. Jo stays with the ovens. You can move either sibling again until you finish the month.",
+          "Each partner gets one job per month. Change either plan until you finish January. During play, hover any building for live pay math or tap After bills for totals.",
           "Check the money",
         ],
         [
@@ -3276,7 +4052,7 @@
         [
           "#dest1",
           "Send Kit to care work",
-          "Tap Care. Kit can earn $6 visiting Mrs. Vale this month. Keep visiting and she’ll pay up to $11.",
+          "Tap Care for $6. Care, Market, Lab and Garage have mastery. Lv 1 → Lv 2 after 3 months (+$1), Lv 3 after 6 (+$2). Diamonds mark raises. Bakery has no ladder.",
         ],
         [
           "#summary",
@@ -3295,8 +4071,8 @@
       focusBox.classList.add("spot");
       const target = action ? null : focusBox;
       for (let el = focusBox; el.tagName !== "MAIN"; el = el.parentElement)
-        for (const sibling of el.parentElement.children)
-          if (sibling !== el) sibling.inert = true;
+        for (const partner of el.parentElement.children)
+          if (partner !== el) partner.inert = true;
       if (!target) focusBox.inert = true;
       guide.innerHTML =
         "<header>Practice · " +
@@ -3434,6 +4210,32 @@
         return hiss * sin(Math.PI * t / .32) * (.65 + .35 * sin(46 * t));
       });
 
+      // Foley plate. Two different low-pass time constants isolate a cloth-like
+      // band of noise. Only this sample bank advances the local hiss generator.
+      let slow = 0;
+      function cloth() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const white = seed / 2147483648 - 1;
+        hiss += .48 * (white - hiss);
+        slow += .11 * (white - slow);
+        return hiss - slow;
+      }
+      voice("air", 60, .42, t => cloth() * sin(Math.PI * t / .42) ** 2);
+      voice("snap", 60, .14, t => cloth() * exp(-37 * t));
+      voice("brass", 72, 1.3, (t, p) =>
+        (.58 * sin(p) + .22 * sin(2.013 * p) + .15 * sin(2.037 * p)) * exp(-4 * t));
+      voice("cup", 84, .52, (t, p) =>
+        (.7 * sin(p) + .26 * sin(1.48 * p)) * exp(-12 * t));
+      voice("motor", 48, .5, (t, p) =>
+        (.5 * sin(p + 4 * t * t) + .14 * sin(3 * p)) * sin(Math.PI * t / .5));
+      voice("spring", 60, .32, (t, p) =>
+        sin(p * (1 + .06 * sin(28 * t))) * exp(-12 * t));
+      voice("crt", 72, .18, (t, p) => sin(p) * sin(Math.PI * t / .18) ** 2);
+      voice("shutter", 60, .84, (t, p) =>
+        (.17 * sin(p / 3) + cloth()) * (.62 + .38 * sin(2 * Math.PI * 21 * t)) *
+        Math.min(1, t * 12, (.84 - t) * 6));
+      voice("steel", 72, .12, (t, p) =>
+        (cloth() + .4 * sin(p) + .27 * sin(2.51 * p)) * exp(-46 * t));
       const master = audio.createGain();
       master.gain.value = 0;
       master.connect(audio.destination);
@@ -3456,6 +4258,9 @@
       }
       const sends = {};
       for (const [name, pan, hz] of [
+        ["air", -.1, 2200], ["snap", .08, 2600], ["brass", -.25, 2400],
+        ["cup", -.12, 2600], ["motor", -.2, 760], ["spring", 0, 1200],
+        ["crt", .2, 1550], ["shutter", 0, 1550], ["steel", .26, 3100],
         ["wood", 0, 1400], ["relay", .1, 2200], ["paper", -.1, 2800],
         ["cello", -.18, 760],
         ["felt", -0.22, 1650], ["guitar", 0.26, 1950], ["bass", 0, 480],
@@ -3586,20 +4391,70 @@
             tap("wood", 58, 0, .105);
             tap("paper", 75, 0, .046);
             break;
-          case "assign":
-            tap("wood", 48, 0, .13);
-            tap("wood", 55, .082, .094);
+          case "place:0":
+            tap("brass", 76, 0, .063, .68);
+            if (s.m < 10) {
+              tap("wood", 46, .13, .14);
+              tap("air", 56, .15, .09);
+            } else {
+              tap("motor", 50, .025, .065);
+              tap("relay", 69, .26, .04);
+            }
+            break;
+          case "place:1":
+            tap("wood", 52, 0, .13);
+            tap("wood", 50, .137, .11);
+            tap("cup", 87, .32, .044);
+            break;
+          case "place:2":
+            if (s.film < 18) {
+              tap("wood", 55, 0, .15);
+              tap("spring", 64, .085, .033);
+              tap("relay", 72, .19, .028);
+            } else {
+              tap("relay", 53, 0, .068);
+              tap("shutter", 60, .048, .135, .78);
+            }
+            break;
+          case "place:3":
+            tap("air", 76, 0, .14);
+            tap("snap", 55, .069, .19);
+            tap("wood", 49, .13, .12);
+            tap("brass", 81, .19, .042);
+            break;
+          case "place:4":
+            for (let k = 0; k < 3; k++) {
+              tap("snap", 64 + k, k * .065, .13);
+              tap("wood", 69 - k * 3, k * .065, .069);
+            }
+            tap("crt", 76, .195, .042);
+            break;
+          case "place:5":
+            for (let k = 0; k < 3; k++) {
+              tap("steel", 78 - k, k * .092, .12);
+              tap("steel", 70, k * .092 + .022, .058);
+            }
+            tap("air", 63, .22, .14);
             break;
           case "locked":
             tap("wood", 36, 0, .14);
             break;
           case "settle":
+            if (market().weather === "Rain") {
+              tap("air", 52, 0, .053);
+              for (let k = 0; k < 7; k++)
+                tap("snap", 58 + k * 7 % 13, .06 * k + .024 * Math.sin(k * 5), .036);
+            }
             tap("relay", 63, 0, .048);
             tap("wood", 50, .042, .09);
             if (s.cash < 0 || net >= 0) {
               const interval = s.cash < 0 ? [53, 50] : [57, 62];
               interval.forEach((key, i) => tap("felt", key, .09 + i * .16, .079, .48));
             }
+            break;
+          case "rank":
+            tap("chime", 76, .22, .054, .8);
+            tap("chime", 81, .37, .045, .9);
             break;
           case "repair":
             tap("wood", 53, .14, .13);
@@ -3760,6 +4615,10 @@
         },
       };
     }
+    const twilight = ctx.createLinearGradient(0, 5, 0, 60);
+    twilight.addColorStop(0, "#c84b3600");
+    twilight.addColorStop(.81, "#e7a94855");
+    twilight.addColorStop(1, "#e7a94800");
     const grain = makeGrain();
     wireStreet();
     const music = installMusic();

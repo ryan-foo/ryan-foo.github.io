@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why we made The Last Shift · Ryan Foo</title>
-  <meta name="description" content="A browser game and field notes about two siblings trying to reopen a neighborhood cinema as automatic ovens replace their shifts, inspired by Post-Labor Economics.">
+  <meta name="description" content="A browser game and field notes about newlyweds Jo and Kit trying to reopen a neighborhood cinema as automatic ovens replace their shifts, inspired by Post-Labor Economics.">
   <link rel="canonical" href="https://ryan-foo.github.io/the-last-shift/">
   <meta property="og:title" content="The Last Shift · Ryan Foo">
   <meta property="og:description" content="Playable browser game and notes on cash flow, shared ownership, and life after wage labor, inspired by Clovis Vinant-Tang and Post-Labor Economics.">
@@ -203,9 +203,15 @@
       background: #111827;
       cursor: zoom-in;
     }
-    figure img {
+    figure img,
+    figure video {
       display: block;
       width: 100%;
+    }
+    figure video {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: #101522;
     }
     figcaption {
       margin-top: 0.6rem;
@@ -335,7 +341,8 @@
 <h1>Why we made The Last Shift</h1>
 <p>We made <em>The Last Shift</em> after speaking with <a href="https://www.clovisvt.com">Clovis Vinant-Tang</a> about <a href="https://www.postlabor.dev/thesis">post-labor economics</a>. Their work looks at what comes after wage labor: how to share the income and ownership from automated systems so people have the security to spend time on care or projects of their own.</p>
 <p>Those arguments usually live in essays and policy talks. We wanted to see how they feel inside a single household budget.</p>
-<p>In the game, siblings Jo and Kit live above a bakery on Bell Street and have two years to reopen the closed cinema down the street. Over those two years, automatic ovens replace their bakery shifts. Each month you decide where both siblings go, pay rent and food bills, and choose between cash or a share when the first shift ends.</p>
+<figure><video controls playsinline preload="metadata" poster="block23.png"><source src="trailer.mp4" type="video/mp4"></video><figcaption>Gameplay trailer: Bell Street, random dilemmas, automatic ovens, and opening night.</figcaption></figure>
+<p>In the game, newlyweds Jo and Kit move into a flat above a bakery on Bell Street as a new AI data center opens across the river. Over two years, automatic ovens replace their bakery shifts while rent climbs. Each month you decide where both partners work, navigate random neighborhood dilemmas, and choose between cash or a share when the first shift ends.</p>
 <p>Playing through the budget shows why timing matters. The bakery share pays more over fourteen months than the cash buyout, yet it can still get you evicted in summer if rent comes due before the dividends add up. Where you live changes the outcome just as much. In Orra, where the port pays residents an annual dividend, the November layoff gives you room to fix up the cinema. In Neral, where public aid is small, the same oven pushes you back into gig work.</p>
 <p>The other notes here cover <a href="#read-essay">the design</a>, <a href="#read-results">a postmortem from 4,200 simulated runs</a>, and <a href="#read-paper">a paper version</a> you can play in ten minutes.</p>
 </article>
@@ -350,7 +357,7 @@
 <p>By November, the bakery installs an automatic oven and cuts down to one shift. If Jo takes it, Kit can fix a row of seats without giving up bakery wages. Even then, losing the shift often pushes players to send Kit to the food stall instead whenever the payout looks good.</p>
 <figure><button class="zoom" aria-label="Enlarge screenshot"><img src="block10.png" alt="One bakery shift left. Jo stays and Kit takes a hammer down the street."></button><figcaption>One bakery shift left. Jo stays and Kit takes a hammer down the street.</figcaption></figure>
 <h2>The offer</h2>
-<p>The bakery offers the siblings $24 now or a share that pays $2 a month. With fourteen months left in the game, the share pays $28 total, so it beats the lump sum on paper, but the upfront cash can be the difference between covering rent and getting evicted.</p>
+<p>The bakery offers Jo and Kit $24 now or a share that pays $2 a month. With fourteen months left in the game, the share pays $28 total, so it beats the lump sum on paper, but the upfront cash can be the difference between covering rent and getting evicted.</p>
 <p>Where you live changes that calculation. In Orra, the port pays residents a dividend check every July. In Neral, the district grant barely covers a clinic visit. Both places get the same bakery layoff in November.</p>
 <p>There is a shorter version of this setup in the <a href="#read-paper">paper game</a>. Two households get the same total money over a year, one in steady seasonal payments and the other weighted toward winter, and only one stays housed through autumn.</p>
 <h2>Two seats in the back</h2>
@@ -366,7 +373,7 @@
 <p>An earlier version asked you to pick from five businesses to invest in, alongside council votes, training-data royalties, and a chart. Players had a hard time telling what anyone in the game was actually doing.</p>
 <p>Tynan Sylvester's <a href="https://tynansylvester.com/2013/06/the-simulation-dream/">The Simulation Dream</a> pushed me to focus on actions a player can picture. It was easy to picture Kit walking to the cinema with a hammer, and much harder to keep track of depot share prices even though I wrote the formula myself.</p>
 <p>So I put Jo and Kit directly on the street. You drag Kit over to the cinema while Jo stays at the bakery, and you see the drop in monthly cash before you commit to the turn. If you change your mind, Kit walks back.</p>
-<p>The first automatic oven arrives in November. If both siblings are still at the bakery, Kit loses the shift, and that is the only time the game asks about ownership.</p>
+<p>The first automatic oven arrives in November. If both Jo and Kit are still at the bakery, Kit loses the shift, and that is the only time the game asks about ownership.</p>
 <figure><button class="zoom" aria-label="Enlarge screenshot"><img src="shift.png" alt="The offer arrives when the bakery cuts a shift."></button><figcaption>The offer arrives when the bakery cuts a shift.</figcaption></figure>
 <h2>The missing dollar</h2>
 <p>Here is what happened to those two runs in Neral. Kit started early, repairing seats in January, March, May, and July. After the layoff, Kit went back full time. Jo took the highest-paying job available each month.</p>
@@ -398,7 +405,7 @@
 <h2>Earlier versions</h2>
 <p>I kept the <a href="baseline.jsonl.gz">first 1,800 runs</a> and <a href="tuned.jsonl.gz">the next 1,800</a>. Those builds had the investment screen and council votes. I spent a long time tuning four careers to land within three percentage points of each other in Neral, even though the UI never showed Kit actually leaving for work.</p>
 <h2>The next human test</h2>
-<p>Next, I want to pause the game in October and ask players where they expect Kit to be standing next month, and see whether people send both siblings to the cinema once they get a little ahead on rent.</p>
+<p>Next, I want to pause the game in October and ask players where they expect Kit to be standing next month, and see whether people send both Jo and Kit to the cinema once they get a little ahead on rent.</p>
 </article>
 <article id="paper" hidden><div class="byline">Paper game &nbsp; / &nbsp; Ryan Foo</div>
 <h1>The Last Shift</h1>
