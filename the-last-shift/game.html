@@ -1692,9 +1692,9 @@
     }
     #remaining { color: #364556 }
     #arcbar i { background: #d4cab5 }
-    #arcbar i.past, #arcbar i.oven.past { background: #c84b36 }
-    #arcbar i.now { background: #101522; box-shadow: none }
     #arcbar i.oven, #arcbar i.end { background: #b8ae99 }
+    #arcbar i.past, #arcbar i.oven.past { background: #c84b36 }
+    #arcbar i.now, #arcbar i.oven.now { background: #101522; box-shadow: 0 0 0 1px #101522 }
     nav button { color: #101522 }
     nav button:hover:enabled { color: #9c2b1a }
     nav [data-music] {
@@ -1876,13 +1876,23 @@
       border: 1.5px solid #101522;
     }
     #brief .row button.primary:hover:enabled { box-shadow: 2.5px 2.5px 0 #c84b36 }
-    #modal:has(#ending) .footnote { margin: 14px 0 24px }
+    #modal:has(#ending) .footnote { margin: 10px 0 12px }
+    #modal:has(#ending) section { padding: 14px 20px 16px }
+    #modal:has(#ending) h2 { margin-bottom: 8px }
+    #modal:has(#ending) .verdict { margin-top: 8px }
+    #modal:has(#ending) p { margin: 8px 0 }
+    #modal:has(#ending) .recap { margin-top: 10px; padding: 8px 10px }
+    #modal:has(#ending) #choices { margin-top: 10px }
+    #modal.letter-card header { border-bottom-color: #b87a1e; color: #5c3c0e }
+    #modal.letter-card section p:first-of-type { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: #1b2735 }
     @media (max-width: 520px) {
-      article { border: 0; box-shadow: none }
-      nav button { color: #101522 }
-      nav [data-music] { padding: 3px 5px; font-size: 10.5px }
-      #remaining { font-size: 10.5px !important }
-      article > header { padding-inline: 2px }
+      article { border: 0; box-shadow: none; padding-inline: 10px !important }
+      #date { border-left: 0 !important; padding-left: 0 !important }
+      nav { gap: 3px !important }
+      nav button { color: #101522; padding-inline: 3px !important }
+      nav [data-music] { padding: 3px 5px !important; font-size: 10px !important }
+      #remaining { font-size: 10px !important }
+      article > header { padding-inline: 0 }
       #blockBar {
         background: #e5dcc8;
         border-bottom: 1px solid #10152238;
@@ -2494,7 +2504,7 @@
         fireaudit: [
           "Fire audit",
           "The old fuse board",
-          "\"Older than my badge.\" The fire inspector taps the 1984 fuse strip with one knuckle until the third porcelain block buzzes, then sets an electrician's card by the ticket roll.\n\nJo squints into the scorched tin box. Bringing the panel to code lets the hall open twenty extra back-row seats; pulling that dead circuit also cuts the booth's rewind line, setting their wiring back a shift.",
+          "\"Older than my badge.\" The fire inspector taps the 1984 fuse strip with one knuckle until the third porcelain block buzzes, then sets an electrician's card by the ticket roll.\n\nJo squints into the scorched tin box. The booth's rewind line runs off that same brittle circuit.",
           [
             "Call the electrician",
             () => {
@@ -2779,7 +2789,7 @@
         vale: [
           "Neighborhood patron",
           "A name on an aisle seat",
-          `${elder} wants ${poss} name on an aisle seat and brings a brass folding rule to measure the armrest twice. \"My grandson wires theatre speakers on Sundays,\" ${subj.toLowerCase()} tells Kit, sliding a thick envelope onto the counter.\n\nJo grins and reaches for her pen. \"Row C gets the draft, ${elder}. Take row D.\"`,
+          `${elder} wants ${poss} name on an aisle seat and brings a brass folding rule to measure the armrest twice. ${s.film >= 12 ? `"Heard your sound check through the bricks last night," ${subj.toLowerCase()} says, ` : ""}"My grandson wires theatre speakers on Sundays," ${subj.toLowerCase()} tells Kit, sliding a thick envelope onto the counter.\n\nJo grins and reaches for her pen. "Row C gets the draft, ${elder}. Take row D."`,
           [
             "Engrave brass plate",
             () => {
@@ -2805,7 +2815,7 @@
         developer: [
           "Hotel offer",
           "Rows of vintage seats",
-          "The hotel buyer eases into row B, seat 7, testing the old springs with a small nod. He names a figure for three rows, practiced on the drive over.\n\n\"Fair price for timber and velvet,\" he says, without standing up. Jo folds her arms. Kit leans on the aisle rail beside her: \"Good luck unbolting them from 1954 concrete.\"",
+          `The hotel buyer eases into row B, seat 7, testing the old springs with a small nod. He names a figure for three rows, practiced on the drive over.\n\n"Fair price for timber and velvet," he says, without standing up. Jo folds her arms. Kit leans on the aisle rail beside her: ${s.projectorChoice === "installed" ? '"We didn\'t bolt Dad\'s projector into that booth to tear the rows out."' : '"Good luck unbolting them from 1954 concrete."'}`,
           [
             "Sell three rows",
             () => {
@@ -3453,11 +3463,13 @@
         "<section>" +
         html +
         "<div id=choices></div></section>";
+      const letterScenes = new Set(["projector", "vale", "surplus", "trunk", "crew", "rebate"]);
+      $("modal").classList.toggle("letter-card", !!scene && letterScenes.has(scene));
       choices.forEach(([label, fn, tag]) => {
         let b = document.createElement("button");
         const isDilemmaChoice = !!scene && choices.length > 1 && !!tag;
         if (isDilemmaChoice) {
-          const ongoing = /\/mo|for \d|Certifies|permanently|once open|Rent|Bills|streak|evening|closed|×2/i.test(tag);
+          const ongoing = /\/mo|for \d|Certifies|permanently|once open|Rent|Bills|streak|closed|×2/i.test(tag);
           b.className = ongoing ? "is-ongoing" : "is-immediate";
           b.insertAdjacentHTML("beforeend", `<em class="kind">${ongoing ? "Ongoing effect" : "One-time"}</em>`);
         }
@@ -3512,7 +3524,7 @@
           "<div class='rules-row'><b class='rk'>Raising pay</b><ul class='rules-ul'><li>Consecutive Care shifts add streak diamonds (◆), lifting pay $7 to $13.</li><li>Finishing Lab training unlocks $12–$14 AI tasks permanently.</li></ul></div>" +
           "<div class='rules-row'><b class='rk'>Street shifts</b><ul class='rules-ul'><li>Automatic ovens cut Bakery to 1 shift (Nov '28), then 0 (Sep '29).</li><li>Each oven adds +$2 to Garage; rainy months add +$3 to Garage.</li></ul></div>" +
           `<div class='rules-row'><b class='rk'>Bills &amp; aid</b><ul class='rules-ul'><li>Rent rises every six months. Clinic visits cost $${country.bill}.</li><li>${country.name} pays $${country.aid} in ${country.policy} aid twice a year.</li></ul></div>` +
-          "<div class='rules-row'><b class='rk'>Marriage</b><ul class='rules-ul'><li>Six months apart shifts Newlyweds → Passing in the hall, then Different clocks at month 12.</li><li>One shared evening restores Holding on; three reach In step.</li></ul></div>" +
+          "<div class='rules-row'><b class='rk'>Marriage</b><ul class='rules-ul'><li>Five months apart shifts Newlyweds → Passing in the hall, then Different clocks at month 12.</li><li>One shared evening restores Holding on; three reach In step.</li></ul></div>" +
           "</div>" +
           `<div class='rules-perk'><small>${country.name} city perk</small>${country.trait}</div>`,
         [["Back to the street"]],
@@ -3613,14 +3625,14 @@
                 ? `The cinema opened in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}, though the two years left them running on different clocks.\n\nThe calendar holds ${togWord} ${s.together === 1 ? "evening" : "evenings"} together. Enough to keep the thread, not enough to catch up yet.`
                 : `The cinema opened in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}. The flat keys hang on the same hook by the door.\n\nThe kitchen calendar marks ${togWord} evenings together, in two handwritings. Nothing else is written on those nights.`;
       const epilogueHtml = epilogue.split("\n\n").map((line) => `<p>${line}</p>`).join("");
-      const runNotes = (s.memories || []).slice(-3);
+      const runNotes = (s.memories || []).slice(-2);
       const memoriesHtml = runNotes.length
-        ? `<div class="memories"><small>Notes in the margin</small><ul>${runNotes.map((m) => `<li>${m}</li>`).join("")}</ul></div>`
+        ? `<div class="memories"><small>Remembered from this block</small><ul>${runNotes.map((m) => `<li>${m}</li>`).join("")}</ul></div>`
         : "";
       popup(
         "Yearbook · " + country.name + " · " + date(),
         `<h2>${title}</h2>
-        <canvas id="ending" width="640" height="168" aria-label="${tragicWin ? "Jo and Kit at opposite ends of the lit cinema" : s.win ? "Jo and Kit in the back row" : "Boxes outside the dark cinema in the rain"}"></canvas>
+        <canvas id="ending" width="640" height="148" aria-label="${tragicWin ? "Jo and Kit at opposite ends of the lit cinema" : s.win ? "Jo and Kit in the back row" : "Boxes outside the dark cinema in the rain"}"></canvas>
         ${verdictHtml}
         ${epilogueHtml}${footnote ? `<p class="footnote">${footnote}</p>` : ""}${memoriesHtml}
         <div class="recap">
@@ -3689,8 +3701,8 @@
           ]
         : [["Back to the street", move, "Bakery · Automated"]];
       const ovenBody = first
-        ? `<p>The steel oven rolls through the back door on a pallet jack, taking half the floor. When its timer chirps, a shift disappears from the wall rota. ${lost !== null ? change : ""}</p><p>The owner lays two papers on the flour bin. Kit shoves his hands in his pockets. "Twenty-four bucks so we walk out quiet." Jo doesn't look up from the rent book. "Take the cash, Kit. You can't pay the landlord with a promise."</p>`
-        : `<p>The second oven fills the rest of the floor. Someone has already peeled the shift rota off the wall. ${lost !== null ? change : ""}</p><p>The owner hands back the aprons in a paper bag. The bakery lights come on at four now, and nobody is inside to see them.</p>`;
+        ? `<p>The steel oven rolls through the back door on a pallet jack, taking half the floor. When its timer chirps, a shift disappears from the wall rota. ${lost !== null ? change : ""}</p><p>The owner lays two papers on the flour bin. Kit shoves his hands in his pockets. "Twenty-four bucks so we walk out quiet." Jo closes the rent book without looking up. "Take the cash, Kit."</p>`
+        : `<p>The second oven fills the rest of the floor. Someone has already peeled the shift rota off the wall. ${lost !== null ? change : ""}</p><p>The owner hands back the aprons in a paper bag.${s.share ? " Their paper share from November still drops two dollars into the jar each month, even as the last shift ends." : ""} The bakery lights come on at four now, and nobody is inside to see them.</p>`;
       const ovenBond = s.together >= 3 ? "In step" : s.together > 0 ? "Holding on" : s.m >= 11 ? "Different clocks" : s.m >= 5 ? "Passing in the hall" : "Newlyweds";
       popup(
         country.name + " · " + (first ? "First automatic oven" : "Second automatic oven"),
@@ -5450,15 +5462,15 @@
         const sw2 = Math.cos(t * 0.65) * 24;
         risoCone(c, light + "34", 156, 52, 166, 52, 112 + sw1, 0, 72 + sw1, 0);
         risoCone(c, gold + "34", 184, 52, 194, 52, 278 + sw2, 0, 238 + sw2, 0);
-        // Festive paper lanterns strung from Cinema crown across Care & Market!
-        for (const [x1, y1, x2, y2] of [[64, 68, 140, 56], [210, 56, 288, 62]]) {
-          stroke(c, ink, 0.85, x1, y1, x2, y2, 10);
+        // Festive paper lanterns strung HIGH above Care cross & Market sign!
+        for (const [x1, y1, x2, y2] of [[62, 46, 140, 44], [210, 44, 290, 47]]) {
+          stroke(c, ink, 0.85, x1, y1, x2, y2, 4);
           for (let k = 1; k <= 5; k++) {
             const u = k / 6;
             const lx = x1 + (x2 - x1) * u;
-            const ly = y1 + (y2 - y1) * u + 4 * u * (1 - u) * 10;
-            oval(c, k % 2 ? red : gold, lx, ly + 2.6, 2.5, 3.1);
-            oval(c, light, lx, ly + 2.6, 1.2, 1.7);
+            const ly = y1 + (y2 - y1) * u + 4 * u * (1 - u) * 4;
+            oval(c, k % 2 ? red : gold, lx, ly + 2.4, 2.3, 2.8);
+            oval(c, light, lx, ly + 2.4, 1.1, 1.5);
           }
         }
         // Warm golden opening-night overprint glow spilling onto flanking walls!
@@ -5690,9 +5702,8 @@
       } else if (ci === 1) {
         // Avel: classic European cream-and-burgundy streetcar tram gliding smoothly over cobbles!
         euroTram(((t * 21) % 620) - 120, 187.5);
-      } else {
-        car(((t * 31) % 630) - 133, 186.5, true);
       }
+      // Orra foreground is bay water with its gliding container barge (no cars on water!).
       streetCat(t);
       if (wet) {
         for (let k = 0; k < 32; k++) {
@@ -5724,7 +5735,7 @@
     }
     function finale(c, t) {
       c.save();
-      c.scale(2, 2);
+      c.scale(2, c.canvas.height / 84);
       const block = (color, x, y, w, h) => {
         c.fillStyle = color;
         c.fillRect(x, y, w, h);
@@ -5877,8 +5888,8 @@
           block(pale, x + 13, y, 4, 5);
           block(ink, x + 10, y + 9, 8, 2);
         }
-        partner(c, 0, 118, 75, t, "worry", "still", 1.46, 1);
-        partner(c, 1, 154, 75, t, "worry", "still", 1.42, -1);
+        partner(c, 0, 118, 75, t, "worry", "still", 1.46, s.together === 0 ? -1 : 1);
+        partner(c, 1, 154, 75, t, "worry", "still", 1.42, s.together === 0 ? 1 : -1);
         for (let n = 0; n < 165; n++) {
           const y = (n * 37 + t * 86) % 92;
           const x = (n * 73 % 345) - y * .31;
@@ -6802,16 +6813,18 @@
           break;
         }
         case "shakedown": {
-          // NERAL: Red-and-cream motor scooter parked diagonally across cinema shutters + ward broker in pressed vest & sunglasses (variant 4) holding notebook, while Jo plants her hand over the cash tin and Auntie Mira (variant 1) watches from her doorway!
-          box(shadow, 0, 0, 320, 58);
-          box(ink, 0, 58, 320, 16);
-          box(slate, 18, 6, 232, 52);
-          for (let y = 11; y < 58; y += 5) box(ink, 18, y, 232, 1.5);
+          // NERAL NOON DAYLIGHT: sunlit dusty ochre noon shutters, red motor scooter parked diagonally across the cinema shutters, ward broker in pressed vest & sunglasses facing Jo over the cash tin while Auntie Mira steps into her doorway!
+          box("#d7c59d", 0, 0, 320, 58);
+          box("#b8a37c", 0, 44, 320, 14);
+          box("#3a2f2a", 0, 58, 320, 16);
+          // Sunlit shutter bay casting crisp noon shadow beneath marquee!
+          box("#7a6856", 18, 6, 232, 52);
+          for (let y = 11; y < 58; y += 5) box("#473a32", 18, y, 232, 1.5);
           box(red, 72, 3, 124, 14);
           type("C I N E M A", 134, 13.5, 9.5, light);
-          // Warm open neighboring doorway on far right with Auntie Mira stepping out!
+          // Warm shaded neighboring doorway on far right with Auntie Mira stepping out!
           box(ink, 256, 8, 52, 52);
-          box(gold + "88", 262, 14, 40, 44);
+          box(gold + "aa", 262, 14, 40, 44);
           bystander(c, 286, 73, dusk, false, -1, 1.38, 1);
           // Distinct red-and-cream Neral motor scooter parked across the shutters!
           dot(ink, 52, 57, 8); dot(pale, 52, 57, 3.6);
@@ -6852,20 +6865,22 @@
           cut(dusk, 146, 10, 170, 16, 170, 56, 146, 58);
           cut(paper + "bb", 158, 57, 165, 55, 162, 60);
           cut(paper + "aa", 174, 59, 182, 57, 179, 62);
-          // Exposed crimson-brick & torn-plaster conduit scar + live sparking snapped copper cable!
-          cut(paper, 206, 6, 213, 6, 215, 44, 205, 46);
-          cut(red, 208, 8, 211, 8, 212, 42, 207, 43);
-          const sway = Math.sin(t * 2.8) * 3;
-          line(gold, 1.6, 210, 44, 217 + sway, 56, 4);
-          line(pale, 1.4, 206, 12, 196 - sway, 32, -5);
-          if (Math.sin(t * 11) > 0.1) {
-            dot(light, 217 + sway, 56, 3.5);
-            dot(paper, 217 + sway, 56, 1.5);
-            line(red, 1.1, 217 + sway, 56, 224 + sway, 52);
-            line(gold, 1.1, 217 + sway, 56, 211 + sway, 52);
+          // Empty brass-horn wall mount with two ragged screw holes & dangling cut speaker lead!
+          box(ink, 202, 16, 16, 12);
+          box(dusk, 204, 18, 12, 8);
+          dot(paper, 206.5, 22, 1.4);
+          dot(paper, 213.5, 22, 1.4);
+          const sway = Math.sin(t * 2.8) * 2.5;
+          line(gold, 1.4, 210, 28, 214 + sway, 46, 3);
+          if (Math.sin(t * 11) > 0.25) {
+            dot(light, 214 + sway, 46, 2.8);
+            dot(paper, 214 + sway, 46, 1.2);
           }
-          partner(c, 1, 244, 91, t, "worry", "brace", 1.82, -1);
-          partner(c, 0, 284, 91, t, "calm", "folded", 1.82, -1);
+          // Jo sweeping the broken glass shards on the threshold with a wooden broom while Kit inspects the empty wall mount!
+          partner(c, 1, 240, 91, t, "worry", "point", 1.82, -1);
+          partner(c, 0, 284, 91, t, "worry", "brace", 1.82, -1);
+          line(gold, 1.9, 276, 48, 260 + Math.sin(t * 2.5) * 3, 73);
+          cut(pale, 256 + Math.sin(t * 2.5) * 3, 68, 265 + Math.sin(t * 2.5) * 3, 68, 267 + Math.sin(t * 2.5) * 3, 74, 254 + Math.sin(t * 2.5) * 3, 74);
           break;
         }
         case "bakerylockout": {
@@ -6934,7 +6949,7 @@
           box(dusk, 20, 14, 30, 20);
           box(pale + "99", 24, 18, 22, 1.5);
           box(pale + "99", 24, 24, 22, 1.5);
-          // Rain-streaked night clinic cross window on right.
+          // Rain-streaked window looking out from the unlit flat hallway toward the glowing Night Clinic across the block!
           box(ink, 174, 7, 122, 39);
           box(dusk, 177, 10, 116, 33);
           box(ink, 233, 10, 4, 33);
@@ -6942,6 +6957,11 @@
           halo(235, 26, 26 + wave * 2);
           box(light, 231, 13, 8, 25);
           box(light, 222, 22, 26, 8);
+          for (let rk = 0; rk < 18; rk++) {
+            const rx = 180 + (rk * 23) % 110;
+            const ry = 11 + ((rk * 13 + t * 38) % 28);
+            line(ice + "77", 0.65, rx, ry, rx - 1.5, ry + 4.5);
+          }
           type("N I G H T   C L I N I C", 235, 55, 7.2, paper);
           // Wooden hall bench: Jo bundled clearly in her dark-slate wool coat with cream scarf (NO ghost white rectangle!) while Kit kneels on one knee lacing her winter boots!
           box(ink, 36, 49, 108, 7);
@@ -7175,7 +7195,7 @@
           break;
         }
       }
-      if (["typhoon", "leak", "fever", "subcontract", "shakedown", "crew"].includes(id))
+      if (["typhoon", "leak", "subcontract", "crew"].includes(id))
         for (let k = 0; k < 48; k++) {
           const x = (k * 79) % 320,
             y = (k * 31 + t * 82) % 82;
@@ -7321,11 +7341,11 @@
         }
         c.globalAlpha = 1;
       }
-      // Crisp flat Risograph sweeping projector light planes.
+      // Seamless full-width Risograph sweeping projector light planes (zero mid-sky vertical seam!).
       const sweep = 24*Math.sin(t*.41);
       c.save();
-      shape(c, "#f5d07a24", 361,264, 1040,53+sweep, 1040,227+sweep, 361,272);
-      shape(c, "#f5d07a32", 361,266, 780,126+sweep*.6, 780,238+sweep*.6, 361,270);
+      shape(c, "#f5d07a22", 361,264, 1040,53+sweep, 1040,227+sweep, 361,272);
+      shape(c, "#f5d07a1e", 361,266, 1040,94+sweep*.85, 1040,188+sweep*.85, 361,270);
       c.clip();
       for (let k=0; k<96; k++) {
         const d = (k*137+t*8)%597;
