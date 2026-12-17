@@ -1609,14 +1609,23 @@
       color: #2c3849;
       border: 1px solid #10152230;
     }
-    #choices button.is-ongoing {
+    #choices button.is-drain {
       border-left: 4px solid #c84b36;
       background: #f8f2e4;
     }
-    #choices button.is-ongoing .kind {
+    #choices button.is-drain .kind {
       background: #eedbd2;
       color: #7c2416;
       border-color: #c84b3666;
+    }
+    #choices button.is-invest {
+      border-left: 4px solid #2b6e58;
+      background: #f4f3e7;
+    }
+    #choices button.is-invest .kind {
+      background: #dde8de;
+      color: #174636;
+      border-color: #2b6e5866;
     }
     #choices button.is-immediate {
       border-left: 4px solid #2b4c5e;
@@ -2217,7 +2226,7 @@
         <canvas id="coverArt" width="1040" height="460" aria-hidden="true"></canvas>
         <small>BELL STREET · 2028</small>
         <h1>THE LAST SHIFT</h1>
-        <div>Newlyweds Jo and Kit move above a bakery as a new compute hall opens across the river.<br>Keep the flat, reopen the cinema, and hold on to each other.</div>
+        <div>Newlyweds Jo and Kit move above a bakery as a new compute hall opens across the river.<br>Two years of climbing rent, one shuttered cinema down the block, and only so many evenings left.</div>
       </div>
     </div>
     <section id="landing">
@@ -3469,9 +3478,13 @@
         let b = document.createElement("button");
         const isDilemmaChoice = !!scene && choices.length > 1 && !!tag;
         if (isDilemmaChoice) {
-          const ongoing = /\/mo|for \d|Certifies|permanently|once open|Rent|Bills|streak|closed|×2/i.test(tag);
-          b.className = ongoing ? "is-ongoing" : "is-immediate";
-          b.insertAdjacentHTML("beforeend", `<em class="kind">${ongoing ? "Ongoing effect" : "One-time"}</em>`);
+          const isDrain = /Bills \+\$|closed for/i.test(tag);
+          const isInvest = /\+\$\d+\/mo|Rent −\$|Certifies|permanently|streak/i.test(tag);
+          b.className = isDrain ? "is-drain" : isInvest ? "is-invest" : "is-immediate";
+          b.insertAdjacentHTML(
+            "beforeend",
+            `<em class="kind">${isDrain ? "Monthly drain" : isInvest ? "Lasting gain" : "One-time"}</em>`,
+          );
         }
         b.append(document.createTextNode(label));
         if (tag) b.insertAdjacentHTML("beforeend", `<span class="tag">${tag}</span>`);
@@ -3517,13 +3530,13 @@
           "<div class='rules-strip'>" +
           "<div><small>Timeline</small>24 months · Ends&nbsp;Dec&nbsp;2029</div>" +
           "<div><small>Eviction</small>Two months below&nbsp;$0</div>" +
-          "<div><small>Goal</small>Keep flat, open cinema &amp; stay close</div>" +
+          "<div><small>Goal</small>Keep flat, 18 repairs &amp; stay close</div>" +
           "</div>" +
           "<div class='rules-dl'>" +
           `<div class='rules-row'><b class='rk'>Partners</b><ul class='rules-ul'><li><b>Jo</b> ${cup} earns +$1 at Care and Market.</li><li><b>Kit</b> ${wrench} earns +$1 at Lab and Garage, plus +1 bonus repair every 4th Cinema shift.</li></ul></div>` +
           "<div class='rules-row'><b class='rk'>Raising pay</b><ul class='rules-ul'><li>Consecutive Care shifts add streak diamonds (◆), lifting pay $7 to $13.</li><li>Finishing Lab training unlocks $12–$14 AI tasks permanently.</li></ul></div>" +
-          "<div class='rules-row'><b class='rk'>Street shifts</b><ul class='rules-ul'><li>Automatic ovens cut Bakery to 1 shift (Nov '28), then 0 (Sep '29).</li><li>Each oven adds +$2 to Garage; rainy months add +$3 to Garage.</li></ul></div>" +
-          `<div class='rules-row'><b class='rk'>Bills &amp; aid</b><ul class='rules-ul'><li>Rent rises every six months. Clinic visits cost $${country.bill}.</li><li>${country.name} pays $${country.aid} in ${country.policy} aid twice a year.</li></ul></div>` +
+          "<div class='rules-row'><b class='rk'>Street shifts</b><ul class='rules-ul'><li>Automatic ovens cut Bakery to 1 shift (Nov '28), then 0 (Sep '29).</li><li>Each oven adds +$2 to Garage; rainy months add +$3. Opening Cinema (18 repairs) pays +$3/mo in tickets.</li></ul></div>" +
+          `<div class='rules-row'><b class='rk'>Bills &amp; aid</b><ul class='rules-ul'><li>Rent rises +$3 every six months ($9 → $12 → $15). Clinic visits cost $${country.bill}.</li><li>${country.name} pays $${country.aid} in ${country.policy} aid twice a year.</li></ul></div>` +
           "<div class='rules-row'><b class='rk'>Marriage</b><ul class='rules-ul'><li>Five months apart shifts Newlyweds → Passing in the hall, then Different clocks at month 12.</li><li>One shared evening restores Holding on; three reach In step.</li></ul></div>" +
           "</div>" +
           `<div class='rules-perk'><small>${country.name} city perk</small>${country.trait}</div>`,
@@ -3601,11 +3614,11 @@
               : "On the last night the projector ran late with the lights off. The whole lane heard it through the bricks.";
       const unplayed = Math.max(0, 48 - s.timeline.length);
       const offLegend = s.together
-        ? [red, s.together, s.together === 1 ? "shared evening" : "shared evenings"]
-        : [red, offCount, offCount === 1 ? "solo evening" : "solo evenings"];
+        ? ["#c84b36", s.together, s.together === 1 ? "shared evening" : "shared evenings"]
+        : ["#c84b36", offCount, offCount === 1 ? "solo evening" : "solo evenings"];
       const legend = [
-        [dusk, shifts, shifts === 1 ? "paid shift" : "paid shifts"],
-        [gold, work, work === 1 ? "repair shift" : "repair shifts"],
+        ["#476274", shifts, shifts === 1 ? "paid shift" : "paid shifts"],
+        ["#e7a948", work, work === 1 ? "repair shift" : "repair shifts"],
         ...(offCount ? [offLegend] : []),
         ...(unplayed ? [["#b8b0a0", unplayed, "unplayed"]] : []),
       ];
@@ -3623,7 +3636,7 @@
               ? "The rent book shows a surplus every month. They leave pencil notes beside the kettle about milk and the gas meter."
               : strainedWin
                 ? `The cinema opened in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}, though the two years left them running on different clocks.\n\nThe calendar holds ${togWord} ${s.together === 1 ? "evening" : "evenings"} together. Enough to keep the thread, not enough to catch up yet.`
-                : `The cinema opened in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}. The flat keys hang on the same hook by the door.\n\nThe kitchen calendar marks ${togWord} evenings together, in two handwritings. Nothing else is written on those nights.`;
+                : `The last reel clicks off at eleven, and nobody hurries for the aisle. Jo locks the cash tin while Kit props the lobby doors to let the warm night air out.\n\nThe kitchen calendar marks ${togWord} evenings together, in two handwritings. Nothing else is written on those nights.`;
       const epilogueHtml = epilogue.split("\n\n").map((line) => `<p>${line}</p>`).join("");
       const runNotes = (s.memories || []).slice(-2);
       const memoriesHtml = runNotes.length
@@ -3701,7 +3714,7 @@
           ]
         : [["Back to the street", move, "Bakery · Automated"]];
       const ovenBody = first
-        ? `<p>The steel oven rolls through the back door on a pallet jack, taking half the floor. When its timer chirps, a shift disappears from the wall rota. ${lost !== null ? change : ""}</p><p>The owner lays two papers on the flour bin. Kit shoves his hands in his pockets. "Twenty-four bucks so we walk out quiet." Jo closes the rent book without looking up. "Take the cash, Kit."</p>`
+        ? `<p>The steel oven rolls through the back door on a pallet jack, taking half the floor. When its timer chirps, a shift disappears from the wall rota. ${lost !== null ? change : ""}</p><p>The owner lays two papers on the flour bin: a buyout check or a small share in the machine's monthly take. Kit shoves his hands in his pockets. "Twenty-four bucks so one of us walks out quiet." Jo closes the rent book without looking up. "Take the cash, Kit."</p>`
         : `<p>The second oven fills the rest of the floor. Someone has already peeled the shift rota off the wall. ${lost !== null ? change : ""}</p><p>The owner hands back the aprons in a paper bag.${s.share ? " Their paper share from November still drops two dollars into the jar each month, even as the last shift ends." : ""} The bakery lights come on at four now, and nobody is inside to see them.</p>`;
       const ovenBond = s.together >= 3 ? "In step" : s.together > 0 ? "Holding on" : s.m >= 11 ? "Different clocks" : s.m >= 5 ? "Passing in the hall" : "Newlyweds";
       popup(
@@ -5491,17 +5504,20 @@
         c.globalAlpha = .24 + .06 * Math.sin(t * 16) + .03 * Math.sin(t * 21);
         rect(162, 97, 26, 28, paper);
         c.globalAlpha = 1;
-        // Lively opening-night neighborhood crowd flanking left & right of the glowing cinema doors & carpet!
-        const coats = [ink, slate, red, dusk, gold, shadow, dusk, slate, red, dusk, slate, red];
+        // Lively opening-night neighborhood crowd with readable profile faces, scarves, hats & raised ticket stubs!
+        const coats = [dusk, slate, red, dusk, gold, shadow, dusk, slate, red, dusk, slate, red];
         const crowdXs = [122, 129, 136, 143, 150, 175, 200, 207, 214, 221, 228, 235];
         for (let k = 0; k < crowdXs.length; k++) {
           const x = crowdXs[k] + .5 * Math.sin(t * 1.7 + k),
-            y = 111 + (k < 2 || k > 9 ? 3.5 : 0) + Math.sin(k * 3.1) * 1.8;
-          oval(c, coats[k], x, y, 2.4, 2.8);
-          if (k % 3 === 0) rect(x - 3, y - 2.5, 6, 1.2, ink);
-          else if (k % 4 === 1) oval(c, paper, x, y - 2.3, 2.5, 1.1);
-          shape(c, coats[k], x - 2.4, y + 3, x + 2.4, y + 2.4, x + 3.2, 133, x - 3.2, 133);
-          stroke(c, light, 0.7, x - 1.4, y + 3.1, x + 1.6, y + 3.1);
+            y = 111 + (k < 2 || k > 9 ? 3.5 : 0) + Math.sin(k * 3.1) * 1.8,
+            faceDir = x < 175 ? 1 : -1;
+          oval(c, ink, x, y, 2.5, 2.9);
+          oval(c, pale, x + faceDir * 1.2, y + 0.3, 1.35, 1.5);
+          if (k % 3 === 0) rect(x - 3.2, y - 2.6, 6.4, 1.3, ink);
+          else if (k % 4 === 1) oval(c, paper, x, y - 2.4, 2.6, 1.15);
+          shape(c, coats[k], x - 2.6, y + 3, x + 2.6, y + 2.5, x + 3.4, 133, x - 3.4, 133);
+          stroke(c, k % 2 ? light : paper, 0.9, x - 1.8, y + 3.3, x + 1.8, y + 3.3);
+          if (k % 3 === 2) rect(x + faceDir * 3, y + 4, 2.2, 1.4, light); // raised ticket stub
         }
       }
       if (
@@ -5775,10 +5791,13 @@
           stroke(c, ink + "55", 0.7, sx + 6.5, 58, sx + 6.5, 76);
           stroke(c, ink + "55", 0.7, sx + 13.5, 58, sx + 13.5, 76);
           if (!empty) {
-            // Seated neighbor silhouettes enjoying the film
-            oval(c, ink, sx + 10, 56, 4.4, 5);
-            oval(c, slate, sx + 10, 55.2, 3.6, 2.6);
-            oval(c, ink, sx + 10, 66.5, 7.6, 6.5);
+            // Unmistakably occupied flanking back-row seats: warm rim-lit heads & shoulders in varied coats facing the glowing screen!
+            const coat = k % 2 ? slate : steel;
+            oval(c, ink, sx + 10, 67, 8.2, 6.8);
+            oval(c, coat, sx + 10, 67.5, 7.1, 5.6);
+            stroke(c, gold + "bb", 0.9, sx + 5, 62.8, sx + 15, 62.8);
+            oval(c, ink, sx + 10, 56, 4.6, 5.1);
+            oval(c, k === 1 || k === 4 ? pale : paper + "cc", sx + 10, 54.4, 3.8, 2.1);
           } else {
             // Folded-up velvet seat pan & warm brass seat-number plate catching the screen glow!
             oval(c, shadow, sx + 10, 74, 8, 3.5);
@@ -6082,6 +6101,8 @@
         const stop = dir > 0 ? (i % 2 ? 236 : 172) : 242;
         const waiting = u >= stop && u < stop + pause;
         const x = (dir > 0 ? -20 : 440) + dir * (u - Math.min(pause, Math.max(0, u - stop)));
+        // Never allow background pedestrians to collide with or tangle into Jo or Kit's silhouettes!
+        if (walkers.some((w) => Math.abs(x - w.x) < 22)) continue;
         const floor = 144 + (i % 3) * 1.8, phase = x * .39,
           pace = pause ? Math.min(1, Math.abs(x - (dir > 0 ? 152 : 198)) / 5) : 1,
           gait = Math.sin(phase) * pace * 3,
@@ -6383,13 +6404,17 @@
           c.rotate(0.10);
           bystander(c, 0, 0, red, false, 1, 1.05, 3);
           c.restore();
-          // Grounded floor lighting stand beside Kit (no diagonal sword line!).
-          partner(c, 1, 248, 72, t, "cheer", "repair", 1.38, -1);
-          line(pale, 1.4, 198, 22, 198, 68);
-          line(pale, 1.2, 198, 56, 188, 72);
-          line(pale, 1.2, 198, 56, 208, 72);
-          box(ink, 192, 18, 12, 7);
-          dot(light, 192, 21.5, 3);
+          // Grounded floor lighting stand placed cleanly BELOW the CINEMA marquee (zero collision with "C"!) + 3rd film student holding a boom mic beside Kit!
+          line(pale, 1.4, 198, 35, 198, 69);
+          line(pale, 1.2, 198, 57, 189, 72);
+          line(pale, 1.2, 198, 57, 207, 72);
+          box(ink, 192, 31, 12, 6);
+          dot(light, 192, 34, 2.8);
+          // Third film student (director/sound tech with boom pole) inside the warm lobby!
+          bystander(c, 224, 72, dusk, false, -1, 1.08, 2);
+          line(pale, 1.3, 219, 44, 186, 36);
+          box(ink, 181, 34, 7, 3.5);
+          partner(c, 1, 268, 72, t, "cheer", "repair", 1.38, -1);
           // Natural hand-held clapperboard (proportional to the student's hands, not oversized!).
           box(ink, 152, 42, 28, 17);
           box(paper, 154, 46, 24, 11);
@@ -7195,7 +7220,7 @@
           break;
         }
       }
-      if (["typhoon", "leak", "subcontract", "crew"].includes(id))
+      if (["typhoon", "leak", "subcontract"].includes(id))
         for (let k = 0; k < 48; k++) {
           const x = (k * 79) % 320,
             y = (k * 31 + t * 82) % 82;
