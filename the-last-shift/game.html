@@ -4,34 +4,37 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>The Last Shift • Bell Street</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&amp;display=swap" />
   <style>
     :root {
       --cream: #efe8d8;
       --gold: #e7a948;
       --ink: #101522;
       --rule: 1px solid rgba(239, 232, 216, 0.14);
-      --display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       --lit: #f5d07a;
       --print: #c84b36;
     }
     * {
       box-sizing: border-box;
     }
+    /* Keep tabular figures through font shorthand resets on controls and tags. */
+    * { font-variant-numeric: tabular-nums !important }
     body {
       margin: 0;
       background: #0c1018;
       color: var(--cream);
       font: 14px/1.35 var(--sans);
-      font-variant-numeric: tabular-nums;
     }
     main {
-      max-width: clamp(675px, calc((100dvh - 382px) * 2.2), 960px);
+      max-width: min(1380px, 95vw);
+      width: clamp(675px, calc((100dvh - 365px) * 2.21 + 36px), 100%);
       margin: auto;
       padding: 8px;
     }
     article {
+      container-type: inline-size;
       background: #101522;
       padding: 0 10px 10px;
     }
@@ -44,23 +47,31 @@
     }
     header {
       padding: 6px 0 0;
-      font: 400 22px/1 var(--display);
+      font: 400 22px/1 var(--serif);
     }
     header span,
     header button {
       margin-left: auto;
     }
     header span {
-      font: italic 18px var(--display);
+      font: italic 18px var(--serif);
     }
-    nav {
-      padding: 2px 0 9px;
-      flex-wrap: wrap;
+    article > header {
+      gap: clamp(10px, 1.6vw, 24px);
+      padding: 13px 0 10px;
+      white-space: nowrap;
+      font-size: clamp(20px, 2.2vw, 30px);
     }
+    article > header span, nav button { margin: 0 }
+    nav { margin-left: auto; gap: 3px }
     #date {
-      font: 400 34px/1 var(--display);
+      border-left: var(--rule);
+      padding-left: clamp(10px, 1.6vw, 24px);
+      font: 400 .92em/1 var(--serif);
     }
-    article > header button, nav button, #atlas header button {
+    #locality { color: #dfd5c0; font-size: .76em }
+    #remaining { font: 500 13px var(--sans); color: #c0bdaf }
+    nav button, #atlas header button {
       border: 0;
       padding: 6px 5px;
       font: 500 13px var(--sans);
@@ -72,12 +83,8 @@
       color: var(--lit);
       background: transparent;
     }
-    #remaining, #ticker, #math, #goal, #modal dd, .ledger div, #guide header span {
-      font-family: var(--mono);
-    }
-    #remaining {
-      margin-right: auto;
-      color: #dfd5c0;
+    #math, #goal, #modal dd, .ledger div, #guide header span {
+      font-family: var(--sans);
     }
     button {
       cursor: pointer;
@@ -88,7 +95,6 @@
       font-size: 13px;
       font-family: var(--sans);
       font-weight: 600;
-      font-variant-numeric: tabular-nums;
     }
     button:hover:enabled,
     #quick:hover {
@@ -135,11 +141,11 @@
       font-weight: 400;
     }
     .person b {
-      font: 400 25px/1 var(--display);
+      font: 400 25px/1 var(--serif);
     }
     .person strong {
       margin-left: auto;
-      font: 500 16px var(--mono);
+      font: 500 16px var(--sans);
       color: #c5cfdd;
     }
     #people { background: #141b29; gap: 1px }
@@ -207,7 +213,7 @@
       display: block;
       min-height: 53px;
       background: #141b29;
-      font: 400 21px/1 var(--display);
+      font: 400 21px/1 var(--serif);
       padding: 7px 0 5px;
       box-shadow: inset 1px 0 #efe8d820;
     }
@@ -217,7 +223,7 @@
     }
     .dest small {
       display: block;
-      font: 500 clamp(10px, 1.6vw, 13px)/1.2 var(--mono);
+      font: 500 clamp(10px, 1.6vw, 13px)/1.2 var(--sans);
       margin-top: 4px;
       white-space: nowrap;
     }
@@ -331,9 +337,6 @@
         font-size: 14px;
       }
     }
-    .news {
-      font-size: 13px;
-    }
 
     #choices {
       display: flex;
@@ -371,20 +374,6 @@
       }
       article {
         padding: 3px;
-      }
-      nav {
-        gap: 3px;
-        padding: 5px 0;
-      }
-      nav strong {
-        font-size: 15px;
-      }
-      nav button,
-      #remaining {
-        font-size: 12px;
-      }
-      nav button {
-        padding: 6px 5px;
       }
       .person {
         gap: 6px;
@@ -437,16 +426,10 @@
       .dest small {
         font-size: clamp(11px, 3vw, 14px);
       }
-      .news {
-        font-size: 12px;
-      }
     }
     @media (max-width: 420px) {
       #remaining {
         font-size: 11px;
-      }
-      nav strong {
-        font-size: 14px;
       }
       .person {
         display: grid;
@@ -466,10 +449,6 @@
       }
     }
     @media (max-width: 360px) {
-      nav button {
-        font-size: 11px;
-        padding: 6px 3px;
-      }
       .person canvas {
         width: 28px;
       }
@@ -483,7 +462,7 @@
 
     #quick, #project { border: 0; font-weight: 500 }
     #project { border-left: var(--rule) }
-    #summary strong { font-family: var(--mono); font-weight: 500 }
+    #summary strong { font-family: var(--sans); font-weight: 500 }
     #summary small { font-size: 11px }
     #summary strong {
       text-align: right;
@@ -524,7 +503,7 @@
     @keyframes expose { from { background: var(--print) } to { background: var(--lit) } }
     #month {
       margin: 5px;
-      font: bold 20px/1.05 var(--display);
+      font: 600 20px/1.05 var(--serif);
       border: 0;
       background-image: radial-gradient(circle at 0 50%, #141b29 4px, transparent 4.5px),
         radial-gradient(circle at 100% 50%, #141b29 4px, transparent 4.5px);
@@ -540,6 +519,7 @@
       box-shadow: none;
     }
     .news {
+      border-top: var(--rule);
       display: flex;
       align-items: center;
       cursor: pointer;
@@ -547,14 +527,16 @@
       color: #dfd5c0;
     }
     .news b {
-      background: #c84b36;
-      color: var(--cream);
-      letter-spacing: 0.1em;
-      font-size: 11px;
+      background: var(--ink);
+      color: #d6ae74;
+      font: 600 11px var(--sans);
+      letter-spacing: .13em;
+      text-transform: uppercase;
       z-index: 1;
-      padding: 7px 10px;
+      padding: 7px 10px 7px 2px;
     }
     .news div {
+      font: italic 15px/1.3 var(--serif);
       white-space: nowrap;
       animation: scroll 60s linear infinite;
     }
@@ -608,7 +590,7 @@
       border-color: #141926;
     }
     h2 {
-      font: 400 29px/1.04 var(--display);
+      font: 400 29px/1.04 var(--serif);
       margin: 0;
     }
     p {
@@ -642,7 +624,7 @@
       box-shadow: 0 0 0 200vmax #101522cc;
     }
     #atlas {
-      width: min(760px, 96vw);
+      width: min(1040px, 94vw);
       padding: 0;
       border: 1px solid rgba(239, 232, 216, 0.18);
       color: var(--cream);
@@ -704,13 +686,13 @@
       position: absolute;
       inset: 0;
       isolation: isolate;
-      padding-top: 4%;
+      padding-top: 2.6%;
       text-align: center;
       color: var(--cream);
       background: radial-gradient(ellipse at 55% 100%, #985046, #29364c 48%, #101522 93%);
-      font: italic clamp(13px, 2.6vw, 20px)/1.3 var(--display);
+      font: italic clamp(13px, 2.6vw, 20px)/1.3 var(--serif);
     }
-    #cover svg {
+    #coverArt {
       z-index: -1;
       position: absolute;
       inset: 0;
@@ -718,20 +700,20 @@
       pointer-events: none;
     }
     #cover small {
-      font: 600 clamp(10px, 1.6vw, 13px) var(--mono);
+      font: 600 clamp(10px, 1.6vw, 13px) var(--sans);
       letter-spacing: 0.24em;
       color: #f5d07a;
     }
     #cover h1 {
-      font: 400 clamp(28px, 10vw, 83px)/.98 var(--display);
+      font: 400 clamp(28px, 10vw, 83px)/.98 var(--serif);
       letter-spacing: -.015em;
-      margin: 1.4% 0;
+      margin: 1% 0;
       text-shadow: 0.032em 0.025em #c84b36;
     }
     #atlas .pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      font: 400 clamp(18px, 3vw, 26px)/1 var(--display);
+      font: 400 clamp(18px, 3vw, 26px)/1 var(--serif);
       padding: 4px 10px;
       color: #101522;
       background: #efe8d8;
@@ -740,7 +722,7 @@
     }
     .pin b {
       display: block;
-      font: 600 10px var(--mono);
+      font: 600 10px var(--sans);
       letter-spacing: 0.1em;
       margin: 4px 0;
     }
@@ -762,7 +744,7 @@
     }
     #briefing strong {
       color: var(--cream);
-      font: 400 28px var(--display);
+      font: 400 28px var(--serif);
     }
     #briefing p {
       margin: 4px 0;
@@ -826,8 +808,8 @@
       pointer-events: none;
       z-index: 3;
       top: 4px;
-      width: min(375px, 96%);
-      padding: 8px 13px 10px;
+      width: min(540px, 96%);
+      padding: 12px 16px;
       font-size: 13px;
       line-height: 1.35;
     }
@@ -844,22 +826,22 @@
       border-bottom: 1px solid #10152255;
       padding: 0 0 5px;
       margin-bottom: 5px;
-      font-size: 20px;
+      font-size: 25px;
     }
     #inspect span {
       background: var(--ink);
       color: var(--cream);
-      font: 500 12px var(--mono);
+      font: 500 12px var(--sans);
       padding: 3px 9px;
-      border-radius: 20px;
+      border-radius: 12px;
     }
-    #inspect strong { display: block; margin-top: 5px; color: #923324 }
+    #inspect strong { display: block; margin-top: 7px; color: #923324 }
     @media (hover: none) { #prompt span { display: none } }
     #modal { width: 485px; padding: 0; line-height: 1.55 }
     #modal:has(#ending) { width: 690px }
     #modal header {
       padding: 14px 22px 10px;
-      font: 600 11px var(--mono);
+      font: 600 11px var(--sans);
       text-transform: uppercase;
       letter-spacing: .16em;
       color: #495566;
@@ -868,7 +850,6 @@
     #modal section { padding: 18px clamp(14px, 4vw, 24px) 22px }
     #modal h2 { font-size: clamp(30px, 5vw, 40px); letter-spacing: -.025em }
     #modal p { font: 16px/1.5 var(--sans) }
-    #modal dl { font-variant-numeric: tabular-nums }
     #modal dt:last-of-type, #modal dd:last-of-type {
       border-top: 2px solid var(--ink);
       font-weight: bold;
@@ -891,18 +872,46 @@
       .ledger { grid-template-columns: repeat(2, 1fr) }
       #modal p { font-size: 16px }
     }
-    #inspect header { font-size: 25px }
-    #inspect span { border-radius: 0 }
+    .person svg.pip { margin-left: 1px }
+    @media (max-width: 680px) {
+      #inspect { padding: 6px 9px; font-size: 12px }
+      #inspect header { font-size: 19px }
+      #inspect strong { font-size: 11px }
+      #inspect span { font-size: 10px }
+      .pip { width: 5px }
+    }
     #atlas { border: 0 }
     #atlas button { border-radius: 0 }
     #cover div { font: 400 clamp(12px, 2.3vw, 17px)/1.3 var(--sans) }
     #atlas .row button { font: 600 15px var(--sans) }
-    #briefing b, #feed p { font-family: var(--mono); font-size: 13px }
+    #briefing b, #feed p { font-family: var(--sans); font-size: 13px }
+    @container (max-width: 875px) {
+      article > header {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 0 8px;
+        padding: 6px 0 2px;
+        font-size: 19px;
+      }
+      #locality { display: block; grid-area: 1 / 2 / 2 / 4; text-align: right; font-size: 15px }
+      #date { grid-area: 2 / 1; padding: 0; border: 0 }
+      #remaining { grid-area: 2 / 2; margin-left: 0; font-size: 11px }
+      nav { grid-area: 2 / 3; gap: 0 }
+      nav button { font-size: 12px; padding: 6px 3px }
+    }
+    @media (max-width: 520px) {
+      article > header { grid-template-columns: auto 1fr; gap: 0 4px }
+      #locality { grid-column: 2 }
+      #remaining { grid-area: 1 / 2; margin: 0; justify-self: start }
+      #date { font-size: 17px }
+      nav { grid-column: 2 }
+    }
+    @media (max-width: 360px) {
+      article > header { font-size: 16px }
+      #locality { font-size: 12px }
+      nav button { font-size: 11px; padding-inline: 2px }
+    }
     @media (max-width: 680px) {
-      article > header { font-size: 19px; padding: 2px 0 }
-      #locality { display: inline; font-size: 15px }
-      #date { font-size: 23px }
-      nav button, article > header button { font-size: 12px; padding: 6px 4px }
       .person b { font-size: 19px }
       .person strong { font-size: 13px }
       .dest span { font-size: clamp(14px, 4.2vw, 19px) }
@@ -914,31 +923,76 @@
       #guide header, #guide header span { font-size: 13px }
       #atlas .row button { padding-inline: 10px; font-size: 14px }
     }
-    #cover div { max-width: min(90%, 535px); margin: auto; text-wrap: balance; text-shadow: 0 1px 3px #101522 }
-    #cover h1 { font-size: min(9vw, 72px) }
+    #cover div { max-width: min(88%, 590px); margin: auto; text-wrap: balance; text-shadow: 0 1px 3px #101522 }
+    #cover h1 { font-size: min(8.5vw, 88px) }
+    #sea:has(#cover:not([hidden])) > svg { aspect-ratio: 104/46; visibility: hidden }
+    #cover small { display: inline-block }
+    @media (min-width: 521px) and (max-width: 900px) {
+      #sea:has(#cover:not([hidden])) > svg { min-height: 330px }
+      #cover div { font-size: clamp(13px, 1.95vw, 16px) }
+    }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(6px) }
+      to { opacity: 1; transform: none }
+    }
+    @keyframes register {
+      0%, 100% { text-shadow: 1.5px 1.5px var(--print), 0 0 16px #f5d07a08 }
+      50% { text-shadow: 2.5px 2px var(--print), 0 0 19px #f5d07a38; color: #fff1d1 }
+    }
+    @keyframes passage { to { stroke-dashoffset: -20 } }
+    @keyframes wake { to { stroke-dashoffset: -24 } }
+    @media (prefers-reduced-motion: no-preference) {
+      #cover small { animation: arrive .45s both }
+      #cover h1 { animation: arrive .55s .09s both, register 6s ease-in-out infinite }
+      #cover div { animation: arrive .5s .21s both }
+      #landing .row { animation: arrive .5s .33s both }
+      #sea:has(#cover[hidden]) path[stroke-dasharray] { animation: passage 9s linear infinite }
+      #sea:has(#cover[hidden]) path[stroke-dashoffset] { animation-name: wake }
+    }
+    @media (min-width: 681px) and (max-height: 850px) {
+      main { padding-block: 3px; width: clamp(675px, calc((100dvh - 330px) * 2.21 + 36px), 100%) }
+      #prompt { padding-block: 4px }
+      article > header { padding-block: 8px }
+      .person canvas { width: 38px }
+      .dest span { min-height: 49px; padding-block: 5px 4px }
+      #quick, #project { padding-block: 5px }
+      #atlas section { padding-block: 10px }
+      #sea > svg { max-height: calc(96dvh - 275px) }
+      #sea:has(#cover:not([hidden])) > svg { max-height: calc(96dvh - 130px) }
+    }
     @media (max-width: 520px) {
-      #sea:has(#cover:not([hidden])) > svg { min-height: 234px }
+      #sea:has(#cover:not([hidden])) > svg { min-height: 260px }
+      #cover { background: #090e19 }
+      #coverArt { width: 112%; left: -6%; top: auto; height: min(100%, 54vw) }
+      #cover div { line-height: 1.2; max-width: 92% }
+      #cover small { letter-spacing: .16em }
+      #cover h1 { font-size: 8vw }
+      #places .dest small { font-size: min(2.42vw, 12px) }
+      #prompt { font-size: 12px; min-height: 30px }
+      #moment { position: absolute; transform: translateX(-50%); font-size: 12px }
     }
     .person svg { margin-left: 3px; color: var(--lit) }
     .pip { margin-left: 1px; fill: var(--gold); vertical-align: middle }
-    #choices .tag { display: block; font: 500 12px/1.4 var(--mono); margin-top: 4px }
+    #choices .tag { display: block; font: 500 12px/1.4 var(--sans); margin-top: 4px }
     #choices button:has(.tag) { flex: 1 1 180px; font-size: 15px }
-    .result, .tip { padding: 9px 12px; margin-top: 10px; background: #101522; color: var(--cream); font: 600 13px/1.4 var(--mono) }
+    .result, .tip { padding: 9px 12px; margin-top: 10px; background: #101522; color: var(--cream); font: 600 13px/1.4 var(--sans) }
     .tip { background: #e7a94844; color: var(--ink); border-left: 3px solid var(--print); font-family: var(--sans) }
     @media(max-width: 420px) { .person span span { margin-left: 2px; font-size: 11px } }
   </style>
   <main>
     <article>
       <header>
-        The Last Shift <span id="locality" class="edition"></span
-        ><button data-music></button>
+        The Last Shift
+        <strong id="date"></strong>
+        <span id="remaining"></span>
+        <span id="locality" class="edition"></span>
+        <nav>
+          <button id="teach" onclick="tutorial()">How to play</button>
+          <button onclick="help()">Rules</button>
+          <button onclick="restart()">New</button>
+          <button data-music></button>
+        </nav>
       </header>
-      <nav>
-        <strong id="date"></strong><span id="remaining"></span>
-        <button id="teach" onclick="tutorial()">How to play</button>
-        <button onclick="help()">Rules</button>
-        <button onclick="restart()">New</button>
-      </nav>
       <div id="people">
         <button
           class="person"
@@ -977,8 +1031,8 @@
         <div id="scene">
           <canvas
             id="streetArt"
-            width="840"
-            height="380"
+            width="1050"
+            height="475"
             aria-label="Bell Street. Select Jo or Kit above, then choose a place below."
           ></canvas>
           <aside id="inspect" hidden aria-hidden="true"></aside>
@@ -1026,7 +1080,7 @@
           }
         "
       >
-        <b>NEWS</b>
+        <b>Gazette</b>
         <div id="ticker"></div>
       </div>
     </article>
@@ -1112,8 +1166,8 @@
           fill="none"
         />
         <g
-          font-family="'Instrument Serif',Georgia,serif"
-          font-weight="bold"
+          font-family="'Newsreader', Georgia, serif"
+          font-weight="600"
           fill="#dfd5c0"
           letter-spacing="4"
         >
@@ -1128,28 +1182,7 @@
       </svg>
       <div id="pins"></div>
       <div id="cover">
-        <svg viewBox="0 0 720 337" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
-              <stop stop-color="#ffd589" stop-opacity=".86" />
-              <stop offset="1" stop-color="#e7a948" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <circle cx="610" cy="221" r="24" fill="#f5d07a" />
-          <path fill="#1a2436" d="M0 245L88 222 218 265 363 221 467 250 582 227 720 190V337H0Z" />
-          <path fill="#101522" d="M0 250H58V266H96V245H142V278H390V255H424V273H487V248L529 226 565 248V265H599V234H652V245H720V337H0Z" />
-          <path fill="url(#beam)" d="M257 222L720 20V170L257 229Z" />
-          <path fill="#090d16" d="M112 337V240H150V215H187V197H260V215H298V240H337V337Z" />
-          <path fill="#e7a948" d="M196 205H251V208H196ZM241 222H260V229H241ZM155 285H294V328H155Z" />
-          <path fill="#c84b36" d="M104 241H345V278H104Z" />
-          <path fill="#f5d07a" d="M110 247H339V272H110ZM155 328H294L393 337H139Z" />
-          <path stroke="#efe8d8" stroke-width="3" stroke-dasharray="3 6" d="M108 244H342M108 275H342" />
-          <text x="225" y="267" text-anchor="middle" fill="#101522" font-family="'Instrument Serif',Georgia,serif" font-size="22" font-style="normal" font-weight="bold" letter-spacing="7">CINEMA</text>
-          <path stroke="#090d16" stroke-width="6" d="M186 285V328M224 285V328M261 285V328M155 298H294" />
-          <path stroke="#e7a948" stroke-width="4" d="M22 271H34M43 271H55M510 253H525M630 249H642M681 269H696" />
-          <path stroke="#090d16" stroke-width="4" d="M449 337V207M432 215H466M675 337V184M660 192H690" />
-          <path fill="none" stroke="#090d16" stroke-width="1.5" d="M449 215Q555 265 675 192L720 202M449 221Q565 284 675 198" />
-        </svg>
+        <canvas id="coverArt" width="1040" height="460" aria-hidden="true"></canvas>
         <small>BELL STREET · 2028</small>
         <h1>THE LAST SHIFT</h1>
         <div>Just married. New town, new AI data center across the river. Two years to keep the flat and reopen the neighborhood cinema.</div>
@@ -1202,7 +1235,6 @@
         x: 48,
         y: 67,
         need: 1,
-        rate: 9,
         aid: 10,
         bill: 4,
         story:
@@ -1217,11 +1249,10 @@
         x: 74,
         y: 27,
         need: 2,
-        rate: 9,
         aid: 6,
         bill: 8,
         story:
-          "The last spinning mill closed in March. The council rents its floor to tradespeople. Hospital care is free, but the night train no longer runs.",
+          "The last spinning mill closed in March. The council rents its floor to tradespeople. The council subsidizes hospital visits, but the night train no longer runs.",
         policy: "Household allowance",
         headline: "Old spinning mill reopens as a workshop.",
       },
@@ -1232,7 +1263,6 @@
         x: 20,
         y: 27,
         need: 3,
-        rate: 9,
         aid: 2,
         bill: 12,
         story:
@@ -1555,7 +1585,6 @@
       r ^= Math.imul(countries.indexOf(country) + 1, 0x9e3779b9);
       s = {
         deck: schedule(random), events: [],
-        mastery: people.map(() => places.map(() => 0)),
         kitRepairs: 0, rentDiscount: 0, boilerMonths: 0,
         stallUpgrade: 0, stallClosedUntil: 0, fatigue: 0, ticketBonus: 0,
         m: 0,
@@ -1629,7 +1658,8 @@
       };
       if (headlines[s.m]) news(headlines[s.m]);
     }
-    const marketBase = 6, garageBase = 5;
+    const marketBase = 7, garageBase = 7;
+    const ovens = (m) => Number(m >= 10) + Number(m >= 20);
     function market(m = s.m) {
       const [weather, trade, calls] = [
         ["Rain", -3, 3],
@@ -1639,8 +1669,8 @@
         ["Festival", 5, 0],
         ["Lunch rush", 1, 2],
       ][s.weather[Math.min(m, 23)]];
-      const growth = Math.floor(m / 10), machines = Math.floor(m / 6);
-      const crowd = s.film === 18 ? 4 : 0;
+      const growth = Math.floor(m / 10), machines = 2 * ovens(m);
+      const crowd = s.film === 18 ? 3 : 0;
       return {
         weather, trade, calls, growth, machines, crowd,
         food: marketBase + trade + growth + crowd + s.stallUpgrade,
@@ -1649,44 +1679,33 @@
     }
     function capacity(job) {
       if (s.m < opens[job] || (job === MARKET && s.m < s.stallClosedUntil)) return 0;
-      if (job === BAKERY) return s.m < 10 ? 2 : s.m < 20 ? 1 : 0;
+      if (job === BAKERY) return 2 - ovens(s.m);
       return job === CARE || job === MARKET || job === GARAGE ? 1 : 2;
     }
     function available(job, i) {
       return capacity(job) > Number(s.roles[1 - i] === job);
     }
-    const labNeed = (i) => Math.max(1, country.need - i);
-    const knack = (i, job) => Number(i ? job === GARAGE : job === CARE || job === MARKET);
-    const talents = [
-      "People · Care & Market +$1/mo",
-      "Hands · Garage +$1/mo · Lab 1 month sooner (min 1) · Every 4th Cinema shift +1 repair",
-    ];
-    function rank(i, job) {
-      if (job === BAKERY || job === CINEMA) return 0;
-      const m = s.mastery[i][job];
-      return m >= 6 ? 3 : m >= 3 ? 2 : 1;
-    }
+    const knack = (i, job) => Number(i ? job === GARAGE || job === LAB : job === CARE || job === MARKET);
     function pips(i, job) {
-      return '<svg class="pip" width="7" height="9" viewBox="0 0 8 10" aria-hidden="true"><path d="M4 0L8 5L4 10L0 5Z"/></svg>'.repeat(
-        Math.max(0, rank(i, job) - 1),
-      );
+      if (job !== CARE) return "";
+      return '<svg class="pip" width="7" height="9" viewBox="0 0 8 10" aria-hidden="true"><path d="M4 0L8 5L4 10L0 5Z"/></svg>'.repeat(s.streak[i]);
     }
     function pay(job, i) {
       if (!capacity(job)) return 0;
-      return basePay(job, i) + knack(i, job) + Math.max(0, rank(i, job) - 1);
+      return basePay(job, i) + knack(i, job);
     }
     function basePay(job, i) {
       switch (job) {
         case BAKERY:
           return s.m < 5 ? 11 : s.m < 10 ? 10 : 8;
         case CARE:
-          return [6, 7, 8, 9][s.streak[i]];
+          return [7, 9, 11, 13][s.streak[i]];
         case CINEMA:
           return 0;
         case MARKET:
           return market().food;
         case LAB:
-          return s.xp[i] >= labNeed(i) ? country.rate : 7;
+          return s.xp[i] >= country.need ? 12 : 8;
         case GARAGE:
           return market().service;
       }
@@ -1778,55 +1797,68 @@
       }
       return plus(pay(job, i));
     }
-    function describe(i, job) {
+    function describe(i, job, compact = false) {
+      if (compact) return [
+        "Ovens cut shifts in Nov 2028 and Sep 2029.",
+        "Stay for $7 → $9 → $11 → $13 or skip to reset.",
+        s.film === 18 ? "Tickets pay $" + (3 + s.ticketBonus) + "/mo and nights off enter the Yearbook."
+          : "18 repairs earn $" + (3 + s.ticketBonus) + "/mo and +$3 at Market.",
+        "Rain costs $3, festivals add $5 and cinema adds $3.",
+        `Label data at $8 for ${country.need} mo to unlock $12 AI tasks.`,
+        "Earn $2 per oven, $3 in rain or $2 at lunch.",
+      ][job];
       switch (job) {
         case BAKERY:
-          return s.m >= 20
-            ? "Both ovens run automatically now. No paid shifts remain."
-            : "Wages fall from $11 to $10 in Jun, then $8 in Nov. Oven 1 cuts a shift in Nov 2028. Oven 2 ends the last shift in Sep 2029.";
+          return "Ovens cut shifts in Nov 2028 and Sep 2029 ($11 → $10 → $8).";
         case CARE:
-          return "Visit Mrs. Vale each month. Pay climbs $6 → $7 → $8 → $9 and resets to $6 if you skip a month.";
+          return "Mrs. Vale pays $7 → $9 → $11 → $13 until you skip a month.";
         case CINEMA:
           return s.film === 18
-            ? "Tickets earn $" + (3 + s.ticketBonus) + " a month even if nobody stays. Host a screening and watch a film for a night off in your Yearbook."
-            : "Kit gets an extra repair every fourth shift (" + s.kitRepairs % 4 + "/4). Finish 18 for $" + (3 + s.ticketBonus) + "/mo in tickets and +$4 at Market.";
+            ? `Tickets earn $${3 + s.ticketBonus}/mo automatically and nights off go in your Yearbook.`
+            : `Finish 18 unpaid repairs (+1/mo) for $${3 + s.ticketBonus}/mo tickets and +$3 at Market.`;
         case MARKET:
-          return "Run the food stall for " + money(marketBase) + " plus $1 every 10 months. Weather ranges from −$3 in rain to +$5 at festivals. An open cinema adds $4.";
+          return "Stall pay grows $1 every 10 months (−$3 rain, +$5 festivals, +$3 with cinema).";
         case LAB:
-          return `Label data for $7. ${people[i]} unlocks $${country.rate} AI tasks after ${labNeed(i)} mo. Kit trains one month faster (minimum one).`;
+          return s.xp[i] >= country.need
+            ? "Training is complete, so AI tasks always pay $12 before bonuses."
+            : `Label data for $8 over ${country.need} ${country.need === 1 ? "month" : "months"} to unlock $12 AI tasks permanently.`;
         case GARAGE:
-          return "Fix automated machines for " + money(garageBase) + " plus $1 every 6 months as more arrive. Rain adds $3 and a lunch rush adds $2.";
+          return "Fix machines for $7 plus $2 per oven, $3 in rain or $2 at lunch.";
       }
     }
-    function breakdown(i, job) {
+    function breakdown(i, job, compact = false) {
       const wait = opens[job] - s.m;
       if (wait > 0)
-        return "Closed until " + months[opens[job]] + " 2028 · opens in " + wait + (wait === 1 ? " month" : " months");
+        return `Closed until ${months[opens[job]]} 2028 · opens in ${wait} ${wait === 1 ? "month" : "months"}`;
       if (job === MARKET && !capacity(job)) return "Inspection · closed for " + (s.stallClosedUntil - s.m) + " mo";
-      if (!capacity(job)) return "No paid shifts left · both ovens run automatically";
-      const { weather, trade, calls, growth, machines, crowd } = market();
+      if (!capacity(job)) return "Both ovens run automatically";
+      if (!available(job, i)) return "Move " + people[1 - i] + " to free this shift";
+      const { weather, trade, calls, growth, machines, crowd, food } = market();
       const term = (n, label) => n ? " " + (n < 0 ? "− " : "+ ") + money(Math.abs(n)) + " " + label : "";
       const wage = money(pay(job, i));
-      const total = term(s.stallUpgrade * Number(job === MARKET), "counter") +
-        term(knack(i, job), people[i] + " knack") + term(Math.max(0, rank(i, job) - 1), "mastery") + " = " + wage;
+      const bonus = term(knack(i, job), people[i]);
+      const total = bonus + " = " + wage;
+      const personal = bonus ? total : "";
       switch (job) {
         case MARKET:
-          return "This month · " + money(marketBase) + " base" + term(growth, "growth") + term(trade, weather) +
-            (trade ? "" : " + $0 Quiet") + term(crowd, "cinema") + total;
+          if (compact) return money(food - trade) + " stall" + term(trade, weather) + total;
+          return money(marketBase) + term(growth, "growth") + term(trade, weather) + term(crowd, "cinema") +
+            term(s.stallUpgrade, "counter") + total;
         case GARAGE:
-          return "This month · " + money(garageBase) + " base" + term(machines, "machines") + term(calls, weather) + total;
+          return money(garageBase) + " base" + term(machines, ovens(s.m) === 1 ? "oven" : "ovens") +
+            term(calls, weather) + (machines || calls ? total : personal);
         case CARE:
-          return `This month · ${money(basePay(job, i))} streak (mo ${s.streak[i]+1}/4)${total}`;
+          return `This month · ${money(basePay(job, i))} streak (mo ${s.streak[i]+1}/4)${personal}`;
         case LAB:
-          return `This month · ${money(basePay(job, i))} ${s.xp[i] >= labNeed(i) ? "AI tasks" : "labels"} (${s.xp[i]}/${labNeed(i)} mo)${total}`;
+          return s.xp[i] === country.need ? "This month · $12 AI tasks" + personal
+            : `This month · $8 labels${personal} · ${s.xp[i]}/${country.need} mo trained`;
         case BAKERY:
-          return `${capacity(job)} paid shift${capacity(job) === 1 ? "" : "s"} at ${wage} this month`;
+          return `${capacity(job)} paid shift${capacity(job) === 1 ? "" : "s"} at ${wage}` +
+            (s.m < 5 ? " · $10 from June" : s.m < 10 ? " · $8 from November" : " · Until September 2029");
         case CINEMA:
-          if (s.film === 18) return `No wages · ${s.nights} ${s.nights === 1 ? "night" : "nights"} off so far`;
-          if (s.film === 17) return "One repair left. A second volunteer adds nothing.";
-          const plan = [...s.roles];
-          plan[i] = CINEMA;
-          return `${s.film}/18 complete · +${plannedRepairs(plan)} this month with ${people[i]}`;
+          if (s.film === 18) return `${s.nights} ${s.nights === 1 ? "night" : "nights"} off · ${s.together} together`;
+          if (s.film === 17) return "One repair left · only one volunteer needed";
+          return s.film + "/18 repaired" + (i ? " · Kit’s 4th shift adds 1 (" + (s.kitRepairs % 4 + 1) + "/4)" : "");
       }
     }
     function statusFor(i, job) {
@@ -1835,13 +1867,7 @@
       if (!capacity(job)) return "Automated · No shifts";
       if (!available(job, i)) return "Taken by " + people[1 - i];
       if (job !== CINEMA) return plus(pay(job, i)) + " this month";
-      return s.film === 18 ? "Time off · Screening" : destination(job, i);
-    }
-    function fieldText(i, job) {
-      const lv = rank(i, job);
-      const progress = lv ? ` · Lv ${lv} (+$${lv - 1})` +
-        (lv < 3 ? ` · ${s.mastery[i][job]}/${lv * 3} mo to Lv ${lv + 1}` : " · Max") : "";
-      return `${describe(i, job)}<br>${people[i]} · ${talents[i]}${progress}<strong>${breakdown(i, job)}</strong>`;
+      return s.film === 18 ? "Time off" : destination(job, i);
     }
     function inspect(job, mouse = false) {
       const card = $("inspect");
@@ -1849,8 +1875,9 @@
         $("modal").open || $("atlas").open || (!mouse && matchMedia("(max-width: 680px) and (any-pointer: coarse)").matches);
       if (card.hidden) return;
       const i = s.selected;
+      const compact = $("scene").clientWidth < 560;
       card.dataset.job = job;
-      card.innerHTML = `<header>${places[job]}<span>${statusFor(i, job)}</span></header>${fieldText(i, job)}`;
+      card.innerHTML = `<header>${places[job]}<span>${statusFor(i, job)}</span></header><div>${describe(i, job, compact)}</div><strong>${breakdown(i, job, compact)}</strong>`;
       const center = (job + 0.5) * $("scene").clientWidth / places.length;
       const left = Math.max(5, Math.min(center - card.offsetWidth / 2, $("scene").clientWidth - card.offsetWidth - 6));
       card.style.left = left + "px";
@@ -1902,7 +1929,7 @@
         $("who" + p).setAttribute("aria-pressed", i === p);
         $("plan" + p).textContent =
           job === LAB
-            ? s.xp[p] === labNeed(p)
+            ? s.xp[p] === country.need
               ? "AI tasks"
               : "Labels"
             : places[job];
@@ -1914,7 +1941,7 @@
           value = destination(job, i);
         btn.disabled = !available(job, i);
         btn.setAttribute("aria-pressed", s.roles[i] === job);
-        btn.querySelector("small").innerHTML = value + (btn.disabled ? "" : pips(i, job));
+        btn.querySelector("small").innerHTML = value + (pips(btn.disabled ? 1 - i : i, job));
         const slot = btn.parentElement;
         slot.tabIndex = btn.disabled ? 0 : -1;
         const label = [name, statusFor(i, job), describe(i, job), breakdown(i, job)].join(". ");
@@ -1959,7 +1986,7 @@
         warning =
           "You’ll owe " +
           money(-after) +
-          " · another month in debt costs the flat.";
+          " · clear it next month to stay.";
       else if (s.film < 18 && s.m >= 12 && 18 - s.film - b.repairs > left - 1)
         warning =
           "You need " +
@@ -1972,16 +1999,13 @@
       const job = s.roles[i];
       let hint = "";
       if (s.m <= 1 && !b.repairs)
-        hint = "Tap Cinema to " + (s.film ? "continue" : "start") + " repairs." +
-          "<span> The other partner can earn $11.</span>";
+        hint = "Tap Cinema to " + (s.film ? "continue" : "start") + " repairs.";
       else if (after < b.rent && b.net < 0 && left > 1)
-        hint = "Savings are low. Tap After bills.";
+        hint = "Check savings under After bills.";
       const guidance = warning || s.notice || (hint && !s.moved ? hint : "");
-      const assignment = destination(job, i);
-      const summary = assignment.includes("repair") ? assignment + " (no wages)" : assignment;
       $("prompt").innerHTML = guidance
-        ? `<b class="selected">${people[i]} selected.</b> ${guidance}${hint === guidance ? " · " + talents[i] : ""}`
-        : `<b>${people[i]} · ${places[job]}</b> ${summary} · ${talents[i]}`;
+        ? `<b class="selected">${people[i]} ·</b> ${guidance}`
+        : `<b>${people[i]} · ${places[job]}</b> ${destination(job, i)}`;
       $("prompt").classList.toggle("bad", !!danger && after < 0);
       note.hidden = !s.moment;
       note.innerHTML = s.moment
@@ -2058,7 +2082,8 @@
         "Bell Street • Rules",
         "<h2>Keep the flat. Reopen the cinema.</h2><p>Pick Jo or Kit, then a building. You can also drag them there. Each person stays on that job until you move them or the job disappears.</p>" +
           "<p>Work brings in money. The cinema pays no wages. Kit adds a bonus repair every fourth repair shift. Finish 18 to earn $3/mo in tickets, $4 with rare reels. Each partner who stays after opening takes a night off. The Yearbook counts those nights and the ones you spent together.</p>" +
-          "<p>" + talents.join(". ") + ". Work 3 or 6 months at Care, Market, Lab or Garage for +$1 or +$2 per shift. Mastery stays when you switch.</p>" +
+          "<p>Jo earns $1 extra at Care and Market. Kit earns $1 extra at Garage and Lab.</p>" +
+          "<p>Care resets to $7 after a missed month. Lab training lasts forever. Market adds $1 every ten months and $3 once the cinema opens. Each new oven adds $2 at Garage.</p>" +
           "<p>Check <b>After bills</b> before finishing the month. Click it for the numbers · another month in debt costs the flat. Finish December 2029 with at least $0.</p>" +
           "<p>The first automatic oven replaces a shift in November 2028. The other shift lasts until September 2029. New jobs open along the street.</p>",
         [["Back to the street"]],
@@ -2097,7 +2122,7 @@
         : `Time ran out · ${18 - s.film} repairs left`;
       const tip = s.debt === 2 && s.m < 12
         ? "Keep one partner earning. If savings dip below $15, put both on paid shifts until you’re back above it."
-        : s.cash < 0 ? "Build a cushion before the April 2029 rent hike. Check After bills before taking time off."
+        : s.cash < 0 ? "Build a cushion before the July 2029 rent hike. Check After bills before taking time off."
         : s.projectorChoice === "sold" ? "Install Dad’s projector for up to four repairs. Keep Kit on the booth for a bonus every fourth shift."
         : "Start repairs before November 2028. Put both partners on Cinema when repairs outnumber months left.";
       const legend = [
@@ -2267,23 +2292,17 @@
       s.notice = "";
       s.roles.forEach((job, i) => {
         s.months[job]++;
-        const old = rank(i, job);
-        s.mastery[i][job]++;
-        const level = rank(i, job);
-        if (level > old) {
-          news(`${people[i]} · ${places[job]} Lv ${level}! +$${level - 1}/mo mastery`);
-          floats.push({ x: targetX(i), text: "Lv " + level + "!", t: lastFrame, level });
-          sound("rank");
-        }
         s.streak[i] = job === CARE ? Math.min(3, s.streak[i] + 1) : 0;
-        if (job === LAB && s.xp[i] < labNeed(i)) {
+        if (job === LAB && s.xp[i] < country.need) {
           s.xp[i]++;
-          if (s.xp[i] === labNeed(i))
+          if (s.xp[i] === country.need) {
+            sound("trained");
             s.notice =
               people[i] +
               " can now write AI tasks for " +
               money(pay(job, i)) +
               ".";
+          }
         }
       });
       s.m++;
@@ -2347,7 +2366,7 @@
       ctx.fillRect(x, y, w, h);
     }
     function label(x, y, t, c) {
-      ctx.font = "600 8px 'IBM Plex Sans',sans-serif";
+      ctx.font = "600 8px 'Hanken Grotesk', -apple-system, sans-serif";
       ctx.textAlign = "center";
       ctx.fillStyle = c;
       ctx.fillText(t, x, y);
@@ -2421,7 +2440,7 @@
       grid.addEventListener("focusout", () => inspect());
       function explainLocked(job) {
         const i = s.selected;
-        $("prompt").innerHTML = `<b>${places[job]}</b> ${capacity(job) ? statusFor(i, job) : breakdown(i, job)}`;
+        $("prompt").innerHTML = `<b>${places[job]}</b> ${statusFor(i, job)}`;
       }
       grid.addEventListener("pointerdown", (e) => {
         const job = slotAt(e), i = s.selected;
@@ -2524,7 +2543,7 @@
       c.fill();
     }
     function sign(x, y, name, color, size = 7) {
-      ctx.font = (size + 1) + "px 'Instrument Serif',Georgia,serif";
+      ctx.font = (size + 1) + "px 'Newsreader', Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillStyle = color;
       ctx.fillText(name, x, y, size === 10 ? 70 : 55);
@@ -2563,16 +2582,20 @@
       activity,
       scale = 1,
       facing = i ? -1 : 1,
+      phase = t * 5,
+      stride = activity === "walk" ? 1 : 0,
     ) {
-      const gait = activity === "walk" ? Math.sin(t * 5) : 0,
+      const gait = Math.sin(phase) * stride,
+        trailing = Math.sin(phase - .85) * stride,
+        swing = Math.cos(phase) * stride,
         coat = activity === "silhouette" ? ink : i ? red : dusk,
         trim = activity === "silhouette" ? shadow : i ? light : pale;
       c.save();
       c.translate(x, floor);
       c.scale(facing * scale, scale);
       for (let side = -1; side <= 1; side += 2) {
-        const foot = side * (2.5 + gait * 5),
-          lift = Math.max(0, side * gait) * 2;
+        const foot = side * (2.5 * (1 - stride) + gait * 6),
+          lift = Math.max(0, side * swing) ** 2 * 2.6;
         shape(
           c,
           ink,
@@ -2590,13 +2613,14 @@
         stroke(c, slate, 0.7, side, -13, foot, -3 - lift);
       }
       const breeze = Math.sin(t * 2.8 + i);
-      c.translate(0, -Math.abs(gait) * 1.3 + .46 * breeze);
+      c.translate(0, -swing * swing * 1.2 + .46 * breeze);
+      if (stride) stroke(c, ink, 3, 1, -22, 2 + gait * 7, -13, 3);
       c.rotate(
         mood === "worry"
           ? 0.16
           : mood === "cheer"
             ? -0.09
-            : 0.025 * Math.sin(t * 2 + i),
+            : .025 * Math.sin(t * 2 + i) + .075 * stride,
       );
       shape(c, ink, -4, -23, 1, -26, 4, -24, 6, -11, -6, -11);
       shape(c, coat, -4, -22, 0, -25, 3, -23, 5 + breeze * .5, -12, -5 + breeze * .5, -13);
@@ -2657,10 +2681,10 @@
           -23,
           -4,
           -24,
-          -10,
-          -20 + gait + breeze,
-          -9,
-          -23 + gait + breeze,
+          -10 - 4 * stride,
+          -20 + trailing + breeze - 2 * stride,
+          -9 - 4 * stride,
+          -23 + trailing + breeze - 2 * stride,
         );
         oval(c, gold, -4, -30, 1);
       } else {
@@ -2668,13 +2692,15 @@
         stroke(c, pale, 0.65, -4, -30, 6, -31);
         shape(c, slate, -4, -26, 3, -24, 1, -21);
       }
-      const hand = activity === "walk" ? gait * 6 : 6,
-        hy =
-          activity === "repair"
-            ? -20 + Math.sin(t * 7) * 3
-            : activity === "walk"
-              ? -13
-              : -17;
+      const beat = Math.sin(t * 3.2 + i),
+        sip = activity === "rest" ? ((1 + Math.sin(t * 1.65 + i)) / 2) ** 3 : 0,
+        hand = activity === "walk" ? 1 - gait * 7
+          : activity === "bake" ? 6 + 2 * beat : 6 - sip,
+        hy = activity === "repair" ? -20 + Math.sin(t * 7) * 3
+          : activity === "walk" ? -13 - gait * gait
+          : activity === "wrench" ? -18 + 2 * beat
+          : activity === "bake" ? -17 + Math.cos(t * 3.2 + i)
+          : -17 - 6 * sip;
       stroke(c, ink, 3.7, -2, -22, hand, hy, 5);
       stroke(c, coat, 2.5, -2, -22, hand, hy, 4);
       oval(c, pale, hand, hy, 1.4);
@@ -2683,6 +2709,11 @@
         c.rotate(0.5 + 0.6 * Math.sin(t * 7));
         stroke(c, gold, 1.4, 0, 2, 0, -7);
         stroke(c, paper, 2, -3, -7, 3, -7);
+      } else if (activity === "wrench") {
+        c.rotate(.75 + beat * .58);
+        stroke(c, steel, 1.6, 0, 2, 0, -6);
+        oval(c, pale, 0, -7, 2.4);
+        shape(c, ink, -1.6, -9.5, 1.6, -9.5, 0, -6);
       } else if (activity === "bake") {
         oval(c, gold, 1, -2, 5, 2.3);
         for (let k = -2; k < 4; k += 2)
@@ -2701,6 +2732,7 @@
           oval(c, k === 1 ? red : gold, k, -1, 1.7);
         shape(c, pale, -4, 0, 6, 0, 4, 4, -2, 4);
       } else if (activity === "rest") {
+        c.rotate(-sip * .3);
         oval(c, paper, 3, -2, 2, 1.7);
         oval(c, ink, 3, -2, 1);
         shape(c, light, -1, -4, 3, -4, 2, 0, -1, 0);
@@ -2711,8 +2743,8 @@
     function steam(x, y, t, height, width, machine = false) {
       for (let k = 0; k < 7; k++) {
         const u = (t * (machine ? .65 : .32) + k / 7) % 1;
-        const drift = machine ? 0 : u * (Math.sin(8 * u - t) - .8);
-        ctx.globalAlpha = (1 - u) * .52;
+        const drift = machine ? 0 : u * (Math.sin(9 * u - t * 1.2) - .8);
+        ctx.globalAlpha = (1 - u) * .58 * Math.min(1, u * 12);
         oval(ctx, machine ? ice : paper, x + drift * width, y - height * u,
           machine ? .65 : width * (.19 + u), height * .095);
       }
@@ -2742,7 +2774,7 @@
       }
       oval(c, paper, 257, 25, 15);
       for (let k = 0; k < 8; k++) {
-        const x = ((k * 143 + t * 1.6) % 550) - 110,
+        const x = ((k * 143 + t * (1.3 + k % 3 * .55)) % 550) - 110,
           y = 8 + k * 5;
         shape(c, pale + "33", x, y, x + 54, y - 3, x + 100, y, x + 29, y + 1);
       }
@@ -3081,7 +3113,7 @@
       sign(316, 88, "L A B", labOpen ? paper : dim);
       sign(386, 86, "G A R A G E", garageOpen ? paper : dim);
 
-      // Typeset the notices on the same 2x plate as the street.
+      // Let the shutter ribs show through the stencil.
       c.save();
       c.textAlign = "center";
       for (const [job, center, width] of [[MARKET, 244, 50], [LAB, 317, 50], [GARAGE, 386, 60]]) {
@@ -3092,27 +3124,25 @@
           rect(x, y, width, 3, shadow);
           rect(x, y, width, 0.7, slate);
         }
-        stroke(c, dusk, 1.4, x, 94, x + width, 125);
-        stroke(c, dusk, 1.4, x, 125, x + width, 94);
-        rect(center - 22, 95, 44, 20, paper);
-        rect(center - 22, 95, 44, 2, red);
-        c.fillStyle = ink;
-        c.font = "bold 9px 'IBM Plex Sans',sans-serif";
-        c.fillText("CLOSED", center, 105, 42);
-        c.font = "bold 6.5px 'IBM Plex Sans',sans-serif";
-        c.fillText("OPENS " + months[Math.max(opens[job], job === MARKET ? s.stallClosedUntil : 0) % 12].slice(0, 3).toUpperCase(), center, 113, 42);
-        oval(c, light, center, 119, 3);
-        oval(c, ink, center, 119, 1.7);
-        rect(center - 4, 119, 8, 6, gold);
-        rect(center - 0.75, 121, 1.5, 3, ink);
+        c.fillStyle = "#dfd5c0cc";
+        c.font = "700 9px 'Hanken Grotesk', -apple-system, sans-serif";
+        c.fillText("CLOSED", center, 104, 42);
+        c.font = "600 8px 'Hanken Grotesk', -apple-system, sans-serif";
+        const opening = Math.max(opens[job], job === MARKET ? s.stallClosedUntil : 0);
+        c.fillText(months[opening % 12].slice(0, 3).toUpperCase(), center, 113);
+        for (let y = 98; y < 115; y += 4) rect(x, y, width, .45, ink + "44");
+        oval(c, "#bd9c62", center, 118, 2.6);
+        oval(c, ink, center, 118, 1.6);
+        rect(center - 3.5, 118, 7, 6, "#bd9c62");
+        rect(center - 0.75, 120, 1.5, 2.5, ink);
       }
       if (s.m >= 20) {
         rect(7, 97, 53, 21, ink);
         rect(8, 98, 51, 19, ice);
         c.fillStyle = ink;
-        c.font = "bold 10px 'IBM Plex Sans',sans-serif";
+        c.font = "bold 10px 'Hanken Grotesk', -apple-system, sans-serif";
         c.fillText("AUTO", 33, 107);
-        c.font = "bold 7px 'IBM Plex Sans',sans-serif";
+        c.font = "bold 7px 'Hanken Grotesk', -apple-system, sans-serif";
         c.fillText("NO SHIFTS", 33, 115);
       }
       c.restore();
@@ -3294,13 +3324,14 @@
         stroke(c, ink, 3, x - 17, 60, x - 7, 60, -3);
       }
       for (let x = -140; x < 420; x += 209) {
-        stroke(c, ink, 0.55, x, 37, x + 209, 37, 31);
-        stroke(c, ink, 0.45, x, 40, x + 209, 40, 37);
+        const sway = 1.7 * Math.sin(.87 * t + x * .015);
+        stroke(c, ink, 0.55, x, 37, x + 209, 37, 31 + sway);
+        stroke(c, ink, 0.45, x, 40, x + 209, 40, 37 + sway);
         if (festival)
           for (let k = 1; k < 19; k++) {
             const u = k / 19,
               a = x + 209 * u,
-              b = 40 + 74 * u * (1 - u);
+              b = 40 + (74 + 2 * sway) * u * (1 - u);
             shape(
               c,
               k % 3 === 0 ? red : k % 3 === 1 ? light : paper,
@@ -3308,7 +3339,7 @@
               b,
               a + 3,
               b,
-              a + 1,
+              a + 1 + sway,
               b + 6,
             );
           }
@@ -3318,9 +3349,9 @@
       if (wet) {
         for (let k = 0; k < 32; k++) {
           const u = (t * 1.65 + k * .317) % 1;
-          c.globalAlpha = .52 * (1 - u);
+          c.globalAlpha = .52 * (1 - u) * Math.min(1, 10 * u);
           c.beginPath();
-          c.ellipse(k * 137 % 420, 145 + k * 23 % 44, .4 + 5 * u, .2 + u, 0, 0, 6.283);
+          c.ellipse(k * 137 % 420, 145 + k * 23 % 44, .4 + 5 * u * (2 - u), .2 + u, 0, 0, 6.283);
           c.strokeStyle = ice;
           c.lineWidth = .52;
           c.stroke();
@@ -3351,7 +3382,7 @@
         c.fillRect(x, y, w, h);
       };
       c.textAlign = "center";
-      c.font = "11px 'Instrument Serif',Georgia,serif";
+      c.font = "11px 'Newsreader', Georgia, serif";
       block(ink, 0, 0, 320, 84);
       if (s.win) {
         // Scalloped curtains, a strip of aisle lights and a two-reel booth.
@@ -3466,7 +3497,7 @@
       }
       c.restore();
     }
-    const activities = ["bake", "care", "repair", "stall", "task", "repair"];
+    const activities = ["bake", "care", "repair", "stall", "task", "wrench"];
     function familyScene(t) {
       if ($("modal").open && $("vignette")) vignette(t);
       const ending = $("ending");
@@ -3482,35 +3513,50 @@
       for (let i = 0; i < walkers.length; i++) {
         const w = walkers[i];
         const target = w.waiting ? w.x : targetX(i);
-        const dx = target - w.x;
-        const distance = Math.min(
-          Math.abs(dx),
-          dt * (110 + Math.abs(dx) * 0.86),
-        );
-        if (reduceMotion.matches || Math.abs(dx) <= distance + 0.2) {
-          w.x = target;
-          w.facing = i ? -1 : 1;
-        } else {
-          w.facing = Math.sign(dx);
-          w.x += w.facing * distance;
+        // A finite ease gives the last step an exact landing, even after a retarget.
+        if (target !== w.destination) {
+          w.destination = target;
+          w.from = w.x;
+          w.elapsed = 0;
+          w.duration = .22 + Math.abs(target - w.x) / 285;
         }
+        w.elapsed += dt;
+        const u = reduceMotion.matches ? 1 : Math.min(1, w.elapsed / w.duration);
+        const previous = w.x;
+        w.x = u === 1 ? target : w.from + (target - w.from) * u * u * (3 - 2 * u);
         const walking = w.x !== target;
+        w.facing = walking ? Math.sign(target - w.x) : i ? -1 : 1;
+        w.phase = (w.phase || 0) + Math.abs(w.x - previous) * .086;
+        const stride = walking ? 4 * u * (1 - u) : 0;
         const job = w.waiting ? BAKERY : s.roles[i];
         const activity = walking ? "walk"
           : job === CINEMA && s.film === 18 ? "rest" : activities[job];
-        const floor = walking ? 149 + (i ? 2 : -3) : 151,
+        const floor = 151 - (i ? 0 : 5 * stride),
           x = w.x;
+        const selected = i === s.selected;
+        if (selected) {
+          ctx.save();
+          ctx.translate(x, floor);
+          ctx.scale(1, .29);
+          const pool = ctx.createRadialGradient(0, 0, 0, 0, 0, 25);
+          pool.addColorStop(0, "#ffd98770");
+          pool.addColorStop(1, "#e7a94800");
+          oval(ctx, pool, 0, 0, 25);
+          ctx.restore();
+        }
         oval(ctx, ink + "88", x, floor, 11, 2.3);
         partner(
           ctx,
           i,
           x,
           floor,
-          walking ? t * 1.95 : t,
+          t,
           walking ? "calm" : mood,
           activity,
           1,
           w.facing,
+          w.phase,
+          stride,
         );
         if (activity === "repair" && Math.sin(t * 7) > 0.75) {
           for (let j = 0; j < 5; j++) {
@@ -3528,9 +3574,16 @@
             );
           }
         }
-        const selected = i === s.selected;
-        rect(x - 12, floor + 2, 24, 10, selected ? light : ink);
-        label(x, floor + 10, i ? "KIT" : "JO", selected ? ink : paper);
+        ctx.beginPath();
+        ctx.roundRect(x - 11, floor + 2, 22, 10, 5);
+        ctx.fillStyle = "rgba(16, 21, 34, 0.84)";
+        ctx.fill();
+        if (selected) {
+          ctx.lineWidth = .4;
+          ctx.strokeStyle = gold;
+          ctx.stroke();
+        }
+        label(x, floor + 10, i ? "KIT" : "JO", paper);
         if (selected) {
           const y = floor - 42 + Math.sin(t * 3);
           shape(ctx, ink, x - 6, y - 1, x + 6, y - 1, x, y + 6);
@@ -3556,11 +3609,11 @@
       for (const f of floats) {
         const age = t - f.t;
         if (reduceMotion.matches || age < 0 || age > 1.15 || !f.text) continue;
-        const y = Math.round(99 - age * 17) - (f.level || f.row ? 15 : 0);
+        const y = 99 - age * 17 - (f.row ? 15 : 0);
         const width = f.text.includes("repair") ? 46 : 28;
         rect(f.x - width/2 + 1, y + 1, width, 12, red);
-        rect(f.x - width/2, y, width, 12, f.level ? light : ink);
-        label(f.x, y + 9, f.text, f.level ? ink : light);
+        rect(f.x - width/2, y, width, 12, ink);
+        label(f.x, y + 9, f.text, light);
       }
     }
     function neighbors(t, wet) {
@@ -3571,14 +3624,28 @@
         const stop = dir > 0 ? 172 : 242;
         const waiting = u >= stop && u < stop + pause;
         const x = (dir > 0 ? -20 : 440) + dir * (u - Math.min(pause, Math.max(0, u - stop)));
-        const y = 133 + i * 2,
-          gait = waiting ? 0 : Math.sin(4 * t + i) * 3;
-        oval(ctx, ink + "77", x, y, 6, 1);
-        for (const d of [-1, 1]) stroke(ctx, ink, 1.6, x, y - 8, x + d * (1 + gait), y);
+        const floor = 133 + i * 2, phase = x * .39,
+          pace = pause ? Math.min(1, Math.abs(x - (dir > 0 ? 152 : 198)) / 5) : 1,
+          gait = Math.sin(phase) * pace * 3,
+          y = floor - .6 * pace * Math.cos(phase) ** 2;
+        oval(ctx, ink + "77", x, floor, 6, 1);
+        for (const d of [-1, 1]) {
+          const lift = pace * Math.max(0, d * Math.cos(phase)) ** 2;
+          stroke(ctx, ink, 1.6, x, y - 8, x + d * (1 - pace + gait), floor - lift);
+        }
+        stroke(ctx, ink, 1.5, x, y - 13, x - gait * 1.4, y - 7, 2);
         shape(ctx, ink, x - 2, y - 15, x + 2, y - 15, x + 4, y - 5, x - 3, y - 5);
         oval(ctx, ink, x, y - 17, 2.6);
         oval(ctx, waiting ? gold : dusk, x + dir * 2, y - (waiting ? 18 : 16), 0.9);
         stroke(ctx, i ? dusk : red, 1, x - 2, y - 14, x + 2, y - 14);
+      }
+      if (!wet) {
+        for (let k = 0; k < 22; k++) {
+          const u = (t * .085 + k * .371) % 1;
+          ctx.globalAlpha = .55 * Math.sin(Math.PI * u);
+          oval(ctx, light, k * 137 % 420 + 6 * Math.sin(t + k), 145 - 62 * u, .52);
+        }
+        ctx.globalAlpha = 1;
       }
       if (!wet && s.film >= 6)
         for (let k = 0; k < s.film; k++) {
@@ -3609,7 +3676,7 @@
       const type = (text, x, y, size, color) => {
         c.textAlign = "center";
         c.fillStyle = color;
-        c.font = "bold " + size + "px Georgia,serif";
+        c.font = "600 " + size + "px 'Newsreader', Georgia, serif";
         c.fillText(text, x, y);
       };
       const glow = (x, y, r, color = gold) => {
@@ -3632,7 +3699,7 @@
       function vapor(x, y, r) {
         for (let j = 0; j < 9; j++) {
           const u = (t * 0.52 + j / 9) % 1;
-          c.globalAlpha = 0.52 * (1 - u);
+          c.globalAlpha = 0.52 * (1 - u) * Math.min(1, 10 * u);
           dot(paper, x + Math.sin(u * 9 + t) * r * 0.6 + u * r, y - u * 34, 1 + u * r, 3 + u * r * 0.6);
         }
         c.globalAlpha = 1;
@@ -3887,7 +3954,7 @@
       const weather = streetWeather,
         wet = weather === "Rain";
       ctx.save();
-      ctx.scale(2, 2);
+      ctx.scale(2.5, 2.5);
       skyline(t, wet);
       storefronts(t, wet);
       neighbors(t, wet);
@@ -3928,16 +3995,174 @@
       show();
     }
 
-    let last = 0;
+    const poster = $("coverArt").getContext("2d");
+    let staticCover = false;
+    function drawCover(t) {
+      const c = poster, black = "#090e19", flame = "#ffe5a1";
+      const box = (color, x, y, w, h) => {
+        c.fillStyle = color;
+        c.fillRect(x, y, w, h);
+      };
+      const glow = (x, y, r, color) => {
+        const g = c.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, color.slice(0, 7) + "00");
+        box(g, x-r, y-r, r*2, r*2);
+      };
+      const sky = c.createLinearGradient(0, 0, 0, 352);
+      sky.addColorStop(0, black);
+      sky.addColorStop(.55, "#1d2a41");
+      sky.addColorStop(.89, "#516576");
+      sky.addColorStop(1, "#ad604a");
+      box(sky, 0, 0, 1040, 460);
+      for (let n = 1; n < 124; n++) {
+        const x = (n * 691) % 1040, y = (n*n*17) % 273;
+        if (x > 234 && x < 805 && y < 218) continue;
+        c.globalAlpha = .56 + .32 * Math.sin(t * 1.3 + n * 7);
+        oval(c, paper, x, y, n % 11 ? .8 : 1.55);
+      }
+      c.globalAlpha = 1;
+      glow(925, 150, 109, "#ffcb6952");
+      oval(c, gold, 927, 151, 34);
+      oval(c, flame, 925, 150, 34);
+      for (let n = 0; n < 9; n++) {
+        const x = (n*387 + t*(2+n%3)) % 1420 - 380, y = 65 + n*73%208;
+        shape(c, "#7894a325", x,y, x+102,y-6, x+154,y-14, x+204,y-12, x+252,y-5, x+369,y, x+92,y+3);
+      }
+      shape(c, slate, 0,283, 132,250, 375,321, 506,285, 604,303, 773,256, 878,279, 1040,224, 1040,358, 0,358);
+      box("#23384b", 0, 348, 1040, 112);
+      for (let n = 0; n < 97; n++)
+        box(n%3 ? "#10152270" : "#7699a744", (n*137)%1040, 351+n*23%65, 11+n%37, 1);
+      // Server halls and their broken reflections share a light cycle.
+      for (const [x,y,cols] of [[430,321,6],[531,302,7],[654,284,9],[807,313,5],[899,264,10]]) {
+        const w = cols*12+10;
+        box(shadow,x-12,y+7,w,341-y);
+        box(ink,x,y,w,348-y);
+        box(steel,x,y,w,1);
+        for (let k=0; k<cols; k+=3) {
+          box(ink,x+5+k*12,y-7,25,7);
+          box(dusk,x+6+k*12,y-7,24,1);
+        }
+        stroke(c, ink, 2, x+9,y,x+9,y-28);
+        oval(c, red, x+9,y-28,2);
+        for (let k=0; k<cols; k++) {
+          const u = x+8+k*12;
+          for (let v=y+8; v<341; v+=9) {
+            c.globalAlpha = .51 + .42*Math.sin(t*1.6+k*43+v*x);
+            box(ice,u,v,6,3);
+            box(ice,u+5*Math.sin(t*1.9+v),350+(342-v)*.72,9,1.4);
+          }
+        }
+        c.globalAlpha = 1;
+        glow(x+w/2,342,w*.8,"#80f6ff22");
+      }
+      // The aperture stays fixed as the far edge of the light sweeps.
+      const sweep = 26*Math.sin(t*.41);
+      const beam = c.createLinearGradient(361,268,982,128);
+      beam.addColorStop(0,"#ffdf91dd");
+      beam.addColorStop(.45,"#ffd78647");
+      beam.addColorStop(1,"#ffd78600");
+      c.save();
+      c.globalAlpha = .87+.1*Math.cos(t*1.6);
+      shape(c,beam,361,264,1040,53+sweep,1040,227+sweep,361,272);
+      c.clip();
+      for (let k=0; k<124; k++) {
+        const d = (k*137+t*8)%597;
+        c.globalAlpha = .42+.34*Math.sin(k+t*1.8);
+        oval(c,flame,361+d,268-d*.19+sweep*d/679+Math.sin(k*37+t*.21)*d*.12+Math.cos(t+k)*5,.6+k%3*.34);
+      }
+      c.restore();
+      shape(c,black,0,398,1040,412,1040,460,0,460);
+      for (let x=429; x<1070; x+=74) box(black,x,383,5,34);
+      stroke(c,black,4,416,388,1040,388);
+      stroke(c,black,2,416,399,1040,399);
+      for (const x of [56,585,981]) {
+        const y = x===981 ? 190 : 242;
+        box(black,x,y,7,430-y);
+        box(black,x-19,y+9,45,5);
+        for (const dx of [-15,17]) box(black,x+dx,y+2,5,9);
+        for (const dy of [0,9])
+          stroke(c,black,1.7,x,y+7+dy,x===56?585:x===585?981:1260,(x===56?249:197)+dy,76+dy+5*Math.sin(t*.65+x+dy));
+      }
+      // Stepped parapet, ticket windows and the twin rows of chase lights.
+      box(black,106,296,331,133);
+      box(black,155,271,242,36);
+      box(black,193,238,174,59);
+      for (let k=0;k<3;k++) box(k===1?red:gold,204,246+k*5,149,2);
+      for (let k=0;k<6;k++) box(slate,206+k*21,267,12,16);
+      box(flame,345,264,22,8);
+      glow(361,268,45,"#ffcc7ab0");
+      box(red,95,297,351,56);
+      box(light,102,306,337,38);
+      c.font = "600 27px 'Newsreader', Georgia, serif";
+      c.textAlign = "center";
+      c.fillStyle = ink;
+      c.fillText("B E L L   S T R E E T",270,333);
+      for (let k=0;k<35;k++) {
+        const pulse = (.5 + .5 * Math.cos((k + t * 6) * Math.PI * .4)) ** 2;
+        for (const y of [301,348]) {
+          oval(c, gold, 101 + 10*k, y, 2.2);
+          c.globalAlpha = pulse;
+          oval(c, paper, 101 + 10*k, y, 2 + pulse);
+          c.globalAlpha = 1;
+        }
+      }
+      for (const x of [131,370]) {
+        box(red,x,365,38,50);
+        box(black,x+3,368,32,44);
+        oval(c,light,x+19,382,10);
+        shape(c,red,x+4,410,x+28,381,x+35,410);
+      }
+      glow(274,404,138,"#ff9d3966");
+      shape(c,"#cb6839",192,423,350,423,567,460,142,460);
+      for (let k=0;k<4;k++) {
+        const x = 192+k*40;
+        box(flame,x,361,36,62);
+        box(gold,x,374,36,49);
+        box(black,x,373,36,3);
+        box(black,x+27,394,4,10);
+        shape(c,"#ffd580a8",x,423,x+36,423,302+k*81,460,222+k*81,460);
+      }
+      box(black,193,280,159,16);
+      c.font = "600 14px 'Newsreader', Georgia, serif";
+      c.fillStyle = light;
+      c.fillText("C I N E M A",270,293);
+      // Two coats touching in the lobby light.
+      for (const [x,y,jo] of [[303,385,true],[320,380,false]]) {
+        oval(c,black,x,y,7,8);
+        if (jo) oval(c,black,x-6,y-3,4);
+        else box(black,x-9,y-6,17,3);
+        shape(c,black,x-7,y+6,x+6,y+5,x+10,412,x-10,412);
+        for (const dx of [-4,4]) stroke(c,black,5,x+dx,410,x+dx*1.6,428);
+        shape(c,"#361d23b0",x-8,427,x+9,427,x+104,460,x+66,460);
+      }
+      oval(c,black,403,425,13,10);
+      oval(c,black,395,416,8);
+      shape(c,black,387,416,388,405,395,412,402,405,403,416);
+      stroke(c,black,4,412,427,438,416,15);
+      if (t%4.2>.16) for (const x of [391,398]) oval(c,light,x,416,1.3);
+      overlayGrain(c);
+    }
+
+    let last = 0, elapsed = 0;
     function frame(now) {
-      let dt = now - last;
-      if (dt >= 40) {
-        last = now - dt % 40;
-        if (!$("atlas").open && !document.hidden)
-          draw(reduceMotion.matches ? 1 : now / 1000);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!document.hidden) {
+        if (!reduceMotion.matches) elapsed += dt;
+        const t = reduceMotion.matches ? 1 : elapsed;
+        if (!$("atlas").open) draw(t);
+        else if (!$("cover").hidden) {
+          if (!staticCover || !reduceMotion.matches) drawCover(t);
+          staticCover = reduceMotion.matches;
+        }
       }
       requestAnimationFrame(frame);
     }
+    document.fonts?.ready.then(() => {
+      draw(lastFrame || 0);
+      drawCover(reduceMotion.matches ? 1 : elapsed);
+    });
     let practice, focusBox, lessonEvents;
     const guide = $("guide");
     function tutorial() {
@@ -4019,7 +4244,7 @@
         [
           "#who1",
           "Pick Kit",
-          "Jo’s cup means People. Care and Market pay Jo $1 extra. Kit’s wrench means Hands. Garage pays Kit $1 extra and Lab training is a month faster (minimum one). Tap Kit.",
+          "Jo’s cup means People. Care and Market pay Jo $1 extra. Kit’s wrench means Hands. Garage and Lab pay Kit $1 extra. Tap Kit.",
         ],
         [
           "#dest2",
@@ -4052,12 +4277,12 @@
         [
           "#dest1",
           "Send Kit to care work",
-          "Tap Care for $6. Care, Market, Lab and Garage have mastery. Lv 1 → Lv 2 after 3 months (+$1), Lv 3 after 6 (+$2). Diamonds mark raises. Bakery has no ladder.",
+          "Tap Care for $7. Stay with Mrs. Vale to earn $9, $11, then $13. Each diamond marks a raise. Skip a month and pay resets.",
         ],
         [
           "#summary",
           "You’ve planned February",
-          "Now they’ll have <b>$22</b> after bills. No one will fix a seat this month. Try moving Jo or Kit when a machine takes a bakery shift in November.",
+          "Now they’ll have <b>$23</b> after bills. No one will fix a seat this month. Try moving Jo or Kit when a machine takes a bakery shift in November.",
           fromHome
             ? "Choose a country"
             : restore
@@ -4452,7 +4677,7 @@
               interval.forEach((key, i) => tap("felt", key, .09 + i * .16, .079, .48));
             }
             break;
-          case "rank":
+          case "trained":
             tap("chime", 76, .22, .054, .8);
             tap("chime", 81, .37, .045, .9);
             break;
