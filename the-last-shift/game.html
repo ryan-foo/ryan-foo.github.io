@@ -178,7 +178,7 @@
     .dest span {
       display: block;
       min-height: 51px;
-      background: #182032;
+      background: #1a2436;
       font: bold 17px var(--serif);
       padding: 6px 0;
       border: var(--rule);
@@ -192,9 +192,20 @@
         sans-serif;
       margin-top: 2px;
     }
+    .dest:enabled[aria-pressed="false"]:not(:hover, :focus-visible, .over, .spot) small {
+      color: var(--gold);
+    }
     .dest:disabled span {
-      background: #101522;
-      color: #dfd5c0aa;
+      background: repeating-linear-gradient(-45deg, #0d121d 0 5px, #131a29 5px 10px);
+      border: 1px dashed #344255;
+      color: #68798a;
+      opacity: 0.78;
+    }
+    .dest:disabled small {
+      color: #b1bdcb;
+      font-size: clamp(9px, 2.55vw, 13px);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
     }
     #places .dest:is(:focus-visible, .over, .spot),
     #places .dest:hover:enabled {
@@ -388,6 +399,7 @@
         font-size: 13px;
         min-height: 46px;
       }
+      #prompt span, #prompt .selected { display: none }
       .dest span {
         font-size: clamp(11px, 3.25vw, 14px);
         min-height: 48px;
@@ -584,10 +596,39 @@
     }
     #atlas {
       width: min(760px, 96vw);
+      padding: 0;
+      border: 1px solid rgba(239, 232, 216, 0.18);
+      color: var(--cream);
+      background: #101522;
+      box-shadow: 0 20px 80px #05080eaa;
       max-height: 96dvh;
     }
     #atlas::backdrop {
       background: #0c1018;
+    }
+    #atlas header {
+      padding: 10px 16px;
+      color: #dfd5c0;
+      background: #101522;
+      border-bottom: var(--rule);
+    }
+    #atlas button {
+      border-color: #efe8d866;
+      border-radius: 3px;
+    }
+    #atlas button:hover:enabled {
+      background: #253145;
+      border-color: var(--gold);
+    }
+    #atlas section {
+      border-top: var(--rule);
+      padding: 18px 24px;
+    }
+    #landing .row {
+      gap: 14px;
+    }
+    #landing button {
+      min-width: 38%;
     }
     #atlas .row {
       justify-content: center;
@@ -598,39 +639,57 @@
     }
     #sea {
       position: relative;
-      background: #142130;
+      background: #0e1726;
       overflow: hidden;
     }
     #sea svg {
       display: block;
       width: 100%;
     }
+    #sea::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(#10152240 0.65px, transparent 0.9px) 0 0 / 3px 3px;
+    }
     #cover {
       position: absolute;
       inset: 0;
-      align-content: center;
+      isolation: isolate;
+      padding-top: 4%;
       text-align: center;
       color: var(--cream);
-      background: #101522c9;
-      font: italic clamp(14px, 2vw, 20px) var(--serif);
+      background: radial-gradient(ellipse at 55% 100%, #985046, #29364c 48%, #101522 93%);
+      font: italic clamp(13px, 2.6vw, 20px)/1.3 var(--serif);
+    }
+    #cover svg {
+      z-index: -1;
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      pointer-events: none;
     }
     #cover small {
-      font: 600 12px sans-serif;
+      font: 600 clamp(10px, 1.6vw, 13px) sans-serif;
       letter-spacing: 0.24em;
       color: #f5d07a;
     }
     #cover h1 {
-      font: bold clamp(30px, 8vw, 77px)/1 var(--serif);
+      font: bold clamp(28px, 9.6vw, 77px)/1 var(--serif);
       letter-spacing: -0.045em;
-      margin: 12px 0;
-      text-shadow: 2px 2px #c84b36;
+      margin: 1.4% 0;
+      text-shadow: 0.032em 0.025em #c84b36;
     }
     #atlas .pin {
       position: absolute;
       transform: translate(-50%, -50%);
       font: bold clamp(14px, 2vw, 20px) var(--serif);
       padding: 4px 10px;
-      background: #f1eadc;
+      color: #101522;
+      background: #efe8d8;
+      border: 1px solid #101522;
+      box-shadow: 3px 3px #101522;
     }
     .pin b {
       display: block;
@@ -639,17 +698,24 @@
       margin: 4px 0;
     }
     #atlas .pin[aria-pressed="true"],
-    #atlas .pin:hover {
-      background: #f5d07a;
+    #atlas .pin:hover:enabled {
+      background: #e7a948;
       box-shadow: 3px 3px #c84b36;
     }
+    #brief {
+      color: #dfd5c0;
+    }
+    #brief b {
+      color: #f2c886;
+    }
     #briefing {
-      border-block: 1px solid #14192655;
+      border-block: var(--rule);
       padding: 8px 0;
       margin: 8px 0;
     }
     #briefing strong {
-      font: bold 20px var(--serif);
+      color: var(--cream);
+      font: bold 22px var(--serif);
     }
     #briefing p {
       margin: 4px 0;
@@ -665,7 +731,7 @@
     #month:hover,
     #advance:hover,
     #choices button:first-child:hover,
-    #atlas .primary:hover {
+    #atlas .primary:hover:enabled {
       background: #f5d07a;
     }
     @media (max-width: 680px) {
@@ -709,6 +775,84 @@
         margin: auto;
         max-width: 90%;
       }
+    }
+    #places .dest { width: 100% }
+    #places .dest:disabled { pointer-events: none }
+    #inspect, #modal {
+      color: var(--ink);
+      background: radial-gradient(#1015220d .6px, transparent .85px) 0 0 / 3px 3px, var(--cream);
+      border: 1px solid var(--ink);
+      box-shadow: 4px 4px #c84b36;
+    }
+    #inspect {
+      position: absolute;
+      pointer-events: none;
+      z-index: 3;
+      top: 4px;
+      width: min(375px, 96%);
+      padding: 8px 13px 10px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    #inspect::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: var(--tip);
+      border: 9px solid transparent;
+      border-top: 13px solid #c84b36;
+      transform: translateX(-50%);
+    }
+    #inspect header {
+      border-bottom: 1px solid #10152255;
+      padding: 0 0 5px;
+      margin-bottom: 5px;
+      font-size: 20px;
+    }
+    #inspect span {
+      background: var(--ink);
+      color: var(--cream);
+      font: bold 12px system-ui;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    #inspect strong { display: block; margin-top: 5px; color: #923324 }
+    @media (hover: none) { #prompt span { display: none } }
+    #modal { width: 485px; padding: 0; line-height: 1.55 }
+    #modal:has(#ending) { width: 690px }
+    #modal header {
+      padding: 14px 22px 10px;
+      font: bold 11px system-ui;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: #495566;
+      border-bottom: 3px solid #c84b36;
+    }
+    #modal section { padding: 18px clamp(14px, 4vw, 24px) 22px }
+    #modal h2 { font-size: clamp(25px, 4vw, 32px); letter-spacing: -.025em }
+    #modal p { font: 17px/1.48 var(--serif) }
+    #modal dl { font-variant-numeric: tabular-nums }
+    #modal dt:last-of-type, #modal dd:last-of-type {
+      border-top: 2px solid var(--ink);
+      font-weight: bold;
+    }
+    #choices { gap: 10px; margin-top: 18px }
+    #choices button { padding: 12px }
+    #ending { margin-top: 12px }
+    .ledger { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px }
+    .ledger div { border: 1px solid #10152244; padding: 7px; font-weight: bold }
+    .ledger small { display: block; text-transform: uppercase; letter-spacing: .07em; font-size: 10px; color: #374953 }
+    .timeline { display: flex; gap: 1px; margin: 14px 0 4px; height: 15px }
+    .timeline i { flex: 1; background: #1015221c }
+    .timeline i:nth-child(12n) { margin-right: 2px }
+    .timeline .paid { background: #476274 }
+    .timeline .repair { background: var(--gold) }
+    .timeline .off { background: #c84b36 }
+    .legend { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 12px }
+    .legend b::before { content: "■ "; color: var(--swatch) }
+    @media (max-width: 520px) {
+      .ledger { grid-template-columns: repeat(2, 1fr) }
+      #modal p { font-size: 16px }
     }
   </style>
   <main>
@@ -765,6 +909,7 @@
             height="380"
             aria-label="Bell Street. Select Jo or Kit above, then choose a place below."
           ></canvas>
+          <aside id="inspect" hidden aria-hidden="true"></aside>
           <div id="places" aria-label="Destinations" role="group"></div>
           <button
             id="walker0"
@@ -856,7 +1001,13 @@
             />
           </g>
         </defs>
-        <rect width="720" height="337" fill="#142130" />
+        <rect width="720" height="337" fill="#0e1726" />
+        <g fill="none" stroke="#476274" opacity=".45" stroke-linejoin="round">
+          <use href="#lands" stroke-width="58" />
+          <use href="#lands" stroke="#0e1726" stroke-width="55" />
+          <use href="#lands" stroke-width="34" />
+          <use href="#lands" stroke="#0e1726" stroke-width="31" />
+        </g>
         <rect width="720" height="337" fill="url(#grid)" />
         <use
           href="#lands"
@@ -865,7 +1016,7 @@
           stroke="#101522"
           stroke-width="6"
         />
-        <use href="#lands" fill="#dcd2bc" stroke="#dfd5c0" stroke-width="5" />
+        <use href="#lands" fill="#e2d7c2" stroke="#e2d7c2" stroke-width="5" />
         <use
           href="#lands"
           fill="none"
@@ -885,7 +1036,7 @@
           d="M136 107Q200 282 346 210T525 99"
           stroke="#efe8d8"
           stroke-width="2"
-          stroke-dasharray="2 8"
+          stroke-dasharray="2 8" stroke-dashoffset="-4"
           fill="none"
         />
         <g
@@ -905,7 +1056,29 @@
       </svg>
       <div id="pins"></div>
       <div id="cover">
-        <small>BELL STREET &nbsp; / &nbsp; 2028</small>
+        <svg viewBox="0 0 720 337" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
+              <stop stop-color="#ffd589" stop-opacity=".86" />
+              <stop offset="1" stop-color="#e7a948" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="610" cy="221" r="24" fill="#f5d07a" />
+          <path fill="#1a2436" d="M0 245L88 222 218 265 363 221 467 250 582 227 720 190V337H0Z" />
+          <path fill="#101522" d="M0 250H58V266H96V245H142V278H390V255H424V273H487V248L529 226 565 248V265H599V234H652V245H720V337H0Z" />
+          <path fill="url(#beam)" d="M257 222L720 20V170L257 229Z" />
+          <path fill="#090d16" d="M112 337V240H150V215H187V197H260V215H298V240H337V337Z" />
+          <path fill="#e7a948" d="M196 205H251V208H196ZM241 222H260V229H241ZM155 285H294V328H155Z" />
+          <path fill="#c84b36" d="M104 241H345V278H104Z" />
+          <path fill="#f5d07a" d="M110 247H339V272H110ZM155 328H294L393 337H139Z" />
+          <path stroke="#efe8d8" stroke-width="3" stroke-dasharray="3 6" d="M108 244H342M108 275H342" />
+          <text x="225" y="267" text-anchor="middle" fill="#101522" font-family="Georgia,serif" font-size="22" font-style="normal" font-weight="bold" letter-spacing="7">CINEMA</text>
+          <path stroke="#090d16" stroke-width="6" d="M186 285V328M224 285V328M261 285V328M155 298H294" />
+          <path stroke="#e7a948" stroke-width="4" d="M22 271H34M43 271H55M510 253H525M630 249H642M681 269H696" />
+          <path stroke="#090d16" stroke-width="4" d="M449 337V207M432 215H466M675 337V184M660 192H690" />
+          <path fill="none" stroke="#090d16" stroke-width="1.5" d="M449 215Q555 265 675 192L720 202M449 221Q565 284 675 198" />
+        </svg>
+        <small>BELL STREET · 2028</small>
         <h1>THE LAST SHIFT</h1>
         <div>Keep the flat. Reopen the neighborhood cinema.</div>
       </div>
@@ -958,8 +1131,8 @@
         y: 67,
         need: 1,
         rate: 11,
-        aid: 12,
-        bill: 2,
+        aid: 10,
+        bill: 4,
         story:
           "Your flat overlooks the ferry terminal. The port pays an annual dividend to residents. Public insurance covers most of a hospital visit.",
         policy: "Resident Assurance",
@@ -974,7 +1147,7 @@
         need: 2,
         rate: 11,
         aid: 6,
-        bill: 6,
+        bill: 8,
         story:
           "The last spinning mill closed in March. The council rents its floor to tradespeople. Hospital care is free, but the night train no longer runs.",
         policy: "Household allowance",
@@ -1002,6 +1175,7 @@
     function home() {
       $("landing").hidden = $("cover").hidden = false;
       $("pins").hidden = $("brief").hidden = true;
+      inspect();
       if (!$("atlas").open) $("atlas").showModal();
     }
     function world() {
@@ -1074,9 +1248,9 @@
       }
       if (s.m === 8) {
         const text = [
-          "A polyclinic sends Jo to the public hospital. Resident insurance covers $12 of the $14 bill.",
-          "Jo gets free hospital care, but the last train home has gone. A cab costs $6.",
-          "Jo needs treatment during the monsoon. The district ward is full. A local clinic charges $12 after the state subsidy.",
+          "A polyclinic sends Jo to the public hospital. Resident insurance covers $10 of the $14 bill.",
+          "Jo gets free hospital care, but the last train home has gone. A cab costs $8.",
+          "Jo needs treatment during the monsoon. The district ward is full. A local clinic charges $10 after the state subsidy.",
         ][countries.indexOf(c)];
         popup(
           c.name + " • Hospital visit",
@@ -1143,9 +1317,16 @@
         roles: [BAKERY, BAKERY],
         selected: 1,
         film: 0,
+        nights: 0,
+        together: 0,
+        openedAt: null,
+        projectorChoice: "",
+        shareTotal: 0,
+        timeline: [],
         debt: 0,
         end: false,
         share: false,
+        payout: 0,
         installments: 0,
         xp: [0, 0],
         streak: [0, 0],
@@ -1198,19 +1379,22 @@
       };
       if (headlines[s.m]) news(headlines[s.m]);
     }
+    const marketBase = 8, garageBase = 7;
     function market(m = s.m) {
       const [weather, trade, calls] = [
-        ["Rain", -4, 4],
-        ["Payday", 2, 0],
-        ["Market day", 4, 0],
+        ["Rain", -3, 3],
+        ["Payday", 1, 0],
+        ["Market day", 3, 0],
         ["Quiet", 0, 0],
-        ["Festival", 6, 0],
+        ["Festival", 5, 0],
         ["Lunch rush", 1, 2],
       ][s.weather[Math.min(m, 23)]];
+      const growth = Math.floor(m / 10), machines = Math.floor(m / 6);
+      const crowd = s.film === 18 ? 4 : 0;
       return {
-        weather,
-        food: 8 + trade + Math.floor(m / 10) + (s.film === 18 ? 4 : 0),
-        service: 7 + Math.floor(m / 5) + calls,
+        weather, trade, calls, growth, machines, crowd,
+        food: marketBase + trade + growth + crowd,
+        service: garageBase + machines + calls,
       };
     }
     function capacity(job) {
@@ -1239,6 +1423,9 @@
     }
     // One calculation for both the preview and the settlement. Only completed
     // repairs earn ticket income. No signup fees or separate investment screen.
+    function rentAt(m) {
+      return m < 6 ? 9 : m < 15 ? 12 : 15;
+    }
     function calc() {
       const earnings = s.roles.map(pay);
       const wages = earnings[0] + earnings[1];
@@ -1246,7 +1433,7 @@
         18 - s.film,
         s.roles.filter((j) => j === CINEMA).length,
       );
-      const rent = s.m < 6 ? 9 : s.m < 18 ? 12 : 15;
+      const rent = rentAt(s.m);
       const food = 7 - s.cuts.filter((cut) => cut <= s.m).length;
       const aid = [6, 18].includes(s.m) ? country.aid : 0;
       const hospital = s.installments ? country.bill / 2 : 0;
@@ -1306,7 +1493,7 @@
       );
     }
     function destination(job, i) {
-      if (s.m < opens[job]) return months[opens[job]].slice(0, 3);
+      if (s.m < opens[job]) return "Opens " + months[opens[job]].slice(0, 3);
       if (!capacity(job)) return "No jobs";
       if (!available(job, i)) return "Taken";
       if (job === CINEMA) {
@@ -1318,48 +1505,78 @@
       return plus(pay(job, i));
     }
     function describe(i, job) {
-      const name = people[i];
       switch (job) {
         case BAKERY:
-          return s.m < 10
-            ? "The bakery loses one shift in November."
-            : s.m < 20
-              ? "The last bakery shift ends in September 2029."
-              : "The ovens run on their own now.";
+          return s.m >= 20
+            ? "Both ovens run automatically now. No paid shifts remain."
+            : "Wages fall from $11 to $10 in Jun, then $8 in Nov. Oven 1 cuts a shift in Nov 2028. Oven 2 ends the last shift in Sep 2029.";
         case CARE:
-          return s.streak[i] === 3
-            ? name +
-                " earns $11 visiting Mrs. Vale. Leave and the rate resets to $6."
-            : "Visit Mrs. Vale each month. Pay rises from $6 to $11 and resets if you leave.";
+          return "Visit Mrs. Vale each month. Pay climbs $6 → $8 → $10 → $11 and resets to $6 if you skip a month.";
         case CINEMA:
           return s.film === 18
-            ? "Tickets bring in $3 a month. " +
-                name +
-                " can take the day off or find work."
-            : s.film === 17 && s.roles[1 - i] === CINEMA
-              ? "Only one repair left. One of them could earn money."
-              : name + " will make one repair and earn no wages.";
+            ? "Tickets earn $3 a month even if nobody stays. Host a screening and watch a film for a night off in your Yearbook."
+            : "Each sibling can do one unpaid repair a month. Finish 18 to earn $3 a month in tickets and add $4 to Market pay.";
         case MARKET:
-          return (
-            market().weather +
-            " at the food stall. More customers come when the cinema opens."
-          );
+          return "Run the food stall for " + money(marketBase) + " plus $1 every 10 months. Weather ranges from −$3 in rain to +$5 at festivals. An open cinema adds $4.";
         case LAB:
-          return s.xp[i] >= country.need
-            ? name + " writes tasks to test AI for " + money(country.rate) + "."
-            : "Label data for " +
-                (country.need - s.xp[i]) +
-                " more " +
-                (country.need - s.xp[i] === 1 ? "month" : "months") +
-                ", then write AI tasks for " +
-                money(country.rate) +
-                ".";
+          return `Both siblings can label training data for $8 a month. After ${country.need} ${country.need === 1 ? "month" : "months"} each can write AI tasks for ${money(country.rate)} a month.`;
         case GARAGE:
-          return "Fix the street’s machines. More ovens and rainy days bring in work.";
+          return "Fix automated machines for " + money(garageBase) + " plus $1 every 6 months as more arrive. Rain adds $3 and a lunch rush adds $2.";
       }
     }
+    function breakdown(i, job) {
+      const wait = opens[job] - s.m;
+      if (wait > 0)
+        return "Closed until " + months[opens[job]] + " 2028 · opens in " + wait + (wait === 1 ? " month" : " months");
+      if (!capacity(job)) return "No paid shifts left · both ovens run automatically";
+      const { weather, trade, calls, growth, machines, crowd } = market();
+      const term = (n, label) => n ? " " + (n < 0 ? "− " : "+ ") + money(Math.abs(n)) + " " + label : "";
+      const wage = money(pay(job, i));
+      switch (job) {
+        case MARKET:
+          return "This month · " + money(marketBase) + " base" + term(growth, "growth") + term(trade, weather) +
+            (trade ? "" : " + $0 Quiet") + term(crowd, "cinema") + " = " + wage;
+        case GARAGE:
+          return "This month · " + money(garageBase) + " base" + term(machines, "machines") + term(calls, weather) + " = " + wage;
+        case CARE:
+          return `${people[i]} · Care streak · month ${s.streak[i] + 1} of 4 (${wage})`;
+        case LAB:
+          return `${people[i]} · ${s.xp[i]}/${country.need} months complete · ${s.xp[i] === country.need ? "AI tasks" : "Labels"} ${wage}`;
+        case BAKERY:
+          return `${capacity(job)} paid shift${capacity(job) === 1 ? "" : "s"} at ${wage} this month`;
+        case CINEMA:
+          if (s.film === 18) return `No wages · ${s.nights} ${s.nights === 1 ? "night" : "nights"} off so far`;
+          if (s.film === 17) return "One repair left. A second volunteer adds nothing.";
+          return `${s.film}/18 complete · +${1 + Number(s.roles[1 - i] === job)} this month with ${people[i]}`;
+      }
+    }
+    function statusFor(i, job) {
+      if (s.m < opens[job]) return "Closed · " + destination(job, i);
+      if (!capacity(job)) return "Automated · No shifts";
+      if (!available(job, i)) return "Taken by " + people[1 - i];
+      if (job !== CINEMA) return plus(pay(job, i)) + " this month";
+      return s.film === 18 ? "Time off · Screening" : destination(job, i);
+    }
+    function fieldText(i, job) {
+      return describe(i, job) + " <strong>" + breakdown(i, job) + "</strong>";
+    }
+    function inspect(job) {
+      const card = $("inspect");
+      card.hidden = job == null || !!drag || !!practice || s.end ||
+        $("modal").open || $("atlas").open || matchMedia("(max-width: 680px) and (any-pointer: coarse)").matches;
+      if (card.hidden) return;
+      const i = s.selected;
+      card.dataset.job = job;
+      card.innerHTML = `<header>${places[job]}<span>${statusFor(i, job)}</span></header>${fieldText(i, job)}`;
+      const center = (job + 0.5) * $("scene").clientWidth / places.length;
+      const left = Math.max(5, Math.min(center - card.offsetWidth / 2, $("scene").clientWidth - card.offsetWidth - 6));
+      card.style.left = left + "px";
+      card.style.setProperty("--tip", center - left + "px");
+    }
+    let sound = () => {};
     function selectPerson(i) {
       if (s.end) return;
+      sound("select");
       s.selected = i;
       s.notice = "";
       show();
@@ -1374,6 +1591,7 @@
       )
         return false;
       s.selected = i;
+      sound("assign");
       s.roles[i] = job;
       s.moved = true;
       s.notice = "";
@@ -1406,36 +1624,14 @@
         btn.disabled = !available(job, i);
         btn.setAttribute("aria-pressed", s.roles[i] === job);
         btn.querySelector("small").textContent = value;
-        btn.title =
-          s.m < opens[job]
-            ? "Opens in " + months[opens[job]]
-            : !capacity(job)
-              ? "Both ovens are automatic"
-              : btn.disabled
-                ? people[1 - i] + " has the only shift"
-                : describe(i, job);
-        btn.setAttribute(
-          "aria-label",
-          btn.disabled
-            ? name + " · " + btn.title
-            : "Send " + people[i] + " to " + name + " · " + value,
-        );
+        const slot = btn.parentElement;
+        slot.tabIndex = btn.disabled ? 0 : -1;
+        const label = [name, statusFor(i, job), describe(i, job), breakdown(i, job)].join(". ");
+        btn.setAttribute("aria-label", label);
+        if (btn.disabled) slot.setAttribute("aria-label", label);
+        else slot.removeAttribute("aria-label");
       }
-      let hint = describe(i, s.roles[i]);
-      if (s.m === 0 && !s.moved)
-        hint =
-          "Tap the cinema to start repairs. The other sibling can earn $11.";
-      if (s.m === 0 && s.moved && b.repairs === 1)
-        hint = "Finish January to pay the bills and make the first repair.";
-      if (s.m === 1 && b.repairs === 1)
-        hint = "Keep this plan or tap a sibling and send them to another job.";
-      if (s.m === 1 && !s.film && !b.repairs)
-        hint =
-          "Tap a sibling, then the cinema. Every month there fixes one row.";
-      if (s.m >= 2 && s.m < 10 && b.repairs > 0 && after < 12 && after >= 0)
-        hint = "Savings are low. Try a month with two paid jobs.";
-      $("prompt").innerHTML =
-        "<b>" + people[i] + " selected.</b> " + (s.notice || hint);
+      if (!$("inspect").hidden) inspect(+$("inspect").dataset.job);
       $("balance").textContent = money(s.cash) + " → " + money(after);
       const sources = [money(b.wages) + " pay"];
       if (b.div) sources.push(money(b.div) + " share");
@@ -1462,17 +1658,17 @@
       let warning = "";
       if (left === 1 && after < 0)
         warning =
-          "It’s December. You need at least $0 after bills to keep the flat.";
+          "Finish with $0 or more to keep the flat.";
       else if (s.debt)
         warning =
           after < 0
-            ? "You’ll lose the flat this month. Change a job to get back to $0."
-            : "You were behind. This plan keeps the flat.";
+            ? "Reach $0 this month or lose the flat."
+            : "This plan clears your debt.";
       else if (after < 0)
         warning =
           "You’ll owe " +
           money(-after) +
-          ". Two months in a row below $0 cost you the flat.";
+          " · another month in debt costs the flat.";
       else if (s.film < 18 && s.m >= 12 && 18 - s.film - b.repairs > left - 1)
         warning =
           "You need " +
@@ -1480,11 +1676,21 @@
           " repairs in " +
           left +
           " " +
-          (left === 1 ? "month." : "months. Both can work at the cinema.");
+          (left === 1 ? "month." : "months.");
       const note = $("moment");
-      if (warning) {
-        $("prompt").innerHTML = "<b>" + people[i] + " selected.</b> " + warning;
-      }
+      const job = s.roles[i];
+      let hint = "";
+      if (s.m <= 1 && !b.repairs)
+        hint = "Tap Cinema to " + (s.film ? "continue" : "start") + " repairs." +
+          "<span> The other sibling can earn $11.</span>";
+      else if (after < b.rent && b.net < 0 && left > 1)
+        hint = "Savings are low. Tap After bills.";
+      const guidance = warning || s.notice || hint;
+      const assignment = destination(job, i);
+      const summary = assignment === "+1 repair" ? "+1 repair/mo (no wages)" : assignment;
+      $("prompt").innerHTML = guidance
+        ? `<b class="selected">${people[i]} selected.</b> ${guidance}`
+        : `<b>${people[i]} · ${places[job]}</b> ${summary}<span> · Hover any building for details.</span>`;
       $("prompt").classList.toggle("bad", !!danger && after < 0);
       note.hidden = !s.moment;
       note.innerHTML = s.moment
@@ -1508,11 +1714,13 @@
     }
 
     function popup(title, html, choices) {
+      inspect();
+      sound("paper");
       show();
       $("modal").innerHTML =
         "<header>" +
         title +
-        "<button data-music></button></header><section>" +
+        "</header><section>" +
         html +
         "<div id=choices></div></section>";
       choices.forEach(([label, fn]) => {
@@ -1527,7 +1735,10 @@
         $("choices").append(b);
       });
       music.controls();
+      $("modal").setAttribute("aria-label", title);
       $("modal").showModal();
+      $("choices").firstElementChild.focus({ preventScroll: true });
+      $("modal").scrollTop = 0;
       if ($("ending")) draw(lastFrame);
     }
     $("modal").oncancel = (e) => e.preventDefault();
@@ -1550,14 +1761,15 @@
       popup(
         "Bell Street • Rules",
         "<h2>Keep the flat. Reopen the cinema.</h2><p>Pick Jo or Kit, then a building. You can also drag them there. Each person stays on that job until you move them or the job disappears.</p>" +
-          "<p>Work brings in money. The cinema pays no wages. Each person there makes one repair a month. Finish 18 repairs and ticket sales bring in $3 a month.</p>" +
-          "<p>Check <b>After bills</b> before finishing the month. Click it for the numbers. Two months in a row below $0 cost you the flat. Finish December 2029 with at least $0.</p>" +
+          "<p>Work brings in money. The cinema pays no wages. Each person there makes one repair a month. Finish 18 repairs and ticket sales bring in $3 a month. Each sibling who stays after opening takes a night off. The Yearbook counts those nights and the ones you spent together.</p>" +
+          "<p>Check <b>After bills</b> before finishing the month. Click it for the numbers · another month in debt costs the flat. Finish December 2029 with at least $0.</p>" +
           "<p>The first automatic oven replaces a shift in November 2028. The other shift lasts until September 2029. New jobs open along the street.</p>",
         [["Back to the street"]],
       );
     }
     function finish() {
       s.end = true;
+      milestone();
       s.win = s.film === 18 && s.cash >= 0 && s.m === 24;
       s.moment = null;
       const title =
@@ -1568,32 +1780,50 @@
             : s.cash < 0
               ? "The last bill"
               : "The screen stays dark";
-      const detail =
-        s.debt === 2
-          ? "Two months behind, Jo and Kit pack their flat."
-          : s.win
-            ? "<canvas id=ending width=640 height=132></canvas>Kit threads the projector. Jo saves two seats in the back row."
-            : s.cash < 0
-              ? "December ends with " + money(-s.cash) + " in unpaid bills."
-              : "The demolition permit arrives with " +
-                (18 - s.film) +
-                (s.film === 17 ? " repair left." : " repairs left.");
+      sound(s.win ? "win" : "lose");
+      const opened = s.film === 18 && s.openedAt != null ? months[s.openedAt % 12].slice(0, 3) : "";
+      const savings = money(s.cash);
+      const deal = s.share ? "Share · " + money(s.shareTotal)
+        : s.payout ? "Cash · " + money(s.payout) : "No offer";
+      const stats = [
+        ["Final savings", savings],
+        ["Cinema", s.film + "/18" + (opened ? " · " + opened : "")],
+        ["Nights off", s.nights + (s.nights === 1 ? " night" : " nights")],
+        ["Bakery deal", deal],
+      ];
+      const work = s.months[CINEMA] - s.nights;
+      const shifts = s.timeline.length - s.months[CINEMA];
+      const jobs = places.flatMap((name, job) =>
+        job !== CINEMA && s.months[job] ? [name + " " + s.months[job]] : []);
+
+      const legend = [
+        [dusk, shifts, shifts === 1 ? "paid shift" : "paid shifts"],
+        [gold, work, work === 1 ? "repair shift" : "repair shifts"],
+        [red, s.nights, s.nights === 1 ? "night off" : "nights off"],
+      ];
+      const epilogue = s.debt === 2
+        ? "After two months behind on rent, Jo and Kit hand back the keys. Mrs. Vale keeps their boxes in her hall until they find a room."
+        : s.cash < 0
+          ? "December closes with " + money(-s.cash) + " still due. Kit folds the bill into the rent book and takes it downstairs to ask for another week."
+          : !s.win
+            ? "The demolition permit arrives with " + (18 - s.film) + (s.film === 17 ? " repair" : " repairs") + " left. Jo unscrews the brass numbers from their two seats and takes them home."
+            : `Jo and Kit kept the flat and reopened the cinema in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}. ` +
+              (s.nights === 0
+                ? `They ended December with ${savings} in savings, but neither took a night off to sit through a whole film.`
+                : s.nights === 1
+                  ? "They managed one night off between them before December ended, long enough to see the credits roll."
+                  : `Between them they took ${s.nights} nights off in the back row` +
+                    (s.together ? `, including ${s.together} together.` : ", taking turns in the aisle seat."));
+      const note = s.projectorChoice === "installed" ? "Dad’s projector · Installed"
+        : s.projectorChoice === "sold" ? "Dad’s projector · Sold for $15" : "";
       popup(
-        "Yearbook / " + date(),
-        "<h2>" +
-          title +
-          "</h2><p>" +
-          detail +
-          "</p><p>Balance " +
-          money(s.cash) +
-          " · Cinema " +
-          s.film +
-          "/18</p><p>Jo and Kit’s months together<br>" +
-          places
-            .map((job, i) => (s.months[i] ? job + " " + s.months[i] : ""))
-            .filter(Boolean)
-            .join(" · ") +
-          "</p>",
+        "Yearbook / " + country.name + " / " + date(),
+        `<h2>${title}</h2>
+        <canvas id="ending" width="640" height="168" aria-label="${s.win ? "Jo and Kit in the back row" : "Boxes outside the dark cinema in the rain"}"></canvas>
+        <div class="ledger">${stats.map(([label, value]) => `<div><small>${label}</small>${value}</div>`).join("")}</div>
+        <div class="timeline" aria-label="24 months, Jo then Kit each month">${Array.from({length: 48}, (_, n) => `<i class="${s.timeline[n] || ""}"></i>`).join("")}</div>
+        <div class="legend">${legend.map(([color, n, label]) => `<b style="--swatch:${color}">${n} ${label}</b>`).join("")}</div>
+        <p>${epilogue}</p><small>${[...jobs, note].filter(Boolean).join(" · ")}</small>`,
         [
           ["Replay same block", () => reset(seed)],
           ["World map", world],
@@ -1601,6 +1831,7 @@
       );
     }
     function oven() {
+      sound("oven");
       const workers = [0, 1].filter((i) => s.roles[i] === BAKERY);
       const first = s.m === 10,
         lost = workers.length > capacity(BAKERY) ? workers.at(-1) : null;
@@ -1644,6 +1875,7 @@
               () => {
                 move();
                 s.cash += severance;
+                s.payout = severance;
                 s.notice =
                   "The bakery paid " + money(severance) + " into savings.";
                 news(
@@ -1672,7 +1904,7 @@
         );
       } else {
         move();
-        s.notice = "Both ovens are automatic. The bakery has no jobs left.";
+        s.notice = "Both ovens now run automatically.";
       }
     }
     function projector() {
@@ -1688,13 +1920,16 @@
           [
             "Install it · +" + repairs,
             () => {
+              s.projectorChoice = "installed";
               s.film += repairs;
+              if (s.film === 18) s.openedAt = s.m;
               news("The old projector is back on Bell Street");
             },
           ],
           [
             "Sell for $15",
             () => {
+              s.projectorChoice = "sold";
               s.cash += 15;
               news("Local film school pays $15 for the family projector");
             },
@@ -1702,13 +1937,43 @@
         ],
       );
     }
+    function screening(count) {
+      const host = people[s.roles.indexOf(CINEMA)];
+      s.nights += count;
+      if (count === 2) s.together++;
+      const regulars = [
+        ["The usual seats", "Two kids from downstairs leave their coats on the aisle seats and come back with a bowl of peas."],
+        ["A request", "Mrs. Vale asks to see the ferry reel again. Her brother is the one tying up the boat."],
+        ["Late show", "The mechanics come in after the titles. Someone slides a paper bag of rolls along the row."],
+        ["Intermission", "A boy in the front row stands up to read the subtitles to his little sister."],
+      ];
+      const scene = count === 2 && s.together === 1
+        ? ["Both off the clock", "Jo takes the aisle. Kit splits an orange and passes half down the row."]
+        : s.nights === 1
+          ? ["First night off", host + " puts on the harbor reel. Mrs. Vale brings two cups of tea to the back row."]
+          : regulars[(s.nights - s.together - 1) % regulars.length];
+      s.moment = [0, ...scene];
+      news("Screening night · " + scene.join(" — "));
+    }
     function step() {
       if (s.end || $("modal").open || $("atlas").open) return;
       s.moment = null;
       const b = calc();
       receipt(b);
       s.cash += b.net;
-      s.film += b.repairs;
+      s.shareTotal += b.div;
+      sound("settle", b.net);
+      // A month spent finishing the room is still a work month.
+      const off = s.film === 18;
+      for (const job of s.roles)
+        s.timeline.push(job !== CINEMA ? "paid" : off ? "off" : "repair");
+      if (off && s.roles.includes(CINEMA))
+        screening(s.roles.filter((j) => j === CINEMA).length);
+      if (b.repairs) {
+        sound("repair");
+        s.film += b.repairs;
+        if (s.film === 18) s.openedAt = s.m;
+      }
       s.debt = s.cash < 0 ? s.debt + 1 : 0;
       s.installments = Math.max(0, s.installments - 1);
       s.notice = "";
@@ -1734,30 +1999,23 @@
             money(next.food) +
             " a month",
         );
-      if (s.m === 5 || s.m === 17)
-        s.notice =
-          "Rent goes up $3 next month. " +
-          country.policy +
-          " will pay " +
-          money(country.aid) +
-          ".";
+      if (rentAt(s.m + 1) !== next.rent)
+        s.notice = "Next month’s rent will be " + money(rentAt(s.m + 1)) + ".";
       if (s.m === 9)
         s.notice =
-          "One bakery shift ends next month. The cinema and other jobs stay open.";
+          "One bakery shift ends next month.";
       if (s.m === 19) s.notice = "The last bakery shift ends next month.";
       if (s.m === 5)
         news("Bakery cuts pay to $10 as machines take over mixing");
-      if (s.m === 6 || s.m === 18)
-        news("July rent rises to " + money(next.rent));
+      if (next.rent !== b.rent) news("Rent rises to " + money(next.rent));
       const opening = opens.indexOf(s.m);
       if (opening !== -1) {
-        const text = {
-          3: "A food stall opens. Market takings change with the weather.",
-          4: "The lab is hiring. Label data to unlock better paid AI tasks.",
-          5: "The garage needs mechanics to fix the new machines.",
+        s.notice = {
+          [MARKET]: "Market opens with weather-dependent pay.",
+          [LAB]: "Label data at the Lab to unlock AI tasks.",
+          [GARAGE]: "The garage is hiring mechanics.",
         }[opening];
-        news(text);
-        s.notice = text;
+        news(s.notice);
       }
       if (s.m >= 2)
         news(
@@ -1838,8 +2096,46 @@
         b.dataset.job = id;
         b.innerHTML = "<span>" + name + "<small></small></span>";
         b.onclick = () => assign(id);
-        $("places").append(b);
+        // Native disabled buttons cannot receive focus. Give their grid cell
+        // the tab stop and let pointer events pass through to it.
+        const slot = document.createElement("div");
+        slot.setAttribute("role", "group");
+        slot.dataset.job = id;
+        slot.append(b);
+        $("places").append(slot);
       }
+      const grid = $("places");
+      const slotAt = (e) => {
+        const box = grid.getBoundingClientRect();
+        return Math.max(0, Math.min(5, Math.floor(6 * (e.clientX - box.left) / box.width)));
+      };
+      grid.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        const job = slotAt(e);
+        if ($("inspect").hidden || +$("inspect").dataset.job !== job) inspect(job);
+      });
+      grid.addEventListener("pointerleave", () => inspect());
+      grid.addEventListener("focusin", (e) => {
+        const job = +e.target.dataset.job;
+        inspect(job);
+        if ($("inspect").hidden && !practice && !available(job, s.selected))
+          explainLocked(job);
+      });
+      grid.addEventListener("focusout", () => inspect());
+      function explainLocked(job) {
+        const i = s.selected;
+        $("prompt").innerHTML = `<b>${places[job]}</b> ${capacity(job) ? statusFor(i, job) : breakdown(i, job)}`;
+      }
+      grid.addEventListener("pointerdown", (e) => {
+        const job = slotAt(e), i = s.selected;
+        if (!available(job, i)) {
+          sound("locked");
+          if ($("inspect").hidden) explainLocked(job);
+        }
+      });
+      addEventListener("resize", () => {
+        if (!$("inspect").hidden) inspect(+$("inspect").dataset.job);
+      });
       function destinationAt(e) {
         const btn = document
           .elementFromPoint(e.clientX, e.clientY)
@@ -1857,6 +2153,7 @@
         control.addEventListener("pointerdown", (e) => {
           if (practice || s.end || e.button !== 0 || !e.isPrimary) return;
           stopDrag();
+          inspect();
           drag = {
             id: e.pointerId,
             i: +control.dataset.person,
@@ -2313,7 +2610,7 @@
       rect(0, 65, 65, 3, ink);
       rect(0, 69, 64, 0.7, pale);
       rect(0, 86, 65, 4, shadow);
-      sign(33, 81, "B A K E R Y", pale, 8);
+      sign(33, 81, "B A K E R Y", s.m >= 20 ? "#8396a8" : pale, 8);
       for (let k = 0; k < 16; k++)
         rect((k * 23) % 60, 66 + ((k * 3) % 20), 4, 0.6, pale + "29");
       // Gabled house, lapped siding and porch.
@@ -2339,6 +2636,10 @@
         stroke(c, ink, 1.3, 122, 112, 119 + Math.sin(t * 5), 106);
       }
       sign(104, 91, "C A R E", paper);
+      // Opening dates control facade lighting independently of shift availability.
+      const marketOpen = s.m >= opens[MARKET],
+        labOpen = s.m >= opens[LAB],
+        garageOpen = s.m >= opens[GARAGE];
       // Market.
       rect(216, 87, 58, 39, ink);
       for (const x of [216, 269]) {
@@ -2349,14 +2650,15 @@
       for (let k = 0; k < 8; k++)
         stroke(c, slate, 3, 220 + k * 7, 74, 211 + k * 9.6, 90);
       rect(213, 67, 62, 12, shadow);
-      sign(244, 76, "M A R K E T", paper);
-      for (let j = 0; j < 3; j++) {
-        const x = 220 + j * 16;
-        for (let k = 0; k < 6; k++)
-          oval(c, j === 1 ? red : gold, x + 2 + k * 2.2, 111 - (k % 3) * 2, 2);
-        rect(x, 112, 15, 14, slate);
-        rect(x, 113, 15, 1, pale);
-        rect(x + 2, 117, 11, 2, ink);
+      if (marketOpen) {
+        for (let j = 0; j < 3; j++) {
+          const x = 220 + j * 16;
+          for (let k = 0; k < 6; k++)
+            oval(c, j === 1 ? red : gold, x + 2 + k * 2.2, 111 - (k % 3) * 2, 2);
+          rect(x, 112, 15, 14, slate);
+          rect(x, 113, 15, 1, pale);
+          rect(x + 2, 117, 11, 2, ink);
+        }
       }
       // Lab ribbon windows and rooftop air handlers.
       shape(c, ink, 279, 72, 288, 54, 288, 126, 279, 126);
@@ -2370,22 +2672,23 @@
       rect(288, 62, 59, 15, ink);
       for (let x = 290; x < 345; x += 11) {
         rect(x, 64, 9, 11, dusk);
-        rect(x, 64, 9, 1, ice);
+        if (labOpen) rect(x, 64, 9, 1, ice);
       }
-      sign(316, 88, "L A B", paper);
       rect(292, 93, 50, 33, ink);
-      for (let x = 295; x < 336; x += 23) {
-        rect(x, 97, 19, 15, steel);
-        rect(x + 2, 99, 15, 11, shadow);
-        for (let k = 0; k < 3; k++)
-          rect(
-            x + 4,
-            101 + k * 3,
-            3 + ((k * 9 + Math.floor(t * 2)) % 10),
-            1,
-            ice,
-          );
-        rect(x + 8, 112, 3, 6, steel);
+      if (labOpen) {
+        for (let x = 295; x < 336; x += 23) {
+          rect(x, 97, 19, 15, steel);
+          rect(x + 2, 99, 15, 11, shadow);
+          for (let k = 0; k < 3; k++)
+            rect(
+              x + 4,
+              101 + k * 3,
+              3 + ((k * 9 + Math.floor(t * 2)) % 10),
+              1,
+              ice,
+            );
+          rect(x + 8, 112, 3, 6, steel);
+        }
       }
       // Sawtooth workshop and lift.
       for (let x = 352; x < 420; x += 23) {
@@ -2394,33 +2697,67 @@
       }
       rect(355, 91, 62, 35, ink);
       rect(358, 94, 56, 29, dusk);
-      car(362, 117 + Math.sin(t), false);
+      if (garageOpen) car(362, 117 + Math.sin(t), false);
       rect(362, 119, 44, 3, shadow);
-      sign(386, 86, "G A R A G E", paper);
-      for (let j = 3; j < 6; j++)
-        if (s.m < opens[j]) {
-          const x = [, , , 219, 292, 356][j],
-            w = j === 3 ? 50 : j === 4 ? 50 : 60;
-          rect(x, 93, w, 33, shadow);
-          for (let y = 95; y < 126; y += 4) rect(x, y, w, 1, slate);
-          rect(x + w / 2 - 4, 105, 8, 8, ink);
-          rect(x + w / 2 - 2, 107, 4, 4, dusk);
-        }
-      stroke(c, ink, 0.65, 210, 90, 279, 90, 13);
-      for (let k = 1; k < 10; k++)
-        oval(
-          c,
-          s.m >= 2 ? light : pale,
-          210 + 6.9 * k,
-          91 + ((26 * k) / 10) * (1 - k / 10),
-          1,
-        );
-      if (s.m >= 4)
+      if (marketOpen) {
+        stroke(c, ink, 0.65, 210, 90, 279, 90, 13);
+        for (let k = 1; k < 10; k++)
+          oval(c, light, 210 + 6.9 * k, 91 + 2.6 * k * (1 - k / 10), 1);
+      }
+      if (labOpen)
         shape(c, ice + "26", 292, 119, 340, 119, 361, 155, 300, 155);
       // Roof shadows carry the prevailing diagonal across the shop fronts.
       shape(c, ink + "55", 288, 57, 347, 57, 347, 84, 326, 84);
       shape(c, ink + "40", 352, 90, 420, 90, 420, 126, 406, 126);
       shape(c, ink + "4d", 0, 90, 64, 90, 64, 115, 48, 115);
+      const veil = "#090d1688", dim = "#586d7e";
+      if (!marketOpen)
+        shape(c, veil, 208, 91, 213, 79, 213, 67, 275, 67, 275, 79, 281, 91,
+          274, 91, 274, 126, 216, 126, 216, 91);
+      if (!labOpen)
+        shape(c, veil, 279, 72, 288, 54, 347, 54, 347, 126, 279, 126);
+      if (!garageOpen)
+        for (let x = 352; x < 420; x += 23)
+          shape(c, veil, x, 76, x + 23, 57, x + 23, 126, x, 126);
+      sign(244, 76, "M A R K E T", marketOpen ? paper : dim);
+      sign(316, 88, "L A B", labOpen ? paper : dim);
+      sign(386, 86, "G A R A G E", garageOpen ? paper : dim);
+
+      // Typeset the notices on the same 2x plate as the street.
+      c.save();
+      c.textAlign = "center";
+      for (const [job, center, width] of [[MARKET, 244, 50], [LAB, 317, 50], [GARAGE, 386, 60]]) {
+        if (s.m >= opens[job]) continue;
+        const x = center - width / 2;
+        rect(x, 93, width, 33, ink);
+        for (let y = 94; y < 126; y += 4) {
+          rect(x, y, width, 3, shadow);
+          rect(x, y, width, 0.7, slate);
+        }
+        stroke(c, dusk, 1.4, x, 94, x + width, 125);
+        stroke(c, dusk, 1.4, x, 125, x + width, 94);
+        rect(center - 22, 95, 44, 20, paper);
+        rect(center - 22, 95, 44, 2, red);
+        c.fillStyle = ink;
+        c.font = "bold 9px Arial,sans-serif";
+        c.fillText("CLOSED", center, 105, 42);
+        c.font = "bold 6.5px Arial,sans-serif";
+        c.fillText("OPENS " + months[opens[job]].slice(0, 3).toUpperCase(), center, 113, 42);
+        oval(c, light, center, 119, 3);
+        oval(c, ink, center, 119, 1.7);
+        rect(center - 4, 119, 8, 6, gold);
+        rect(center - 0.75, 121, 1.5, 3, ink);
+      }
+      if (s.m >= 20) {
+        rect(7, 97, 53, 21, ink);
+        rect(8, 98, 51, 19, ice);
+        c.fillStyle = ink;
+        c.font = "bold 10px Arial,sans-serif";
+        c.fillText("AUTO", 33, 107);
+        c.font = "bold 7px Arial,sans-serif";
+        c.fillText("NO SHIFTS", 33, 115);
+      }
+      c.restore();
       // Stepped crown, projection booth, canopy.
       shape(
         c,
@@ -2596,30 +2933,84 @@
     function finale(c, t) {
       c.save();
       c.scale(2, 2);
-      c.fillStyle = ink;
-      c.fillRect(0, 0, 320, 66);
-      oval(c, dusk, 10, 10, 5);
-      oval(c, dusk, 21, 10, 5);
-
-      c.fillStyle = slate;
-      c.fillRect(6, 15, 17, 10);
-      c.fillStyle = light;
-      c.fillRect(23, 14, 3, 6);
-
-      shape(c, gold, 25, 14, 291, 0, 291, 66, 25, 19);
-      shape(c, light, 25, 15, 285, 6, 285, 60, 25, 17);
-      shape(c, paper, 236, 10, 289, 6, 289, 57, 236, 54);
-      for (let k = 0; k < 48; k++)
-        oval(
-          c,
-          paper,
-          93 + ((k * 13) % 146),
-          15 + ((k * 31 + t * 2) % 22),
-          0.65,
-        );
-      for (let x = 32; x < 290; x += 16) oval(c, shadow, x, 65, 8, 14);
-      sibling(c, 0, 155, 66, t, "calm", "silhouette", 1.42);
-      sibling(c, 1, 178, 66, t, "calm", "silhouette", 1.32);
+      const block = (color, x, y, w, h) => {
+        c.fillStyle = color;
+        c.fillRect(x, y, w, h);
+      };
+      c.textAlign = "center";
+      c.font = "bold 10px Georgia, serif";
+      block(ink, 0, 0, 320, 84);
+      if (s.win) {
+        // Scalloped curtains, a strip of aisle lights and a two-reel booth.
+        for (let x = 0; x < 320; x += 9) {
+          block(shadow, x, 0, 7, 60);
+          oval(c, slate, x, 0, 7, 7 + 3 * Math.sin(x / 15));
+        }
+        block(red, 150, 4, 146, 55);
+        block(ink, 156, 4, 134, 54);
+        const flicker = .88 + .05 * Math.sin(t * 23) + .04 * Math.cos(t * 17);
+        c.globalAlpha = flicker;
+        shape(c, gold, 26, 16, 285, 6, 285, 56, 26, 19);
+        shape(c, light, 26, 17, 278, 8, 278, 52, 26, 18);
+        for (let n = 0; n < 65; n++) {
+          const x = 36 + (n * 47 + t * 3) % 134;
+          oval(c, paper, x, 17 + x * (.04 + .068 * Math.sin(n * 27 + t * .7)), .6);
+        }
+        c.globalAlpha = 1;
+        block(paper, 162, 9, 121, 43);
+        c.fillStyle = ink;
+        c.fillText("BELL STREET", 223, 34);
+        stroke(c, red, .8, 204, 39, 242, 39);
+        for (const x of [8, 20]) {
+          oval(c, dusk, x, 10, 5.5);
+          oval(c, ink, x, 10, 2);
+        }
+        block(ink, 0, 15, 26, 15);
+        block(paper, 26, 16, 2, 4);
+        for (let row = 0; row < 3; row++) {
+          const color = [dusk, slate, ink][row];
+          for (let x = row * 6; x < 335; x += 13 + row * 4) {
+            const y = 51 + 10 * row + 2 * Math.sin(x);
+            oval(c, color, x, y, 4 + row, 5 + row);
+            oval(c, color, x, y + 11, 9 + row, 9);
+          }
+        }
+        sibling(c, 0, 91, 99, t, "calm", "rest", 1.6, 1);
+        sibling(c, 1, 116, 99, t, "calm", "rest", 1.5, 1);
+        for (const x of [91, 116]) {
+          oval(c, red, x, 83, 12, 10);
+          oval(c, shadow, x, 85, 12, 11);
+        }
+      } else {
+        block(dusk, 0, 0, 320, 71);
+        for (let x = 0; x < 320; x += 27) {
+          const y = 14 + 12 * Math.sin(x);
+          block(slate, x, y, 28, 60);
+          if (x % 2) block(gold, x + 5, y + 7, 4, 6);
+        }
+        shape(c, ink, 150, 68, 150, 23, 174, 23, 174, 14, 198, 14, 198, 6, 243, 6, 243, 14, 267, 14, 267, 23, 290, 23, 290, 68);
+        block(slate, 142, 25, 156, 17);
+        block(shadow, 145, 27, 150, 13);
+        c.fillStyle = dusk;
+        c.fillText("C I N E M A", 220, 37);
+        for (let x = 184; x < 260; x += 19) block(shadow, x, 47, 17, 20);
+        block(ink, 0, 67, 320, 3);
+        block(ink, 42, 0, 4, 68);
+        stroke(c, ink, 1, 42, 5, 169, 24, 24);
+        shape(c, slate, 0, 75, 159, 71, 320, 75, 240, 78);
+        for (const [x, y] of [[63, 53], [89, 55], [69, 36]]) {
+          block(ink, x - 1, y - 1, 26, 18);
+          block(gold, x, y, 23, 16);
+          block(red, x, y, 6, 16);
+          block(pale, x + 13, y, 4, 5);
+          block(ink, x + 10, y + 9, 8, 2);
+        }
+        for (let n = 0; n < 165; n++) {
+          const y = (n * 37 + t * 86) % 92;
+          const x = (n * 73 % 345) - y * .31;
+          stroke(c, ice + "66", .45, x, y, x - 2, y + 6);
+        }
+      }
       c.restore();
       overlayGrain(c);
     }
@@ -2750,7 +3141,8 @@
       const reached = levels
         .filter(([goal]) => s.film >= goal && goal > s.seen)
         .at(-1);
-      if (!reached || s.end) return;
+      if (!reached) return;
+      sound("milestone");
       s.seen = reached[0];
       s.moment = reached;
       news(reached[1] + " • " + reached[2]);
@@ -2946,83 +3338,43 @@
     }
 
     // Start the browser game
-    // "Spare Tuesday" — an original score for Bell Street.
-    // Bars have eight swung eighths. A dot rests, a dash holds the last note.
-    // The two voices trade the same phrase, then play it together on opening night.
+    // The projector at dusk. Low root, open fifth, then the right hand.
     function makeScore(audio) {
       const arrangement = {
-        C: "C2 G2 E3 G3 B3 D4",
-        E: "E2 B2 G3 B3 D4 G4",
-        A: "A2 E3 G3 B3 C4 E4",
-        A7: "A2 E3 G3 A3 C#4 E4",
-        D: "D2 A2 F3 A3 C4 E4",
-        G: "G2 D3 F3 A3 B3 E4",
-        G7: "G2 D3 F3 G3 B3 D4",
-        F: "F2 C3 E3 A3 C4 G4",
-        Fm: "F2 C3 F3 Ab3 C4 D4",
-        B: "B1 G2 D3 G3 B3 F4",
-        E7: "E2 B2 G#3 B3 D4 E4",
-        Bb: "Bb2 F3 Ab3 C4 D4 G4",
-        C6: "C2 G2 E3 G3 A3 C4",
+        Dm9: "D2 A2 F3 A3 C4 E4",
+        Fmaj9: "F2 C3 A3 C4 E4 G4",
+        Bbmaj7: "Bb1 F2 D3 A3 D4 F4",
+        Gm9: "G2 D3 Bb3 D4 F4 A4",
+        A7sus4: "A2 E3 G3 A3 D4 E4",
+        Am7: "A1 E2 G3 A3 C4 E4",
+        Ebmaj7: "Eb2 Bb2 G3 Bb3 D4 G4",
+        F6: "F2 C3 A3 D4 F4 A4",
+        Cadd9: "C2 G2 E3 G3 C4 D4",
       };
+      const tempo = { title: 56, street: 62, evening: 54, premiere: 68, coda: 48 };
+      // The falling second on Bell Street returns an octave higher at the cinema.
       const street = [
-        "C  . E4 G4 A4 - G4 E4 .",
-        "E  D4 - . E4 G4 - B4 -",
-        "D  A4 - - . F4 A4 C5 -",
-        "G  B4 A4 G4 - . D4 E4 F4",
-        "E  G4 - E4 . D4 - B3 .",
-        "A7 C#4 E4 G4 A4 - . G4 E4",
-        "D  F4 - A4 - E4 D4 - .",
-        "G7 . . D4 F4 B3 - D4 .",
-        "C  . E4 G4 A4 - G4 E4 .",
-        "B  D4 - B3 D4 G4 - . B4",
-        "A  C5 - - B4 A4 - E4 G4",
-        "E  B4 - G4 . . . D4 E4",
-        "F  A4 G4 E4 - . C4 A3 C4",
-        "Fm Ab4 - F4 D4 - . C4 D4",
-        "C6 E4 - - . G4 E4 D4 C4",
-        "E7 B3 - . D4 E4 - G#4 -",
-        "A  A4 - - . . G4 B4 C5",
-        "E  B4 - . G4 E4 - - .",
-        "F  . . A3 C4 E4 - G4 A4",
-        "C  G4 - E4 D4 - - . .",
-        "D  F4 A4 C5 E5 - - D5 C5",
-        "Bb D5 - - . C5 Bb4 G4 -",
-        "F  A4 - G4 E4 - C4 G4 -",
-        "G  F4 - . D4 B3 - D4 -",
-        "C  E4 - . G4 A4 - G4 E4",
-        "E  D4 - . E4 B4 - . G4",
-        "A  E4 G4 C5 B4 - A4 G4 -",
-        "D  F4 - E4 . D4 - . A3",
-        "F  C4 E4 A4 - . G4 E4 -",
-        "Fm F4 - . Ab4 C5 - D5 -",
-        "C6 C5 - - G4 E4 - C4 .",
-        "G7 . . . . . B3 D4 .",
+        "Dm9 E4 D4", "Bbmaj7 A3", "Fmaj9 G4 E4", "Cadd9",
+        "Gm9 D4 F4", "Bbmaj7 D4", "A7sus4 E4 D4", "Dm9 A3",
+        "Fmaj9 C4 A3", "Am7 E4", "Bbmaj7 F4 D4", "Gm9",
+        "Ebmaj7 G4 F4", "Bbmaj7 D4", "Cadd9 E4 G4", "A7sus4 D4",
+        "Dm9 A4", "Cadd9 G4 E4", "Bbmaj7 F4", "F6 D4 C4",
+        "Gm9 Bb3 D4", "Am7 C4", "A7sus4 E4", "Dm9 D4",
       ];
       const premiere = [
-        "F  A4 C5 E5 - - D5 C5 A4",
-        "G  B4 - . G4 D5 - B4 G4",
-        "E  . G4 B4 D5 - B4 G4 .",
-        "A7 E4 - A4 C#5 - E5 D5 C#5",
-        "D  D5 - - . C5 A4 F4 E4",
-        "G  D4 . E4 F4 G4 - A4 B4",
-        "C6 C5 - E5 D5 - C5 A4 G4",
-        "C  E4 - G4 - - . E4 G4",
-        "F  A4 - C5 . A4 G4 E4 -",
-        "Fm Ab4 - . C5 D5 - C5 Ab4",
-        "E  G4 B4 E5 - . D5 B4 G4",
-        "A7 C#5 - E5 - G5 - . E5",
-        "D  F5 E5 D5 C5 - A4 F4 -",
-        "G  . G4 B4 D5 - B4 G4 D4",
-        "C6 E4 - G4 A4 - G4 E4 D4",
-        "C6 C4 - - . . . . .",
+        "Fmaj9 E5 D5", "Dm9 A4 C5", "Bbmaj7 D5", "Cadd9 G4 E4",
+        "Fmaj9 A4 G4", "Gm9 F4 A4", "Dm9 E4 D4", "Fmaj9 C5",
+        "Bbmaj7 F4 A4", "F6 D5 C5", "Am7 E5", "Dm9 C5 A4",
+        "Gm9 Bb4 A4", "Ebmaj7 G4", "Bbmaj7 F4 D4", "Cadd9 E4 G4",
+        "Dm9 A4 C5", "Fmaj9 E5 G5", "Bbmaj7 F5 D5", "Gm9 A4",
+        "Cadd9 G4 C5", "Bbmaj7 D5", "F6 C5 A4", "Fmaj9 G4 F4",
       ];
       const midi = (name) =>
         12 * (1 + Number(name.at(-1))) +
         { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[name[0]] +
         (name[1] === "#" ? 1 : name[1] === "b" ? -1 : 0);
 
-      // A tiny sample bank generated once. All notes and drums are local.
+      // A tiny sample bank generated once. No samples leave the page.
       const bank = {};
       function voice(name, root, length, wave) {
         const hz = 24000,
@@ -3038,104 +3390,82 @@
         bank[name] = { buffer, root };
       }
       const { sin, exp } = Math;
-      voice(
-        "keys",
-        60,
-        4.6,
-        (t, p) =>
-          (0.8 * sin(p + 0.65 * exp(-9 * t) * sin(2 * p)) +
-            0.16 * sin(p * 2.006) +
-            0.16 * exp(-7 * t) * sin(4.01 * p)) *
-          exp(-1.6 * t),
+      voice("felt", 60, 6, (t, p) =>
+        (0.74 * sin(p) + 0.19 * sin(2.004 * p) + 0.07 * sin(3 * p) * exp(-3 * t)) *
+        (1 - exp(-65 * t)) * exp(-0.96 * t),
       );
-      voice("reed", 69, 4, (t, p) => {
-        const q = p + 0.32 * sin(31 * t) * Math.min(1, t * 2.5);
-        return (
-          (sin(q) + 0.2 * sin(3 * q) + 0.09 * sin(5 * q) + 0.08 * sin(2 * q)) *
-          (0.63 + 0.22 * exp(-7 * t)) *
-          Math.min(1, t * 55)
-        );
-      });
-      voice(
-        "bell",
-        72,
-        4,
-        (t, p) =>
-          (0.77 * sin(p) +
-            0.16 * sin(2.003 * p) +
-            0.11 * sin(4.18 * p) * exp(-10 * t)) *
-          exp(-2.4 * t),
+      voice("guitar", 64, 6, (t, p) =>
+        (0.66 * sin(p) + 0.22 * sin(2 * p) * exp(-t) +
+          0.12 * sin(3.01 * p) * exp(-4 * t) + 0.09 * sin(5.3 * p) * exp(-45 * t)) *
+        exp(-1.35 * t),
       );
-      voice(
-        "bass",
-        40,
-        2.2,
-        (t, p) =>
-          (0.73 * sin(p) +
-            0.32 * sin(2 * p) +
-            0.13 * sin(3 * p) * exp(-5 * t)) *
-          exp(-2.2 * t),
+      voice("pad", 55, 9, (t, p) =>
+        (0.4 * sin(p) + 0.24 * sin(1.003 * p) + 0.24 * sin(0.997 * p) +
+          0.12 * sin(2 * p)) * (1 - exp(-1.3 * t)),
       );
-      voice(
-        "strings",
-        60,
-        5,
-        (t, p) =>
-          (0.34 * sin(p) +
-            0.27 * sin(1.004 * p) +
-            0.24 * sin(0.996 * p) +
-            0.11 * sin(2 * p)) *
-          Math.min(1, t * 3),
+      voice("bass", 40, 6, (t, p) =>
+        (0.78 * sin(p) + 0.2 * sin(2 * p) * exp(-t)) *
+        (1 - exp(-36 * t)) * exp(-0.85 * t),
       );
-      let seed = 12345,
-        previous = 0;
-      function noise() {
+      voice("chime", 72, 7, (t, p) =>
+        (0.78 * sin(p) + 0.12 * sin(2.002 * p) + 0.07 * sin(4.03 * p) * exp(-2 * t)) *
+        (1 - exp(-42 * t)) * exp(-0.9 * t),
+      );
+      voice("cello", 43, 8, (t, p) =>
+        (sin(p + .09 * sin(28 * t)) * .62 + .25 * sin(2 * p) + .1 * sin(3 * p)) *
+        (1 - exp(-3 * t)) * exp(-.23 * t),
+      );
+      voice("wood", 60, .42, (t, p) =>
+        (.68 * sin(p) + .28 * sin(p * 3.81) * exp(-42 * t)) * exp(-22 * t),
+      );
+      voice("relay", 60, .48, (t, p) =>
+        (sin(p) + .5 * sin(2.71 * p) + .4 * sin(4.13 * p)) * exp(-26 * t),
+      );
+      let seed = 12345, hiss = 0;
+      voice("brush", 60, 1.6, (t) => {
         seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-        const next = seed / 2147483648 - 1,
-          high = next - previous;
-        previous = next;
-        return high * 0.5;
-      }
-      voice(
-        "kick",
-        60,
-        0.38,
-        (t) => sin(325 * t + 6.3 * (1 - exp(-44 * t))) * exp(-13 * t),
-      );
-      voice(
-        "brush",
-        60,
-        0.26,
-        (t) => (noise() + 0.16 * sin(1175 * t)) * exp(-19 * t),
-      );
-      voice("hat", 60, 0.13, (t) => noise() * exp(-42 * t));
+        hiss += 0.24 * (seed / 2147483648 - 1 - hiss);
+        return hiss * sin(Math.PI * t / 1.6) ** 2;
+      });
+
+      voice("paper", 60, .32, (t) => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        hiss += .4 * (seed / 2147483648 - 1 - hiss);
+        return hiss * sin(Math.PI * t / .32) * (.65 + .35 * sin(46 * t));
+      });
 
       const master = audio.createGain();
       master.gain.value = 0;
       master.connect(audio.destination);
-      const space = audio.createDelay();
-      space.delayTime.value = 0.282;
-      const echo = audio.createGain();
-      echo.gain.value = 0.14;
-      const filter = audio.createBiquadFilter();
-      filter.frequency.value = 2600;
-      space.connect(filter).connect(echo).connect(master);
+      function lowpass(hz) {
+        const filter = audio.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = hz;
+        filter.Q.value = -3;
+        return filter;
+      }
+      const room = lowpass(1300);
+      // Two finite tape returns, with no recirculation.
+      for (const [seconds, pan, gain] of [[0.53, -0.6, 0.16], [0.87, 0.6, 0.1]]) {
+        const tap = audio.createDelay(), side = audio.createStereoPanner(),
+          echo = audio.createGain();
+        tap.delayTime.value = seconds;
+        side.pan.value = pan;
+        echo.gain.value = gain;
+        room.connect(tap).connect(side).connect(echo).connect(master);
+      }
       const sends = {};
-      for (const [name, pan] of Object.entries({
-        keys: -0.3,
-        reed: 0.09,
-        bell: 0.36,
-        strings: -0.12,
-        bass: 0,
-        hat: 0.27,
-        kick: 0,
-        brush: -0.15,
-      })) {
+      for (const [name, pan, hz] of [
+        ["wood", 0, 1400], ["relay", .1, 2200], ["paper", -.1, 2800],
+        ["cello", -.18, 760],
+        ["felt", -0.22, 1650], ["guitar", 0.26, 1950], ["bass", 0, 480],
+        ["chime", 0.32, 1800], ["pad", -0.08, 1100], ["brush", -0.3, 1450],
+      ]) {
         const channel = audio.createStereoPanner();
         channel.pan.value = pan;
-        channel.connect(master);
-        if (["keys", "reed", "bell"].includes(name)) channel.connect(space);
-        sends[name] = channel;
+        sends[name] = lowpass(hz);
+        sends[name].connect(channel).connect(master);
+        if (["felt", "guitar", "chime"].includes(name)) channel.connect(room);
       }
       function play(name, note, time, duration, amount) {
         const sample = bank[name],
@@ -3144,12 +3474,7 @@
         source.playbackRate.value = 2 ** ((note - sample.root) / 12);
         const envelope = audio.createGain();
         const level = envelope.gain;
-        const tail =
-          name === "strings"
-            ? 0.32
-            : name === "keys" || name === "bell"
-              ? 0.18
-              : 0.046;
+        const tail = name === "pad" ? 1.35 : 0.65;
         level.setValueAtTime(0, time);
         level.linearRampToValueAtTime(amount, time + 0.008);
         level.setValueAtTime(amount, time + duration);
@@ -3160,77 +3485,67 @@
       }
 
       // Schedule one complete bar on the audio clock. The game clock may be at 4x.
-      function bar(scene, index, start, lights) {
-        const full = scene === "premiere",
-          night = scene === "evening";
-        const soft = scene === "title" || scene === "coda";
+      function bar(scene, index, start, lights, countryIndex) {
+        const full = scene === "premiere", night = scene === "evening";
         const phrase = full ? premiere : street;
-        const position = index % phrase.length;
-        const [symbol, ...tune] = phrase[position].split(/ +/);
-        const [root, fifth, ...chord] = arrangement[symbol]
-          .split(" ")
-          .map(midi);
-        const pulse = 30 / (full ? 108 : night ? 84 : soft ? 80 : 94);
-        const at = (tick) =>
-          start + pulse * (tick + (tick % 2 === 1 ? 0.118 : 0));
-        const hit = (type, n, t, len, v) =>
-          play(type, n, at(t), len * pulse, v);
-        const answer =
-          (position >= 16 && position < 24) ||
-          (index >= phrase.length && index % 8 >= 4);
-        const sparse = soft || night;
-        const lead =
-          scene === "coda" ? "keys" : sparse || answer ? "bell" : "reed";
-        tune.forEach((note, t) => {
-          if (note === "-" || note === ".") return;
-          let len = 1;
-          while (tune[t + len] === "-") len++;
-          const n = midi(note),
-            d = (at(t + len) - at(t)) * 0.85;
-          const accent = t % 2 === 0 ? 1 : 0.82;
-          play(lead, n, at(t), d, accent * (lead === "reed" ? 0.112 : 0.145));
-          if (full && t % 2 === 0) play("bell", n + 12, at(t), d * 0.74, 0.05);
-        });
-        // Broken left-hand voicings leave space under the two soloists.
-        chord.forEach((key, i) => {
-          hit("keys", key, i * 0.055, 2.3, 0.084 - i * 0.005);
-          if (!soft && i > 0)
-            hit("keys", key, (index % 2 ? 4 : 5) + i * 0.035, 1.2, 0.053);
-          if ((night || full) && i < 3) hit("strings", key, 0.1, 7.1, 0.043);
-        });
-        if (index % 4 === 3 || soft) {
-          hit("keys", chord[1] + 12, 3, 1, 0.062);
-          hit("keys", chord[2] + 12, 6, 1, 0.068);
-        }
-        hit("bass", root, 0, 2.7, 0.19);
-        hit("bass", fifth, 4, 1.9, 0.137);
-        if (full || (!sparse && index % 2 === 1))
-          hit("bass", root + 12, 7, 0.63, 0.097);
-        if (!sparse) {
-          hit("kick", 60, 0, 1, 0.14);
-          hit("kick", 60, full ? 4 : 5, 1, 0.087);
-          for (const tick of [2, 6])
-            hit("brush", 60, tick, 0.74, tick === 6 ? 0.104 : 0.085);
-        }
-        if (!soft)
-          for (let tick = 0; tick < 8; tick++) {
-            if (night && tick % 2 === 0) continue;
-            hit(
-              "hat",
-              60,
-              tick,
-              0.34,
-              (tick % 2 ? 0.047 : 0.024) * (night ? 0.58 : 1),
-            );
+        const [symbol, first, answer] = phrase[index % phrase.length].split(" ");
+        const [root, fifth, ...chord] = arrangement[symbol].split(" ").map(midi);
+        const beat = 60 / tempo[scene];
+        const hit = (voice, note, offset, length, gain) =>
+          play(voice, note, start + offset * beat, length * beat, gain);
+
+        if (scene === "title") {
+          hit("bass", root, 0, 3.5, 0.14);
+          hit("pad", fifth, 0, 3.4, 0.09);
+          hit("pad", chord[0], 0, 3.4, 0.06);
+          if (first) hit("guitar", midi(first), 1, 2.8, 0.12);
+          if (answer && index % 4 === 0)
+            hit("guitar", midi(answer), 2.75, 2, 0.08);
+        } else {
+          const bare = scene === "coda";
+          // Let the two instruments trade the tune every four bars.
+          const reverse = index % 8 >= 4;
+          if (!bare) {
+            if (countryIndex === 0) hit("pad", fifth, .1, 3.5, .052);
+            if (countryIndex === 1) hit("guitar", chord[0], .72, 2.6, .075);
+            if (countryIndex === 2) hit("cello", root, .08, 3.45, .092);
+            if (first) hit(reverse ? "felt" : "guitar", midi(first),
+              index % 2 ? 1.5 : 1, 2.3, night ? .08 : .12);
+            if (answer) hit(reverse ? "guitar" : "felt", midi(answer),
+              2.55, 1.8, night ? .065 : .095);
+            if (index % 4 === 2) hit("guitar", chord[1], 3.35, 1.6, .055);
           }
-        if (lights) {
-          // A chord-matched glint for the restored lights and sound check.
-          const sparkle = lights === 6 ? [1, 2, 3] : [0, 1, 2, 3, 2, 1];
-          sparkle.forEach((k, j) =>
-            hit("bell", chord[k] + 12, j * 0.5, 1.4, 0.088),
+          const keys = bare ? [root, fifth, chord[0], chord[3]]
+            : night ? [fifth, chord[0], chord[2]] : [fifth, ...chord];
+          keys.forEach((key, i) =>
+            hit("felt", key, i * 0.043, 3.4, (full ? 0.105 : 0.084) - i * 0.007),
           );
+          if (night) {
+            hit("pad", root + 12, 0, 3.45, 0.11);
+            hit("pad", fifth, 0, 3.45, 0.065);
+            hit("chime", chord[3] + 12, 2, 1.6, 0.026);
+          } else if (!bare) {
+            hit("bass", root, 0, 3, 0.16);
+          }
+          if (full) {
+            const arch = Math.sin(Math.PI * (index % 24) / 24);
+            hit("cello", fifth, 1.9, 2.45, .045 + .03 * arch);
+            if (index % 4 !== 3) {
+              [0, 1, 3, 2].forEach((k, j) =>
+                hit("guitar", chord[k], .48 + j * .96, 1.3, .035 + .023 * arch));
+            }
+            for (const key of [root + 12, chord[1], chord[2]])
+              hit("pad", key, 0, 3.3, 0.055);
+            hit("chime", chord[2], 0.5, 3, 0.042);
+            hit("chime", chord[2] + 12, 0.55, 3, 0.029);
+            if (index % 2) hit("brush", 60, 2.25, 1.6, 0.038);
+          }
         }
-        return pulse * 8;
+        if (scene !== "coda" && (lights === 6 || lights === 12)) {
+          const glint = lights === 6 ? [0, 2] : [0, 2, 3, 1];
+          glint.forEach((k, j) => hit("chime", chord[k] + 12, j * 0.65, 2, 0.058));
+        }
+        return beat * 4;
       }
       function fade(active) {
         const now = audio.currentTime;
@@ -3241,7 +3556,7 @@
           active ? 0.05 : 0.014,
         );
       }
-      return { bar, fade };
+      return { bar, fade, play };
     }
 
     function installMusic() {
@@ -3260,6 +3575,60 @@
       } catch {
         /* Storage is optional in a private or local tab. */
       }
+
+      function sfx(kind, net = 0) {
+        if (muted || reading || failed || !score || audio?.state !== "running") return;
+        const now = audio.currentTime + .005;
+        const tap = (voice, pitch, delay, gain, length = .2) =>
+          score.play(voice, pitch, now + delay, length, gain);
+        switch (kind) {
+          case "select":
+            tap("wood", 58, 0, .105);
+            tap("paper", 75, 0, .046);
+            break;
+          case "assign":
+            tap("wood", 48, 0, .13);
+            tap("wood", 55, .082, .094);
+            break;
+          case "locked":
+            tap("wood", 36, 0, .14);
+            break;
+          case "settle":
+            tap("relay", 63, 0, .048);
+            tap("wood", 50, .042, .09);
+            if (s.cash < 0 || net >= 0) {
+              const interval = s.cash < 0 ? [53, 50] : [57, 62];
+              interval.forEach((key, i) => tap("felt", key, .09 + i * .16, .079, .48));
+            }
+            break;
+          case "repair":
+            tap("wood", 53, .14, .13);
+            tap("chime", 69, .21, .045, .85);
+            break;
+          case "oven":
+            tap("relay", 45, .17, .118);
+            tap("relay", 64, .29, .059);
+            tap("cello", 35, .23, .12, .62);
+            break;
+          case "paper":
+            tap("paper", 63, 0, .134);
+            tap("paper", 58, .08, .068);
+            break;
+          case "milestone":
+            [50, 57, 65, 72, 76].forEach((key, i) =>
+              tap("chime", key, .28 + i * .108, .081, 1.75));
+            break;
+          case "win":
+          case "lose": {
+            const chord = kind === "win" ? [41, 48, 57, 64, 67] : [38, 45, 53, 60, 64];
+            chord.forEach((key, i) => {
+              tap("pad", key, .29 + i * .052, .076, 3);
+              tap("felt", key, .37 + i * .095, .063, 2);
+            });
+          }
+        }
+      }
+      sound = sfx;
 
       function controls() {
         const playing = !muted && audio?.state === "running";
@@ -3307,7 +3676,7 @@
             : 0;
         lastRepair = repairs;
         next = Math.max(next, audio.currentTime + 0.025);
-        next += score.bar(scene, barNumber++, next, cue);
+        next += score.bar(scene, barNumber++, next, cue, countries.indexOf(country));
       }
       function stop(immediate = false) {
         clearInterval(timer);
