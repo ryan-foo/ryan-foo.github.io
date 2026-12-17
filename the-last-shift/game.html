@@ -1880,7 +1880,9 @@
     @media (max-width: 520px) {
       article { border: 0; box-shadow: none }
       nav button { color: #101522 }
-      nav [data-music] { padding: 3px 6px; font-size: 11px }
+      nav [data-music] { padding: 3px 5px; font-size: 10.5px }
+      #remaining { font-size: 10.5px !important }
+      article > header { padding-inline: 2px }
       #blockBar {
         background: #e5dcc8;
         border-bottom: 1px solid #10152238;
@@ -2020,7 +2022,7 @@
     </header>
     <div id="sea">
       <svg
-        viewBox="0 56 720 208"
+        viewBox="0 54 720 218"
         preserveAspectRatio="xMidYMid slice"
         xmlns="http://www.w3.org/2000/svg"
         aria-label="Map of the Meridian Sea"
@@ -2648,14 +2650,14 @@
         ],
         riot: [
           "Blackout break-in",
-          "Stripped conduit at dawn",
+          "The stolen speaker horn",
           "Six hours without power. At dawn the cinema's side door hangs from one bent hinge, and the booth's brass horn is gone from its wall mount, leaving two ragged holes in the plaster.\n\nJo sweeps glass off the step without speaking. Down the lane, the tea-stall owner carries over his spare speaker for a dollar a month until they can buy their own.",
           [
-            "Replace the horn amp",
+            "Buy a new speaker horn",
             () => {
               s.cash -= 7;
               repair(1);
-              s.memories.push("Bought a new brass horn amp after the blackout break-in.");
+              s.memories.push("Bought a new brass speaker horn after the blackout break-in.");
             },
             "−$7 now · +1 repair",
           ],
@@ -2707,7 +2709,7 @@
         fever: [
           "Clinic visit",
           "Two coats at two a.m.",
-          "Jo shivers inside two wool coats in the unlit hall, fingers too stiff to find the coat buttons.\n\nKit kneels to lace Jo's boots. The private clinic down the block keeps a stove lit all night; the public ward means trading Sunday's cinema shift for a plastic chair in the waiting room.",
+          "Jo shivers inside two wool coats in the unlit hall, fingers too stiff to find the coat buttons.\n\nKit kneels to lace Jo's boots. Down the block the private clinic keeps a stove lit all night; at the public ward the waiting-room chairs are bolted to the tile.",
           ["Ring the private clinic", cash(-country.bill), money(-country.bill) + " now"],
           [
             "Take a ward ticket",
@@ -3310,7 +3312,7 @@
           bEl.innerHTML = earned.join("");
         }
         $("pay" + p).textContent = job === CINEMA && s.film === 18
-          ? "Shared evening ($0)"
+          ? "Evening together"
           : destination(job, p);
       }
       for (const [job, name] of places.entries()) {
@@ -3374,7 +3376,8 @@
           const cls = n < s.together ? "on" : n < togAfter ? "plan" : bi.drift ? "drift" : "";
           return `<i class="${cls}"></i>`;
         }).join("");
-        $("bondSub").innerHTML = `<b style="color:${bi.color}">${bi.label}</b>`;
+        const driftCue = togAfter === 0 && (s.m === 4 || s.m === 10) ? " · drifts next mo" : "";
+        $("bondSub").innerHTML = `<b style="color:${bi.color}">${bi.label}</b>${driftCue}`;
       }
       const danger = s.debt || after < 0;
       let warning = "";
@@ -6068,10 +6071,14 @@
         const stop = dir > 0 ? (i % 2 ? 236 : 172) : 242;
         const waiting = u >= stop && u < stop + pause;
         const x = (dir > 0 ? -20 : 440) + dir * (u - Math.min(pause, Math.max(0, u - stop)));
-        const floor = 141 + (i % 3) * 2.1, phase = x * .39,
+        const floor = 144 + (i % 3) * 1.8, phase = x * .39,
           pace = pause ? Math.min(1, Math.abs(x - (dir > 0 ? 152 : 198)) / 5) : 1,
           gait = Math.sin(phase) * pace * 3,
           y = floor - .6 * pace * Math.cos(phase) ** 2;
+        ctx.save();
+        ctx.translate(x, floor);
+        ctx.scale(1.26, 1.26);
+        ctx.translate(-x, -floor);
         oval(ctx, ink + "77", x, floor, 6, 1.1);
         for (const d of [-1, 1]) {
           const lift = pace * Math.max(0, d * Math.cos(phase)) ** 2;
@@ -6097,6 +6104,7 @@
           stroke(ctx, pale, 0.7, x + dir * 2, topY + 2, x + dir * 2, headY - 8);
           shape(ctx, red, x + dir * 2 - 7, headY - 6, x + dir * 2, headY - 10, x + dir * 2 + 7, headY - 6);
         }
+        ctx.restore();
       }
       // Avel: quiet evening commuter cyclist grounded cleanly on the cobblestone lane with contact shadow.
       if (ci === 1) {
