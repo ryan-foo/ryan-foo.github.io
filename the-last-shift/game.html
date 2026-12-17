@@ -1246,7 +1246,7 @@
       padding: 12px 15px;
       background: #eae1cd;
       border: 1.5px solid #141926;
-      border-left: 4px solid #c84b36;
+      border-left: 4px solid #2b4c5e;
       box-shadow: 2.5px 2.5px 0 #141926;
       color: #101522;
       font: 600 17px/1.2 var(--serif);
@@ -1548,8 +1548,8 @@
       .dest span { min-height: 49px; padding-block: 5px 4px }
       #quick, #project { padding-block: 5px }
       #atlas section { padding-block: 8px 14px }
-      #sea > svg { max-height: calc(96dvh - 445px) }
-      #sea:has(#cover[hidden]) > svg { max-height: calc(96dvh - 445px) }
+      #sea > svg { max-height: calc(96dvh - 498px) }
+      #sea:has(#cover[hidden]) > svg { max-height: calc(96dvh - 498px) }
       #sea:has(#cover:not([hidden])) > svg { max-height: calc(96dvh - 140px) }
     }
     .short { display: none }
@@ -1664,6 +1664,47 @@
     }
     .memories ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px }
     .memories li::before { content: "▪ "; color: #c84b36; font-weight: 700 }
+    .city-cmp {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .city-cmp button {
+      border: 1px solid #10152236;
+      background: #e8dfcb;
+      color: #2c3849;
+      padding: 4px 8px;
+      text-align: left;
+      font: 500 11px/1.25 var(--sans);
+      cursor: pointer;
+    }
+    .city-cmp button b { display: block; font: 700 12.5px/1.2 var(--serif); color: #101522 }
+    .city-cmp button[aria-current="true"] {
+      background: #f5efe0;
+      border-color: #101522;
+      border-left: 3.5px solid #c84b36;
+      color: #101522;
+    }
+    .rules-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin: 4px 0 6px;
+    }
+    .rules-bar span {
+      padding: 4px 6px;
+      background: #e6ddc9;
+      border: 1px solid #1015222c;
+      border-top: 2.5px solid #2b4c5e;
+      font: 600 12px/1.25 var(--sans);
+      color: #101522;
+    }
+    .rules-bar span small { display: block; font: 700 9.5px/1.1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: #4a5768 }
+    .rules-bar span.warn { border-top-color: #c84b36 }
+    .rules-bar span.good { border-top-color: #2b6e58 }
+    .career-line { font: 500 12px/1.35 var(--sans); color: #3d4d5c; margin-top: 4px }
+    @media (max-width: 520px) { .city-cmp { display: none } }
     .rules-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px }
     .rules-ul li { position: relative; padding-left: 11px }
     .rules-ul li::before { content: "·"; position: absolute; left: 0; color: #c84b36; font-weight: 700 }
@@ -2292,7 +2333,7 @@
         aid: 10,
         bill: 4,
         story:
-          "Sodium lamps run all night above the container berths. River barges keep the docks humming, and the port credit lands twice a year.",
+          "Sodium lamps run all night above the container berths. River barges keep the strait humming while towers rise across the water.",
         policy: "Housing Credit",
         trait: "Tech Harbor · Lab pays +$1 and certifies in one month",
         labBonus: 1,
@@ -2310,7 +2351,7 @@
         aid: 6,
         bill: 8,
         story:
-          "Rain darkens the stone quays along the brick canal. The care guild adds a dollar for steady hands, while the council trims late trams.",
+          "Rain darkens the stone quays along the brick canal. The cathedral clock runs slow while the council trims the late trams.",
         policy: "Neighbor Care",
         trait: "Care Guild · Care pays +$1 more every month",
         labBonus: 0,
@@ -2328,7 +2369,7 @@
         aid: 2,
         bill: 12,
         story:
-          "Ochre lanes stay loud past midnight and night calls never stop once July hits. The Street Fund buys groceries; neighbors wire their own lamps.",
+          "Ochre lanes stay loud past midnight and summer rain turns the bazaar into a river. Neighbors share generators and wire their own lamps.",
         policy: "Street Fund",
         trait: "Street Hustle · Market & Garage pay +$1 more",
         labBonus: 0,
@@ -2380,6 +2421,15 @@
       Array.from($("pins").children).forEach((p, j) =>
         p.setAttribute("aria-pressed", j === i),
       );
+      const cmpHtml =
+        "<div class=city-cmp aria-label='Compare all three cities'>" +
+        countries
+          .map(
+            (x, idx) =>
+              `<button type=button aria-current="${idx === i}" onclick="pick(${idx}, true)"><b>${x.name} · ${x.level}</b>Aid $${x.aid} · Clinic $${x.bill} · Lab ${x.need} mo</button>`,
+          )
+          .join("") +
+        "</div>";
       $("briefing").innerHTML =
         "<div class=brief-head><strong>" +
         c.name +
@@ -2395,7 +2445,8 @@
         c.aid +
         " (2×/yr)</span><span>Clinic: $" +
         c.bill +
-        "</span></div>";
+        "</span></div>" +
+        cmpHtml;
       $("depart").textContent = "Start in " + c.name + " ▸";
       drawCityPreview(lastFrame || 0);
     }
@@ -3561,11 +3612,10 @@
           "<div><small>Goal</small>Keep flat, 18 repairs &amp; stay close</div>" +
           "</div>" +
           "<div class='rules-dl'>" +
-          `<div class='rules-row'><b class='rk'>Partners</b><ul class='rules-ul'><li><b>Jo</b> ${cup} earns +$1 at Care and Market.</li><li><b>Kit</b> ${wrench} earns +$1 at Lab and Garage, plus +1 bonus repair every 4th Cinema shift.</li></ul></div>` +
-          "<div class='rules-row'><b class='rk'>Raising pay</b><ul class='rules-ul'><li>Consecutive Care shifts add streak diamonds (◆), lifting pay $7 to $13.</li><li>Finishing Lab training unlocks $12–$14 AI tasks permanently.</li></ul></div>" +
-          "<div class='rules-row'><b class='rk'>Street shifts</b><ul class='rules-ul'><li>Automatic ovens cut Bakery to 1 shift (Nov '28), then 0 (Sep '29).</li><li>Each oven adds +$2 to Garage; rain adds +$3 to Garage and lowers Market, while festivals lift Market. Opening Cinema (18 repairs) pays +$3/mo in tickets.</li></ul></div>" +
-          `<div class='rules-row'><b class='rk'>Bills &amp; aid</b><ul class='rules-ul'><li>Rent rises every six months ($9 → $13 → $16 → $19) plus $7 groceries (falling as bread gets cheaper). Clinic visits cost $${country.bill}.</li><li>${country.name} pays $${country.aid} in ${country.policy} aid twice a year.</li></ul></div>` +
-          "<div class='rules-row'><b class='rk'>Marriage</b><ul class='rules-ul'><li>Once the cinema opens, send both partners there for a shared evening (forgoing wages); some events also grant one.</li><li>Five months apart shifts Newlyweds → Passing in the hall, then Different clocks at month 12. One evening restores Holding on; three reach In step.</li></ul></div>" +
+          `<div class='rules-row'><b class='rk'>Partners</b><ul class='rules-ul'><li><b>Jo</b> ${cup} earns +$1 at Care &amp; Market. <b>Kit</b> ${wrench} earns +$1 at Lab &amp; Garage, plus +1 bonus repair every 4th Cinema shift.</li><li>Badges mark milestones: <b>Lab Cert</b> (AI tasks), <b>Trusted</b> (Care streak), <b>Builder</b> (4+ Cinema shifts), <b>Regular</b> (3+ Market shifts).</li></ul></div>` +
+          "<div class='rules-row'><b class='rk'>Jobs &amp; weather</b><ul class='rules-ul'><li>Consecutive Care shifts lift pay $7 → $13 (◆). Lab training unlocks $12–$14 AI tasks.</li><li>Ovens cut Bakery to 1 shift (Nov '28), then 0 (Sep '29), adding +$2 each to Garage. Rain adds +$3 to Garage &amp; slows Market; festivals lift Market. Cinema (18 repairs) pays +$3/mo tickets.</li></ul></div>" +
+          `<div class='rules-row'><b class='rk'>Rent &amp; aid</b><div><div class='rules-bar'><span><small>Jan–Jun '28</small>$9 rent</span><span><small>Jul–Dec '28</small>$13 rent</span><span class='warn'><small>Jan–Jun '29</small>$16 rent</span><span class='warn'><small>Jul–Dec '29</small>$19 rent</span></div><span>Plus $7 groceries (drops as bread gets cheaper). Clinic: $${country.bill}. ${country.name} aid: $${country.aid} twice/yr.</span></div></div>` +
+          "<div class='rules-row'><b class='rk'>Marriage</b><div><div class='rules-bar'><span><small>Start</small>Newlyweds</span><span class='warn'><small>Mo 6 apart</small>Passing in hall</span><span class='warn'><small>Mo 12 apart</small>Diff. clocks</span><span class='good'><small>3 evenings</small>In step</span></div><span>Once Cinema opens, send both partners there for a shared evening (forgoing wages); select events also grant one.</span></div></div>" +
           "</div>" +
           `<div class='rules-perk'><small>${country.name} city perk</small>${country.trait}</div>`,
         [["Back to the street"]],
@@ -3603,7 +3653,11 @@
       const topIdx = workMonths.reduce((best, n, idx) => (n > workMonths[best] ? idx : best), 0);
       const topLabel = workMonths[topIdx] ? places[topIdx] + " · " + workMonths[topIdx] + (workMonths[topIdx] === 1 ? " shift" : " shifts") : "None";
       const trained = [0, 1].filter((i) => s.xp[i] >= country.need);
-      const labLabel = trained.length === 2 ? "Jo & Kit" : trained.length === 1 ? people[trained[0]] + " only" : "None yet";
+      const labLabel = trained.length === 2 ? "Jo & Kit" : trained.length === 1 ? people[trained[0]] + " only" : "None";
+      const careerBreakdown = places
+        .map((name, idx) => (idx !== CINEMA && workMonths[idx] ? `${name} ${workMonths[idx]}` : ""))
+        .filter(Boolean)
+        .join(" · ");
       const stats = [
         ["Oven deal", deal],
         ["Most worked", topLabel],
@@ -3634,7 +3688,7 @@
       const footnote = tragicWin
         ? "The projector runs every night. Two seats in the back row stay empty."
         : s.win
-          ? (s.projectorChoice === "installed" ? "Kit's father's 35mm projector still hums in the booth, level on its camp-box shims." : "")
+          ? (s.projectorChoice === "installed" ? "Kit's father's 16mm projector still hums in the booth, level on its camp-box shims." : "")
           : s.debt === 2 && s.m < 12
             ? "The key still fits the lock for a week. Nobody has told the new tenant."
             : s.cash < 0
@@ -3678,6 +3732,7 @@
         ${epilogueHtml}${footnote ? `<p class="footnote">${footnote}</p>` : ""}${memoriesHtml}
         <div class="recap">
           <div class="ledger-line"><span><b>Oven:</b> ${deal}</span><span><b>Projector:</b> ${projSummary}</span><span><b>Lab cert:</b> ${labLabel}</span><span><b>Most worked:</b> ${topLabel}</span></div>
+          ${careerBreakdown ? `<div class="career-line">Paid shifts: ${careerBreakdown}</div>` : ""}
           <div class="timeline-wrap">
             <div class="timeline-years"><span></span><span>2028</span><span>2029</span></div>
             <div class="timeline" aria-label="24 months, Jo top row and Kit bottom row">
@@ -3742,7 +3797,7 @@
           ]
         : [["Back to the street", move, "Bakery · Automated"]];
       const ovenBody = first
-        ? `<p>The steel oven rolls through the back door on a pallet jack, taking half the floor. When its timer chirps, a shift disappears from the wall rota. ${lost !== null ? change : ""}</p><p>The owner lays two papers on the flour bin: a $24 buyout check, or a signed slip paying two dollars a month out of the machine's take. Kit stares at the humming steel door where his station used to be. "A cut of the thing that fired me." Jo closes the rent book gently. "Twenty-four gets us past winter. Holding the paper means we still own a piece of this block."</p>`
+        ? `<p>The steel oven rolls through the back door on a pallet jack, taking half the floor. When its timer chirps, a shift disappears from the wall rota. ${lost !== null ? change : ""}</p><p>The owner lays two papers on the flour bin: a $24 buyout check, or a signed slip paying two dollars a month out of the machine's take. Kit stares at the humming steel door where his station used to be. "A cut of the thing that fired me." Jo closes the rent book without looking up. "Twenty-four gets us past winter, Kit. Or we gamble on the machine."</p>`
         : `<p>The second oven fills the rest of the floor. Someone has already peeled the shift rota off the wall. ${lost !== null ? change : ""}</p><p>The owner hands back the aprons in a paper bag.${s.share ? " Their paper share from November still drops two dollars into the jar each month, even as the last shift ends." : ""} The bakery lights come on at four now, and nobody is inside to see them.</p>`;
       const ovenBond = s.together >= 3 ? "In step" : s.together > 0 ? "Holding on" : s.m >= 11 ? "Different clocks" : s.m >= 5 ? "Passing in the hall" : "Newlyweds";
       popup(
@@ -3757,7 +3812,7 @@
       const projBond = s.together >= 3 ? "In step" : s.together > 0 ? "Holding on" : s.m >= 11 ? "Different clocks" : s.m >= 5 ? "Passing in the hall" : "Newlyweds";
       popup(
         country.name + " · Family mail",
-        `<h2>Dad's projector</h2><p>A letter from Kit's dad, with a parcel slip. He found his old 35mm projector under the camping gear and tested it on a reel of Kit's fifth-grade play.</p><p>"Still runs," he writes. "Sorry I kept filming the curtain." Jo sets the brass lens cap beside the rent book and waits to see what Kit will do.</p><b class="status-line">Savings ${money(s.cash)} · ${s.film}/18 repairs · ${projBond}</b>`,
+        `<h2>Dad's projector</h2><p>A letter from Kit's dad, with a parcel slip. He found his old 16mm projector under the camping gear and tested it on a reel of Kit's fifth-grade play.</p><p>"Still runs," he writes. "Sorry I kept filming the curtain." Jo sets the brass lens cap beside the rent book and waits to see what Kit will do.</p><b class="status-line">Savings ${money(s.cash)} · ${s.film}/18 repairs · ${projBond}</b>`,
         [
           [
             "Install it",
@@ -4845,7 +4900,7 @@
         // NERAL: Warm ochre-dusted bazaar lane with yellow-and-charcoal curb blocks, painted speed-breaker stripes & parked wooden vendor pushcart!
         rect(0, 164, 420, 26, "#1f1519");
         for (let cx = 0; cx < 420; cx += 16) rect(cx, 163.5, 8, 2.5, (cx / 16) % 2 ? gold + "aa" : ink);
-        for (let sy = 168; sy < 188; sy += 4.5) rect(116, sy, 14, 2, paper + "55");
+        for (let sy = 168; sy < 188; sy += 4.5) rect(208, sy, 14, 2, paper + "48");
         for (let x = 18; x < 420; x += 72) rect(x, 184, 22, 1.2, gold + "55");
         // Parked wooden bazaar handcart on the right curb!
         rect(344, 155, 28, 6, gold);
@@ -6402,21 +6457,21 @@
           break;
         }
         case "crew": {
-          // Film students in the cinema lobby: distinct action silhouettes — camera operator crouching behind tripod camera, student leaning in clapping BELL ST TAKE 4, Kit gesturing toward the lobby worklight!
-          box(ink, 0, 0, 320, 74);
+          // Film students inside the unlit cinema lobby: clearly visible slate camera on tripod, indoor TICKETS booth transom (not a lit exterior marquee!), clapperboard student, boom-mic student & Kit!
+          box(shadow, 0, 0, 320, 74);
           box(slate, 0, 52, 320, 22);
-          box(red, 174, 5, 134, 27);
-          box(light, 178, 9, 126, 19);
-          type("C I N E M A", 241, 24, 13, ink);
-          for (let k = 0; k < 17; k++) dot(Math.sin(k + t * 5) > 0 ? light : paper, 180 + k * 7, 7, 1.2);
+          box(dusk, 178, 7, 126, 22);
+          box(ink, 182, 10, 118, 16);
+          type("T I C K E T S", 241, 22, 11, pale);
           // Warm worklight cone across the lobby floor.
           cut(light + "3b", 122, 16, 288, 56, 288, 74, 108, 74);
-          // Camera operator crouched behind a 3-legged cinema tripod on left!
+          // Camera operator crouched behind a 3-legged cinema tripod on left (crisp slate housing so camera body reads clearly against dark wall!).
           line(pale, 1.6, 76, 36, 60, 72);
           line(pale, 1.6, 76, 36, 78, 72);
           line(pale, 1.6, 76, 36, 92, 72);
-          box(ink, 66, 25, 22, 13);
-          box(dusk, 86, 28, 8, 7);
+          box(slate, 65, 25, 23, 13);
+          box(pale + "99", 65, 25, 23, 1.5);
+          box(dusk, 86, 28, 9, 7);
           dot(gold, 70, 22, 4.5);
           dot(gold, 81, 22, 4.5);
           // Crouched operator with crisp side-profile face peering through viewfinder!
@@ -6474,7 +6529,7 @@
           box(ink, 272, 41, 8, 12);
           box(gold, 273, 41, 6, 3);
           line(ink, 1.5, 272, 43, 266, 39);
-          sans("2011 PLAY", 284, 21, 5.2, dusk);
+          sans("2006 PLAY", 284, 21, 5.2, dusk);
           // Physical 35mm metallic projector housing, brass lens barrel, steel tripod & spinning top reels!
           cut(light + "55", 96, 33, 199, 9, 199, 63, 96, 39);
           for (const x of [48, 70, 92]) line(slate, 3.2, 70, 46, x, 75);
@@ -7262,12 +7317,12 @@
             box(paper, 213, fy + 1, 1, 1.2);
             box(paper, 223, fy + 1, 1, 1.2);
           }
-          // True-to-life stray cat sitting neatly beside the trunk watching with glowing amber eyes.
-          line(dusk, 3.2, 114, 62, 95, 53 + wave * 3, 12);
-          dot(slate, 116, 57, 7.5, 9.5);
-          dot(dusk, 117, 46, 6.2, 5.5);
-          cut(dusk, 111, 46, 112, 37, 117, 43, 123, 37, 122, 46);
-          for (const x of [114.5, 119.5]) dot(light, x, 46, 1.3, Math.sin(t * 2) > 0.96 ? 0.25 : 1.3);
+          // True-to-life small stray cat sitting neatly beside the trunk watching with glowing amber eyes.
+          line(dusk, 2.4, 114, 63, 100, 56 + wave * 2.4, 9);
+          dot(slate, 115, 59, 5.6, 7.2);
+          dot(dusk, 116, 51, 4.6, 4.1);
+          cut(dusk, 111.5, 51, 112.5, 44.5, 116, 49, 120, 44.5, 120, 51);
+          for (const x of [114.2, 117.8]) dot(light, x, 51, 1.0, Math.sin(t * 2) > 0.96 ? 0.25 : 1.0);
           break;
         }
       }
