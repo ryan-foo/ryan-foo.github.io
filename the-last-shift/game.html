@@ -5,194 +5,137 @@
     content="width=device-width,initial-scale=1"
   /><title>The Last Shift • Bell Street</title>
   <style>
+    :root {
+      --cream: #efe8d8;
+      --gold: #e7a948;
+      --ink: #101522;
+      --rule: 1px solid rgba(239, 232, 216, 0.14);
+      --serif: Georgia, "Times New Roman", serif;
+    }
     * {
       box-sizing: border-box;
     }
     body {
       margin: 0;
-      background: #008080;
-      color: #101125;
+      background: #0c1018;
+      color: var(--cream);
       font:
-        14px Tahoma,
-        Arial,
+        14px -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
         sans-serif;
+      font-variant-numeric: tabular-nums;
     }
     main {
-      max-width: 1120px;
-      margin: 3vh auto;
+      max-width: clamp(675px, calc((100dvh - 382px) * 2.2), 960px);
+      margin: auto;
       padding: 8px;
     }
-    article,
-    button,
-    select,
-    dialog {
-      background: #c0c0c0;
-      border: 2px solid;
-      border-color: white #222 #222 white;
-      box-shadow:
-        inset -1px -1px #808080,
-        inset 1px 1px #ddd;
-      color: inherit;
+    article {
+      background: #131924;
+      border: var(--rule);
+      padding: 0 10px 10px;
     }
-    article,
-    dialog {
-      padding: 4px;
-    }
-    header {
-      background: linear-gradient(90deg, #000080, #1084d0);
-      color: white;
-      font-weight: bold;
+    header,
+    nav,
+    .row {
       display: flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 7px;
     }
-    header span {
+    header {
+      padding: 8px 0;
+      font: bold 17px var(--serif);
+      border-bottom: var(--rule);
+    }
+    header span,
+    header button {
       margin-left: auto;
     }
-    button,
-    select {
-      font:
-        bold 13px Tahoma,
-        Arial;
-      cursor: pointer;
-      padding: 6px 10px;
+    header span {
+      font: italic 14px var(--serif);
     }
-    button:hover:enabled {
-      background: #d7d7dc;
-    }
-    button:active,
-    .on,
-    .in,
-    select {
-      border-color: #555 white white #555;
-      box-shadow: none;
-    }
-    button:disabled {
-      color: #555;
-      cursor: default;
-    }
-    .on {
-      background: #fff5bd;
-    }
-    .row,
     nav {
-      display: flex;
-      gap: 6px;
-      align-items: center;
+      padding: 7px 0;
       flex-wrap: wrap;
     }
-    nav {
-      padding: 6px 3px;
+    #date {
+      font: bold 20px var(--serif);
     }
-    strong {
-      font-size: 18px;
-      letter-spacing: -0.6px;
-    }
-    nav strong {
+    #remaining {
       margin-right: auto;
+      color: #dfd5c0;
     }
-    .in {
-      border-style: solid;
-      border-width: 2px;
-      background: white;
-      padding: 6px;
-    }
-    .news {
-      background: #0e1321;
-      color: #ffde65;
-      font: bold 15px monospace;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      padding: 0;
+    button {
       cursor: pointer;
+      color: inherit;
+      background: transparent;
+      border: 1px solid #efe8d840;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
-    .news b {
-      background: #bd143a;
-      color: white;
-      padding: 8px;
-      z-index: 1;
+    button:hover:enabled,
+    #quick:hover {
+      border-color: var(--gold);
+      background: #2d4152;
     }
-    .news div {
+    button:disabled {
+      cursor: default;
+    }
+    :focus-visible {
+      outline: 2px solid #c84b36;
+      outline-offset: 1px;
+    }
+    [data-music] {
       white-space: nowrap;
-      animation: scroll 46s linear infinite;
+      font-size: 12px;
     }
-    .news:hover div {
-      animation-play-state: paused;
-    }
-    @keyframes scroll {
-      to {
-        transform: translateX(-50%);
-      }
-    }
-    main {
-      max-width: clamp(675px, calc((100dvh - 372px) * 2.2), 930px);
-      margin: 0 auto;
-      padding: 6px;
-    }
-    nav strong {
-      margin: 0;
-      color: navy;
-    }
-    nav #remaining {
-      margin-right: auto;
-    }
-    nav button {
-      padding: 5px 10px;
+    [data-music][aria-pressed="true"] {
+      border-color: var(--gold);
     }
     canvas {
       display: block;
-      image-rendering: pixelated;
       width: 100%;
-    }
-    button:focus-visible,
-    .news:focus-visible {
-      outline: 3px solid #10108a;
-      outline-offset: -4px;
     }
     #people {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px;
+      gap: 6px;
     }
     .person {
       display: flex;
       align-items: center;
       text-align: left;
       gap: 10px;
-      padding: 5px 10px 5px 6px;
-      background: #e2e2e2;
-      min-width: 0;
+      padding: 4px 12px 4px 5px;
+      background: #182032;
     }
     .person canvas {
       width: 42px;
-      box-shadow: 0 0 0 1px #29354d;
     }
     .person span span {
       display: block;
       font-weight: 400;
-      margin-top: 2px;
     }
     .person b {
-      font-size: 18px;
+      font: bold 20px var(--serif);
     }
     .person strong {
       margin-left: auto;
-      color: #005a48;
-      font-size: 16px;
+      font-size: 17px;
     }
-    .person[aria-pressed="true"] {
-      background: #fff7c4;
-      box-shadow: inset 0 0 0 2px navy;
-      border-color: #101125 white white #101125;
-    }
-    .person[aria-pressed="true"] b:before {
-      content: "▸ ";
-      color: navy;
+    .person[aria-pressed="true"],
+    .dest[aria-pressed="true"] span {
+      background: #f5d07a;
+      border-color: var(--gold);
+      color: var(--ink);
+      box-shadow: inset 3px 0 #c84b36;
     }
     .person[aria-pressed="true"]:hover:enabled {
-      background: #fff8d5;
+      background: var(--cream);
     }
     [data-person] {
       touch-action: none;
@@ -200,27 +143,23 @@
       cursor: grab;
     }
     #prompt {
-      padding: 6px 8px;
-      background: #132852;
-      color: #fff;
+      padding: 7px 2px;
       line-height: 1.35;
-      min-height: 31px;
-      margin-top: 4px;
     }
-    #prompt b {
-      color: #ffe790;
+    #prompt b,
+    #balance,
+    #film {
+      color: #f5d07a;
     }
-    #prompt.bad {
-      background: #751330;
+    #prompt.bad,
+    #quick.bad {
+      border-left: 4px solid #c84b36;
+      padding-left: 7px;
     }
-    .map {
-      position: relative;
-      background: #28213d;
-      padding: 0;
-      user-select: none;
-    }
+    .map,
     #scene {
       position: relative;
+      user-select: none;
     }
     #places {
       position: relative;
@@ -234,52 +173,38 @@
       padding: 197.14286% 0 0;
       background: transparent;
       border: 0;
-      box-shadow: none;
-      outline-offset: -3px;
       touch-action: manipulation;
     }
     .dest span {
       display: block;
-      min-height: 50px;
-      background: #e6e6e6;
-      font-size: 15px;
-      padding: 6px 0 3px;
-      line-height: 1.2;
-      border: 2px solid;
-      border-color: white #333 #333 white;
-      box-shadow: inset -1px -1px gray;
+      min-height: 51px;
+      background: #182032;
+      font: bold 17px var(--serif);
+      padding: 6px 0;
+      border: var(--rule);
     }
     .dest small {
       display: block;
-      font-size: 14px;
-      margin: 3px 0 0;
-      color: #005c41;
+      font:
+        600 13px -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        sans-serif;
+      margin-top: 2px;
     }
-    .dest:disabled span,
-    .dest:disabled small {
-      color: #55545f;
-      background: #c3c2cb;
-    }
-    .dest[aria-pressed="true"] span {
-      border-color: #0d1b51 white white #0d1b51;
-      background: #fff4ad;
-      color: #10106a;
+    .dest:disabled span {
+      background: #101522;
+      color: #dfd5c0aa;
     }
     #places .dest:is(:focus-visible, .over, .spot),
     #places .dest:hover:enabled {
-      background: #ffffbb24;
-      box-shadow: inset 0 0 0 3px #fff47d;
+      box-shadow: inset 0 0 0 2px var(--gold);
       outline: 0;
     }
     #places .dest:is(:focus-visible, .over, .spot) span,
     #places .dest:hover:enabled span {
-      background: #fff4ad;
-    }
-    #places .dest.spot {
-      box-shadow:
-        0 0 0 4px #ffdf30,
-        0 0 0 7px #061636,
-        0 0 0 200vmax #021028ce;
+      background: var(--cream);
+      color: var(--ink);
     }
     button.walker,
     button.walker:hover:enabled {
@@ -297,7 +222,7 @@
       z-index: 1;
     }
     button.walker:hover:enabled {
-      outline: 2px dashed #fff19c;
+      outline: 2px dashed #f5d07a;
       outline-offset: 0;
     }
     .dragging .walker {
@@ -330,70 +255,10 @@
       padding: 9px 10px;
       font-size: 15px;
     }
-    #summary strong {
-      text-align: right;
-      font-size: clamp(16px, 2.1vw, 21px);
-      color: #053c72;
-    }
-    #summary small {
-      display: block;
-      grid-column: 1/-1;
-      font-size: 13px;
-      line-height: 1.3;
-      font-weight: 400;
-    }
-    #quick:hover:enabled {
-      background: #fffadd;
-    }
-    #quick:hover span {
-      text-decoration: underline;
-    }
-    #quick.bad {
-      background: #ffe7da;
-    }
-    #quick.bad strong {
-      color: #a30018;
-    }
-    #reel {
-      grid-column: 1/-1;
-      display: flex;
-      gap: 2px;
-    }
-    #reel i {
-      flex: 1;
-      height: 9px;
-      background: #dddde6;
-      box-shadow: inset 1px 1px #a0a0b0;
-    }
-    #reel .done {
-      background: #107375;
-      box-shadow: none;
-    }
-    #reel .planned {
-      background: #ffc43d;
-      box-shadow: inset 0 0 0 1px #ab6e12;
-    }
-    #month,
-    #advance,
-    #choices button:first-child {
-      background: navy;
-      color: white;
-    }
-    #month {
-      font-size: 18px;
-      line-height: 1.3;
-    }
-    #month:hover:enabled,
-    #advance:hover:enabled,
-    #choices button:first-child:hover:enabled {
-      background: #174690;
-    }
     #moment {
       padding: 8px 12px;
-      background: #fff5be;
+      background: #f1eadc;
       line-height: 1.4;
-      border: 2px solid #171938;
-      box-shadow: 3px 3px #17193888;
       position: absolute;
       z-index: 2;
       top: 8px;
@@ -405,7 +270,7 @@
     }
     #moment b {
       font-size: 16px;
-      color: navy;
+      color: #141926;
     }
     #moment button {
       float: right;
@@ -429,9 +294,7 @@
     .news {
       font-size: 13px;
     }
-    .news b {
-      padding: 6px;
-    }
+
     #choices {
       display: flex;
       gap: 5px;
@@ -456,7 +319,7 @@
     #modal dd {
       padding: 4px 0;
       margin: 0;
-      border-bottom: 1px solid silver;
+      border-bottom: 1px solid #14192644;
     }
     #feed {
       max-height: 48vh;
@@ -576,103 +439,166 @@
         gap: 1px 4px;
       }
     }
+
+    #quick,
+    #project,
+    .news {
+      border: var(--rule);
+      background: var(--ink);
+    }
+    #summary strong {
+      text-align: right;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+    #summary small {
+      grid-column: 1/-1;
+      font-weight: 400;
+      line-height: 1.3;
+      color: #dfd5c0;
+    }
+    #reel {
+      display: flex;
+      grid-column: 1/-1;
+      gap: 2px;
+    }
+    #reel i {
+      flex: 1;
+      height: 7px;
+      background: #2d4152;
+    }
+    #reel .done {
+      background: #dfd5c0;
+    }
+    #reel .planned {
+      background: var(--gold);
+    }
+    #month {
+      font: bold 18px var(--serif);
+    }
+    #moment {
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      box-shadow: none;
+    }
+    .news {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      overflow: hidden;
+      color: #dfd5c0;
+    }
+    .news b {
+      background: #c84b36;
+      color: var(--cream);
+      letter-spacing: 0.1em;
+      font-size: 11px;
+      z-index: 1;
+      padding: 7px 10px;
+    }
+    .news div {
+      white-space: nowrap;
+      animation: scroll 60s linear infinite;
+    }
+    @keyframes scroll {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+    .news:hover div,
+    .learning .news div {
+      animation-play-state: paused;
+    }
     @media (prefers-reduced-motion: reduce) {
       .news div {
         animation: none;
       }
     }
-    dialog {
-      width: 440px;
-      max-width: 94%;
+    dialog,
+    #guide {
+      background: #f1eadc;
+      color: #141926;
+      border: 1px solid #141926;
+      padding: 5px;
       line-height: 1.5;
     }
+    dialog {
+      width: 455px;
+      max-width: 94%;
+    }
     dialog::backdrop {
-      background: #00133277;
+      background: #0c1018db;
     }
-    dialog section {
-      padding: 12px;
+    dialog header,
+    #guide header {
+      padding: 5px 10px 9px;
+      border-bottom: 1px solid #141926;
     }
-    dialog button {
-      margin: 4px;
+    dialog section,
+    #guide section {
+      padding: 15px;
+    }
+    dialog button,
+    #guide button,
+    #moment button {
+      border-color: #14192688;
+    }
+    dialog button:hover:enabled,
+    #guide button:hover:enabled,
+    #moment button:hover:enabled {
+      background: #dfd5c0;
+      border-color: #141926;
     }
     h2 {
+      font: bold 25px/1.12 var(--serif);
       margin: 0;
-      color: navy;
     }
     p {
       margin: 10px 0;
+    }
+    #ending {
+      margin-bottom: 10px;
     }
     #guide {
       position: absolute;
       z-index: 11;
       width: min(355px, 94vw);
-      background: #c0c0c0;
-      border: 3px outset white;
-      box-shadow: 5px 6px #0006;
-      font-size: 15px;
-      line-height: 1.4;
-    }
-    #guide section {
-      padding: 12px;
-    }
-    #guide h2 {
-      font-size: 19px;
     }
     #guide progress {
       display: block;
       width: 100%;
-      height: 6px;
-      accent-color: teal;
+      height: 5px;
+      accent-color: #c84b36;
     }
     #guide footer {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 5px;
+      align-items: center;
       font-size: 12px;
-      color: navy;
     }
-    #advance,
-    #teach {
-      background: navy;
-      color: white;
-    }
-    .spot {
+    .spot,
+    #places .dest.spot {
       position: relative;
       z-index: 9;
-      outline: 4px solid #ffdf30;
-      box-shadow:
-        0 0 0 7px #061636,
-        0 0 0 200vmax #021028ce;
-      background-color: #fffed7;
-    }
-    .learning .news div {
-      animation-play-state: paused;
+      outline: 3px solid var(--gold);
+      box-shadow: 0 0 0 200vmax #101522cc;
     }
     #atlas {
       width: min(760px, 96vw);
       max-height: 96dvh;
     }
     #atlas::backdrop {
-      background: teal;
-    }
-    #atlas section {
-      padding: 12px;
+      background: #0c1018;
     }
     #atlas .row {
       justify-content: center;
     }
-    #atlas button {
+    #atlas .row button {
       font-size: 16px;
-      padding: 9px 20px;
-    }
-    #atlas .primary {
-      background: navy;
-      color: white;
+      padding: 10px 22px;
     }
     #sea {
       position: relative;
-      background: #146b89;
+      background: #142130;
       overflow: hidden;
     }
     #sea svg {
@@ -684,102 +610,111 @@
       inset: 0;
       align-content: center;
       text-align: center;
-      color: white;
-      background: #061742a6;
-      font: bold clamp(14px, 2vw, 19px) / 1.45 monospace;
-      text-shadow: 2px 2px #001;
+      color: var(--cream);
+      background: #101522c9;
+      font: italic clamp(14px, 2vw, 20px) var(--serif);
+    }
+    #cover small {
+      font: 600 12px sans-serif;
+      letter-spacing: 0.24em;
+      color: #f5d07a;
     }
     #cover h1 {
-      font: 1000 clamp(26px, 7vw, 72px) / 1 Arial;
-      margin: 10px 0;
-      color: #ffe787;
-      text-shadow:
-        3px 4px #9a391a,
-        6px 7px #101331;
+      font: bold clamp(30px, 8vw, 77px)/1 var(--serif);
       letter-spacing: -0.045em;
+      margin: 12px 0;
+      text-shadow: 2px 2px #c84b36;
     }
     #atlas .pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      font-size: clamp(11px, 2vw, 16px);
-      padding: 4px 8px;
-      line-height: 1.25;
+      font: bold clamp(14px, 2vw, 20px) var(--serif);
+      padding: 4px 10px;
+      background: #f1eadc;
     }
     .pin b {
       display: block;
-      font: bold 0.86em monospace;
-      letter-spacing: 1px;
-      color: white;
-      padding: 3px;
+      font: 600 10px sans-serif;
+      letter-spacing: 0.1em;
+      margin: 4px 0;
     }
-    .pin[aria-pressed="true"] {
-      outline: 3px solid #fff255;
-      box-shadow: 0 0 0 6px navy;
-      background: #fffccb;
+    #atlas .pin[aria-pressed="true"],
+    #atlas .pin:hover {
+      background: #f5d07a;
+      box-shadow: 3px 3px #c84b36;
     }
     #briefing {
-      padding: 10px;
-      background: white;
-      border: 2px inset;
-      margin: 7px 0;
-    }
-    #briefing p {
-      margin: 5px 0;
+      border-block: 1px solid #14192655;
+      padding: 8px 0;
+      margin: 8px 0;
     }
     #briefing strong {
-      color: navy;
+      font: bold 20px var(--serif);
     }
-    @media (max-width: 520px) {
-      #atlas button {
-        font-size: 14px;
-        padding: 7px 10px;
-      }
-      #atlas .pin {
-        padding: 3px;
-      }
-      #atlas section {
-        padding: 7px;
-      }
-      #atlas {
-        font-size: 13px;
-      }
-      #sea svg {
-        min-height: 181px;
-      }
+    #briefing p {
+      margin: 4px 0;
     }
-    header button[data-music],
-    #atlas header button[data-music] {
-      margin: 0 0 0 auto;
-      padding: 4px 8px;
-      font:
-        bold 13px Tahoma,
-        Arial,
-        sans-serif;
-      white-space: nowrap;
-      color: #111;
-      min-height: 26px;
+    #month,
+    #advance,
+    #choices button:first-child,
+    #atlas .primary {
+      background: #e7a948;
+      color: #101522;
+      border-color: #101522;
     }
-    header [data-music][aria-pressed="true"] {
-      color: navy;
+    #month:hover,
+    #advance:hover,
+    #choices button:first-child:hover,
+    #atlas .primary:hover {
+      background: #f5d07a;
     }
-    header button[data-music]:focus-visible {
-      outline: 2px solid #ffdf30;
-      outline-offset: 1px;
+    @media (max-width: 680px) {
+      header {
+        padding: 5px;
+        font-size: 15px;
+      }
+      #date {
+        font-size: 15px;
+      }
+      #summary strong {
+        text-align: left;
+        font-size: 18px;
+      }
+      #month {
+        font-size: 17px;
+        padding: 9px;
+      }
+      .dest span {
+        font-family: inherit;
+      }
     }
     @media (max-width: 520px) {
       .edition {
         display: none;
       }
-      header button[data-music],
-      #atlas header button[data-music] {
-        min-height: 32px;
+      #atlas .row button {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+      #atlas section {
+        padding: 10px;
+      }
+      #sea svg {
+        min-height: 181px;
+      }
+      #guide header {
+        font-size: 14px;
+      }
+      #cover div {
+        margin: auto;
+        max-width: 90%;
       }
     }
   </style>
   <main>
     <article>
       <header>
-        ▣ &nbsp; THE LAST SHIFT <span id="locality" class="edition"></span
+        The Last Shift <span id="locality" class="edition"></span
         ><button data-music></button>
       </header>
       <nav>
@@ -797,8 +732,8 @@
         >
           <canvas
             id="portrait0"
-            width="32"
-            height="36"
+            width="64"
+            height="72"
             aria-hidden="true"
           ></canvas
           ><span><b>Jo</b><span id="plan0"></span></span
@@ -812,8 +747,8 @@
         >
           <canvas
             id="portrait1"
-            width="32"
-            height="36"
+            width="64"
+            height="72"
             aria-hidden="true"
           ></canvas
           ><span><b>Kit</b><span id="plan1"></span></span
@@ -826,8 +761,8 @@
         <div id="scene">
           <canvas
             id="streetArt"
-            width="420"
-            height="190"
+            width="840"
+            height="380"
             aria-label="Bell Street. Select Jo or Kit above, then choose a place below."
           ></canvas>
           <div id="places" aria-label="Destinations" role="group"></div>
@@ -867,7 +802,12 @@
         aria-label="Read the news archive"
         tabindex="0"
         onclick="archive()"
-        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();archive()}"
+        onkeydown="
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            archive();
+          }
+        "
       >
         <b>NEWS</b>
         <div id="ticker"></div>
@@ -876,12 +816,13 @@
   </main>
   <dialog id="atlas" aria-label="The Last Shift">
     <header>
-      ▣ &nbsp; THE LAST SHIFT <span class="edition">World edition · 2028</span
+      The Last Shift <span class="edition">World edition · 2028</span
       ><button data-music></button>
     </header>
     <div id="sea">
       <svg
         viewBox="0 0 720 337"
+        preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-label="Map of the Meridian Sea"
       >
@@ -892,54 +833,65 @@
             height="32"
             patternUnits="userSpaceOnUse"
           >
-            <path d="M32 0H0V32" fill="none" stroke="#78cad4" opacity=".24" />
+            <path d="M32 0H0V32" fill="none" stroke="#dfd5c0" opacity=".24" />
           </pattern>
           <path
             id="west"
-            d="M0 0H290V26H270V51H227V73H250V97H219V118H180V155H163V193H126V161H97V134H50V114H0Z"
+            d="M0 0H288L294 16 276 36 237 43 204 72 236 65 253 86 212 109 200 127 171 122 166 170 142 193 119 153 98 144 87 113 49 128 31 115 0 119Z"
           />
           <path
             id="east"
-            d="M720 0H503V23H464V48H397V79H417V100H452V130H428V164H461V172H536V142H559V187H594V155H622V115H656V89H720Z"
+            d="M720 0H505L487 30 436 40 392 74 401 92 449 107 427 140 448 165 487 155 535 174 562 135 581 185 609 146 605 120 662 87 720 91Z"
           />
           <path
             id="isles"
-            d="M318 193h60v14h12v12h-32v12h-47v-21h-14v-9h21Z M264 220h19v11h-19Z M399 192h13v12h-13Z"
+            d="M291 212L316 191 354 185 389 208 363 226 312 244Z M264 220l23 -7 -9 23Z M398 189l16 7 -13 11Z"
           />
           <g id="lands">
             <use href="#west" />
             <use href="#east" />
             <use href="#isles" />
             <path
-              d="M0 218H45V253H92V277H147V309H185V337H0Z M720 221H667V251H619V289H542V318H485V337H720Z M216 145h17v23h-17Z M424 234h24v19h-24Z"
+              d="M0 210L43 238 75 236 101 276 144 283 185 337H0Z M720 211L660 249 609 251 580 294 532 299 485 337H720Z M210 146l21 -5 -8 21Z M421 233l20 4 -14 14Z"
             />
           </g>
         </defs>
-        <rect width="720" height="337" fill="#146b89" />
+        <rect width="720" height="337" fill="#142130" />
         <rect width="720" height="337" fill="url(#grid)" />
         <use
           href="#lands"
-          transform="translate(0 7)"
-          fill="#073c52"
-          stroke="#073c52"
+          transform="translate(3 4)"
+          fill="#101522"
+          stroke="#101522"
           stroke-width="6"
         />
-        <use href="#lands" fill="#7bbb7f" stroke="#ffe39a" stroke-width="5" />
-        <path
-          fill="#448c6b"
-          d="M0 0H200V18H142V48H99V72H0Z M720 0H572V40H531V61H484V81H605V51H720Z M720 287H660V311H600V337H720Z"
+        <use href="#lands" fill="#dcd2bc" stroke="#dfd5c0" stroke-width="5" />
+        <use
+          href="#lands"
+          fill="none"
+          stroke="#476274"
+          stroke-width="1"
+          transform="translate(-4 -5)"
         />
         <path
           d="M136 107Q200 282 346 210T525 99"
-          stroke="#fffbc8"
+          fill="none"
+          stroke="#c84b36"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-dasharray="1 9"
+        />
+        <path
+          d="M136 107Q200 282 346 210T525 99"
+          stroke="#efe8d8"
           stroke-width="2"
-          stroke-dasharray="6 7"
+          stroke-dasharray="2 8"
           fill="none"
         />
         <g
-          font-family="monospace"
+          font-family="Georgia,serif"
           font-weight="bold"
-          fill="#b9edf0"
+          fill="#dfd5c0"
           letter-spacing="4"
         >
           <text x="201" y="313">MERIDIAN SEA</text>
@@ -1067,9 +1019,7 @@
             i +
             ')">' +
             c.name +
-            '<b style="background:' +
-            c.color +
-            '">' +
+            "<b>" +
             c.level.toUpperCase() +
             "</b></button>",
         )
@@ -1560,7 +1510,7 @@
     function popup(title, html, choices) {
       show();
       $("modal").innerHTML =
-        "<header>▣ " +
+        "<header>" +
         title +
         "<button data-music></button></header><section>" +
         html +
@@ -1622,7 +1572,7 @@
         s.debt === 2
           ? "Two months behind, Jo and Kit pack their flat."
           : s.win
-            ? "<canvas id=ending width=320 height=66></canvas>Kit threads the projector. Jo saves two seats in the back row."
+            ? "<canvas id=ending width=640 height=132></canvas>Kit threads the projector. Jo saves two seats in the back row."
             : s.cash < 0
               ? "December ends with " + money(-s.cash) + " in unpaid bills."
               : "The demolition permit arrives with " +
@@ -1841,10 +1791,10 @@
       ctx = canvas.getContext("2d");
     function rect(x, y, w, h, c) {
       ctx.fillStyle = c;
-      ctx.fillRect(Math.floor(x), Math.floor(y), w, h);
+      ctx.fillRect(x, y, w, h);
     }
     function label(x, y, t, c) {
-      ctx.font = "bold 7px monospace";
+      ctx.font = "bold 8px sans-serif";
       ctx.textAlign = "center";
       ctx.fillStyle = c;
       ctx.fillText(t, x, y);
@@ -1946,7 +1896,69 @@
       addEventListener("blur", stopDrag);
     }
 
-    // Jo and Kit share a walking cycle, with different silhouettes, clothes and expressions.
+    const ink = "#101522",
+      shadow = "#182032",
+      slate = "#2d4152",
+      dusk = "#476274",
+      paper = "#efe8d8",
+      pale = "#dfd5c0",
+      steel = "#6fa5b5",
+      ice = "#9ad0db",
+      gold = "#e7a948",
+      light = "#f5d07a",
+      red = "#c84b36";
+    function shape(c, color, ...p) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.moveTo(p[0], p[1]);
+      for (let k = 2; k < p.length; k += 2) c.lineTo(p[k], p[k + 1]);
+      c.closePath();
+      c.fill();
+    }
+    function stroke(c, color, width, x, y, u, v, bend = 0) {
+      c.beginPath();
+      c.moveTo(x, y);
+      c.quadraticCurveTo((x + u) / 2, (y + v) / 2 + bend, u, v);
+      c.lineWidth = width;
+      c.strokeStyle = color;
+      c.stroke();
+    }
+    function oval(c, color, x, y, r, h = r) {
+      c.beginPath();
+      c.ellipse(x, y, r, h, 0, 0, Math.PI * 2);
+      c.fillStyle = color;
+      c.fill();
+    }
+    function sign(x, y, name, color, size = 7) {
+      ctx.font = "bold " + size + "px Georgia,serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = color;
+      ctx.fillText(name, x, y);
+    }
+    // One plate of stipple, independent of the game's random stream.
+    function makeGrain() {
+      const tile = document.createElement("canvas");
+      tile.width = tile.height = 128;
+      const c = tile.getContext("2d");
+      for (let y = 0; y < 128; y++)
+        for (let x = 0; x < 128; x++) {
+          const dot = (x + 2 * (y >> 2)) % 4 === 0 && y % 4 === 0;
+          c.fillStyle =
+            dot || Math.sin(x * 97 + y * 113 + x * y * 1.7) > 0.48
+              ? paper
+              : ink;
+          c.fillRect(x, y, 1, 1);
+        }
+      return ctx.createPattern(tile, "repeat");
+    }
+    function overlayGrain(c) {
+      c.save();
+      c.resetTransform();
+      c.globalAlpha = 0.06;
+      c.fillStyle = grain;
+      c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+      c.restore();
+    }
     function sibling(
       c,
       i,
@@ -1958,492 +1970,662 @@
       scale = 1,
       facing = i ? -1 : 1,
     ) {
-      const ink = "#221b37",
-        hair = i ? "#783637" : "#302643",
-        skin = i ? "#ffbd83" : "#d98958",
-        lit = i ? "#ffe0a6" : "#ffb67d";
-      const coat = i ? "#e14750" : "#137695",
-        trim = i ? "#ffb338" : "#5be2cc";
-      const happy = mood === "cheer",
-        low = mood === "worry",
-        step = Math.floor(t * 5 + i) % 4;
-      const hop = happy ? Math.round(Math.max(0, Math.sin(t * 8 + i)) * 5) : 0;
-      const dy = low ? 2 : step === 1 ? 1 : 0;
+      const gait = activity === "walk" ? Math.sin(t * 5) : 0,
+        coat = activity === "silhouette" ? ink : i ? red : dusk,
+        trim = activity === "silhouette" ? shadow : i ? light : pale;
       c.save();
-      c.translate(Math.round(x), floor - hop);
+      c.translate(x, floor);
       c.scale(facing * scale, scale);
-      const box = (a, b, w, h, color) => {
-        c.fillStyle = color;
-        c.fillRect(a, b, w, h);
-      };
-      for (let side of [-1, 1]) {
-        const stride = activity === "walk" ? [2, 0, -2, 0][step] * side : 0,
-          leg = (side === 1 ? 3 : -5) + stride,
-          up =
-            happy || (activity === "walk" && step === (side === 1 ? 0 : 2))
-              ? 2
-              : 0;
-        box(leg - 1, -9, 5, 8 - up, ink);
-        box(leg, -8, 3, 5 - up, "#51568b");
-        box(leg - 1, -3 - up, 7, 3, ink);
-        box(leg, -2 - up, 5, 1, trim);
-      }
-      c.translate(0, dy);
-      box(-7, -16, 14, 10, ink);
-      box(-6, -15, 12, 7, coat);
-      box(-5, -9, 10, 1, trim);
-      box(-2, -14, 3, 5, trim);
-      box(-3, -15, 6, 2, "#ffe0a6");
-      for (let side of [-1, 1]) {
-        const raised =
-          happy || (side === 1 && activity === "repair" && step < 2);
-        const swing = activity === "walk" ? [0, 2, 0, -2][step] * side : 0,
-          a = (side === 1 ? 6 : -10) + swing,
-          hand = raised ? -21 : -10;
-        box(a - 1, raised ? -20 : -15, 6, 8, ink);
-        box(a, raised ? -17 : -14, 4, 5, coat);
-        box(a, hand, 4, 3, skin);
-        if (side === 1 && activity === "repair" && !happy) {
-          box(a + 2, hand - 7, 2, 9, ink);
-          box(a, hand - 7, 7, 3, "#9daebf");
-        }
-      }
-      if (i) {
-        box(-11, -27, 7, 9, ink);
-        box(-10, -26, 6, 7, hair);
-        box(-10, -28, 6, 2, trim);
-      }
-      box(-8, -28, 16, 14, ink);
-      box(-6, -30, 12, 17, ink);
-      box(-9, -25, 18, 8, ink);
-      box(-7, -26, 14, 10, skin);
-      box(-5, -24, 12, 8, lit);
-      box(-4, -16, 9, 2, skin);
-      box(-7, -27, 14, 4, hair);
-      box(-5, -29, 10, 4, hair);
-      box(-8, -24, 4, 6, hair);
-      if (i) {
-        box(-6, -31, 12, 3, ink);
-        box(-5, -30, 10, 2, hair);
-        box(-5, -27, 10, 2, trim);
-        box(-3, -24, 4, 3, hair);
-      } else {
-        box(-8, -28, 14, 4, "#15405f");
-        box(-6, -30, 10, 3, trim);
-        box(-7, -26, 17, 2, trim);
-        box(9, -25, 2, 2, ink);
-      }
-      for (let a of [-2, 4]) {
-        if (happy) {
-          box(a, -21, 3, 1, ink);
-          box(a + 1, -22, 1, 1, ink);
-        } else {
-          box(a, -21, 2, (t + i * 0.4) % 3.7 < 0.17 ? 1 : 3, ink);
-          if (low) box(a, -23, 3, 1, ink);
-        }
-        box(a - 1, -18, 2, 1, "#ef8066");
-      }
-      box(0, -17, 4, happy ? 2 : 1, ink);
-      if (low) {
-        box(0, -16, 1, 1, ink);
-        box(3, -16, 1, 1, ink);
-      }
-      if (happy) box(1, -16, 2, 1, "#ff806f");
-      if (
-        !happy &&
-        (activity === "stall" || activity === "care" || activity === "task")
-      ) {
-        box(3, -12, 10, 7, ink);
-        box(
-          4,
-          -11,
-          8,
-          5,
-          activity === "stall"
-            ? "#f69b35"
-            : activity === "care"
-              ? "#fffce7"
-              : "#8992c5",
+      for (const side of [-1, 1]) {
+        const foot = side * (2.5 + gait * 5),
+          lift = Math.max(0, side * gait) * 2;
+        shape(
+          c,
+          ink,
+          -2,
+          -16,
+          3,
+          -16,
+          foot + 1,
+          -2 - lift,
+          foot + 3,
+          -lift,
+          foot - 1.6,
+          -lift,
         );
-        if (activity === "care") {
-          box(7, -11, 2, 5, "#d34750");
-          box(5, -9, 6, 1, "#d34750");
-        }
-        if (activity === "task") box(6, -10, 4, 2, trim);
-        if (activity === "stall") {
-          box(5, -14, 6, 2, ink);
-          box(6, -13, 4, 1, lit);
-        }
+        stroke(c, slate, 0.7, side, -13, foot, -3 - lift);
       }
-      if (!happy && activity === "bake") {
-        const y = -12 + (step === 2 ? 1 : 0);
-        box(1, y, 13, 6, ink);
-        box(3, y - 1, 9, 2, ink);
-        box(2, y + 1, 11, 4, "#dc843b");
-        box(4, y, 7, 2, "#ffca6b");
-        for (let a = 4; a < 12; a += 3) box(a, y + 1, 1, 2, "#fff3a0");
+      c.translate(0, -Math.abs(gait) * 1.3);
+      c.rotate(
+        mood === "worry"
+          ? 0.16
+          : mood === "cheer"
+            ? -0.09
+            : 0.025 * Math.sin(t * 2 + i),
+      );
+      shape(c, ink, -4, -23, 1, -26, 4, -24, 6, -11, -6, -11);
+      shape(c, coat, -4, -22, 0, -25, 3, -23, 5, -12, -5, -13);
+      shape(c, shadow + "99", -4, -22, -1, -21, 1, -13, -5, -13);
+      stroke(c, trim, 0.8, 2, -23, 4, -13);
+      // Side-lit profiles, cut out against the collar.
+      shape(
+        c,
+        ink,
+        -4,
+        -30,
+        -2,
+        -33,
+        2,
+        -33,
+        4,
+        -31,
+        4,
+        -28,
+        5,
+        -27,
+        2,
+        -24,
+        -3,
+        -24,
+      );
+      shape(
+        c,
+        pale,
+        -1,
+        -29,
+        3,
+        -31,
+        3,
+        -29,
+        4.4,
+        -27.5,
+        3,
+        -27,
+        2.5,
+        -25.5,
+        0,
+        -25.5,
+        -2,
+        -28,
+      );
+      stroke(c, ink, 0.45, 1, -28.8, 2.6, -29);
+      if (i) {
+        shape(c, ink, -3, -31, -7, -32, -9, -24 + gait, -5, -26, -4, -29);
+        shape(
+          c,
+          gold,
+          -4,
+          -26,
+          4,
+          -25,
+          3,
+          -23,
+          -4,
+          -24,
+          -10,
+          -20 + gait,
+          -9,
+          -23 + gait,
+        );
+        oval(c, gold, -4, -30, 1);
+      } else {
+        shape(c, dusk, -4, -30, -3, -33, 1, -34, 4, -32, 6, -31, -1, -30);
+        stroke(c, pale, 0.65, -4, -30, 6, -31);
+        shape(c, slate, -4, -26, 3, -24, 1, -21);
+      }
+      const hand = activity === "walk" ? gait * 6 : 6,
+        hy =
+          activity === "repair"
+            ? -20 + Math.sin(t * 7) * 3
+            : activity === "walk"
+              ? -13
+              : -17;
+      stroke(c, ink, 3.7, -2, -22, hand, hy, 5);
+      stroke(c, coat, 2.5, -2, -22, hand, hy, 4);
+      oval(c, pale, hand, hy, 1.4);
+      c.translate(hand, hy);
+      if (activity === "repair") {
+        c.rotate(0.5 + 0.6 * Math.sin(t * 7));
+        stroke(c, gold, 1.4, 0, 2, 0, -7);
+        stroke(c, paper, 2, -3, -7, 3, -7);
+      } else if (activity === "bake") {
+        oval(c, gold, 1, -2, 5, 2.3);
+        for (let k = -2; k < 4; k += 2)
+          stroke(c, paper, 0.7, k, -3.7, k + 1, -2);
+        stroke(c, ink, 1, -5, 0, 7, 0);
+      } else if (activity === "care") {
+        c.fillStyle = paper;
+        c.fillRect(-3, 1, 8, 6);
+        stroke(c, red, 1.4, 1, 2, 1, 6);
+        stroke(c, red, 1.4, -1, 4, 3, 4);
+      } else if (activity === "task") {
+        shape(c, steel, -2, 0, 0, -7, 6, -7, 4, 0);
+        stroke(c, ice, 1, 1, -5, 4, -5);
+      } else if (activity === "stall") {
+        for (let k = -2; k <= 4; k += 3)
+          oval(c, k === 1 ? red : gold, k, -1, 1.7);
+        shape(c, pale, -4, 0, 6, 0, 4, 4, -2, 4);
+      } else if (activity === "rest") {
+        oval(c, paper, 3, -2, 2, 1.7);
+        oval(c, ink, 3, -2, 1);
+        shape(c, light, -1, -4, 3, -4, 2, 0, -1, 0);
       }
       c.restore();
     }
-    // A seven-pixel sign alphabet keeps the shop fronts crisp at phone sizes.
-    const alphabet = {
-      A: [14, 17, 17, 31, 17, 17, 17],
-      B: [30, 17, 17, 30, 17, 17, 30],
-      C: [15, 16, 16, 16, 16, 16, 15],
-      D: [30, 17, 17, 17, 17, 17, 30],
-      E: [31, 16, 16, 30, 16, 16, 31],
-      F: [31, 16, 16, 30, 16, 16, 16],
-      G: [15, 16, 16, 23, 17, 17, 15],
-      H: [17, 17, 17, 31, 17, 17, 17],
-      I: [14, 4, 4, 4, 4, 4, 14],
-      J: [7, 2, 2, 2, 2, 18, 12],
-      K: [17, 18, 20, 24, 20, 18, 17],
-      L: [16, 16, 16, 16, 16, 16, 31],
-      M: [17, 27, 21, 21, 17, 17, 17],
-      N: [17, 25, 25, 21, 19, 19, 17],
-      O: [14, 17, 17, 17, 17, 17, 14],
-      P: [30, 17, 17, 30, 16, 16, 16],
-      Q: [14, 17, 17, 17, 21, 18, 13],
-      R: [30, 17, 17, 30, 20, 18, 17],
-      S: [15, 16, 16, 14, 1, 1, 30],
-      T: [31, 4, 4, 4, 4, 4, 4],
-      U: [17, 17, 17, 17, 17, 17, 14],
-      V: [17, 17, 17, 17, 17, 10, 4],
-      W: [17, 17, 17, 21, 21, 21, 10],
-      X: [17, 17, 10, 4, 10, 17, 17],
-      Y: [17, 17, 10, 4, 4, 4, 4],
-      Z: [31, 1, 2, 4, 8, 16, 31],
-    };
-    function sign(x, y, name, color) {
-      for (const [i, ch] of [...name].entries()) {
-        alphabet[ch].forEach((bits, row) => {
-          for (let bit = 0; bit < 5; bit++)
-            if (bits & (16 >> bit))
-              rect(x + i * 6 - name.length * 3 + bit, y + row, 1, 1, color);
-        });
+    function skyline(t, wet) {
+      const c = ctx;
+      rect(0, 0, 420, 100, slate);
+      shape(c, dusk, 0, 42, 85, 23, 138, 31, 264, 15, 420, 37, 420, 96, 0, 96);
+      oval(c, paper, 257, 25, 15);
+      for (let k = 0; k < 8; k++) {
+        const x = ((k * 143 + t * 1.6) % 550) - 110,
+          y = 8 + k * 5;
+        shape(c, pale + "33", x, y, x + 54, y - 3, x + 100, y, x + 29, y + 1);
       }
-    }
-    function storefronts(t, night) {
-      const ink = "#201c3d",
-        light = "#fff1b2",
-        dark = "#3f345e",
-        glass = night ? "#ffc060" : "#9cdeed";
-      function windowPane(x, y, w, h, c = glass) {
-        rect(x, y, w, h, ink);
-        rect(x + 2, y + 2, w - 4, h - 4, c);
-        rect(x + 2, y + 2, w - 4, 3, "#37294b55");
-        rect(x + 3, y + 5, 2, Math.max(2, h - 9), "#fffcdaaa");
-        rect(x + Math.floor(w / 2), y + 2, 2, h - 4, ink);
-        rect(x - 1, y + h, w + 2, 2, light);
-      }
-      function awning(x, y, c1, c2) {
-        rect(x, y, 64, 10, ink);
-        for (let k = 0; k < 10; k++) {
-          const x0 = x + 2 + k * 6,
-            color = k % 2 ? c1 : c2;
-          rect(x0, y + 1, 6, 7, color);
-          rect(x0 + 1, y + 8, 4, 2, color);
-        }
-        rect(x + 2, y + 6, 60, 2, "#401e5555");
-      }
-      function frame(x, y, w, h, color) {
-        rect(x, y, w, h, ink);
-        rect(x + 2, y + 2, w - 4, h - 4, color);
-        rect(x + 3, y + 2, w - 6, 1, "#ffffff66");
-      }
-      function flowerpot(x, y) {
-        rect(x - 1, y, 10, 3, ink);
-        rect(x, y + 3, 8, 5, ink);
-        rect(x + 1, y + 2, 6, 4, "#cd624c");
-        for (let k = 0; k < 4; k++) {
-          rect(x + k * 3 - 2, y - 4 + (k % 2), 4, 5, "#22765e");
+      if (country === countries[0]) {
+        rect(0, 51, 420, 42, slate);
+        for (let k = 0; k < 70; k++)
           rect(
-            x + k * 3 - 1,
-            y - 6 + (k % 2),
-            2,
-            3,
-            k % 2 ? "#fff994" : "#ff8293",
+            (k * 73) % 420,
+            51 + ((k * 13) % 25),
+            6 + (k % 16),
+            0.5,
+            pale + "4d",
           );
+        for (const x of [54, 89, 363]) {
+          stroke(c, shadow, 2, x, 52, x + 7, 25);
+          stroke(c, shadow, 2, x + 21, 52, x + 12, 25);
+          rect(x - 9, 24, 49, 2, shadow);
+          rect(x + 6, 14, 2, 12, shadow);
+          stroke(c, shadow, 0.7, x - 9, 24, x + 7, 14);
+          stroke(c, shadow, 0.7, x + 7, 14, x + 38, 24);
+          stroke(c, shadow, 0.6, x + 32, 26, x + 32, 41);
+          rect(x + 30, 41, 4, 2, shadow);
+        }
+        const beam = 27 + Math.sin(t * 0.45) * 14;
+        shape(c, paper + "30", 301, 34, 166, beam - 11, 166, beam + 10);
+        shape(c, shadow, 296, 52, 299, 35, 304, 35, 307, 52);
+        rect(298, 32, 7, 4, paper);
+        shape(c, ink, 296, 32, 302, 28, 307, 32);
+        const x = 213 + Math.sin(t * 0.09) * 48;
+        shape(c, shadow, x, 51, x + 43, 51, x + 37, 56, x + 5, 56);
+        rect(x + 6, 46, 30, 6, shadow);
+        rect(x + 13, 43, 10, 4, shadow);
+        for (let k = 0; k < 7; k++) rect(x + 8 + 4 * k, 48, 2, 1, light);
+      } else if (country === countries[1]) {
+        for (let k = 0; k < 3; k++) {
+          for (let x = -40; x < 500; x += 92)
+            oval(
+              c,
+              k === 0 ? slate : k === 1 ? dusk : slate,
+              x + 22 * k,
+              58 + 10 * k + Math.sin(x) * 12,
+              93,
+              37,
+            );
+          rect(0, 35 + 13 * k, 420, 5, pale + "22");
+        }
+        for (let x = 192; x < 289; x += 16)
+          shape(c, shadow, x, 48, x + 16, 38, x + 16, 72, x, 72);
+        shape(c, shadow, 218, 59, 220, 11, 225, 11, 227, 59);
+        rect(219, 10, 7, 2, ink);
+        rect(81, 27, 19, 38, shadow);
+        shape(c, shadow, 78, 27, 90, 6, 103, 27);
+        oval(c, pale, 90, 36, 6);
+        stroke(c, ink, 1, 90, 36, 90, 31);
+        stroke(c, ink, 1, 90, 36, 94, 38);
+      } else {
+        for (let k = 0; k < 35; k++) {
+          const x = k * 13,
+            y = 15 + Math.abs(Math.sin(k * 0.25)) * 27;
+          rect(x, y, 14, 52, slate);
+          rect(x, y, 6, 3, dusk);
+          for (let j = 0; j < 3; j++) rect(x + j * 4, y + 6, 2, 3, pale + "66");
+        }
+        for (let x = 14; x < 420; x += 53) rect(x, 48, 6, 40, shadow);
+        rect(0, 44, 420, 5, shadow);
+        for (let j = 0; j < 4; j++) {
+          const x = ((t * 22) % 620) - 192 + j * 48;
+          rect(x, 33, 47, 11, shadow);
+          rect(x, 41, 47, 1, gold);
+          for (let k = 0; k < 7; k++) rect(x + 3 + k * 6, 35, 4, 4, light);
+        }
+        rect(0, 0, 420, 83, slate + "44");
+      }
+      if (wet || s.m % 12 >= 9) rect(0, 0, 420, 90, ink + "40");
+    }
+    function car(x, y, driving) {
+      if (driving)
+        shape(
+          ctx,
+          light + "39",
+          x + 42,
+          y - 6,
+          x + 108,
+          y - 1,
+          x + 100,
+          y + 8,
+          x + 42,
+          y - 4,
+        );
+      shape(
+        ctx,
+        ink,
+        x,
+        y - 10,
+        x + 7,
+        y - 11,
+        x + 14,
+        y - 17,
+        x + 28,
+        y - 17,
+        x + 35,
+        y - 11,
+        x + 44,
+        y - 8,
+        x + 44,
+        y - 2,
+        x,
+        y - 2,
+      );
+      shape(
+        ctx,
+        dusk,
+        x + 10,
+        y - 11,
+        x + 15,
+        y - 16,
+        x + 27,
+        y - 16,
+        x + 33,
+        y - 11,
+      );
+      rect(x + 21, y - 16, 2, 6, ink);
+      rect(x, y - 8, 3, 3, red);
+      rect(x + 41, y - 7, 3, 2, light);
+      for (let a = x + 9; a < x + 42; a += 25) {
+        oval(ctx, ink, a, y - 2, 4);
+        oval(ctx, slate, a, y - 2, 2);
+      }
+    }
+    function storefronts(t, wet) {
+      const c = ctx,
+        on = s.film >= 6,
+        lobby = s.film >= 12,
+        open = s.film === 18;
+      rect(0, 76, 420, 114, shadow);
+      rect(0, 126, 420, 39, slate);
+      for (let x = 0; x < 450; x += 39)
+        stroke(c, shadow, 0.6, x, 127, x - 16, 165);
+      for (let k = 0; k < 100; k++) {
+        const x = (k * 199) % 420,
+          y = 130 + ((k * 17) % 57);
+        rect(x, y, 2 + (k % 11), 0.5, k % 3 ? ink + "55" : pale + "30");
+      }
+      rect(0, 164, 420, 1, dusk);
+      for (let x = 0; x < 420; x += 60) rect(x, 186, 29, 1, dusk);
+      // Twin oven bays. Each takes its own pool of light with it.
+      rect(0, 65, 64, 61, slate);
+      shape(c, ink, 64, 65, 76, 74, 76, 125, 64, 126);
+      for (let k = 0; k < 2; k++) {
+        const x = 6 + 29 * k,
+          auto = s.m >= 10 * (k + 1);
+        rect(x + 6, 47, 8, 19, shadow);
+        rect(x + 5, 46, 10, 3, ink);
+        if (!auto)
+          shape(
+            c,
+            paper + "29",
+            x + 7,
+            46,
+            x - 18,
+            24 + Math.sin(t) * 3,
+            x + 2,
+            32,
+            x + 12,
+            46,
+          );
+        rect(x, 91, 26, 35, ink);
+        rect(x + 2, 94, 22, 26, auto ? steel : gold);
+        if (auto) {
+          rect(x + 4, 98, 18, 16, slate);
+          rect(x + 6, 102, 14, 6, ice);
+          oval(c, Math.sin(t * 5) > 0 ? ice : ink, x + 20, 96, 1);
+        } else {
+          oval(c, light, x + 13, 106, 10, 10);
+          rect(x + 3, 106, 20, 10, light);
+          for (let j = 0; j < 3; j++) oval(c, red, x + 6 + j * 7, 112, 3.5, 2);
+          rect(x + 1, 114, 24, 2, shadow);
+        }
+        shape(
+          c,
+          auto ? ice + "33" : gold + "50",
+          x + 2,
+          120,
+          x + 24,
+          120,
+          x + 42,
+          159,
+          x + 10,
+          159,
+        );
+      }
+      rect(0, 65, 65, 3, ink);
+      rect(0, 69, 64, 0.7, pale);
+      rect(0, 86, 65, 4, shadow);
+      sign(33, 81, "B A K E R Y", pale, 8);
+      for (let k = 0; k < 16; k++)
+        rect((k * 23) % 60, 66 + ((k * 3) % 20), 4, 0.6, pale + "29");
+      // Gabled house, lapped siding and porch.
+      shape(c, dusk, 76, 81, 103, 53, 134, 81, 134, 126, 76, 126);
+      for (let y = 84; y < 125; y += 4) rect(76, y, 58, 0.6, slate);
+      shape(c, shadow, 68, 83, 102, 48, 142, 81, 136, 84, 103, 57, 75, 85);
+      shape(c, ink, 103, 57, 135, 83, 134, 94);
+      oval(c, shadow, 104, 73, 8);
+      rect(102, 68, 4, 10, pale);
+      rect(99, 71, 10, 4, pale);
+      rect(95, 94, 18, 32, ink);
+      rect(98, 97, 12, 19, pale);
+      for (const x of [79, 116]) {
+        rect(x, 94, 15, 23, shadow);
+        rect(x + 2, 96, 11, 18, light);
+        rect(x + 7, 96, 1, 18, slate);
+        rect(x, 102, 15, 1, slate);
+      }
+      if (s.roles.includes(CARE)) {
+        oval(c, ink, 124, 106, 3);
+        oval(c, shadow, 126, 103, 1.5);
+        oval(c, ink, 124, 114, 4, 5);
+        stroke(c, ink, 1.3, 122, 112, 119 + Math.sin(t * 5), 106);
+      }
+      sign(104, 91, "C A R E", paper);
+      // Market.
+      rect(216, 87, 58, 39, ink);
+      for (const x of [216, 269]) {
+        rect(x, 70, 4, 56, slate);
+        rect(x, 70, 1, 56, pale);
+      }
+      shape(c, dusk, 208, 91, 220, 74, 269, 74, 281, 91);
+      for (let k = 0; k < 8; k++)
+        stroke(c, slate, 3, 220 + k * 7, 74, 211 + k * 9.6, 90);
+      rect(213, 67, 62, 12, shadow);
+      sign(244, 76, "M A R K E T", paper);
+      for (let j = 0; j < 3; j++) {
+        const x = 220 + j * 16;
+        for (let k = 0; k < 6; k++)
+          oval(c, j === 1 ? red : gold, x + 2 + k * 2.2, 111 - (k % 3) * 2, 2);
+        rect(x, 112, 15, 14, slate);
+        rect(x, 113, 15, 1, pale);
+        rect(x + 2, 117, 11, 2, ink);
+      }
+      // Lab ribbon windows and rooftop air handlers.
+      shape(c, ink, 279, 72, 288, 54, 288, 126, 279, 126);
+      rect(288, 54, 59, 72, slate);
+      rect(287, 54, 62, 3, ink);
+      rect(294, 45, 17, 9, shadow);
+      for (let y = 47; y < 54; y += 2) rect(296, y, 12, 0.6, dusk);
+      stroke(c, ink, 1, 337, 55, 337, 17);
+      stroke(c, ink, 0.7, 332, 24, 342, 24);
+      oval(c, paper, 337, 17, 0.9);
+      rect(288, 62, 59, 15, ink);
+      for (let x = 290; x < 345; x += 11) {
+        rect(x, 64, 9, 11, dusk);
+        rect(x, 64, 9, 1, ice);
+      }
+      sign(316, 88, "L A B", paper);
+      rect(292, 93, 50, 33, ink);
+      for (let x = 295; x < 336; x += 23) {
+        rect(x, 97, 19, 15, steel);
+        rect(x + 2, 99, 15, 11, shadow);
+        for (let k = 0; k < 3; k++)
+          rect(
+            x + 4,
+            101 + k * 3,
+            3 + ((k * 9 + Math.floor(t * 2)) % 10),
+            1,
+            ice,
+          );
+        rect(x + 8, 112, 3, 6, steel);
+      }
+      // Sawtooth workshop and lift.
+      for (let x = 352; x < 420; x += 23) {
+        shape(c, slate, x, 76, x + 23, 57, x + 23, 126, x, 126);
+        shape(c, pale + "88", x + 6, 75, x + 21, 63, x + 21, 75);
+      }
+      rect(355, 91, 62, 35, ink);
+      rect(358, 94, 56, 29, dusk);
+      car(362, 117 + Math.sin(t), false);
+      rect(362, 119, 44, 3, shadow);
+      sign(386, 86, "G A R A G E", paper);
+      for (let j = 3; j < 6; j++)
+        if (s.m < opens[j]) {
+          const x = [, , , 219, 292, 356][j],
+            w = j === 3 ? 50 : j === 4 ? 50 : 60;
+          rect(x, 93, w, 33, shadow);
+          for (let y = 95; y < 126; y += 4) rect(x, y, w, 1, slate);
+          rect(x + w / 2 - 4, 105, 8, 8, ink);
+          rect(x + w / 2 - 2, 107, 4, 4, dusk);
+        }
+      stroke(c, ink, 0.65, 210, 90, 279, 90, 13);
+      for (let k = 1; k < 10; k++)
+        oval(
+          c,
+          s.m >= 2 ? light : pale,
+          210 + 6.9 * k,
+          91 + ((26 * k) / 10) * (1 - k / 10),
+          1,
+        );
+      if (s.m >= 4)
+        shape(c, ice + "26", 292, 119, 340, 119, 361, 155, 300, 155);
+      // Roof shadows carry the prevailing diagonal across the shop fronts.
+      shape(c, ink + "55", 288, 57, 347, 57, 347, 84, 326, 84);
+      shape(c, ink + "40", 352, 90, 420, 90, 420, 126, 406, 126);
+      shape(c, ink + "4d", 0, 90, 64, 90, 64, 115, 48, 115);
+      // Stepped crown, projection booth, canopy.
+      shape(
+        c,
+        ink,
+        140,
+        59,
+        149,
+        59,
+        149,
+        49,
+        159,
+        49,
+        159,
+        40,
+        190,
+        40,
+        190,
+        49,
+        201,
+        49,
+        201,
+        59,
+        210,
+        59,
+        215,
+        125,
+        137,
+        126,
+      );
+      for (let k = 0; k < 3; k++) {
+        const x = 144 + k * 8,
+          y = 61 - k * 9;
+        rect(x, y, 62 - 16 * k, 22, slate);
+        rect(x, y, 62 - 16 * k, 1.5, on ? gold : dusk);
+      }
+      for (let k = -3; k <= 3; k++) {
+        const y = 48 + Math.abs(k) * 5;
+        rect(174 + k * 5, y, 2, 75 - y, on ? light : dusk);
+      }
+      rect(142, 83, 66, 43, shadow);
+      rect(160, 95, 30, 31, ink);
+      for (const x of [162, 176])
+        rect(x, 97, 12, 28, open ? light : lobby ? gold : slate);
+      for (const x of [145, 192]) {
+        rect(x, 96, 13, 23, lobby ? light : slate);
+        if (lobby) {
+          oval(c, red, x + 6, 103, 4);
+          shape(c, ink, x + 1, 116, x + 8, 105, x + 12, 116);
         }
       }
-      rect(0, 70, 420, 57, "#504569");
-      for (let j = 0; j < 6; j++) {
-        const x = 70 * j,
-          y = [59, 54, 57, 68, 52, 60][j];
-        const color = [
-          "#d46a4f",
-          "#7bc2ab",
-          "#9a456a",
-          "#dd9c50",
-          "#739bd2",
-          "#67848c",
-        ][j];
-        frame(x + 2, y, 66, 63 + (60 - y), color);
-        rect(x + 60, y + 2, 6, 119 - y, "#37224340");
-        rect(x + 1, y, 68, 3, ink);
-        rect(x + 4, y + 3, 62, 2, light);
-        rect(x + 5, 115, 60, 5, "#4a365d");
-        if (j === BAKERY) {
-          for (const a of [12, 48]) {
-            rect(x + a, 46, 9, 13, ink);
-            rect(x + a + 2, 45, 5, 14, "#994b47");
-            rect(x + a - 1, 44, 11, 4, ink);
-            rect(x + a, 45, 9, 2, "#e69272");
-            for (let k = 0; k < 3; k++) {
-              const puff = (t * 7 + k * 7 + a) % 21;
-              rect(
-                x + a + 1 + puff * 0.5,
-                40 - puff,
-                5 + Math.floor(puff * 0.3),
-                4,
-                "#fff7d280",
-              );
-            }
-          }
-          for (let k = 0; k < 8; k++)
-            rect(7 + ((k * 29) % 50), 66 + ((k * 7) % 16), 6, 2, "#ae4544");
-          frame(10, 63, 50, 15, "#7e353d");
-          sign(35, 67, "BAKERY", light);
-          windowPane(7, 88, 32, 24, "#ffd288");
-          frame(44, 88, 15, 32, "#824244");
-          rect(47, 92, 9, 13, glass);
-          rect(47, 107, 2, 2, light);
-          for (let k = 0; k < 2; k++) {
-            const a = 10 + k * 15;
-            if (s.m >= 10 * (k + 1)) {
-              frame(a, 96, 12, 14, "#6d85aa");
-              rect(a + 2, 102, 8, 6, ink);
-              rect(
-                a + 4,
-                104,
-                4,
-                3,
-                Math.floor(t * 3) % 2 ? "#ff622e" : "#ffde54",
-              );
-              rect(a + 7, 98, 2, 2, "#6dffbf");
-            } else {
-              rect(a, 104, 11, 5, "#a45023");
-              rect(a + 1, 102, 9, 5, "#e7822b");
-              for (let l = 0; l < 3; l++) rect(a + 2 + l * 3, 102, 1, 3, light);
-            }
-          }
-          awning(x + 3, 79, "#dd4648", "#fff0bb");
-          flowerpot(x + 61, 115);
-        } else if (j === CARE) {
-          for (let k = 0; k < 11; k++) {
-            rect(x + 1 + 3 * k, 55 - 2 * k, 68 - 6 * k, 3, ink);
-            if (k < 10)
-              rect(x + 4 + 3 * k, 56 - 2 * k, 62 - 6 * k, 2, "#36637a");
-          }
-          windowPane(x + 8, 60, 13, 15);
-          windowPane(x + 49, 60, 13, 15);
-          frame(x + 24, 54, 22, 20, "#ffecd1");
-          for (const [k, w] of [3, 5, 6, 6, 5, 4, 3, 2, 1].entries()) {
-            rect(x + 35 - w, 59 + k, w * 2, 1, "#c6354d");
-            if (k < 2) rect(x + 34, 59 + k, 2, 1, "#ffecd1");
-          }
-          rect(x + 4, 78, 62, 3, "#45767b");
-          frame(x + 16, 76, 38, 14, "#28646b");
-          sign(x + 35, 80, "CARE", light);
-          frame(x + 26, 92, 18, 30, "#8c484f");
-          rect(x + 30, 96, 10, 8, light);
-          rect(x + 39, 108, 2, 2, light);
-          for (const k of [7, 48]) {
-            windowPane(x + k, 92, 15, 16);
-            flowerpot(x + k + 4, 109);
-          }
-          // Mrs. Vale greets her visitor from the window.
-          if (s.roles.includes(CARE)) {
-            const hand = Math.round(Math.sin(t * 7));
-            rect(x + 49, 93, 13, 14, ink);
-            rect(x + 52, 102, 9, 5, "#dd6485");
-            rect(x + 53, 95, 7, 7, "#ffb47a");
-            rect(x + 53, 94, 7, 3, "#fff4ce");
-            rect(x + 57, 92, 3, 3, "#fff4ce");
-            rect(x + 59, 96, 2, 4, "#fff4ce");
-            rect(x + 54, 98, 1, 2, ink);
-            rect(x + 57, 98, 1, 2, ink);
-            rect(x + 50, 101 + hand, 2, 5 - hand, "#ffb47a");
-            rect(x + 49 + hand, 99 + hand, 3, 3, "#ffcc94");
-          }
-          rect(x + 24, 118, 22, 3, "#c9bac3");
-        } else if (j === CINEMA) {
-          const on = s.film >= 6,
-            open = s.film === 18;
-          for (let k = 0; k < 3; k++) {
-            frame(
-              x + 7 + k * 7,
-              52 - k * 5,
-              56 - k * 14,
-              22,
-              on ? "#d34d60" : "#83536d",
-            );
-            rect(
-              x + 10 + k * 7,
-              55 - k * 5,
-              50 - k * 14,
-              2,
-              on ? "#ffda71" : "#b08d8f",
-            );
-          }
-          for (let k = 0; k < 5; k++) {
-            const h = [3, 7, 11, 7, 3][k];
-            rect(x + 24 + k * 5, 59 - h, 3, h, on ? "#fff58a" : "#cfa089");
-          }
-          frame(x + 5, 65, 60, 55, "#522849");
-          for (const a of [7, 49]) {
-            frame(
-              x + a,
-              88,
-              14,
-              23,
-              s.film >= 12 ? (a === 7 ? "#e84b60" : "#3caaa6") : "#75617c",
-            );
-            if (s.film >= 12) {
-              rect(x + a + 4, 92, 6, 6, light);
-              rect(x + a + 4, 99, 6, 7, ink);
-              rect(x + a + 3, 105, 8, 2, light);
-            }
-            rect(x + a, 113, 14, 4, "#ab6681");
-          }
-          frame(
-            x + 23,
-            86,
-            24,
-            34,
-            open ? "#ffe04c" : on ? "#713448" : "#38253e",
-          );
-          rect(x + 34, 89, 2, 29, ink);
-          if (!on) {
-            for (let k = 0; k < 12; k++) {
-              rect(x + 22 + 2 * k, 95 + k, 3, 4, "#b87858");
-              rect(x + 22 + 2 * k, 109 - k, 3, 4, "#cd8a61");
-            }
-          } else
-            for (let a of [26, 39]) {
-              rect(x + a, 93, 5, 12, open ? "#fffcc1" : "#dd6064");
-              rect(x + a, 109, 4, 2, light);
-            }
-          frame(x, 61, 70, 24, on ? "#d43451" : "#742c4b");
-          frame(x + 6, 65, 58, 16, on ? "#fff2b3" : "#d5bab0");
-          sign(x + 35, 70, "CINEMA", on ? "#962347" : ink);
-          for (let k = 0; k < 16; k++) {
-            const c = !on
-              ? "#b78f87"
-              : (Math.floor(t * 4) + k) % 3
-                ? "#fff378"
-                : "#ff8d45";
-            rect(x + 4 + k * 4, 63, 2, 2, c);
-            rect(x + 4 + k * 4, 81, 2, 2, c);
-          }
-          if (open)
-            for (let k = 0; k < 9; k++) {
-              const a = x + 5 + k * 7,
-                z = 109 + Math.floor(Math.sin(t * 3 + k) * 1.5);
-              rect(a - 1, z + 5, 7, 8, ink);
-              rect(a, z + 5, 5, 5, ["#2e90b2", "#be4143", "#693956"][k % 3]);
-              rect(a, z, 5, 5, "#fac085");
-              rect(a, z - 1, 5, 3, ink);
-            }
-        } else if (j === MARKET) {
-          rect(x + 10, 55, 4, 16, ink);
-          rect(x + 56, 55, 4, 16, ink);
-          frame(x + 7, 57, 56, 16, "#24725b");
-          sign(x + 35, 62, "MARKET", light);
-          frame(x + 6, 80, 58, 37, "#60324b");
-          for (let a of [10, 52]) rect(x + a, 84, 6, 34, "#c17146");
-          awning(x + 3, 75, "#3bb48b", "#fff4a3");
-          for (let k = 0; k < 3; k++) {
-            const a = x + 8 + k * 18;
-            frame(a, 104, 18, 16, "#c27645");
-            rect(a + 2, 111, 14, 2, "#90413a");
-            for (let p = 0; p < 5; p++) {
-              rect(
-                a + 2 + p * 3,
-                99 - (p % 2) * 4,
-                4,
-                5,
-                ["#ff5940", "#ffcc37", "#97cf62"][k],
-              );
-              rect(a + 2 + p * 3, 98 - (p % 2) * 4, 2, 2, "#33875e");
-            }
-          }
-          for (const a of [19, 32, 45]) {
-            rect(x + a, 85, 2, 5, ink);
-            rect(x + a - 2, 90, 6, 5, "#ffc068");
-          }
-        } else if (j === LAB) {
-          for (let k = 0; k < 3; k++) {
-            windowPane(
-              x + 7 + 20 * k,
-              59,
-              16,
-              17,
-              night ? "#fcc485" : "#a7f5ea",
-            );
-          }
-          rect(x + 8, 44, 17, 8, ink);
-          rect(x + 10, 46, 13, 5, "#a4abbf");
-          rect(x + 49, 35, 2, 17, ink);
-          rect(x + 48, 33, 4, 4, Math.floor(t * 2) % 2 ? "#ff605d" : "#ffdfc7");
-          frame(x + 8, 77, 54, 15, "#2e426e");
-          sign(x + 35, 81, "LAB", "#7cffd0");
-          frame(x + 7, 93, 34, 24, "#173d5c");
-          frame(x + 12, 96, 23, 15, "#88a9b7");
-          rect(x + 15, 98, 17, 10, ink);
-          rect(x + 17, 101, 5, 1, "#79fdab");
-          rect(x + 17, 104, 4 + (Math.floor(t * 8) % 10), 1, "#79fdab");
-          rect(x + 22, 110, 4, 6, "#88a9b7");
-          windowPane(x + 44, 92, 18, 28);
-        } else {
-          for (let k = 0; k < 3; k++)
-            for (let a = 0; a < 7; a++) {
-              rect(x + 4 + 20 * k + a * 3, 59 - a, 3, 5 + a, "#393651");
-            }
-          frame(x + 8, 66, 54, 15, "#354362");
-          sign(x + 35, 70, "GARAGE", light);
-          frame(x + 6, 82, 58, 39, "#373251");
-          for (let k = 0; k < 3; k++) rect(x + 8, 84 + 3 * k, 54, 2, "#90acb4");
-          const lift = Math.floor(1.5 * Math.sin(t * 1.6));
-          rect(x + 11, 105 + lift, 34, 9, ink);
-          rect(x + 13, 106 + lift, 30, 6, "#f36448");
-          rect(x + 18, 98 + lift, 19, 8, ink);
-          rect(x + 20, 100 + lift, 15, 5, glass);
-          rect(x + 26, 99 + lift, 2, 6, ink);
-          for (const a of [15, 34]) {
-            rect(x + a, 110 + lift, 7, 7, ink);
-            rect(x + a + 2, 112 + lift, 3, 3, "#a8aaca");
-          }
-          rect(x + 49, 95, 10, 21, "#ad453d");
-          for (let k = 0; k < 4; k++) rect(x + 50, 98 + 5 * k, 8, 1, "#ffba74");
+      if (!on) {
+        stroke(c, dusk, 4, 158, 101, 192, 119);
+        stroke(c, dusk, 4, 158, 122, 192, 100);
+      } else {
+        shape(
+          c,
+          light + (open ? "75" : lobby ? "50" : "30"),
+          142,
+          90,
+          208,
+          90,
+          249,
+          163,
+          154,
+          163,
+        );
+        shape(c, light + "27", 164, 92, 193, 92, 232, 160, 192, 160);
+      }
+      if (open) {
+        oval(c, gold + "55", 188, 158, 61, 6);
+        for (let k = 0; k < 8; k++) {
+          const x = 169 + k * 6.8,
+            y = 110 + Math.sin(k * 4) * 3;
+          oval(c, ink, x, y, 2.4, 3);
+          shape(c, ink, x - 2, y + 3, x + 2, y + 2, x + 3, 131, x - 4, 131);
         }
-        if (s.m < opens[j]) {
-          rect(x + 3, y + 3, 64, 118 - y, "#20284966");
-          frame(x + 6, 89, 58, 32, "#676782");
-          for (let k = 0; k < 6; k++) rect(x + 8, 92 + k * 5, 54, 2, "#9597ac");
-          rect(x + 31, 103, 8, 8, ink);
-          rect(x + 33, 101, 4, 6, ink);
-          rect(x + 33, 104, 4, 5, "#ffd16f");
+      }
+      if (
+        !open &&
+        s.roles.includes(CINEMA) &&
+        !walkers.some((w) => w.waiting)
+      ) {
+        for (const x of [142, 151]) stroke(c, pale, 1, x, 127, x + 7, 90);
+        for (let y = 96; y < 126; y += 5)
+          rect(142 + (127 - y) * 0.19, y, 9, 1, pale);
+        shape(c, light + "44", 155, 120, 192, 95, 199, 125);
+        oval(c, light, 155, 120, 2);
+      }
+      shape(c, ink, 132, 88, 216, 88, 206, 95, 142, 95);
+      rect(133, 71, 84, 19, on ? red : ink);
+      rect(137, 74, 76, 13, on ? light : slate);
+      sign(175, 84, "C I N E M A", on ? ink : pale, 10);
+      for (let x = 136; x < 217; x += 4)
+        for (const y of [72.5, 88.5])
+          oval(c, on ? paper : dusk, x, y, open ? 1.25 : 0.82);
+      if (wet || open) {
+        for (const x of [19, 47, 178, 316]) {
+          if (
+            (x === 178 && !on) ||
+            (x === 316 && s.m < 4) ||
+            (!wet && x !== 178)
+          )
+            continue;
+          const color =
+            x === 316 || (x === 19 && s.m >= 10) || (x === 47 && s.m >= 20)
+              ? ice
+              : light;
+          for (let k = 0; k < 34; k++)
+            rect(
+              x + Math.sin(k * 37) * 8 - 6,
+              128 + k * 1.83,
+              3 + (k % 14),
+              0.85,
+              color + (k % 3 ? "38" : "65"),
+            );
         }
       }
     }
+    function foreground(t, wet, festival) {
+      const c = ctx;
+      for (const x of [69, 278]) {
+        rect(x, 35, 2, 112, ink);
+        rect(x - 4, 39, 10, 1, ink);
+        stroke(c, ink, 1.2, x, 67, x - 12, 60, -8);
+        shape(c, light + "21", x - 15, 61, x - 9, 61, x + 4, 148, x - 40, 148);
+        oval(c, light, x - 12, 61, 3, 1.3);
+        stroke(c, ink, 3, x - 17, 60, x - 7, 60, -3);
+      }
+      for (let x = -140; x < 420; x += 209) {
+        stroke(c, ink, 0.55, x, 37, x + 209, 37, 31);
+        stroke(c, ink, 0.45, x, 40, x + 209, 40, 37);
+        if (festival)
+          for (let k = 1; k < 19; k++) {
+            const u = k / 19,
+              a = x + 209 * u,
+              b = 40 + 74 * u * (1 - u);
+            shape(
+              c,
+              k % 3 === 0 ? red : k % 3 === 1 ? light : paper,
+              a - 3,
+              b,
+              a + 3,
+              b,
+              a + 1,
+              b + 6,
+            );
+          }
+      }
+      car(((t * 31) % 630) - 133, 184, true);
+      // Cat on the kerb.
+      oval(c, ink, 282, 160, 7, 4);
+      oval(c, ink, 276, 157, 4);
+      shape(c, ink, 272, 157, 272, 151, 276, 155, 280, 151, 280, 157);
+      if (t % 4 > 0.22)
+        for (const x of [274.5, 277.5]) oval(c, light, x, 157, 0.75, 0.5);
+      stroke(c, ink, 1.8, 286, 162, 294, 156 + Math.sin(t * 2) * 3, 6);
+      if (wet)
+        for (let k = 0; k < (country === countries[2] ? 230 : 134); k++) {
+          const x = (k * 167 + 420 - ((t * 29) % 420)) % 420,
+            y = (k * 89 + t * 112) % 190;
+          stroke(c, paper + "77", 0.48, x, y, x - 1.6, y + 6);
+        }
+      if (s.film === 18)
+        for (let k = 0; k < 38; k++)
+          oval(
+            c,
+            k % 2 ? gold : paper,
+            139 + ((k * 59) % 92) + Math.sin(k + t) * 4,
+            92 + ((k * 31 + t * 6) % 66),
+            0.65,
+          );
+    }
+    function finale(c, t) {
+      c.save();
+      c.scale(2, 2);
+      c.fillStyle = ink;
+      c.fillRect(0, 0, 320, 66);
+      oval(c, dusk, 10, 10, 5);
+      oval(c, dusk, 21, 10, 5);
 
+      c.fillStyle = slate;
+      c.fillRect(6, 15, 17, 10);
+      c.fillStyle = light;
+      c.fillRect(23, 14, 3, 6);
+
+      shape(c, gold, 25, 14, 291, 0, 291, 66, 25, 19);
+      shape(c, light, 25, 15, 285, 6, 285, 60, 25, 17);
+      shape(c, paper, 236, 10, 289, 6, 289, 57, 236, 54);
+      for (let k = 0; k < 48; k++)
+        oval(
+          c,
+          paper,
+          93 + ((k * 13) % 146),
+          15 + ((k * 31 + t * 2) % 22),
+          0.65,
+        );
+      for (let x = 32; x < 290; x += 16) oval(c, shadow, x, 65, 8, 14);
+      sibling(c, 0, 155, 66, t, "calm", "silhouette", 1.42);
+      sibling(c, 1, 178, 66, t, "calm", "silhouette", 1.32);
+      c.restore();
+      overlayGrain(c);
+    }
     function familyScene(t) {
       const ending = $("ending");
-      if (ending && $("modal").open) {
-        const c = ending.getContext("2d");
-        c.fillStyle = "#171937";
-        c.fillRect(0, 0, 320, 66);
-        for (let i = 0; i < 2; i++)
-          sibling(c, i, i ? 192 : 128, 64, t, "cheer", "walk", 1.7);
-        for (let k = 0; k < 50; k++) {
-          c.fillStyle = ["#fff666", "#48fcd2", "#ff5582"][k % 3];
-          c.fillRect((k * 71) % 320, (t * 36 + k * 17) % 66, 3, 3);
-        }
-      }
-      const weather = market().weather,
-        wet = weather === "Rain",
-        festival = weather === "Festival";
+      if (ending && $("modal").open) finale(ending.getContext("2d"), t);
       const mood =
         s.moment?.[0] || s.win
           ? "cheer"
@@ -2452,54 +2634,6 @@
             : "calm";
       const dt = Math.min(0.07, Math.max(0, t - lastFrame));
       lastFrame = t;
-      rect(0, 121, 420, 69, "#464260");
-      for (let k = 0; k < 4; k++) {
-        for (let x = -20 + (k % 2) * 20; x < 420; x += 40) {
-          rect(x, 122 + k * 11, 39, 10, wet ? "#8294ac" : "#d19c86");
-          rect(x, 122 + k * 11, 39, 1, wet ? "#b6d1dd" : "#ffcf9d");
-        }
-      }
-      rect(0, 166, 420, 2, "#fff1b0");
-      for (let a = 0; a < 420; a += 29) rect(a, 182, 15, 2, "#eee2af");
-      for (let k = 0; k < 3; k++) {
-        const x = Math.round((t * 34 + k * 170) % 500) - 50;
-        rect(x, 179, 32, 6, "#191b36");
-        rect(x + 2, 176, 28, 8, ["#ed7467", "#ffd352", "#5bb4c4"][k]);
-        rect(x + 7, 170, 16, 7, "#26223f");
-        rect(x + 9, 172, 12, 4, "#b3e8ed");
-        rect(x + 15, 171, 2, 6, "#26223f");
-        rect(x + 28, 177, 2, 3, "#fff3b3");
-        for (let a of [4, 22]) {
-          rect(x + a, 182, 6, 6, "#171938");
-          rect(x + a + 2, 184, 2, 2, "#bfb5bc");
-        }
-      }
-      // The street cat keeps watch from the kerb.
-      const tail = Math.round(Math.sin(t * 3) * 2);
-      rect(274, 158, 12, 6, "#3c2840");
-      rect(272, 154, 7, 8, "#3c2840");
-      rect(272, 152, 2, 3, "#3c2840");
-      rect(277, 152, 2, 3, "#3c2840");
-      rect(273, 156, 1, 1, "#ffe68a");
-      rect(276, 156, 1, 1, "#ffe68a");
-      rect(285, 155 + tail, 2, 7 - tail, "#3c2840");
-      rect(285, 154 + tail, 3, 2, "#3c2840");
-      if (wet)
-        for (let k = 0; k < 82; k++)
-          rect(
-            (k * 67 + 420 - (Math.floor(t * 21) % 420)) % 420,
-            (k * 39 + t * 106) % 165,
-            1,
-            4,
-            "#daffffaa",
-          );
-      if (festival || s.film === 18)
-        for (let k = 0; k < 40; k++) {
-          const x = k * 11,
-            y = 7 + Math.round(Math.sin(k * 0.55) * 4);
-          rect(x, y, 11, 1, "#46304c");
-          rect(x + 4, y, 4, 5, ["#fff458", "#fc6c6c", "#b7ffef"][k % 3]);
-        }
       for (const [i, w] of walkers.entries()) {
         const target = w.waiting ? w.x : targetX(i);
         const dx = target - w.x;
@@ -2527,20 +2661,8 @@
               "repair",
             ][job];
         const floor = walking ? 149 + (i ? 2 : -3) : 151,
-          x = Math.round(w.x);
-        if (walking) {
-          for (let k = 0; k < 3; k++) {
-            const phase = (t * 2.6 + k / 3) % 1;
-            rect(
-              x - w.facing * (8 + phase * 11),
-              floor - 1 - phase * 4,
-              Math.ceil(3 - 2 * phase),
-              2,
-              wet ? "#e0fbff" : "#fbe3b0",
-            );
-          }
-        }
-        rect(x - 12, floor - 2, 25, 4, "#655068");
+          x = w.x;
+        oval(ctx, ink + "88", x, floor, 11, 2.3);
         sibling(
           ctx,
           i,
@@ -2552,51 +2674,61 @@
           1,
           w.facing,
         );
-        if (
-          activity === "repair" &&
-          mood !== "cheer" &&
-          Math.floor(t * 5 + i) % 4 === 2
-        ) {
-          const spark = x + w.facing * 11;
-          rect(spark - 3, floor - 19, 7, 1, "#fff4a4");
-          rect(spark, floor - 22, 1, 7, "#fff4a4");
+        if (activity === "repair" && Math.sin(t * 7) > 0.75) {
+          for (let j = 0; j < 5; j++) {
+            const a = j * 1.24 + t,
+              u = x + 10 * w.facing,
+              v = floor - 18;
+            stroke(
+              ctx,
+              light,
+              0.7,
+              u + Math.cos(a) * 2,
+              v + Math.sin(a) * 2,
+              u + Math.cos(a) * 5,
+              v + Math.sin(a) * 5,
+            );
+          }
         }
         const selected = i === s.selected;
-        rect(x - 13, floor + 2, 26, 11, "#171936");
-        if (selected) rect(x - 12, floor + 3, 24, 9, "#fff285");
-        sign(x, floor + 4, i ? "KIT" : "JO", selected ? "#171936" : "#fff5ca");
+        rect(x - 12, floor + 2, 24, 10, selected ? light : ink);
+        label(x, floor + 10, i ? "KIT" : "JO", selected ? ink : paper);
         if (selected) {
-          const y = floor - 41 + Math.round(Math.sin(t * 4));
-          for (let a = 0; a < 5; a++)
-            rect(x - 5 + a, y + a, 11 - 2 * a, 2, inkColor(a));
+          const y = floor - 42 + Math.sin(t * 3);
+          shape(ctx, ink, x - 6, y - 1, x + 6, y - 1, x, y + 6);
+          shape(ctx, gold, x - 4, y, x + 4, y, x, y + 5);
         }
         $("walker" + i).style.left = w.x / 4.2 + "%";
         const portrait = $("portrait" + i).getContext("2d");
-        portrait.fillStyle = i ? "#e5ab90" : "#95d8dc";
+        portrait.save();
+        portrait.scale(2, 2);
+        portrait.fillStyle = i ? slate : shadow;
         portrait.fillRect(0, 0, 32, 36);
-        sibling(portrait, i, 16, 35, t, mood, activity);
+        oval(portrait, i ? gold : pale, 16, 18, 14);
+        sibling(portrait, i, 16, 77, t, mood, "still", 2.12);
+        portrait.restore();
+        overlayGrain(portrait);
       }
       for (const f of floats) {
         const age = t - f.t;
         if (reduceMotion.matches || age < 0 || age > 1.15 || !f.text) continue;
-        const y = 99 - Math.floor(age * 17);
-        rect(f.x - 13, y, 26, 12, "#122337");
-        label(f.x, y + 9, f.text, "#fff592");
+        const y = 99 - age * 17;
+        rect(f.x - 13, y, 26, 12, ink);
+        label(f.x, y + 9, f.text, light);
       }
-      if (mood === "cheer")
-        for (let k = 0; k < 85; k++)
-          rect(
-            (k * 73 + Math.sin(t * 3 + k) * 7) % 420,
-            (k * 47 + t * 54) % 190,
-            2,
-            3,
-            ["#fff666", "#48fcd2", "#ff5582", "#fff"][k % 4],
-          );
     }
-    function inkColor(a) {
-      return a === 0 ? "#302348" : "#fff664";
+    function draw(t) {
+      const weather = market().weather,
+        wet = weather === "Rain";
+      ctx.save();
+      ctx.scale(2, 2);
+      skyline(t, wet);
+      storefronts(t, wet);
+      foreground(t, wet, weather === "Festival");
+      familyScene(t);
+      ctx.restore();
+      overlayGrain(ctx);
     }
-
     function milestone() {
       const levels = [
         [
@@ -2628,109 +2760,6 @@
       show();
     }
 
-    function draw(t) {
-      let ink = "#181938",
-        cream = "#fff0b5",
-        sun = "#ff955e",
-        night = s.m % 12 >= 9,
-        sky = night
-          ? "#4a4889"
-          : ["#70ccdc", "#96acbd", "#f5b477"][countries.indexOf(country)];
-      rect(0, 0, 420, 160, sky);
-      for (let i = 0; i < 7; i++)
-        rect(
-          0,
-          26 + i * 5,
-          420,
-          5,
-          (night
-            ? [
-                "#644e92",
-                "#845895",
-                "#a46698",
-                "#ce6b8c",
-                "#f68683",
-                "#ffa678",
-                "#ffc381",
-              ]
-            : [
-                "#90dbe1",
-                "#a6dfe0",
-                "#c5e7de",
-                "#e5edd9",
-                "#fff0bc",
-                "#ffd599",
-                "#ffb785",
-              ])[i],
-        );
-      for (let y = -14; y <= 14; y++) {
-        let w = Math.round(Math.sqrt(196 - y * y));
-        rect(321 - w, 26 + y, w * 2, 1, cream);
-      }
-      for (let i = 0; i < 8; i++) {
-        let x = ((i * 123 + t * 2) % 490) - 60,
-          y = 8 + ((i * 17) % 28);
-        rect(x, y, 41, 2, cream);
-        rect(x + 8, y - 3, 19, 3, cream);
-        rect(x + 13, y - 5, 9, 2, cream);
-      }
-      for (let i = 0; i < 38; i++) {
-        let y = 29 + ((i * 17) % 32),
-          x = i * 12;
-        rect(x, y, 11, 77, "#6879a2");
-        rect(x + 2, y - 3, 4, 3, "#6879a2");
-        for (let k = 0; k < 4; k++) rect(x + 2, y + 4 + k * 6, 6, 2, "#96adc1");
-      }
-      // Local landmarks rise behind the shops.
-      if (country === countries[0]) {
-        for (let x of [161, 192, 223]) {
-          rect(x, 19, 18, 52, "#33466c");
-          rect(x + 3, 19, 12, 52, "#66adc0");
-          for (let h = 23; h < 68; h += 4) rect(x + 2, h, 14, 1, cream);
-        }
-        rect(149, 14, 105, 6, ink);
-        rect(154, 20, 94, 3, "#576285");
-        rect(147, 12, 109, 3, "#57bb71");
-        for (let x = 158; x < 249; x += 13) {
-          rect(x, 8, 2, 6, ink);
-          rect(x - 2, 6, 7, 5, "#167560");
-        }
-      } else if (country === countries[1]) {
-        rect(174, 31, 123, 47, "#865651");
-        for (let x = 178; x < 295; x += 9) {
-          rect(x, 26, 5, 9, "#613e46");
-          rect(x, 40, 4, 18, cream);
-        }
-        rect(233, 20, 22, 56, "#503747");
-        rect(236, 23, 16, 16, cream);
-        for (let i = 0; i < 11; i++)
-          rect(243 - i, 2 + i * 2, 2 * i + 2, 2, "#245466");
-        rect(243, 26, 2, 6, ink);
-        rect(244, 31, 5, 2, ink);
-      } else {
-        for (let x of [135, 268]) {
-          rect(x, 19, 8, 60, "#a04b43");
-          rect(x - 2, 21, 12, 5, cream);
-          rect(x + 3, 10, 2, 10, ink);
-        }
-        rect(151, 41, 114, 40, "#a34e34");
-        for (let i = 0; i < 19; i++) {
-          let w = Math.floor(Math.sqrt(361 - (18 - i) ** 2));
-          rect(205 - w, 19 + i, 2 * w, 2, "#ffe0aa");
-        }
-        rect(204, 11, 2, 9, ink);
-        rect(179, 38, 54, 7, "#ce7046");
-        rect(0, 52, 420, 4, ink);
-        for (let k = 0; k < 4; k++) {
-          let x = ((t * 21) % 600) - 180 + k * 43;
-          rect(x, 43, 42, 9, cream);
-          rect(x, 49, 42, 3, "#994054");
-          for (let a = 2; a < 40; a += 6) rect(x + a, 44, 4, 4, ink);
-        }
-      }
-      storefronts(t, night);
-      familyScene(t);
-    }
     let last = 0;
     function frame(now) {
       let dt = now - last;
@@ -2878,7 +2907,7 @@
           if (sibling !== el) sibling.inert = true;
       if (!target) focusBox.inert = true;
       guide.innerHTML =
-        "<header>▣ Practice · " +
+        "<header>Practice · " +
         date() +
         "<span>" +
         (n + 1) +
@@ -3362,6 +3391,7 @@
         },
       };
     }
+    const grain = makeGrain();
     wireStreet();
     const music = installMusic();
     reset(Date.now() >>> 0);
