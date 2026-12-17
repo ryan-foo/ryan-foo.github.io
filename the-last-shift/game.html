@@ -1,0 +1,3378 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>The Last Shift • Bell Street</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #008080;
+      color: #101125;
+      font:
+        14px Tahoma,
+        Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: 3vh auto;
+      padding: 8px;
+    }
+    article,
+    button,
+    select,
+    dialog {
+      background: #c0c0c0;
+      border: 2px solid;
+      border-color: white #222 #222 white;
+      box-shadow:
+        inset -1px -1px #808080,
+        inset 1px 1px #ddd;
+      color: inherit;
+    }
+    article,
+    dialog {
+      padding: 4px;
+    }
+    header {
+      background: linear-gradient(90deg, #000080, #1084d0);
+      color: white;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 7px;
+    }
+    header span {
+      margin-left: auto;
+    }
+    button,
+    select {
+      font:
+        bold 13px Tahoma,
+        Arial;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+    button:hover:enabled {
+      background: #d7d7dc;
+    }
+    button:active,
+    .on,
+    .in,
+    select {
+      border-color: #555 white white #555;
+      box-shadow: none;
+    }
+    button:disabled {
+      color: #555;
+      cursor: default;
+    }
+    .on {
+      background: #fff5bd;
+    }
+    .row,
+    nav {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 6px 3px;
+    }
+    strong {
+      font-size: 18px;
+      letter-spacing: -0.6px;
+    }
+    nav strong {
+      margin-right: auto;
+    }
+    .in {
+      border-style: solid;
+      border-width: 2px;
+      background: white;
+      padding: 6px;
+    }
+    .news {
+      background: #0e1321;
+      color: #ffde65;
+      font: bold 15px monospace;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0;
+      cursor: pointer;
+    }
+    .news b {
+      background: #bd143a;
+      color: white;
+      padding: 8px;
+      z-index: 1;
+    }
+    .news div {
+      white-space: nowrap;
+      animation: scroll 46s linear infinite;
+    }
+    .news:hover div {
+      animation-play-state: paused;
+    }
+    @keyframes scroll {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+    main {
+      max-width: clamp(675px, calc((100dvh - 372px) * 2.2), 930px);
+      margin: 0 auto;
+      padding: 6px;
+    }
+    nav strong {
+      margin: 0;
+      color: navy;
+    }
+    nav #remaining {
+      margin-right: auto;
+    }
+    nav button {
+      padding: 5px 10px;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+      width: 100%;
+    }
+    button:focus-visible,
+    .news:focus-visible {
+      outline: 3px solid #10108a;
+      outline-offset: -4px;
+    }
+    #people {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .person {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 10px;
+      padding: 5px 10px 5px 6px;
+      background: #e2e2e2;
+      min-width: 0;
+    }
+    .person canvas {
+      width: 42px;
+      box-shadow: 0 0 0 1px #29354d;
+    }
+    .person span span {
+      display: block;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .person b {
+      font-size: 18px;
+    }
+    .person strong {
+      margin-left: auto;
+      color: #005a48;
+      font-size: 16px;
+    }
+    .person[aria-pressed="true"] {
+      background: #fff7c4;
+      box-shadow: inset 0 0 0 2px navy;
+      border-color: #101125 white white #101125;
+    }
+    .person[aria-pressed="true"] b:before {
+      content: "▸ ";
+      color: navy;
+    }
+    .person[aria-pressed="true"]:hover:enabled {
+      background: #fff8d5;
+    }
+    [data-person] {
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    #prompt {
+      padding: 6px 8px;
+      background: #132852;
+      color: #fff;
+      line-height: 1.35;
+      min-height: 31px;
+      margin-top: 4px;
+    }
+    #prompt b {
+      color: #ffe790;
+    }
+    #prompt.bad {
+      background: #751330;
+    }
+    .map {
+      position: relative;
+      background: #28213d;
+      padding: 0;
+      user-select: none;
+    }
+    #scene {
+      position: relative;
+    }
+    #places {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      margin-top: -32.85714%;
+    }
+    #places .dest {
+      position: relative;
+      display: block;
+      padding: 197.14286% 0 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      outline-offset: -3px;
+      touch-action: manipulation;
+    }
+    .dest span {
+      display: block;
+      min-height: 50px;
+      background: #e6e6e6;
+      font-size: 15px;
+      padding: 6px 0 3px;
+      line-height: 1.2;
+      border: 2px solid;
+      border-color: white #333 #333 white;
+      box-shadow: inset -1px -1px gray;
+    }
+    .dest small {
+      display: block;
+      font-size: 14px;
+      margin: 3px 0 0;
+      color: #005c41;
+    }
+    .dest:disabled span,
+    .dest:disabled small {
+      color: #55545f;
+      background: #c3c2cb;
+    }
+    .dest[aria-pressed="true"] span {
+      border-color: #0d1b51 white white #0d1b51;
+      background: #fff4ad;
+      color: #10106a;
+    }
+    #places .dest:is(:focus-visible, .over, .spot),
+    #places .dest:hover:enabled {
+      background: #ffffbb24;
+      box-shadow: inset 0 0 0 3px #fff47d;
+      outline: 0;
+    }
+    #places .dest:is(:focus-visible, .over, .spot) span,
+    #places .dest:hover:enabled span {
+      background: #fff4ad;
+    }
+    #places .dest.spot {
+      box-shadow:
+        0 0 0 4px #ffdf30,
+        0 0 0 7px #061636,
+        0 0 0 200vmax #021028ce;
+    }
+    button.walker,
+    button.walker:hover:enabled {
+      position: absolute;
+      display: block;
+      top: 0;
+      margin-top: 27.62%;
+      width: 6.2%;
+      aspect-ratio: 0.54;
+      transform: translateX(-50%);
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      z-index: 1;
+    }
+    button.walker:hover:enabled {
+      outline: 2px dashed #fff19c;
+      outline-offset: 0;
+    }
+    .dragging .walker {
+      pointer-events: none;
+    }
+    #ghost {
+      position: fixed;
+      width: 54px;
+      pointer-events: none;
+      z-index: 15;
+      transform: translate(-50%, -85%);
+      filter: drop-shadow(2px 3px 0 #0008);
+      opacity: 0.9;
+    }
+    #summary {
+      margin: 5px 0;
+      display: grid;
+      grid-template-columns: 1.18fr 1fr minmax(136px, 0.66fr);
+      gap: 5px;
+    }
+    #quick,
+    #project {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px;
+      align-items: center;
+      align-content: center;
+      font-weight: bold;
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 15px;
+    }
+    #summary strong {
+      text-align: right;
+      font-size: clamp(16px, 2.1vw, 21px);
+      color: #053c72;
+    }
+    #summary small {
+      display: block;
+      grid-column: 1/-1;
+      font-size: 13px;
+      line-height: 1.3;
+      font-weight: 400;
+    }
+    #quick:hover:enabled {
+      background: #fffadd;
+    }
+    #quick:hover span {
+      text-decoration: underline;
+    }
+    #quick.bad {
+      background: #ffe7da;
+    }
+    #quick.bad strong {
+      color: #a30018;
+    }
+    #reel {
+      grid-column: 1/-1;
+      display: flex;
+      gap: 2px;
+    }
+    #reel i {
+      flex: 1;
+      height: 9px;
+      background: #dddde6;
+      box-shadow: inset 1px 1px #a0a0b0;
+    }
+    #reel .done {
+      background: #107375;
+      box-shadow: none;
+    }
+    #reel .planned {
+      background: #ffc43d;
+      box-shadow: inset 0 0 0 1px #ab6e12;
+    }
+    #month,
+    #advance,
+    #choices button:first-child {
+      background: navy;
+      color: white;
+    }
+    #month {
+      font-size: 18px;
+      line-height: 1.3;
+    }
+    #month:hover:enabled,
+    #advance:hover:enabled,
+    #choices button:first-child:hover:enabled {
+      background: #174690;
+    }
+    #moment {
+      padding: 8px 12px;
+      background: #fff5be;
+      line-height: 1.4;
+      border: 2px solid #171938;
+      box-shadow: 3px 3px #17193888;
+      position: absolute;
+      z-index: 2;
+      top: 8px;
+      left: 50%;
+      width: max-content;
+      max-width: 95%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    #moment b {
+      font-size: 16px;
+      color: navy;
+    }
+    #moment button {
+      float: right;
+      margin-left: 10px;
+      padding: 2px 7px;
+      pointer-events: auto;
+    }
+    @media (max-width: 680px) {
+      #moment {
+        position: static;
+        max-width: 100%;
+        width: 100%;
+        transform: none;
+        font-size: 13px;
+        box-shadow: none;
+      }
+      #moment b {
+        font-size: 14px;
+      }
+    }
+    .news {
+      font-size: 13px;
+    }
+    .news b {
+      padding: 6px;
+    }
+    #choices {
+      display: flex;
+      gap: 5px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    #choices button {
+      margin: 0;
+      flex: 1 1 auto;
+      padding: 9px;
+    }
+    #modal dl {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      margin-bottom: 0;
+    }
+    #modal dd {
+      font-weight: bold;
+      text-align: right;
+    }
+    #modal dt,
+    #modal dd {
+      padding: 4px 0;
+      margin: 0;
+      border-bottom: 1px solid silver;
+    }
+    #feed {
+      max-height: 48vh;
+      overflow: auto;
+    }
+    @media (max-width: 680px) {
+      main {
+        padding: 2px;
+      }
+      article {
+        padding: 3px;
+      }
+      nav {
+        gap: 3px;
+        padding: 5px 0;
+      }
+      nav strong {
+        font-size: 15px;
+      }
+      nav button,
+      #remaining {
+        font-size: 12px;
+      }
+      nav button {
+        padding: 6px 5px;
+      }
+      .person {
+        gap: 6px;
+        padding: 5px;
+        font-size: 13px;
+      }
+      .person b {
+        font-size: 16px;
+      }
+      .person canvas {
+        width: 34px;
+      }
+      .person strong {
+        font-size: 14px;
+        letter-spacing: -0.4px;
+      }
+      #summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+      }
+      #month {
+        grid-column: 1/-1;
+        padding: 10px;
+        font-size: 17px;
+      }
+      #quick,
+      #project {
+        padding: 7px 5px;
+        gap: 4px 2px;
+        font-size: 13px;
+        grid-template-columns: 1fr;
+      }
+      #summary small {
+        font-size: 12px;
+      }
+      #summary strong {
+        text-align: left;
+        font-size: 19px;
+      }
+      #prompt {
+        font-size: 13px;
+        min-height: 46px;
+      }
+      .dest span {
+        font-size: clamp(11px, 3.25vw, 14px);
+        min-height: 48px;
+        letter-spacing: -0.24px;
+      }
+      .dest small {
+        font-size: clamp(11px, 3vw, 14px);
+      }
+      .news {
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 420px) {
+      #remaining {
+        font-size: 11px;
+      }
+      nav strong {
+        font-size: 14px;
+      }
+      .person {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1px 6px;
+      }
+      .person canvas {
+        grid-row: 1/3;
+      }
+      .person span span {
+        display: inline;
+        margin-left: 5px;
+        font-size: 12px;
+      }
+      .person strong {
+        margin: 0;
+      }
+    }
+    @media (max-width: 360px) {
+      nav button {
+        font-size: 11px;
+        padding: 6px 3px;
+      }
+      .person canvas {
+        width: 28px;
+      }
+      .person b {
+        font-size: 14px;
+      }
+      .person {
+        gap: 1px 4px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .news div {
+        animation: none;
+      }
+    }
+    dialog {
+      width: 440px;
+      max-width: 94%;
+      line-height: 1.5;
+    }
+    dialog::backdrop {
+      background: #00133277;
+    }
+    dialog section {
+      padding: 12px;
+    }
+    dialog button {
+      margin: 4px;
+    }
+    h2 {
+      margin: 0;
+      color: navy;
+    }
+    p {
+      margin: 10px 0;
+    }
+    #guide {
+      position: absolute;
+      z-index: 11;
+      width: min(355px, 94vw);
+      background: #c0c0c0;
+      border: 3px outset white;
+      box-shadow: 5px 6px #0006;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    #guide section {
+      padding: 12px;
+    }
+    #guide h2 {
+      font-size: 19px;
+    }
+    #guide progress {
+      display: block;
+      width: 100%;
+      height: 6px;
+      accent-color: teal;
+    }
+    #guide footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      font-size: 12px;
+      color: navy;
+    }
+    #advance,
+    #teach {
+      background: navy;
+      color: white;
+    }
+    .spot {
+      position: relative;
+      z-index: 9;
+      outline: 4px solid #ffdf30;
+      box-shadow:
+        0 0 0 7px #061636,
+        0 0 0 200vmax #021028ce;
+      background-color: #fffed7;
+    }
+    .learning .news div {
+      animation-play-state: paused;
+    }
+    #atlas {
+      width: min(760px, 96vw);
+      max-height: 96dvh;
+    }
+    #atlas::backdrop {
+      background: teal;
+    }
+    #atlas section {
+      padding: 12px;
+    }
+    #atlas .row {
+      justify-content: center;
+    }
+    #atlas button {
+      font-size: 16px;
+      padding: 9px 20px;
+    }
+    #atlas .primary {
+      background: navy;
+      color: white;
+    }
+    #sea {
+      position: relative;
+      background: #146b89;
+      overflow: hidden;
+    }
+    #sea svg {
+      display: block;
+      width: 100%;
+    }
+    #cover {
+      position: absolute;
+      inset: 0;
+      align-content: center;
+      text-align: center;
+      color: white;
+      background: #061742a6;
+      font: bold clamp(14px, 2vw, 19px) / 1.45 monospace;
+      text-shadow: 2px 2px #001;
+    }
+    #cover h1 {
+      font: 1000 clamp(26px, 7vw, 72px) / 1 Arial;
+      margin: 10px 0;
+      color: #ffe787;
+      text-shadow:
+        3px 4px #9a391a,
+        6px 7px #101331;
+      letter-spacing: -0.045em;
+    }
+    #atlas .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: clamp(11px, 2vw, 16px);
+      padding: 4px 8px;
+      line-height: 1.25;
+    }
+    .pin b {
+      display: block;
+      font: bold 0.86em monospace;
+      letter-spacing: 1px;
+      color: white;
+      padding: 3px;
+    }
+    .pin[aria-pressed="true"] {
+      outline: 3px solid #fff255;
+      box-shadow: 0 0 0 6px navy;
+      background: #fffccb;
+    }
+    #briefing {
+      padding: 10px;
+      background: white;
+      border: 2px inset;
+      margin: 7px 0;
+    }
+    #briefing p {
+      margin: 5px 0;
+    }
+    #briefing strong {
+      color: navy;
+    }
+    @media (max-width: 520px) {
+      #atlas button {
+        font-size: 14px;
+        padding: 7px 10px;
+      }
+      #atlas .pin {
+        padding: 3px;
+      }
+      #atlas section {
+        padding: 7px;
+      }
+      #atlas {
+        font-size: 13px;
+      }
+      #sea svg {
+        min-height: 181px;
+      }
+    }
+    header button[data-music],
+    #atlas header button[data-music] {
+      margin: 0 0 0 auto;
+      padding: 4px 8px;
+      font:
+        bold 13px Tahoma,
+        Arial,
+        sans-serif;
+      white-space: nowrap;
+      color: #111;
+      min-height: 26px;
+    }
+    header [data-music][aria-pressed="true"] {
+      color: navy;
+    }
+    header button[data-music]:focus-visible {
+      outline: 2px solid #ffdf30;
+      outline-offset: 1px;
+    }
+    @media (max-width: 520px) {
+      .edition {
+        display: none;
+      }
+      header button[data-music],
+      #atlas header button[data-music] {
+        min-height: 32px;
+      }
+    }
+  </style>
+  <main>
+    <article>
+      <header>
+        ▣ &nbsp; THE LAST SHIFT <span id="locality" class="edition"></span
+        ><button data-music></button>
+      </header>
+      <nav>
+        <strong id="date"></strong><span id="remaining"></span>
+        <button id="teach" onclick="tutorial()">How to play</button>
+        <button onclick="help()">Rules</button>
+        <button onclick="restart()">New</button>
+      </nav>
+      <div id="people">
+        <button
+          class="person"
+          id="who0"
+          onclick="selectPerson(0)"
+          data-person="0"
+        >
+          <canvas
+            id="portrait0"
+            width="32"
+            height="36"
+            aria-hidden="true"
+          ></canvas
+          ><span><b>Jo</b><span id="plan0"></span></span
+          ><strong id="pay0"></strong>
+        </button>
+        <button
+          class="person"
+          id="who1"
+          onclick="selectPerson(1)"
+          data-person="1"
+        >
+          <canvas
+            id="portrait1"
+            width="32"
+            height="36"
+            aria-hidden="true"
+          ></canvas
+          ><span><b>Kit</b><span id="plan1"></span></span
+          ><strong id="pay1"></strong>
+        </button>
+      </div>
+      <div id="prompt" aria-live="polite"></div>
+      <div class="map in">
+        <div id="moment" role="status" hidden></div>
+        <div id="scene">
+          <canvas
+            id="streetArt"
+            width="420"
+            height="190"
+            aria-label="Bell Street. Select Jo or Kit above, then choose a place below."
+          ></canvas>
+          <div id="places" aria-label="Destinations" role="group"></div>
+          <button
+            id="walker0"
+            data-person="0"
+            class="walker"
+            onclick="selectPerson(0)"
+            aria-label="Select Jo"
+            tabindex="-1"
+          ></button>
+          <button
+            id="walker1"
+            data-person="1"
+            class="walker"
+            onclick="selectPerson(1)"
+            aria-label="Select Kit"
+            tabindex="-1"
+          ></button>
+        </div>
+      </div>
+      <div id="summary">
+        <button class="in" id="quick" onclick="budget()">
+          <span>After bills</span><strong id="balance"></strong
+          ><small id="math"></small>
+        </button>
+        <div class="in" id="project">
+          <span>Cinema</span><strong id="film"></strong>
+          <div id="reel"></div>
+          <small id="goal"></small>
+        </div>
+        <button class="primary" id="month" onclick="step()"></button>
+      </div>
+      <div
+        class="news in"
+        role="button"
+        aria-label="Read the news archive"
+        tabindex="0"
+        onclick="archive()"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();archive()}"
+      >
+        <b>NEWS</b>
+        <div id="ticker"></div>
+      </div>
+    </article>
+  </main>
+  <dialog id="atlas" aria-label="The Last Shift">
+    <header>
+      ▣ &nbsp; THE LAST SHIFT <span class="edition">World edition · 2028</span
+      ><button data-music></button>
+    </header>
+    <div id="sea">
+      <svg
+        viewBox="0 0 720 337"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Map of the Meridian Sea"
+      >
+        <defs>
+          <pattern
+            id="grid"
+            width="32"
+            height="32"
+            patternUnits="userSpaceOnUse"
+          >
+            <path d="M32 0H0V32" fill="none" stroke="#78cad4" opacity=".24" />
+          </pattern>
+          <path
+            id="west"
+            d="M0 0H290V26H270V51H227V73H250V97H219V118H180V155H163V193H126V161H97V134H50V114H0Z"
+          />
+          <path
+            id="east"
+            d="M720 0H503V23H464V48H397V79H417V100H452V130H428V164H461V172H536V142H559V187H594V155H622V115H656V89H720Z"
+          />
+          <path
+            id="isles"
+            d="M318 193h60v14h12v12h-32v12h-47v-21h-14v-9h21Z M264 220h19v11h-19Z M399 192h13v12h-13Z"
+          />
+          <g id="lands">
+            <use href="#west" />
+            <use href="#east" />
+            <use href="#isles" />
+            <path
+              d="M0 218H45V253H92V277H147V309H185V337H0Z M720 221H667V251H619V289H542V318H485V337H720Z M216 145h17v23h-17Z M424 234h24v19h-24Z"
+            />
+          </g>
+        </defs>
+        <rect width="720" height="337" fill="#146b89" />
+        <rect width="720" height="337" fill="url(#grid)" />
+        <use
+          href="#lands"
+          transform="translate(0 7)"
+          fill="#073c52"
+          stroke="#073c52"
+          stroke-width="6"
+        />
+        <use href="#lands" fill="#7bbb7f" stroke="#ffe39a" stroke-width="5" />
+        <path
+          fill="#448c6b"
+          d="M0 0H200V18H142V48H99V72H0Z M720 0H572V40H531V61H484V81H605V51H720Z M720 287H660V311H600V337H720Z"
+        />
+        <path
+          d="M136 107Q200 282 346 210T525 99"
+          stroke="#fffbc8"
+          stroke-width="2"
+          stroke-dasharray="6 7"
+          fill="none"
+        />
+        <g
+          font-family="monospace"
+          font-weight="bold"
+          fill="#b9edf0"
+          letter-spacing="4"
+        >
+          <text x="201" y="313">MERIDIAN SEA</text>
+          <text x="301" y="27">N ↑</text>
+        </g>
+        <g fill="transparent" style="cursor: pointer">
+          <use href="#west" onclick="pick(2)" />
+          <use href="#east" onclick="pick(1)" />
+          <use href="#isles" onclick="pick(0)" />
+        </g>
+      </svg>
+      <div id="pins"></div>
+      <div id="cover">
+        <small>BELL STREET &nbsp; / &nbsp; 2028</small>
+        <h1>THE LAST SHIFT</h1>
+        <div>Keep the flat. Reopen the neighborhood cinema.</div>
+      </div>
+    </div>
+    <section id="landing">
+      <div class="row">
+        <button onclick="training()">How to Play</button
+        ><button class="primary" autofocus onclick="world()">▶ Play</button>
+      </div>
+    </section>
+    <section id="brief" hidden>
+      <b>Choose a country on the map</b>
+      <div id="briefing"></div>
+      <div class="row">
+        <button onclick="home()">◂ Back</button
+        ><button class="primary" id="depart" onclick="startCountry()"></button>
+      </div>
+    </section>
+  </dialog>
+  <aside id="guide" hidden aria-live="polite"></aside>
+  <dialog id="modal"></dialog>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const people = ["Jo", "Kit"];
+    // Storefront order is also the walking route on the canvas.
+    const BAKERY = 0,
+      CARE = 1,
+      CINEMA = 2,
+      MARKET = 3,
+      LAB = 4,
+      GARAGE = 5;
+    const places = ["Bakery", "Care", "Cinema", "Market", "Lab", "Garage"];
+    const severance = 24;
+    const opens = [0, 0, 0, 2, 4, 6];
+    const months =
+      "January February March April May June July August September October November December".split(
+        " ",
+      );
+    const money = (n) => (n < 0 ? "−" : "") + "$" + Math.abs(n);
+    const plus = (n) => (n > 0 ? "+" : "") + money(n);
+    let s,
+      seed,
+      historyLog = [];
+    const countries = [
+      {
+        name: "Orra",
+        level: "Easy",
+        color: "#006445",
+        x: 48,
+        y: 67,
+        need: 1,
+        rate: 11,
+        aid: 12,
+        bill: 2,
+        story:
+          "Your flat overlooks the ferry terminal. The port pays an annual dividend to residents. Public insurance covers most of a hospital visit.",
+        policy: "Resident Assurance",
+        headline: "Port authority confirms a second year of resident payments.",
+      },
+      {
+        name: "Avel",
+        level: "Medium",
+        color: "#824600",
+        x: 74,
+        y: 27,
+        need: 2,
+        rate: 11,
+        aid: 6,
+        bill: 6,
+        story:
+          "The last spinning mill closed in March. The council rents its floor to tradespeople. Hospital care is free, but the night train no longer runs.",
+        policy: "Household allowance",
+        headline: "Old spinning mill reopens as a workshop.",
+      },
+      {
+        name: "Neral",
+        level: "Hard",
+        color: "#a11836",
+        x: 20,
+        y: 27,
+        need: 3,
+        rate: 11,
+        aid: 2,
+        bill: 12,
+        story:
+          "Kit takes two trains from the outskirts to the market. Clinics fill up during the rains. The district relief fund pays a small annual grant.",
+        policy: "District relief",
+        headline: "District extends the market permit to family members.",
+      },
+    ];
+    let country = countries[0],
+      chosen = 0,
+      fromHome = false;
+    function home() {
+      $("landing").hidden = $("cover").hidden = false;
+      $("pins").hidden = $("brief").hidden = true;
+      if (!$("atlas").open) $("atlas").showModal();
+    }
+    function world() {
+      home();
+      $("landing").hidden = $("cover").hidden = true;
+      $("pins").hidden = $("brief").hidden = false;
+      $("pins").innerHTML = countries
+        .map(
+          (c, i) =>
+            '<button class=pin style="left:' +
+            c.x +
+            "%;top:" +
+            c.y +
+            '%" onclick="pick(' +
+            i +
+            ')">' +
+            c.name +
+            '<b style="background:' +
+            c.color +
+            '">' +
+            c.level.toUpperCase() +
+            "</b></button>",
+        )
+        .join("");
+      pick(chosen);
+      $("pins").children[chosen].focus();
+    }
+    function pick(i) {
+      chosen = i;
+      const c = countries[i];
+      Array.from($("pins").children).forEach((p, j) =>
+        p.setAttribute("aria-pressed", j === i),
+      );
+      $("briefing").innerHTML =
+        "<strong>" +
+        c.name +
+        " · " +
+        c.level +
+        "</strong><p>" +
+        c.story +
+        "</p><b>" +
+        c.policy +
+        " +$" +
+        c.aid +
+        " twice</b> · Hospital cost $" +
+        c.bill;
+      $("depart").textContent = "Start in " + c.name + " ▸";
+    }
+    function startCountry() {
+      country = countries[chosen];
+      $("atlas").close();
+      reset(Date.now() >>> 0);
+      scrollTo(0, 0);
+    }
+    function training() {
+      $("atlas").close();
+      fromHome = true;
+      country = countries[0];
+      tutorial();
+    }
+    $("atlas").oncancel = (e) => e.preventDefault();
+    function government() {
+      const c = country;
+      if (s.m === 6 || s.m === 18) {
+        news(
+          c.name +
+            " Treasury • " +
+            c.policy +
+            " approved. July payment $" +
+            c.aid,
+        );
+      }
+      if (s.m === 8) {
+        const text = [
+          "A polyclinic sends Jo to the public hospital. Resident insurance covers $12 of the $14 bill.",
+          "Jo gets free hospital care, but the last train home has gone. A cab costs $6.",
+          "Jo needs treatment during the monsoon. The district ward is full. A local clinic charges $12 after the state subsidy.",
+        ][countries.indexOf(c)];
+        popup(
+          c.name + " • Hospital visit",
+          "<h2>Jo has a fever</h2><p>" +
+            text +
+            "</p><p>Jo gets treated either way. Pay $" +
+            c.bill +
+            " from savings now or split the same cost over the next two months.</p>",
+          [
+            [
+              "Pay $" + c.bill + " now",
+              () => {
+                s.cash -= c.bill;
+                news(
+                  "Jo is back home • Family paid $" +
+                    c.bill +
+                    " for the hospital trip",
+                );
+              },
+            ],
+            [
+              "Two payments of $" + c.bill / 2,
+              () => {
+                s.installments = 2;
+                news(
+                  "Public payment plan covers Jo’s visit • $" +
+                    c.bill / 2 +
+                    " due each month for two months",
+                );
+              },
+            ],
+          ],
+        );
+      }
+    }
+    function reset(k) {
+      seed = k;
+      let r = k;
+      function random(n) {
+        r = (Math.imul(r, 1664525) + 1013904223) >>> 0;
+        return Math.floor((n * r) / 4294967296);
+      }
+      // The same block always gets the same weather and bread price cuts.
+      const cuts = [
+        2 + random(5),
+        7 + random(4),
+        11 + random(6),
+        17 + random(4),
+      ];
+      const weather = Array.from({ length: 4 }, () => {
+        const season = [0, 1, 2, 3, 4, 5];
+        for (let i = 5; i > 0; i--) {
+          const j = random(i + 1);
+          [season[i], season[j]] = [season[j], season[i]];
+        }
+        return season;
+      }).flat();
+      s = {
+        m: 0,
+        seen: 0,
+        cuts,
+        weather,
+        cash: 26,
+        roles: [BAKERY, BAKERY],
+        selected: 1,
+        film: 0,
+        debt: 0,
+        end: false,
+        share: false,
+        installments: 0,
+        xp: [0, 0],
+        streak: [0, 0],
+        months: places.map(() => 0),
+        moment: null,
+        notice: "",
+        moved: false,
+      };
+      historyLog = [];
+      $("modal").close();
+      news(country.name + " • " + country.headline);
+      news("Cinema needs 18 repairs by December 2029 • Volunteers welcome");
+      news("Bakery orders an automatic oven • Two shifts until November");
+      resetMotion();
+      show();
+    }
+
+    function date() {
+      return new Date(2028, s.m - Number(s.end), 1).toLocaleDateString(
+        "en-US",
+        {
+          month: "short",
+          year: "numeric",
+        },
+      );
+    }
+    function news(t) {
+      historyLog.unshift(date() + "  /  " + t);
+      renderNews();
+    }
+    function renderNews() {
+      let h = "　◆　" + historyLog.slice(0, 4).join("　◆　");
+      $("ticker").innerHTML = "<span>" + h + "</span><span>" + h + "</span>";
+      $("ticker")
+        .getAnimations()
+        .forEach((a) => (a.currentTime = 0));
+    }
+    function localNews() {
+      const headlines = {
+        1: "Three volunteers turn up to measure the cinema. All three bring string.",
+        3: "Market inspector rules that a sandwich cut into triangles still counts as one sandwich.",
+        7: "The bakery has made its last square loaf by hand. The machine makes them round.",
+        11: "First snow machine booked for Bell Street. Organizers ask residents to bring bowls.",
+        13: "School trip to see the last baker at work fills up in nine minutes.",
+        15: "After a year of lessons, the lab computer can identify the street cat in every photo but one.",
+        16: "The cat in the missing photo has been identified as a glove.",
+        21: "Bell Street library lends out its 100th ladder.",
+        22: "Former bakers win the neighborhood doubles tournament.",
+        23: "Mrs. Vale requests two seats near the aisle for New Year’s Eve.",
+      };
+      if (headlines[s.m]) news(headlines[s.m]);
+    }
+    function market(m = s.m) {
+      const [weather, trade, calls] = [
+        ["Rain", -4, 4],
+        ["Payday", 2, 0],
+        ["Market day", 4, 0],
+        ["Quiet", 0, 0],
+        ["Festival", 6, 0],
+        ["Lunch rush", 1, 2],
+      ][s.weather[Math.min(m, 23)]];
+      return {
+        weather,
+        food: 8 + trade + Math.floor(m / 10) + (s.film === 18 ? 4 : 0),
+        service: 7 + Math.floor(m / 5) + calls,
+      };
+    }
+    function capacity(job) {
+      if (s.m < opens[job]) return 0;
+      if (job === BAKERY) return s.m < 10 ? 2 : s.m < 20 ? 1 : 0;
+      return job === CARE || job === MARKET || job === GARAGE ? 1 : 2;
+    }
+    function available(job, i) {
+      return capacity(job) > Number(s.roles[1 - i] === job);
+    }
+    function pay(job, i) {
+      switch (job) {
+        case BAKERY:
+          return s.m < 5 ? 11 : s.m < 10 ? 10 : 8;
+        case CARE:
+          return [6, 8, 10, 11][s.streak[i]];
+        case CINEMA:
+          return 0;
+        case MARKET:
+          return market().food;
+        case LAB:
+          return s.xp[i] >= country.need ? country.rate : 8;
+        case GARAGE:
+          return market().service;
+      }
+    }
+    // One calculation for both the preview and the settlement. Only completed
+    // repairs earn ticket income. No signup fees or separate investment screen.
+    function calc() {
+      const earnings = s.roles.map(pay);
+      const wages = earnings[0] + earnings[1];
+      const repairs = Math.min(
+        18 - s.film,
+        s.roles.filter((j) => j === CINEMA).length,
+      );
+      const rent = s.m < 6 ? 9 : s.m < 18 ? 12 : 15;
+      const food = 7 - s.cuts.filter((cut) => cut <= s.m).length;
+      const aid = [6, 18].includes(s.m) ? country.aid : 0;
+      const hospital = s.installments ? country.bill / 2 : 0;
+      const div = s.share ? 2 : 0;
+      const tickets = s.film === 18 ? 3 : 0;
+      const cost = rent + food + hospital;
+      const income = wages + aid + div + tickets;
+      return {
+        earnings,
+        wages,
+        repairs,
+        rent,
+        food,
+        aid,
+        hospital,
+        div,
+        tickets,
+        cost,
+        income,
+        net: income - cost,
+      };
+    }
+    function budget() {
+      const b = calc();
+      const lines = [
+        ["Savings", s.cash],
+        ...people.map((name, i) => [
+          name + " · " + places[s.roles[i]],
+          b.earnings[i],
+        ]),
+        ["Bakery share", b.div],
+        ["Ticket sales", b.tickets],
+        [country.policy, b.aid],
+        ["Rent", -b.rent],
+        ["Food", -b.food],
+        ["Hospital visit", -b.hospital],
+        ["After bills", s.cash + b.net],
+      ];
+      popup(
+        "This month’s money",
+        "<h2>" +
+          date() +
+          "</h2><dl>" +
+          lines
+            .map(([name, n], i) =>
+              !n && i > 2 && i < 9
+                ? ""
+                : "<dt>" +
+                  name +
+                  "</dt><dd>" +
+                  (i === 0 || i === 9 ? money(n) : plus(n)) +
+                  "</dd>",
+            )
+            .join("") +
+          "</dl>",
+        [["Back to the street"]],
+      );
+    }
+    function destination(job, i) {
+      if (s.m < opens[job]) return months[opens[job]].slice(0, 3);
+      if (!capacity(job)) return "No jobs";
+      if (!available(job, i)) return "Taken";
+      if (job === CINEMA) {
+        if (s.film === 18) return "Time off";
+        if (s.film === 17 && s.roles[1 - i] === CINEMA)
+          return s.roles[i] !== CINEMA || i === 1 ? "No pay" : "+1 repair";
+        return "+1 repair";
+      }
+      return plus(pay(job, i));
+    }
+    function describe(i, job) {
+      const name = people[i];
+      switch (job) {
+        case BAKERY:
+          return s.m < 10
+            ? "The bakery loses one shift in November."
+            : s.m < 20
+              ? "The last bakery shift ends in September 2029."
+              : "The ovens run on their own now.";
+        case CARE:
+          return s.streak[i] === 3
+            ? name +
+                " earns $11 visiting Mrs. Vale. Leave and the rate resets to $6."
+            : "Visit Mrs. Vale each month. Pay rises from $6 to $11 and resets if you leave.";
+        case CINEMA:
+          return s.film === 18
+            ? "Tickets bring in $3 a month. " +
+                name +
+                " can take the day off or find work."
+            : s.film === 17 && s.roles[1 - i] === CINEMA
+              ? "Only one repair left. One of them could earn money."
+              : name + " will make one repair and earn no wages.";
+        case MARKET:
+          return (
+            market().weather +
+            " at the food stall. More customers come when the cinema opens."
+          );
+        case LAB:
+          return s.xp[i] >= country.need
+            ? name + " writes tasks to test AI for " + money(country.rate) + "."
+            : "Label data for " +
+                (country.need - s.xp[i]) +
+                " more " +
+                (country.need - s.xp[i] === 1 ? "month" : "months") +
+                ", then write AI tasks for " +
+                money(country.rate) +
+                ".";
+        case GARAGE:
+          return "Fix the street’s machines. More ovens and rainy days bring in work.";
+      }
+    }
+    function selectPerson(i) {
+      if (s.end) return;
+      s.selected = i;
+      s.notice = "";
+      show();
+    }
+    function assign(job, i = s.selected) {
+      if (
+        s.end ||
+        !Number.isInteger(job) ||
+        job < 0 ||
+        job >= places.length ||
+        !available(job, i)
+      )
+        return false;
+      s.selected = i;
+      s.roles[i] = job;
+      s.moved = true;
+      s.notice = "";
+      show();
+      return true;
+    }
+    function show() {
+      const i = s.selected,
+        b = calc(),
+        left = 24 - s.m,
+        after = s.cash + b.net;
+      $("date").textContent = date();
+      $("remaining").textContent =
+        left === 1 ? "Last month" : left + " months left";
+      $("locality").textContent = "Bell Street · " + country.name;
+      $("month").textContent = "Finish " + months[s.m % 12] + " ▸";
+      for (const [p, job] of s.roles.entries()) {
+        $("who" + p).setAttribute("aria-pressed", i === p);
+        $("plan" + p).textContent =
+          job === LAB
+            ? s.xp[p] === country.need
+              ? "AI tasks"
+              : "Labels"
+            : places[job];
+        $("pay" + p).textContent = destination(job, p);
+      }
+      for (const [job, name] of places.entries()) {
+        const btn = $("dest" + job),
+          value = destination(job, i);
+        btn.disabled = !available(job, i);
+        btn.setAttribute("aria-pressed", s.roles[i] === job);
+        btn.querySelector("small").textContent = value;
+        btn.title =
+          s.m < opens[job]
+            ? "Opens in " + months[opens[job]]
+            : !capacity(job)
+              ? "Both ovens are automatic"
+              : btn.disabled
+                ? people[1 - i] + " has the only shift"
+                : describe(i, job);
+        btn.setAttribute(
+          "aria-label",
+          btn.disabled
+            ? name + " · " + btn.title
+            : "Send " + people[i] + " to " + name + " · " + value,
+        );
+      }
+      let hint = describe(i, s.roles[i]);
+      if (s.m === 0 && !s.moved)
+        hint =
+          "Tap the cinema to start repairs. The other sibling can earn $11.";
+      if (s.m === 0 && s.moved && b.repairs === 1)
+        hint = "Finish January to pay the bills and make the first repair.";
+      if (s.m === 1 && b.repairs === 1)
+        hint = "Keep this plan or tap a sibling and send them to another job.";
+      if (s.m === 1 && !s.film && !b.repairs)
+        hint =
+          "Tap a sibling, then the cinema. Every month there fixes one row.";
+      if (s.m >= 2 && s.m < 10 && b.repairs > 0 && after < 12 && after >= 0)
+        hint = "Savings are low. Try a month with two paid jobs.";
+      $("prompt").innerHTML =
+        "<b>" + people[i] + " selected.</b> " + (s.notice || hint);
+      $("balance").textContent = money(s.cash) + " → " + money(after);
+      const sources = [money(b.wages) + " pay"];
+      if (b.div) sources.push(money(b.div) + " share");
+      if (b.aid) sources.push(money(b.aid) + " aid");
+      if (b.tickets) sources.push(money(b.tickets) + " tickets");
+      $("math").textContent =
+        sources.join(" + ") + " − " + money(b.cost) + " bills";
+      $("quick").classList.toggle("bad", after < 0);
+      $("quick").title = "See the full budget";
+      $("film").textContent =
+        s.film === 18
+          ? "Open!"
+          : s.film + " / 18" + (b.repairs ? " (+" + b.repairs + ")" : "");
+      $("reel").innerHTML = Array.from(
+        { length: 18 },
+        (_, n) =>
+          '<i class="' +
+          (n < s.film ? "done" : n < s.film + b.repairs ? "planned" : "") +
+          '"></i>',
+      ).join("");
+      $("goal").textContent =
+        s.film === 18 ? "Tickets +$3 each month" : "18 repairs by Dec 2029";
+      const danger = s.debt || after < 0;
+      let warning = "";
+      if (left === 1 && after < 0)
+        warning =
+          "It’s December. You need at least $0 after bills to keep the flat.";
+      else if (s.debt)
+        warning =
+          after < 0
+            ? "You’ll lose the flat this month. Change a job to get back to $0."
+            : "You were behind. This plan keeps the flat.";
+      else if (after < 0)
+        warning =
+          "You’ll owe " +
+          money(-after) +
+          ". Two months in a row below $0 cost you the flat.";
+      else if (s.film < 18 && s.m >= 12 && 18 - s.film - b.repairs > left - 1)
+        warning =
+          "You need " +
+          (18 - s.film) +
+          " repairs in " +
+          left +
+          " " +
+          (left === 1 ? "month." : "months. Both can work at the cinema.");
+      const note = $("moment");
+      if (warning) {
+        $("prompt").innerHTML = "<b>" + people[i] + " selected.</b> " + warning;
+      }
+      $("prompt").classList.toggle("bad", !!danger && after < 0);
+      note.hidden = !s.moment;
+      note.innerHTML = s.moment
+        ? "<button onclick='dismiss()'>OK</button><b>" +
+          s.moment[1] +
+          "</b> " +
+          s.moment[2]
+        : "";
+      if (s.end) {
+        $("month").textContent = "Finished";
+        $("remaining").textContent = "Yearbook";
+        $("balance").textContent = money(s.cash);
+        $("math").textContent = "Final balance";
+        $("film").textContent = s.film + " / 18";
+        $("goal").textContent =
+          s.film === 18 ? "Cinema open" : "Work unfinished";
+        $("prompt").textContent = s.win
+          ? "Two seats saved in the back row."
+          : "The story ends here.";
+      }
+    }
+
+    function popup(title, html, choices) {
+      show();
+      $("modal").innerHTML =
+        "<header>▣ " +
+        title +
+        "<button data-music></button></header><section>" +
+        html +
+        "<div id=choices></div></section>";
+      choices.forEach(([label, fn]) => {
+        let b = document.createElement("button");
+        b.textContent = label;
+        b.onclick = () => {
+          $("modal").close();
+          fn?.();
+          milestone();
+          show();
+        };
+        $("choices").append(b);
+      });
+      music.controls();
+      $("modal").showModal();
+      if ($("ending")) draw(lastFrame);
+    }
+    $("modal").oncancel = (e) => e.preventDefault();
+    function archive() {
+      popup(
+        "News archive",
+        "<div id=feed>" +
+          historyLog.map((x) => "<p>" + x + "</p>").join("") +
+          "</div>",
+        [["Close"]],
+      );
+    }
+    function restart() {
+      popup("New game", "Leave this run and choose a country?", [
+        ["Keep playing"],
+        ["World map", world],
+      ]);
+    }
+    function help() {
+      popup(
+        "Bell Street • Rules",
+        "<h2>Keep the flat. Reopen the cinema.</h2><p>Pick Jo or Kit, then a building. You can also drag them there. Each person stays on that job until you move them or the job disappears.</p>" +
+          "<p>Work brings in money. The cinema pays no wages. Each person there makes one repair a month. Finish 18 repairs and ticket sales bring in $3 a month.</p>" +
+          "<p>Check <b>After bills</b> before finishing the month. Click it for the numbers. Two months in a row below $0 cost you the flat. Finish December 2029 with at least $0.</p>" +
+          "<p>The first automatic oven replaces a shift in November 2028. The other shift lasts until September 2029. New jobs open along the street.</p>",
+        [["Back to the street"]],
+      );
+    }
+    function finish() {
+      s.end = true;
+      s.win = s.film === 18 && s.cash >= 0 && s.m === 24;
+      s.moment = null;
+      const title =
+        s.debt === 2
+          ? "Moving day"
+          : s.win
+            ? "The house is full"
+            : s.cash < 0
+              ? "The last bill"
+              : "The screen stays dark";
+      const detail =
+        s.debt === 2
+          ? "Two months behind, Jo and Kit pack their flat."
+          : s.win
+            ? "<canvas id=ending width=320 height=66></canvas>Kit threads the projector. Jo saves two seats in the back row."
+            : s.cash < 0
+              ? "December ends with " + money(-s.cash) + " in unpaid bills."
+              : "The demolition permit arrives with " +
+                (18 - s.film) +
+                (s.film === 17 ? " repair left." : " repairs left.");
+      popup(
+        "Yearbook / " + date(),
+        "<h2>" +
+          title +
+          "</h2><p>" +
+          detail +
+          "</p><p>Balance " +
+          money(s.cash) +
+          " · Cinema " +
+          s.film +
+          "/18</p><p>Jo and Kit’s months together<br>" +
+          places
+            .map((job, i) => (s.months[i] ? job + " " + s.months[i] : ""))
+            .filter(Boolean)
+            .join(" · ") +
+          "</p>",
+        [
+          ["Replay same block", () => reset(seed)],
+          ["World map", world],
+        ],
+      );
+    }
+    function oven() {
+      const workers = [0, 1].filter((i) => s.roles[i] === BAKERY);
+      const first = s.m === 10,
+        lost = workers.length > capacity(BAKERY) ? workers.at(-1) : null;
+      const change =
+        lost === null
+          ? first
+            ? "Only one bakery shift is left."
+            : "There are no bakery shifts left."
+          : people[lost] +
+            " loses a shift and heads to the cinema. You can move " +
+            people[lost] +
+            " anywhere else.";
+      // Update pay immediately, but wait for the player to close the offer
+      // before the displaced sibling walks across the street.
+      if (lost !== null) {
+        walkers[lost].waiting = true;
+        s.roles[lost] = CINEMA;
+        s.selected = lost;
+      }
+      const move = () => {
+        if (lost !== null) walkers[lost].waiting = false;
+        news(
+          (first ? "One shift left at the bakery" : "Last baker clocks out") +
+            " • " +
+            change,
+        );
+      };
+      if (first) {
+        popup(
+          "Bell Street Bakery",
+          "<h2>The bakery cuts a shift</h2><p>The new oven can bake on its own. " +
+            change +
+            "</p><p>The bakery offers Jo and Kit <b>" +
+            money(severance) +
+            " today</b> or one share in the business. The share pays <b>$2 each month</b> for the next 14 months, $28 in all.</p><p>Savings today &nbsp; <b>" +
+            money(s.cash) +
+            "</b></p>",
+          [
+            [
+              "Take " + money(severance) + " now",
+              () => {
+                move();
+                s.cash += severance;
+                s.notice =
+                  "The bakery paid " + money(severance) + " into savings.";
+                news(
+                  "Family takes the bakery’s " + money(severance) + " payout",
+                );
+              },
+            ],
+            [
+              "Share · $2 a month",
+              () => {
+                move();
+                s.share = true;
+                s.notice = "The bakery now pays you $2 every month.";
+                news("One bakery share pays the family $2 a month");
+              },
+            ],
+          ],
+        );
+      } else if (lost !== null) {
+        popup(
+          "Bell Street Bakery",
+          "<h2>The last shift</h2><p>The second oven starts up. " +
+            change +
+            "</p>",
+          [["Back to the street", move]],
+        );
+      } else {
+        move();
+        s.notice = "Both ovens are automatic. The bakery has no jobs left.";
+      }
+    }
+    function projector() {
+      const repairs = Math.min(4, 18 - s.film);
+      popup(
+        "A letter from Dad",
+        "<h2>Found your projector</h2><p>It was under the camping gear. I’ve run the first reel of your school play through it. The sound works. Sorry.</p><p>Put it in the booth to finish " +
+          repairs +
+          " " +
+          (repairs === 1 ? "repair" : "repairs") +
+          " now, or sell it to the film school for $15.</p>",
+        [
+          [
+            "Install it · +" + repairs,
+            () => {
+              s.film += repairs;
+              news("The old projector is back on Bell Street");
+            },
+          ],
+          [
+            "Sell for $15",
+            () => {
+              s.cash += 15;
+              news("Local film school pays $15 for the family projector");
+            },
+          ],
+        ],
+      );
+    }
+    function step() {
+      if (s.end || $("modal").open || $("atlas").open) return;
+      s.moment = null;
+      const b = calc();
+      receipt(b);
+      s.cash += b.net;
+      s.film += b.repairs;
+      s.debt = s.cash < 0 ? s.debt + 1 : 0;
+      s.installments = Math.max(0, s.installments - 1);
+      s.notice = "";
+      s.roles.forEach((job, i) => {
+        s.months[job]++;
+        s.streak[i] = job === CARE ? Math.min(3, s.streak[i] + 1) : 0;
+        if (job === LAB && s.xp[i] < country.need) {
+          s.xp[i]++;
+          if (s.xp[i] === country.need)
+            s.notice =
+              people[i] +
+              " can now write AI tasks for " +
+              money(country.rate) +
+              ".";
+        }
+      });
+      s.m++;
+      if (s.debt === 2 || s.m === 24) return finish();
+      const next = calc();
+      if (b.food > next.food)
+        news(
+          "Another delivery of cheap bread • Food now costs " +
+            money(next.food) +
+            " a month",
+        );
+      if (s.m === 5 || s.m === 17)
+        s.notice =
+          "Rent goes up $3 next month. " +
+          country.policy +
+          " will pay " +
+          money(country.aid) +
+          ".";
+      if (s.m === 9)
+        s.notice =
+          "One bakery shift ends next month. The cinema and other jobs stay open.";
+      if (s.m === 19) s.notice = "The last bakery shift ends next month.";
+      if (s.m === 5)
+        news("Bakery cuts pay to $10 as machines take over mixing");
+      if (s.m === 6 || s.m === 18)
+        news("July rent rises to " + money(next.rent));
+      const opening = opens.indexOf(s.m);
+      if (opening !== -1) {
+        const text = {
+          3: "A food stall opens. Market takings change with the weather.",
+          4: "The lab is hiring. Label data to unlock better paid AI tasks.",
+          5: "The garage needs mechanics to fix the new machines.",
+        }[opening];
+        news(text);
+        s.notice = text;
+      }
+      if (s.m >= 2)
+        news(
+          market().weather +
+            " • Food stall " +
+            money(market().food) +
+            (s.m >= 6 ? " • Garage " + money(market().service) : ""),
+        );
+      localNews();
+      if (s.m === 10 || s.m === 20) oven();
+      else if (s.m === 12 && s.film < 18) projector();
+      else government();
+      milestone();
+      show();
+    }
+    addEventListener("keydown", (e) => {
+      if (
+        !practice &&
+        !e.repeat &&
+        e.code === "Space" &&
+        !$("modal").open &&
+        !$("atlas").open &&
+        !e.target.closest("button,[role=button]")
+      ) {
+        e.preventDefault();
+        step();
+      }
+    });
+
+    const canvas = $("streetArt"),
+      ctx = canvas.getContext("2d");
+    function rect(x, y, w, h, c) {
+      ctx.fillStyle = c;
+      ctx.fillRect(Math.floor(x), Math.floor(y), w, h);
+    }
+    function label(x, y, t, c) {
+      ctx.font = "bold 7px monospace";
+      ctx.textAlign = "center";
+      ctx.fillStyle = c;
+      ctx.fillText(t, x, y);
+    }
+    let walkers = [],
+      floats = [],
+      lastFrame = 0,
+      drag;
+    const reduceMotion =
+      typeof matchMedia === "function" &&
+      matchMedia("(prefers-reduced-motion: reduce)");
+    function targetX(i) {
+      // Keep the doorway tappable. Moving Kit never nudges Jo out of the way.
+      return 20 + 70 * s.roles[i] + 30 * i;
+    }
+    function resetMotion() {
+      floats = [];
+      walkers = [
+        { x: 105, facing: -1 },
+        { x: 137, facing: -1 },
+      ];
+    }
+    function receipt(b) {
+      floats = walkers.map((w, i) => ({
+        x: targetX(i),
+        text: b.earnings[i]
+          ? plus(b.earnings[i])
+          : s.film === 18
+            ? "Off"
+            : i === 1 && s.roles[0] === CINEMA && b.repairs === 1
+              ? ""
+              : " +1 ",
+        t: lastFrame,
+      }));
+    }
+    function wireStreet() {
+      for (const [id, name] of places.entries()) {
+        const b = document.createElement("button");
+        b.id = "dest" + id;
+        b.className = "dest";
+        b.dataset.job = id;
+        b.innerHTML = "<span>" + name + "<small></small></span>";
+        b.onclick = () => assign(id);
+        $("places").append(b);
+      }
+      function destinationAt(e) {
+        const btn = document
+          .elementFromPoint(e.clientX, e.clientY)
+          ?.closest(".dest");
+        return btn && !btn.disabled ? btn : null;
+      }
+      function stopDrag() {
+        if (!drag) return;
+        drag.target?.classList.remove("over");
+        drag.ghost?.remove();
+        document.body.classList.remove("dragging");
+        drag = null;
+      }
+      for (const control of document.querySelectorAll("[data-person]")) {
+        control.addEventListener("pointerdown", (e) => {
+          if (practice || s.end || e.button !== 0 || !e.isPrimary) return;
+          stopDrag();
+          drag = {
+            id: e.pointerId,
+            i: +control.dataset.person,
+            x: e.clientX,
+            y: e.clientY,
+          };
+          control.setPointerCapture(e.pointerId);
+        });
+        control.addEventListener("pointermove", (e) => {
+          if (drag?.id !== e.pointerId) return;
+          if (!drag.ghost) {
+            if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+            selectPerson(drag.i);
+            const c = (drag.ghost = document.createElement("canvas"));
+            c.width = 32;
+            c.height = 36;
+            c.id = "ghost";
+            sibling(c.getContext("2d"), drag.i, 16, 35, 0, "calm", "walk");
+            document.body.append(c);
+            document.body.classList.add("dragging");
+          }
+          drag.ghost.style.left = e.clientX + "px";
+          drag.ghost.style.top = e.clientY + "px";
+          drag.target?.classList.remove("over");
+          drag.target = destinationAt(e);
+          drag.target?.classList.add("over");
+        });
+        control.addEventListener("pointerup", (e) => {
+          if (drag?.id !== e.pointerId) return;
+          const dest = drag.ghost && destinationAt(e);
+          if (dest) assign(+dest.dataset.job, drag.i);
+          stopDrag();
+        });
+        control.addEventListener("lostpointercapture", stopDrag);
+        control.addEventListener("pointercancel", stopDrag);
+      }
+      addEventListener("blur", stopDrag);
+    }
+
+    // Jo and Kit share a walking cycle, with different silhouettes, clothes and expressions.
+    function sibling(
+      c,
+      i,
+      x,
+      floor,
+      t,
+      mood,
+      activity,
+      scale = 1,
+      facing = i ? -1 : 1,
+    ) {
+      const ink = "#221b37",
+        hair = i ? "#783637" : "#302643",
+        skin = i ? "#ffbd83" : "#d98958",
+        lit = i ? "#ffe0a6" : "#ffb67d";
+      const coat = i ? "#e14750" : "#137695",
+        trim = i ? "#ffb338" : "#5be2cc";
+      const happy = mood === "cheer",
+        low = mood === "worry",
+        step = Math.floor(t * 5 + i) % 4;
+      const hop = happy ? Math.round(Math.max(0, Math.sin(t * 8 + i)) * 5) : 0;
+      const dy = low ? 2 : step === 1 ? 1 : 0;
+      c.save();
+      c.translate(Math.round(x), floor - hop);
+      c.scale(facing * scale, scale);
+      const box = (a, b, w, h, color) => {
+        c.fillStyle = color;
+        c.fillRect(a, b, w, h);
+      };
+      for (let side of [-1, 1]) {
+        const stride = activity === "walk" ? [2, 0, -2, 0][step] * side : 0,
+          leg = (side === 1 ? 3 : -5) + stride,
+          up =
+            happy || (activity === "walk" && step === (side === 1 ? 0 : 2))
+              ? 2
+              : 0;
+        box(leg - 1, -9, 5, 8 - up, ink);
+        box(leg, -8, 3, 5 - up, "#51568b");
+        box(leg - 1, -3 - up, 7, 3, ink);
+        box(leg, -2 - up, 5, 1, trim);
+      }
+      c.translate(0, dy);
+      box(-7, -16, 14, 10, ink);
+      box(-6, -15, 12, 7, coat);
+      box(-5, -9, 10, 1, trim);
+      box(-2, -14, 3, 5, trim);
+      box(-3, -15, 6, 2, "#ffe0a6");
+      for (let side of [-1, 1]) {
+        const raised =
+          happy || (side === 1 && activity === "repair" && step < 2);
+        const swing = activity === "walk" ? [0, 2, 0, -2][step] * side : 0,
+          a = (side === 1 ? 6 : -10) + swing,
+          hand = raised ? -21 : -10;
+        box(a - 1, raised ? -20 : -15, 6, 8, ink);
+        box(a, raised ? -17 : -14, 4, 5, coat);
+        box(a, hand, 4, 3, skin);
+        if (side === 1 && activity === "repair" && !happy) {
+          box(a + 2, hand - 7, 2, 9, ink);
+          box(a, hand - 7, 7, 3, "#9daebf");
+        }
+      }
+      if (i) {
+        box(-11, -27, 7, 9, ink);
+        box(-10, -26, 6, 7, hair);
+        box(-10, -28, 6, 2, trim);
+      }
+      box(-8, -28, 16, 14, ink);
+      box(-6, -30, 12, 17, ink);
+      box(-9, -25, 18, 8, ink);
+      box(-7, -26, 14, 10, skin);
+      box(-5, -24, 12, 8, lit);
+      box(-4, -16, 9, 2, skin);
+      box(-7, -27, 14, 4, hair);
+      box(-5, -29, 10, 4, hair);
+      box(-8, -24, 4, 6, hair);
+      if (i) {
+        box(-6, -31, 12, 3, ink);
+        box(-5, -30, 10, 2, hair);
+        box(-5, -27, 10, 2, trim);
+        box(-3, -24, 4, 3, hair);
+      } else {
+        box(-8, -28, 14, 4, "#15405f");
+        box(-6, -30, 10, 3, trim);
+        box(-7, -26, 17, 2, trim);
+        box(9, -25, 2, 2, ink);
+      }
+      for (let a of [-2, 4]) {
+        if (happy) {
+          box(a, -21, 3, 1, ink);
+          box(a + 1, -22, 1, 1, ink);
+        } else {
+          box(a, -21, 2, (t + i * 0.4) % 3.7 < 0.17 ? 1 : 3, ink);
+          if (low) box(a, -23, 3, 1, ink);
+        }
+        box(a - 1, -18, 2, 1, "#ef8066");
+      }
+      box(0, -17, 4, happy ? 2 : 1, ink);
+      if (low) {
+        box(0, -16, 1, 1, ink);
+        box(3, -16, 1, 1, ink);
+      }
+      if (happy) box(1, -16, 2, 1, "#ff806f");
+      if (
+        !happy &&
+        (activity === "stall" || activity === "care" || activity === "task")
+      ) {
+        box(3, -12, 10, 7, ink);
+        box(
+          4,
+          -11,
+          8,
+          5,
+          activity === "stall"
+            ? "#f69b35"
+            : activity === "care"
+              ? "#fffce7"
+              : "#8992c5",
+        );
+        if (activity === "care") {
+          box(7, -11, 2, 5, "#d34750");
+          box(5, -9, 6, 1, "#d34750");
+        }
+        if (activity === "task") box(6, -10, 4, 2, trim);
+        if (activity === "stall") {
+          box(5, -14, 6, 2, ink);
+          box(6, -13, 4, 1, lit);
+        }
+      }
+      if (!happy && activity === "bake") {
+        const y = -12 + (step === 2 ? 1 : 0);
+        box(1, y, 13, 6, ink);
+        box(3, y - 1, 9, 2, ink);
+        box(2, y + 1, 11, 4, "#dc843b");
+        box(4, y, 7, 2, "#ffca6b");
+        for (let a = 4; a < 12; a += 3) box(a, y + 1, 1, 2, "#fff3a0");
+      }
+      c.restore();
+    }
+    // A seven-pixel sign alphabet keeps the shop fronts crisp at phone sizes.
+    const alphabet = {
+      A: [14, 17, 17, 31, 17, 17, 17],
+      B: [30, 17, 17, 30, 17, 17, 30],
+      C: [15, 16, 16, 16, 16, 16, 15],
+      D: [30, 17, 17, 17, 17, 17, 30],
+      E: [31, 16, 16, 30, 16, 16, 31],
+      F: [31, 16, 16, 30, 16, 16, 16],
+      G: [15, 16, 16, 23, 17, 17, 15],
+      H: [17, 17, 17, 31, 17, 17, 17],
+      I: [14, 4, 4, 4, 4, 4, 14],
+      J: [7, 2, 2, 2, 2, 18, 12],
+      K: [17, 18, 20, 24, 20, 18, 17],
+      L: [16, 16, 16, 16, 16, 16, 31],
+      M: [17, 27, 21, 21, 17, 17, 17],
+      N: [17, 25, 25, 21, 19, 19, 17],
+      O: [14, 17, 17, 17, 17, 17, 14],
+      P: [30, 17, 17, 30, 16, 16, 16],
+      Q: [14, 17, 17, 17, 21, 18, 13],
+      R: [30, 17, 17, 30, 20, 18, 17],
+      S: [15, 16, 16, 14, 1, 1, 30],
+      T: [31, 4, 4, 4, 4, 4, 4],
+      U: [17, 17, 17, 17, 17, 17, 14],
+      V: [17, 17, 17, 17, 17, 10, 4],
+      W: [17, 17, 17, 21, 21, 21, 10],
+      X: [17, 17, 10, 4, 10, 17, 17],
+      Y: [17, 17, 10, 4, 4, 4, 4],
+      Z: [31, 1, 2, 4, 8, 16, 31],
+    };
+    function sign(x, y, name, color) {
+      for (const [i, ch] of [...name].entries()) {
+        alphabet[ch].forEach((bits, row) => {
+          for (let bit = 0; bit < 5; bit++)
+            if (bits & (16 >> bit))
+              rect(x + i * 6 - name.length * 3 + bit, y + row, 1, 1, color);
+        });
+      }
+    }
+    function storefronts(t, night) {
+      const ink = "#201c3d",
+        light = "#fff1b2",
+        dark = "#3f345e",
+        glass = night ? "#ffc060" : "#9cdeed";
+      function windowPane(x, y, w, h, c = glass) {
+        rect(x, y, w, h, ink);
+        rect(x + 2, y + 2, w - 4, h - 4, c);
+        rect(x + 2, y + 2, w - 4, 3, "#37294b55");
+        rect(x + 3, y + 5, 2, Math.max(2, h - 9), "#fffcdaaa");
+        rect(x + Math.floor(w / 2), y + 2, 2, h - 4, ink);
+        rect(x - 1, y + h, w + 2, 2, light);
+      }
+      function awning(x, y, c1, c2) {
+        rect(x, y, 64, 10, ink);
+        for (let k = 0; k < 10; k++) {
+          const x0 = x + 2 + k * 6,
+            color = k % 2 ? c1 : c2;
+          rect(x0, y + 1, 6, 7, color);
+          rect(x0 + 1, y + 8, 4, 2, color);
+        }
+        rect(x + 2, y + 6, 60, 2, "#401e5555");
+      }
+      function frame(x, y, w, h, color) {
+        rect(x, y, w, h, ink);
+        rect(x + 2, y + 2, w - 4, h - 4, color);
+        rect(x + 3, y + 2, w - 6, 1, "#ffffff66");
+      }
+      function flowerpot(x, y) {
+        rect(x - 1, y, 10, 3, ink);
+        rect(x, y + 3, 8, 5, ink);
+        rect(x + 1, y + 2, 6, 4, "#cd624c");
+        for (let k = 0; k < 4; k++) {
+          rect(x + k * 3 - 2, y - 4 + (k % 2), 4, 5, "#22765e");
+          rect(
+            x + k * 3 - 1,
+            y - 6 + (k % 2),
+            2,
+            3,
+            k % 2 ? "#fff994" : "#ff8293",
+          );
+        }
+      }
+      rect(0, 70, 420, 57, "#504569");
+      for (let j = 0; j < 6; j++) {
+        const x = 70 * j,
+          y = [59, 54, 57, 68, 52, 60][j];
+        const color = [
+          "#d46a4f",
+          "#7bc2ab",
+          "#9a456a",
+          "#dd9c50",
+          "#739bd2",
+          "#67848c",
+        ][j];
+        frame(x + 2, y, 66, 63 + (60 - y), color);
+        rect(x + 60, y + 2, 6, 119 - y, "#37224340");
+        rect(x + 1, y, 68, 3, ink);
+        rect(x + 4, y + 3, 62, 2, light);
+        rect(x + 5, 115, 60, 5, "#4a365d");
+        if (j === BAKERY) {
+          for (const a of [12, 48]) {
+            rect(x + a, 46, 9, 13, ink);
+            rect(x + a + 2, 45, 5, 14, "#994b47");
+            rect(x + a - 1, 44, 11, 4, ink);
+            rect(x + a, 45, 9, 2, "#e69272");
+            for (let k = 0; k < 3; k++) {
+              const puff = (t * 7 + k * 7 + a) % 21;
+              rect(
+                x + a + 1 + puff * 0.5,
+                40 - puff,
+                5 + Math.floor(puff * 0.3),
+                4,
+                "#fff7d280",
+              );
+            }
+          }
+          for (let k = 0; k < 8; k++)
+            rect(7 + ((k * 29) % 50), 66 + ((k * 7) % 16), 6, 2, "#ae4544");
+          frame(10, 63, 50, 15, "#7e353d");
+          sign(35, 67, "BAKERY", light);
+          windowPane(7, 88, 32, 24, "#ffd288");
+          frame(44, 88, 15, 32, "#824244");
+          rect(47, 92, 9, 13, glass);
+          rect(47, 107, 2, 2, light);
+          for (let k = 0; k < 2; k++) {
+            const a = 10 + k * 15;
+            if (s.m >= 10 * (k + 1)) {
+              frame(a, 96, 12, 14, "#6d85aa");
+              rect(a + 2, 102, 8, 6, ink);
+              rect(
+                a + 4,
+                104,
+                4,
+                3,
+                Math.floor(t * 3) % 2 ? "#ff622e" : "#ffde54",
+              );
+              rect(a + 7, 98, 2, 2, "#6dffbf");
+            } else {
+              rect(a, 104, 11, 5, "#a45023");
+              rect(a + 1, 102, 9, 5, "#e7822b");
+              for (let l = 0; l < 3; l++) rect(a + 2 + l * 3, 102, 1, 3, light);
+            }
+          }
+          awning(x + 3, 79, "#dd4648", "#fff0bb");
+          flowerpot(x + 61, 115);
+        } else if (j === CARE) {
+          for (let k = 0; k < 11; k++) {
+            rect(x + 1 + 3 * k, 55 - 2 * k, 68 - 6 * k, 3, ink);
+            if (k < 10)
+              rect(x + 4 + 3 * k, 56 - 2 * k, 62 - 6 * k, 2, "#36637a");
+          }
+          windowPane(x + 8, 60, 13, 15);
+          windowPane(x + 49, 60, 13, 15);
+          frame(x + 24, 54, 22, 20, "#ffecd1");
+          for (const [k, w] of [3, 5, 6, 6, 5, 4, 3, 2, 1].entries()) {
+            rect(x + 35 - w, 59 + k, w * 2, 1, "#c6354d");
+            if (k < 2) rect(x + 34, 59 + k, 2, 1, "#ffecd1");
+          }
+          rect(x + 4, 78, 62, 3, "#45767b");
+          frame(x + 16, 76, 38, 14, "#28646b");
+          sign(x + 35, 80, "CARE", light);
+          frame(x + 26, 92, 18, 30, "#8c484f");
+          rect(x + 30, 96, 10, 8, light);
+          rect(x + 39, 108, 2, 2, light);
+          for (const k of [7, 48]) {
+            windowPane(x + k, 92, 15, 16);
+            flowerpot(x + k + 4, 109);
+          }
+          // Mrs. Vale greets her visitor from the window.
+          if (s.roles.includes(CARE)) {
+            const hand = Math.round(Math.sin(t * 7));
+            rect(x + 49, 93, 13, 14, ink);
+            rect(x + 52, 102, 9, 5, "#dd6485");
+            rect(x + 53, 95, 7, 7, "#ffb47a");
+            rect(x + 53, 94, 7, 3, "#fff4ce");
+            rect(x + 57, 92, 3, 3, "#fff4ce");
+            rect(x + 59, 96, 2, 4, "#fff4ce");
+            rect(x + 54, 98, 1, 2, ink);
+            rect(x + 57, 98, 1, 2, ink);
+            rect(x + 50, 101 + hand, 2, 5 - hand, "#ffb47a");
+            rect(x + 49 + hand, 99 + hand, 3, 3, "#ffcc94");
+          }
+          rect(x + 24, 118, 22, 3, "#c9bac3");
+        } else if (j === CINEMA) {
+          const on = s.film >= 6,
+            open = s.film === 18;
+          for (let k = 0; k < 3; k++) {
+            frame(
+              x + 7 + k * 7,
+              52 - k * 5,
+              56 - k * 14,
+              22,
+              on ? "#d34d60" : "#83536d",
+            );
+            rect(
+              x + 10 + k * 7,
+              55 - k * 5,
+              50 - k * 14,
+              2,
+              on ? "#ffda71" : "#b08d8f",
+            );
+          }
+          for (let k = 0; k < 5; k++) {
+            const h = [3, 7, 11, 7, 3][k];
+            rect(x + 24 + k * 5, 59 - h, 3, h, on ? "#fff58a" : "#cfa089");
+          }
+          frame(x + 5, 65, 60, 55, "#522849");
+          for (const a of [7, 49]) {
+            frame(
+              x + a,
+              88,
+              14,
+              23,
+              s.film >= 12 ? (a === 7 ? "#e84b60" : "#3caaa6") : "#75617c",
+            );
+            if (s.film >= 12) {
+              rect(x + a + 4, 92, 6, 6, light);
+              rect(x + a + 4, 99, 6, 7, ink);
+              rect(x + a + 3, 105, 8, 2, light);
+            }
+            rect(x + a, 113, 14, 4, "#ab6681");
+          }
+          frame(
+            x + 23,
+            86,
+            24,
+            34,
+            open ? "#ffe04c" : on ? "#713448" : "#38253e",
+          );
+          rect(x + 34, 89, 2, 29, ink);
+          if (!on) {
+            for (let k = 0; k < 12; k++) {
+              rect(x + 22 + 2 * k, 95 + k, 3, 4, "#b87858");
+              rect(x + 22 + 2 * k, 109 - k, 3, 4, "#cd8a61");
+            }
+          } else
+            for (let a of [26, 39]) {
+              rect(x + a, 93, 5, 12, open ? "#fffcc1" : "#dd6064");
+              rect(x + a, 109, 4, 2, light);
+            }
+          frame(x, 61, 70, 24, on ? "#d43451" : "#742c4b");
+          frame(x + 6, 65, 58, 16, on ? "#fff2b3" : "#d5bab0");
+          sign(x + 35, 70, "CINEMA", on ? "#962347" : ink);
+          for (let k = 0; k < 16; k++) {
+            const c = !on
+              ? "#b78f87"
+              : (Math.floor(t * 4) + k) % 3
+                ? "#fff378"
+                : "#ff8d45";
+            rect(x + 4 + k * 4, 63, 2, 2, c);
+            rect(x + 4 + k * 4, 81, 2, 2, c);
+          }
+          if (open)
+            for (let k = 0; k < 9; k++) {
+              const a = x + 5 + k * 7,
+                z = 109 + Math.floor(Math.sin(t * 3 + k) * 1.5);
+              rect(a - 1, z + 5, 7, 8, ink);
+              rect(a, z + 5, 5, 5, ["#2e90b2", "#be4143", "#693956"][k % 3]);
+              rect(a, z, 5, 5, "#fac085");
+              rect(a, z - 1, 5, 3, ink);
+            }
+        } else if (j === MARKET) {
+          rect(x + 10, 55, 4, 16, ink);
+          rect(x + 56, 55, 4, 16, ink);
+          frame(x + 7, 57, 56, 16, "#24725b");
+          sign(x + 35, 62, "MARKET", light);
+          frame(x + 6, 80, 58, 37, "#60324b");
+          for (let a of [10, 52]) rect(x + a, 84, 6, 34, "#c17146");
+          awning(x + 3, 75, "#3bb48b", "#fff4a3");
+          for (let k = 0; k < 3; k++) {
+            const a = x + 8 + k * 18;
+            frame(a, 104, 18, 16, "#c27645");
+            rect(a + 2, 111, 14, 2, "#90413a");
+            for (let p = 0; p < 5; p++) {
+              rect(
+                a + 2 + p * 3,
+                99 - (p % 2) * 4,
+                4,
+                5,
+                ["#ff5940", "#ffcc37", "#97cf62"][k],
+              );
+              rect(a + 2 + p * 3, 98 - (p % 2) * 4, 2, 2, "#33875e");
+            }
+          }
+          for (const a of [19, 32, 45]) {
+            rect(x + a, 85, 2, 5, ink);
+            rect(x + a - 2, 90, 6, 5, "#ffc068");
+          }
+        } else if (j === LAB) {
+          for (let k = 0; k < 3; k++) {
+            windowPane(
+              x + 7 + 20 * k,
+              59,
+              16,
+              17,
+              night ? "#fcc485" : "#a7f5ea",
+            );
+          }
+          rect(x + 8, 44, 17, 8, ink);
+          rect(x + 10, 46, 13, 5, "#a4abbf");
+          rect(x + 49, 35, 2, 17, ink);
+          rect(x + 48, 33, 4, 4, Math.floor(t * 2) % 2 ? "#ff605d" : "#ffdfc7");
+          frame(x + 8, 77, 54, 15, "#2e426e");
+          sign(x + 35, 81, "LAB", "#7cffd0");
+          frame(x + 7, 93, 34, 24, "#173d5c");
+          frame(x + 12, 96, 23, 15, "#88a9b7");
+          rect(x + 15, 98, 17, 10, ink);
+          rect(x + 17, 101, 5, 1, "#79fdab");
+          rect(x + 17, 104, 4 + (Math.floor(t * 8) % 10), 1, "#79fdab");
+          rect(x + 22, 110, 4, 6, "#88a9b7");
+          windowPane(x + 44, 92, 18, 28);
+        } else {
+          for (let k = 0; k < 3; k++)
+            for (let a = 0; a < 7; a++) {
+              rect(x + 4 + 20 * k + a * 3, 59 - a, 3, 5 + a, "#393651");
+            }
+          frame(x + 8, 66, 54, 15, "#354362");
+          sign(x + 35, 70, "GARAGE", light);
+          frame(x + 6, 82, 58, 39, "#373251");
+          for (let k = 0; k < 3; k++) rect(x + 8, 84 + 3 * k, 54, 2, "#90acb4");
+          const lift = Math.floor(1.5 * Math.sin(t * 1.6));
+          rect(x + 11, 105 + lift, 34, 9, ink);
+          rect(x + 13, 106 + lift, 30, 6, "#f36448");
+          rect(x + 18, 98 + lift, 19, 8, ink);
+          rect(x + 20, 100 + lift, 15, 5, glass);
+          rect(x + 26, 99 + lift, 2, 6, ink);
+          for (const a of [15, 34]) {
+            rect(x + a, 110 + lift, 7, 7, ink);
+            rect(x + a + 2, 112 + lift, 3, 3, "#a8aaca");
+          }
+          rect(x + 49, 95, 10, 21, "#ad453d");
+          for (let k = 0; k < 4; k++) rect(x + 50, 98 + 5 * k, 8, 1, "#ffba74");
+        }
+        if (s.m < opens[j]) {
+          rect(x + 3, y + 3, 64, 118 - y, "#20284966");
+          frame(x + 6, 89, 58, 32, "#676782");
+          for (let k = 0; k < 6; k++) rect(x + 8, 92 + k * 5, 54, 2, "#9597ac");
+          rect(x + 31, 103, 8, 8, ink);
+          rect(x + 33, 101, 4, 6, ink);
+          rect(x + 33, 104, 4, 5, "#ffd16f");
+        }
+      }
+    }
+
+    function familyScene(t) {
+      const ending = $("ending");
+      if (ending && $("modal").open) {
+        const c = ending.getContext("2d");
+        c.fillStyle = "#171937";
+        c.fillRect(0, 0, 320, 66);
+        for (let i = 0; i < 2; i++)
+          sibling(c, i, i ? 192 : 128, 64, t, "cheer", "walk", 1.7);
+        for (let k = 0; k < 50; k++) {
+          c.fillStyle = ["#fff666", "#48fcd2", "#ff5582"][k % 3];
+          c.fillRect((k * 71) % 320, (t * 36 + k * 17) % 66, 3, 3);
+        }
+      }
+      const weather = market().weather,
+        wet = weather === "Rain",
+        festival = weather === "Festival";
+      const mood =
+        s.moment?.[0] || s.win
+          ? "cheer"
+          : s.debt || s.cash + calc().net < 0
+            ? "worry"
+            : "calm";
+      const dt = Math.min(0.07, Math.max(0, t - lastFrame));
+      lastFrame = t;
+      rect(0, 121, 420, 69, "#464260");
+      for (let k = 0; k < 4; k++) {
+        for (let x = -20 + (k % 2) * 20; x < 420; x += 40) {
+          rect(x, 122 + k * 11, 39, 10, wet ? "#8294ac" : "#d19c86");
+          rect(x, 122 + k * 11, 39, 1, wet ? "#b6d1dd" : "#ffcf9d");
+        }
+      }
+      rect(0, 166, 420, 2, "#fff1b0");
+      for (let a = 0; a < 420; a += 29) rect(a, 182, 15, 2, "#eee2af");
+      for (let k = 0; k < 3; k++) {
+        const x = Math.round((t * 34 + k * 170) % 500) - 50;
+        rect(x, 179, 32, 6, "#191b36");
+        rect(x + 2, 176, 28, 8, ["#ed7467", "#ffd352", "#5bb4c4"][k]);
+        rect(x + 7, 170, 16, 7, "#26223f");
+        rect(x + 9, 172, 12, 4, "#b3e8ed");
+        rect(x + 15, 171, 2, 6, "#26223f");
+        rect(x + 28, 177, 2, 3, "#fff3b3");
+        for (let a of [4, 22]) {
+          rect(x + a, 182, 6, 6, "#171938");
+          rect(x + a + 2, 184, 2, 2, "#bfb5bc");
+        }
+      }
+      // The street cat keeps watch from the kerb.
+      const tail = Math.round(Math.sin(t * 3) * 2);
+      rect(274, 158, 12, 6, "#3c2840");
+      rect(272, 154, 7, 8, "#3c2840");
+      rect(272, 152, 2, 3, "#3c2840");
+      rect(277, 152, 2, 3, "#3c2840");
+      rect(273, 156, 1, 1, "#ffe68a");
+      rect(276, 156, 1, 1, "#ffe68a");
+      rect(285, 155 + tail, 2, 7 - tail, "#3c2840");
+      rect(285, 154 + tail, 3, 2, "#3c2840");
+      if (wet)
+        for (let k = 0; k < 82; k++)
+          rect(
+            (k * 67 + 420 - (Math.floor(t * 21) % 420)) % 420,
+            (k * 39 + t * 106) % 165,
+            1,
+            4,
+            "#daffffaa",
+          );
+      if (festival || s.film === 18)
+        for (let k = 0; k < 40; k++) {
+          const x = k * 11,
+            y = 7 + Math.round(Math.sin(k * 0.55) * 4);
+          rect(x, y, 11, 1, "#46304c");
+          rect(x + 4, y, 4, 5, ["#fff458", "#fc6c6c", "#b7ffef"][k % 3]);
+        }
+      for (const [i, w] of walkers.entries()) {
+        const target = w.waiting ? w.x : targetX(i);
+        const dx = target - w.x;
+        const distance = Math.min(
+          Math.abs(dx),
+          dt * (110 + Math.abs(dx) * 0.86),
+        );
+        if (reduceMotion.matches || Math.abs(dx) <= distance + 0.2) {
+          w.x = target;
+          w.facing = i ? -1 : 1;
+        } else {
+          w.facing = Math.sign(dx);
+          w.x += w.facing * distance;
+        }
+        const walking = w.x !== target;
+        const job = w.waiting ? BAKERY : s.roles[i];
+        const activity = walking
+          ? "walk"
+          : [
+              "bake",
+              "care",
+              s.film < 18 ? "repair" : "rest",
+              "stall",
+              "task",
+              "repair",
+            ][job];
+        const floor = walking ? 149 + (i ? 2 : -3) : 151,
+          x = Math.round(w.x);
+        if (walking) {
+          for (let k = 0; k < 3; k++) {
+            const phase = (t * 2.6 + k / 3) % 1;
+            rect(
+              x - w.facing * (8 + phase * 11),
+              floor - 1 - phase * 4,
+              Math.ceil(3 - 2 * phase),
+              2,
+              wet ? "#e0fbff" : "#fbe3b0",
+            );
+          }
+        }
+        rect(x - 12, floor - 2, 25, 4, "#655068");
+        sibling(
+          ctx,
+          i,
+          x,
+          floor,
+          walking ? t * 1.95 : t,
+          walking ? "calm" : mood,
+          activity,
+          1,
+          w.facing,
+        );
+        if (
+          activity === "repair" &&
+          mood !== "cheer" &&
+          Math.floor(t * 5 + i) % 4 === 2
+        ) {
+          const spark = x + w.facing * 11;
+          rect(spark - 3, floor - 19, 7, 1, "#fff4a4");
+          rect(spark, floor - 22, 1, 7, "#fff4a4");
+        }
+        const selected = i === s.selected;
+        rect(x - 13, floor + 2, 26, 11, "#171936");
+        if (selected) rect(x - 12, floor + 3, 24, 9, "#fff285");
+        sign(x, floor + 4, i ? "KIT" : "JO", selected ? "#171936" : "#fff5ca");
+        if (selected) {
+          const y = floor - 41 + Math.round(Math.sin(t * 4));
+          for (let a = 0; a < 5; a++)
+            rect(x - 5 + a, y + a, 11 - 2 * a, 2, inkColor(a));
+        }
+        $("walker" + i).style.left = w.x / 4.2 + "%";
+        const portrait = $("portrait" + i).getContext("2d");
+        portrait.fillStyle = i ? "#e5ab90" : "#95d8dc";
+        portrait.fillRect(0, 0, 32, 36);
+        sibling(portrait, i, 16, 35, t, mood, activity);
+      }
+      for (const f of floats) {
+        const age = t - f.t;
+        if (reduceMotion.matches || age < 0 || age > 1.15 || !f.text) continue;
+        const y = 99 - Math.floor(age * 17);
+        rect(f.x - 13, y, 26, 12, "#122337");
+        label(f.x, y + 9, f.text, "#fff592");
+      }
+      if (mood === "cheer")
+        for (let k = 0; k < 85; k++)
+          rect(
+            (k * 73 + Math.sin(t * 3 + k) * 7) % 420,
+            (k * 47 + t * 54) % 190,
+            2,
+            3,
+            ["#fff666", "#48fcd2", "#ff5582", "#fff"][k % 4],
+          );
+    }
+    function inkColor(a) {
+      return a === 0 ? "#302348" : "#fff664";
+    }
+
+    function milestone() {
+      const levels = [
+        [
+          6,
+          "The lights work",
+          "Kit flips the switch. Six rows of dusty seats appear.",
+        ],
+        [
+          12,
+          "First sound check",
+          "Jo finds a reel of the old street. The audience on the tape starts laughing.",
+        ],
+        [
+          18,
+          "Opening night",
+          "The neighbors line up outside. Tickets bring in $3 a month.",
+        ],
+      ];
+      const reached = levels
+        .filter(([goal]) => s.film >= goal && goal > s.seen)
+        .at(-1);
+      if (!reached || s.end) return;
+      s.seen = reached[0];
+      s.moment = reached;
+      news(reached[1] + " • " + reached[2]);
+    }
+    function dismiss() {
+      s.moment = null;
+      show();
+    }
+
+    function draw(t) {
+      let ink = "#181938",
+        cream = "#fff0b5",
+        sun = "#ff955e",
+        night = s.m % 12 >= 9,
+        sky = night
+          ? "#4a4889"
+          : ["#70ccdc", "#96acbd", "#f5b477"][countries.indexOf(country)];
+      rect(0, 0, 420, 160, sky);
+      for (let i = 0; i < 7; i++)
+        rect(
+          0,
+          26 + i * 5,
+          420,
+          5,
+          (night
+            ? [
+                "#644e92",
+                "#845895",
+                "#a46698",
+                "#ce6b8c",
+                "#f68683",
+                "#ffa678",
+                "#ffc381",
+              ]
+            : [
+                "#90dbe1",
+                "#a6dfe0",
+                "#c5e7de",
+                "#e5edd9",
+                "#fff0bc",
+                "#ffd599",
+                "#ffb785",
+              ])[i],
+        );
+      for (let y = -14; y <= 14; y++) {
+        let w = Math.round(Math.sqrt(196 - y * y));
+        rect(321 - w, 26 + y, w * 2, 1, cream);
+      }
+      for (let i = 0; i < 8; i++) {
+        let x = ((i * 123 + t * 2) % 490) - 60,
+          y = 8 + ((i * 17) % 28);
+        rect(x, y, 41, 2, cream);
+        rect(x + 8, y - 3, 19, 3, cream);
+        rect(x + 13, y - 5, 9, 2, cream);
+      }
+      for (let i = 0; i < 38; i++) {
+        let y = 29 + ((i * 17) % 32),
+          x = i * 12;
+        rect(x, y, 11, 77, "#6879a2");
+        rect(x + 2, y - 3, 4, 3, "#6879a2");
+        for (let k = 0; k < 4; k++) rect(x + 2, y + 4 + k * 6, 6, 2, "#96adc1");
+      }
+      // Local landmarks rise behind the shops.
+      if (country === countries[0]) {
+        for (let x of [161, 192, 223]) {
+          rect(x, 19, 18, 52, "#33466c");
+          rect(x + 3, 19, 12, 52, "#66adc0");
+          for (let h = 23; h < 68; h += 4) rect(x + 2, h, 14, 1, cream);
+        }
+        rect(149, 14, 105, 6, ink);
+        rect(154, 20, 94, 3, "#576285");
+        rect(147, 12, 109, 3, "#57bb71");
+        for (let x = 158; x < 249; x += 13) {
+          rect(x, 8, 2, 6, ink);
+          rect(x - 2, 6, 7, 5, "#167560");
+        }
+      } else if (country === countries[1]) {
+        rect(174, 31, 123, 47, "#865651");
+        for (let x = 178; x < 295; x += 9) {
+          rect(x, 26, 5, 9, "#613e46");
+          rect(x, 40, 4, 18, cream);
+        }
+        rect(233, 20, 22, 56, "#503747");
+        rect(236, 23, 16, 16, cream);
+        for (let i = 0; i < 11; i++)
+          rect(243 - i, 2 + i * 2, 2 * i + 2, 2, "#245466");
+        rect(243, 26, 2, 6, ink);
+        rect(244, 31, 5, 2, ink);
+      } else {
+        for (let x of [135, 268]) {
+          rect(x, 19, 8, 60, "#a04b43");
+          rect(x - 2, 21, 12, 5, cream);
+          rect(x + 3, 10, 2, 10, ink);
+        }
+        rect(151, 41, 114, 40, "#a34e34");
+        for (let i = 0; i < 19; i++) {
+          let w = Math.floor(Math.sqrt(361 - (18 - i) ** 2));
+          rect(205 - w, 19 + i, 2 * w, 2, "#ffe0aa");
+        }
+        rect(204, 11, 2, 9, ink);
+        rect(179, 38, 54, 7, "#ce7046");
+        rect(0, 52, 420, 4, ink);
+        for (let k = 0; k < 4; k++) {
+          let x = ((t * 21) % 600) - 180 + k * 43;
+          rect(x, 43, 42, 9, cream);
+          rect(x, 49, 42, 3, "#994054");
+          for (let a = 2; a < 40; a += 6) rect(x + a, 44, 4, 4, ink);
+        }
+      }
+      storefronts(t, night);
+      familyScene(t);
+    }
+    let last = 0;
+    function frame(now) {
+      let dt = now - last;
+      if (dt >= 40) {
+        last = now;
+        if (!$("atlas").open && !document.hidden)
+          draw(reduceMotion.matches ? 1 : now / 1000);
+      }
+      requestAnimationFrame(frame);
+    }
+    let practice, focusBox, lessonEvents;
+    const guide = $("guide");
+    function tutorial() {
+      practice = { s, seed, historyLog };
+      reset(seed);
+      selectPerson(0);
+      document.body.classList.add("learning");
+      guide.hidden = false;
+      lesson(0);
+    }
+    function clearFocus() {
+      lessonEvents?.abort();
+      focusBox?.classList.remove("spot");
+      focusBox = null;
+      document
+        .querySelectorAll("main [inert]")
+        .forEach((el) => (el.inert = false));
+    }
+    function leave(keep = false) {
+      clearFocus();
+      document.body.classList.remove("learning");
+      guide.hidden = true;
+      if (!keep) {
+        ({ s, seed, historyLog } = practice);
+        renderNews();
+      }
+      practice = null;
+      resetMotion();
+      show();
+      scrollTo(0, 0);
+      $("month").focus({ preventScroll: true });
+      if (fromHome) {
+        fromHome = false;
+        world();
+      }
+    }
+    function place() {
+      if (!focusBox) return;
+      const r = focusBox.getBoundingClientRect(),
+        w = guide.offsetWidth,
+        h = guide.offsetHeight;
+      let x = r.left + r.width / 2 - w / 2,
+        y = r.bottom + 18;
+      if (r.right + w + 30 < innerWidth) {
+        x = r.right + 18;
+        y = r.top + (r.height - h) / 2;
+      } else if (r.left > w + 30) {
+        x = r.left - w - 18;
+        y = r.top + (r.height - h) / 2;
+      } else if (y + h > innerHeight - 10 && r.top > h + 22) y = r.top - h - 18;
+      x = Math.max(10, Math.min(innerWidth - w - 10, x));
+      if (x > r.right || x + w < r.left) y = Math.min(y, innerHeight - h - 12);
+      y = Math.max(10 - scrollY, y);
+      guide.style.left = x + "px";
+      guide.style.top = scrollY + y + "px";
+      const start = Math.min(r.top - 10, y - 8) + scrollY,
+        end = Math.max(r.bottom + 10, y + h + 10) + scrollY;
+      if (start < scrollY || end > scrollY + innerHeight)
+        scrollTo(
+          0,
+          Math.max(0, start - Math.max(0, (innerHeight - end + start) / 2)),
+        );
+    }
+    addEventListener("resize", place);
+    addEventListener("keydown", (e) => {
+      if (practice && e.key === "Escape" && !$("modal").open) leave();
+    });
+    function lesson(n) {
+      clearFocus();
+      lessonEvents = new AbortController();
+      const restore = practice.s.m > 0 || practice.s.moved;
+      const pages = [
+        [
+          "#people",
+          "Jo and Kit share a flat",
+          "They want to reopen the cinema in two years. Each sibling can do one thing each month. Both earn $11 at the bakery right now.",
+          "Plan January",
+        ],
+        [
+          "#who1",
+          "Pick Kit",
+          "Leave Jo at the bakery. Tap Kit’s portrait to change where Kit goes.",
+        ],
+        [
+          "#dest2",
+          "Send Kit to the cinema",
+          "Tap the cinema. Kit will give up $11 to fix a row of seats.",
+        ],
+        [
+          ".map",
+          "Watch where they go",
+          "Kit walks over with a hammer. Jo stays with the ovens. You can move either sibling again until you finish the month.",
+          "Check the money",
+        ],
+        [
+          "#quick",
+          "Can they afford that?",
+          "They have $26. Jo earns $11 and the bills cost $16. That leaves <b>$21</b>. Two months in a row below $0 cost them the flat.",
+          "Looks good",
+        ],
+        [
+          "#month",
+          "Finish January",
+          "Press <b>Finish January</b> to pay the bills and count Kit’s repair.",
+        ],
+        [
+          "#project",
+          "One repair down",
+          "The gold square shows the next repair if Kit stays. Finish 18 by December 2029. Then the cinema earns $3 a month.",
+          "Try a paid job",
+        ],
+        [
+          "#dest1",
+          "Send Kit to care work",
+          "Tap Care. Kit can earn $6 visiting Mrs. Vale this month. Keep visiting and she’ll pay up to $11.",
+        ],
+        [
+          "#summary",
+          "You’ve planned February",
+          "Now they’ll have <b>$22</b> after bills. No one will fix a seat this month. Try moving Jo or Kit when a machine takes a bakery shift in November.",
+          fromHome
+            ? "Choose a country"
+            : restore
+              ? "Return to my game"
+              : "Keep this start",
+        ],
+      ];
+      const [selector, title, copy, action] = pages[n];
+      const final = n === pages.length - 1;
+      focusBox = document.querySelector(selector);
+      focusBox.classList.add("spot");
+      const target = action ? null : focusBox;
+      for (let el = focusBox; el.tagName !== "MAIN"; el = el.parentElement)
+        for (const sibling of el.parentElement.children)
+          if (sibling !== el) sibling.inert = true;
+      if (!target) focusBox.inert = true;
+      guide.innerHTML =
+        "<header>▣ Practice · " +
+        date() +
+        "<span>" +
+        (n + 1) +
+        " / " +
+        pages.length +
+        "</span><button data-music></button></header><progress max='" +
+        pages.length +
+        "' value='" +
+        (n + 1) +
+        "'></progress><section><h2>" +
+        title +
+        "</h2><p>" +
+        copy +
+        "</p><footer><button id=quit>" +
+        (fromHome
+          ? "Skip to map"
+          : final && !restore
+            ? "Restore game"
+            : "Exit tutorial") +
+        "</button>" +
+        (action
+          ? "<button id=advance>" + action + "</button>"
+          : "<b>Tap the highlighted control</b>") +
+        "</footer></section>";
+      music.controls();
+      $("quit").onclick = () => leave();
+      const next = () => lesson(n + 1);
+      if (action) $("advance").onclick = final ? () => leave(!restore) : next;
+      else
+        target.addEventListener("click", next, {
+          once: true,
+          signal: lessonEvents.signal,
+        });
+      place();
+      (target || $("advance")).focus({ preventScroll: true });
+    }
+
+    // Start the browser game
+    // "Spare Tuesday" — an original score for Bell Street.
+    // Bars have eight swung eighths. A dot rests, a dash holds the last note.
+    // The two voices trade the same phrase, then play it together on opening night.
+    function makeScore(audio) {
+      const arrangement = {
+        C: "C2 G2 E3 G3 B3 D4",
+        E: "E2 B2 G3 B3 D4 G4",
+        A: "A2 E3 G3 B3 C4 E4",
+        A7: "A2 E3 G3 A3 C#4 E4",
+        D: "D2 A2 F3 A3 C4 E4",
+        G: "G2 D3 F3 A3 B3 E4",
+        G7: "G2 D3 F3 G3 B3 D4",
+        F: "F2 C3 E3 A3 C4 G4",
+        Fm: "F2 C3 F3 Ab3 C4 D4",
+        B: "B1 G2 D3 G3 B3 F4",
+        E7: "E2 B2 G#3 B3 D4 E4",
+        Bb: "Bb2 F3 Ab3 C4 D4 G4",
+        C6: "C2 G2 E3 G3 A3 C4",
+      };
+      const street = [
+        "C  . E4 G4 A4 - G4 E4 .",
+        "E  D4 - . E4 G4 - B4 -",
+        "D  A4 - - . F4 A4 C5 -",
+        "G  B4 A4 G4 - . D4 E4 F4",
+        "E  G4 - E4 . D4 - B3 .",
+        "A7 C#4 E4 G4 A4 - . G4 E4",
+        "D  F4 - A4 - E4 D4 - .",
+        "G7 . . D4 F4 B3 - D4 .",
+        "C  . E4 G4 A4 - G4 E4 .",
+        "B  D4 - B3 D4 G4 - . B4",
+        "A  C5 - - B4 A4 - E4 G4",
+        "E  B4 - G4 . . . D4 E4",
+        "F  A4 G4 E4 - . C4 A3 C4",
+        "Fm Ab4 - F4 D4 - . C4 D4",
+        "C6 E4 - - . G4 E4 D4 C4",
+        "E7 B3 - . D4 E4 - G#4 -",
+        "A  A4 - - . . G4 B4 C5",
+        "E  B4 - . G4 E4 - - .",
+        "F  . . A3 C4 E4 - G4 A4",
+        "C  G4 - E4 D4 - - . .",
+        "D  F4 A4 C5 E5 - - D5 C5",
+        "Bb D5 - - . C5 Bb4 G4 -",
+        "F  A4 - G4 E4 - C4 G4 -",
+        "G  F4 - . D4 B3 - D4 -",
+        "C  E4 - . G4 A4 - G4 E4",
+        "E  D4 - . E4 B4 - . G4",
+        "A  E4 G4 C5 B4 - A4 G4 -",
+        "D  F4 - E4 . D4 - . A3",
+        "F  C4 E4 A4 - . G4 E4 -",
+        "Fm F4 - . Ab4 C5 - D5 -",
+        "C6 C5 - - G4 E4 - C4 .",
+        "G7 . . . . . B3 D4 .",
+      ];
+      const premiere = [
+        "F  A4 C5 E5 - - D5 C5 A4",
+        "G  B4 - . G4 D5 - B4 G4",
+        "E  . G4 B4 D5 - B4 G4 .",
+        "A7 E4 - A4 C#5 - E5 D5 C#5",
+        "D  D5 - - . C5 A4 F4 E4",
+        "G  D4 . E4 F4 G4 - A4 B4",
+        "C6 C5 - E5 D5 - C5 A4 G4",
+        "C  E4 - G4 - - . E4 G4",
+        "F  A4 - C5 . A4 G4 E4 -",
+        "Fm Ab4 - . C5 D5 - C5 Ab4",
+        "E  G4 B4 E5 - . D5 B4 G4",
+        "A7 C#5 - E5 - G5 - . E5",
+        "D  F5 E5 D5 C5 - A4 F4 -",
+        "G  . G4 B4 D5 - B4 G4 D4",
+        "C6 E4 - G4 A4 - G4 E4 D4",
+        "C6 C4 - - . . . . .",
+      ];
+      const midi = (name) =>
+        12 * (1 + Number(name.at(-1))) +
+        { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[name[0]] +
+        (name[1] === "#" ? 1 : name[1] === "b" ? -1 : 0);
+
+      // A tiny sample bank generated once. All notes and drums are local.
+      const bank = {};
+      function voice(name, root, length, wave) {
+        const hz = 24000,
+          tau = 2 * Math.PI;
+        const buffer = audio.createBuffer(1, Math.ceil(length * hz), hz);
+        const data = buffer.getChannelData(0);
+        const freq = 440 * 2 ** ((root - 69) / 12);
+        for (let i = 0; i < data.length; i++) {
+          const t = i / hz;
+          data[i] =
+            wave(t, t * tau * freq) * Math.min(1, t * 600, (length - t) * 20);
+        }
+        bank[name] = { buffer, root };
+      }
+      const { sin, exp } = Math;
+      voice(
+        "keys",
+        60,
+        4.6,
+        (t, p) =>
+          (0.8 * sin(p + 0.65 * exp(-9 * t) * sin(2 * p)) +
+            0.16 * sin(p * 2.006) +
+            0.16 * exp(-7 * t) * sin(4.01 * p)) *
+          exp(-1.6 * t),
+      );
+      voice("reed", 69, 4, (t, p) => {
+        const q = p + 0.32 * sin(31 * t) * Math.min(1, t * 2.5);
+        return (
+          (sin(q) + 0.2 * sin(3 * q) + 0.09 * sin(5 * q) + 0.08 * sin(2 * q)) *
+          (0.63 + 0.22 * exp(-7 * t)) *
+          Math.min(1, t * 55)
+        );
+      });
+      voice(
+        "bell",
+        72,
+        4,
+        (t, p) =>
+          (0.77 * sin(p) +
+            0.16 * sin(2.003 * p) +
+            0.11 * sin(4.18 * p) * exp(-10 * t)) *
+          exp(-2.4 * t),
+      );
+      voice(
+        "bass",
+        40,
+        2.2,
+        (t, p) =>
+          (0.73 * sin(p) +
+            0.32 * sin(2 * p) +
+            0.13 * sin(3 * p) * exp(-5 * t)) *
+          exp(-2.2 * t),
+      );
+      voice(
+        "strings",
+        60,
+        5,
+        (t, p) =>
+          (0.34 * sin(p) +
+            0.27 * sin(1.004 * p) +
+            0.24 * sin(0.996 * p) +
+            0.11 * sin(2 * p)) *
+          Math.min(1, t * 3),
+      );
+      let seed = 12345,
+        previous = 0;
+      function noise() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        const next = seed / 2147483648 - 1,
+          high = next - previous;
+        previous = next;
+        return high * 0.5;
+      }
+      voice(
+        "kick",
+        60,
+        0.38,
+        (t) => sin(325 * t + 6.3 * (1 - exp(-44 * t))) * exp(-13 * t),
+      );
+      voice(
+        "brush",
+        60,
+        0.26,
+        (t) => (noise() + 0.16 * sin(1175 * t)) * exp(-19 * t),
+      );
+      voice("hat", 60, 0.13, (t) => noise() * exp(-42 * t));
+
+      const master = audio.createGain();
+      master.gain.value = 0;
+      master.connect(audio.destination);
+      const space = audio.createDelay();
+      space.delayTime.value = 0.282;
+      const echo = audio.createGain();
+      echo.gain.value = 0.14;
+      const filter = audio.createBiquadFilter();
+      filter.frequency.value = 2600;
+      space.connect(filter).connect(echo).connect(master);
+      const sends = {};
+      for (const [name, pan] of Object.entries({
+        keys: -0.3,
+        reed: 0.09,
+        bell: 0.36,
+        strings: -0.12,
+        bass: 0,
+        hat: 0.27,
+        kick: 0,
+        brush: -0.15,
+      })) {
+        const channel = audio.createStereoPanner();
+        channel.pan.value = pan;
+        channel.connect(master);
+        if (["keys", "reed", "bell"].includes(name)) channel.connect(space);
+        sends[name] = channel;
+      }
+      function play(name, note, time, duration, amount) {
+        const sample = bank[name],
+          source = audio.createBufferSource();
+        source.buffer = sample.buffer;
+        source.playbackRate.value = 2 ** ((note - sample.root) / 12);
+        const envelope = audio.createGain();
+        const level = envelope.gain;
+        const tail =
+          name === "strings"
+            ? 0.32
+            : name === "keys" || name === "bell"
+              ? 0.18
+              : 0.046;
+        level.setValueAtTime(0, time);
+        level.linearRampToValueAtTime(amount, time + 0.008);
+        level.setValueAtTime(amount, time + duration);
+        level.linearRampToValueAtTime(0, time + duration + tail);
+        source.connect(envelope).connect(sends[name]);
+        source.start(time);
+        source.stop(time + duration + tail + 0.005);
+      }
+
+      // Schedule one complete bar on the audio clock. The game clock may be at 4x.
+      function bar(scene, index, start, lights) {
+        const full = scene === "premiere",
+          night = scene === "evening";
+        const soft = scene === "title" || scene === "coda";
+        const phrase = full ? premiere : street;
+        const position = index % phrase.length;
+        const [symbol, ...tune] = phrase[position].split(/ +/);
+        const [root, fifth, ...chord] = arrangement[symbol]
+          .split(" ")
+          .map(midi);
+        const pulse = 30 / (full ? 108 : night ? 84 : soft ? 80 : 94);
+        const at = (tick) =>
+          start + pulse * (tick + (tick % 2 === 1 ? 0.118 : 0));
+        const hit = (type, n, t, len, v) =>
+          play(type, n, at(t), len * pulse, v);
+        const answer =
+          (position >= 16 && position < 24) ||
+          (index >= phrase.length && index % 8 >= 4);
+        const sparse = soft || night;
+        const lead =
+          scene === "coda" ? "keys" : sparse || answer ? "bell" : "reed";
+        tune.forEach((note, t) => {
+          if (note === "-" || note === ".") return;
+          let len = 1;
+          while (tune[t + len] === "-") len++;
+          const n = midi(note),
+            d = (at(t + len) - at(t)) * 0.85;
+          const accent = t % 2 === 0 ? 1 : 0.82;
+          play(lead, n, at(t), d, accent * (lead === "reed" ? 0.112 : 0.145));
+          if (full && t % 2 === 0) play("bell", n + 12, at(t), d * 0.74, 0.05);
+        });
+        // Broken left-hand voicings leave space under the two soloists.
+        chord.forEach((key, i) => {
+          hit("keys", key, i * 0.055, 2.3, 0.084 - i * 0.005);
+          if (!soft && i > 0)
+            hit("keys", key, (index % 2 ? 4 : 5) + i * 0.035, 1.2, 0.053);
+          if ((night || full) && i < 3) hit("strings", key, 0.1, 7.1, 0.043);
+        });
+        if (index % 4 === 3 || soft) {
+          hit("keys", chord[1] + 12, 3, 1, 0.062);
+          hit("keys", chord[2] + 12, 6, 1, 0.068);
+        }
+        hit("bass", root, 0, 2.7, 0.19);
+        hit("bass", fifth, 4, 1.9, 0.137);
+        if (full || (!sparse && index % 2 === 1))
+          hit("bass", root + 12, 7, 0.63, 0.097);
+        if (!sparse) {
+          hit("kick", 60, 0, 1, 0.14);
+          hit("kick", 60, full ? 4 : 5, 1, 0.087);
+          for (const tick of [2, 6])
+            hit("brush", 60, tick, 0.74, tick === 6 ? 0.104 : 0.085);
+        }
+        if (!soft)
+          for (let tick = 0; tick < 8; tick++) {
+            if (night && tick % 2 === 0) continue;
+            hit(
+              "hat",
+              60,
+              tick,
+              0.34,
+              (tick % 2 ? 0.047 : 0.024) * (night ? 0.58 : 1),
+            );
+          }
+        if (lights) {
+          // A chord-matched glint for the restored lights and sound check.
+          const sparkle = lights === 6 ? [1, 2, 3] : [0, 1, 2, 3, 2, 1];
+          sparkle.forEach((k, j) =>
+            hit("bell", chord[k] + 12, j * 0.5, 1.4, 0.088),
+          );
+        }
+        return pulse * 8;
+      }
+      function fade(active) {
+        const now = audio.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setTargetAtTime(
+          active ? 0.92 : 0,
+          now,
+          active ? 0.05 : 0.014,
+        );
+      }
+      return { bar, fade };
+    }
+
+    function installMusic() {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      const preference = "last-shift.music";
+      let audio, score, timer, suspendTimer;
+      let next = 0,
+        barNumber = 0,
+        scene,
+        lastRepair = 0;
+      let muted = false,
+        reading = false,
+        failed = !Audio;
+      try {
+        muted = localStorage.getItem(preference) === "off";
+      } catch {
+        /* Storage is optional in a private or local tab. */
+      }
+
+      function controls() {
+        const playing = !muted && audio?.state === "running";
+        for (const button of document.querySelectorAll("[data-music]")) {
+          button.textContent = failed
+            ? "No audio"
+            : playing
+              ? "♫ Music on"
+              : muted
+                ? "♪ Music off"
+                : "♪ Play music";
+          button.title = failed
+            ? "Audio unavailable in this browser"
+            : playing
+              ? "Mute music (M)"
+              : "Play music (M)";
+          button.disabled = failed;
+          button.setAttribute("aria-label", "Music");
+          button.setAttribute("aria-pressed", String(!!playing));
+          button.setAttribute("aria-keyshortcuts", "M");
+        }
+      }
+      function schedule() {
+        if (audio.state !== "running" || audio.currentTime + 0.14 < next)
+          return;
+        const target =
+          $("atlas").open || practice
+            ? "title"
+            : s.end && !s.win
+              ? "coda"
+              : s.film >= 18
+                ? "premiere"
+                : s.m >= 10
+                  ? "evening"
+                  : "street";
+        if (target !== scene) {
+          // Continue the melody through the first layoff. Give the cinema its own downbeat.
+          if (target !== "evening") barNumber = 0;
+          scene = target;
+        }
+        const repairs = scene === "title" ? 0 : s.seen;
+        const cue =
+          (repairs === 6 || repairs === 12) && repairs > lastRepair
+            ? repairs
+            : 0;
+        lastRepair = repairs;
+        next = Math.max(next, audio.currentTime + 0.025);
+        next += score.bar(scene, barNumber++, next, cue);
+      }
+      function stop(immediate = false) {
+        clearInterval(timer);
+        clearTimeout(suspendTimer);
+        timer = undefined;
+        if (!audio) return;
+        score?.fade(false);
+        const suspend = () => audio.suspend().catch(() => {});
+        if (immediate) suspend();
+        else suspendTimer = setTimeout(suspend, 110);
+      }
+      function unavailable() {
+        failed = true;
+        stop(true);
+        controls();
+      }
+      function start() {
+        if (failed || reading || muted || document.hidden) return;
+        if (timer && audio.state === "running") return;
+        clearTimeout(suspendTimer);
+        try {
+          if (!audio) {
+            audio = new Audio();
+            audio.onstatechange = controls;
+            score = makeScore(audio);
+          }
+          // Calls made from the reader can be deferred until an in-frame gesture.
+          if (audio.state !== "running") audio.resume().catch(controls);
+          score.fade(true);
+          schedule();
+          timer ??= setInterval(schedule, 55);
+          controls();
+        } catch {
+          unavailable();
+        }
+      }
+      function toggleMusic() {
+        if (failed) return;
+        muted = !muted && audio?.state === "running";
+        try {
+          localStorage.setItem(preference, muted ? "off" : "on");
+        } catch {}
+        if (muted) stop();
+        else start();
+        controls();
+      }
+      document.addEventListener(
+        "click",
+        (e) => {
+          if (e.target.closest("[data-music]")) toggleMusic();
+          else start();
+        },
+        true,
+      );
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.code === "KeyM" &&
+          !e.repeat &&
+          !e.ctrlKey &&
+          !e.metaKey &&
+          !e.altKey
+        ) {
+          toggleMusic();
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop(true);
+        else if (audio) start();
+      });
+      window.addEventListener("pagehide", () => stop(true));
+      window.addEventListener("pageshow", () => {
+        if (audio) start();
+      });
+      controls();
+      return {
+        controls,
+        setReading(value) {
+          reading = value;
+          if (reading) stop(true);
+          else start();
+        },
+      };
+    }
+    wireStreet();
+    const music = installMusic();
+    reset(Date.now() >>> 0);
+    requestAnimationFrame(frame);
+    home();
+  </script>
+<script>
+addEventListener('message',e=>{
+  if(e.source===parent && (e.origin===location.origin || (location.protocol==='file:' && e.origin==='null'))){
+    if(e.data==='pause')music.setReading(true)
+    if(e.data==='play')music.setReading(false)
+  }
+})
+</script></html>

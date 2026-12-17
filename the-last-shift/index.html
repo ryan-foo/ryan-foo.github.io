@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why we made The Last Shift · Ryan Foo</title>
+  <meta name="description" content="A browser game and field notes about two siblings trying to reopen a neighborhood cinema as automatic ovens replace their shifts, inspired by Post-Labor Economics.">
+  <link rel="canonical" href="https://ryan-foo.github.io/the-last-shift/">
+  <meta property="og:title" content="The Last Shift · Ryan Foo">
+  <meta property="og:description" content="Playable browser game and notes on cash flow, shared ownership, and life after wage labor, inspired by Clovis Vinant-Tang and Post-Labor Economics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ryan-foo.github.io/the-last-shift/">
+  <meta property="og:image" content="https://ryan-foo.github.io/the-last-shift/block23.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    @font-face {font-family:Newsreader;font-weight:200 800;font-display:swap;src:url(/azerothbench/_next/static/media/d38f3bca7db33566-s.p.0op912u62qdhl.woff2)}
+    @font-face {font-family:'Hanken Grotesk';font-weight:100 900;font-display:swap;src:url(/azerothbench/_next/static/media/c47649aa31f9e140-s.p.3lxpqujs87tck.woff2)}
+    :root {
+      --paper: #ffffff;
+      --surface: #f8f8f7;
+      --ink: #111111;
+      --ink-soft: #374151;
+      --muted: #6b7280;
+      --rule: rgba(17, 17, 17, 0.11);
+      --accent: #1d4ed8;
+      --accent-deep: #1e3a8a;
+      --font-sans: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: transparent;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      transition: width 80ms linear;
+    }
+    .shell {
+      width: min(100% - 32px, 760px);
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 2.5rem) 0 4rem;
+    }
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .crumbs {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .crumbs a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.015em;
+    }
+    .crumbs a:hover { color: var(--accent); }
+    .crumbs span { color: var(--muted); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem 1.25rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    nav button[data-doc] {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.35rem 0;
+      font: 500 0.92rem/1.2 var(--font-sans);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    nav button[data-doc]:hover { color: var(--ink); }
+    nav button[aria-current="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+    .btn {
+      appearance: none;
+      font: 500 0.875rem/1.2 var(--font-sans);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .btn:hover { background: var(--surface); border-color: rgba(17, 17, 17, 0.24); }
+    .btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: #262626; border-color: #262626; }
+    .btn.subtle {
+      border-color: transparent;
+      color: var(--muted);
+      padding: 0.35rem 0.55rem;
+      margin-left: auto;
+    }
+    .btn.subtle:hover { color: var(--ink); background: var(--surface); }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    article {
+      padding-top: clamp(1.75rem, 4vw, 2.75rem);
+      font: 400 1.15rem/1.68 var(--font-serif);
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .byline {
+      font: 500 0.875rem/1.4 var(--font-sans);
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.35rem;
+    }
+    h2 {
+      font-size: clamp(1.35rem, 3vw, 1.65rem);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 2.25rem 0 0.75rem;
+    }
+    p { margin: 0 0 1.1rem; }
+    h1 + p { font-size: 1.24rem; line-height: 1.56; }
+    ul, ol { margin: 0 0 1.2rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.45rem; }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(29, 78, 216, 0.35);
+      text-underline-offset: 0.2em;
+    }
+    a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+    hr { border: none; border-top: 1px solid var(--rule); margin: 2.25rem 0; }
+    code {
+      font: 0.85em/1.4 var(--font-mono);
+      background: var(--surface);
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+    }
+    figure { margin: 2rem 0; }
+    .zoom {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #111827;
+      cursor: zoom-in;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      image-rendering: pixelated;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font: 400 0.875rem/1.45 var(--font-sans);
+      color: var(--muted);
+    }
+    .scroll { overflow-x: auto; margin: 1.5rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 400 0.9rem/1.4 var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      border-bottom: 1px solid var(--rule);
+      padding: 0.6rem 0.65rem;
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th {
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom-color: rgba(17, 17, 17, 0.24);
+    }
+    .end {
+      margin-top: 2.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .meta-footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      font: 400 0.85rem/1.4 var(--font-sans);
+      color: var(--muted);
+    }
+    dialog {
+      width: min(1100px, 96vw);
+      padding: 0.75rem;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    }
+    dialog::backdrop { background: rgba(17, 17, 17, 0.72); }
+    dialog .dialog-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font: 400 0.875rem/1.3 var(--font-sans);
+      color: var(--muted);
+    }
+    dialog img {
+      display: block;
+      width: 100%;
+      max-height: 78dvh;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    #player {
+      position: fixed;
+      inset: 0;
+      background: #111827;
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+    }
+    #player .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem 1rem;
+      background: #111111;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font: 500 0.92rem/1.2 var(--font-sans);
+    }
+    #player .btn {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    #player .btn:hover { background: rgba(255, 255, 255, 0.18); }
+    iframe { width: 100%; flex: 1; border: none; }
+    @media (max-width: 640px) {
+      article { font-size: 1.06rem; }
+      h1 + p { font-size: 1.12rem; }
+      nav { gap: 0.2rem 0.9rem; }
+      .btn.subtle { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
+  <main class="shell">
+    <header class="site-header">
+      <div class="crumbs">
+        <a href="https://ryan-foo.github.io/">Ryan Foo</a>
+        <span aria-hidden="true">/</span>
+        <span>The Last Shift</span>
+      </div>
+      <div class="header-actions">
+        <button id="play" class="btn primary">Play The Last Shift</button>
+      </div>
+    </header>
+
+    <nav aria-label="Essays">
+      <button data-doc="why">Why we made it</button>
+      <button data-doc="essay">Design</button>
+      <button data-doc="results" id="report">Postmortem</button>
+      <button data-doc="paper">Paper game</button>
+      <button id="copy" class="btn subtle">Copy text</button>
+    </nav>
+
+    <div class="sheet"><article id="why" ><div class="byline">Why we made it &nbsp; / &nbsp; Ryan Foo</div>
+<h1>Why we made The Last Shift</h1>
+<p>We made <em>The Last Shift</em> after reading <a href="https://www.clovisvt.com">Clovis Vinant-Tang</a> and the <a href="https://www.postlabor.dev/thesis">Post-Labor Economics thesis</a>. Their work looks at what comes after wage labor: how to share the income and ownership from automated systems so people have the security to spend time on care or projects of their own.</p>
+<p>Those arguments usually live in essays and policy talks. We wanted to see how they feel inside a single household budget.</p>
+<p>In the game, siblings Jo and Kit live above a bakery on Bell Street and have two years to reopen the closed cinema down the street. Over those two years, automatic ovens replace their bakery shifts. Each month you decide where both siblings go, pay rent and food bills, and choose between cash or a share when the first shift ends.</p>
+<p>Playing through the budget shows why timing matters. The bakery share pays more over fourteen months than the cash buyout, yet it can still get you evicted in summer if rent comes due before the dividends add up. Where you live changes the outcome just as much. In Orra, where the port pays residents an annual dividend, the November layoff gives you room to fix up the cinema. In Neral, where public aid is small, the same oven pushes you back into gig work.</p>
+<p>The other notes here cover <a href="#read-essay">the design</a>, <a href="#read-results">a postmortem from 4,200 simulated runs</a>, and <a href="#read-paper">a paper version</a> you can play in ten minutes.</p>
+</article>
+<article id="essay" hidden><div class="byline">Design notes &nbsp; / &nbsp; Ryan Foo</div>
+<h1>A Life After Labor</h1>
+<p>If AI and automation really free up human time, someone ought to have enough spare days to fix up the closed cinema down the street. The seats need work, the wiring is shot, and normally nobody has the hours to take it on.</p>
+<p>I built <em>The Last Shift</em> to see what it actually takes to get that cinema open.</p>
+<figure><button class="zoom" aria-label="Enlarge screenshot"><img src="block0.png" alt="Bell Street, January 2028. The cinema is still dark."></button><figcaption>Bell Street, January 2028. The cinema is still dark.</figcaption></figure>
+<h2>Two people and a calendar</h2>
+<p>Jo and Kit rent the flat above a bakery on Bell Street. In January they start with $26 between them, both earn $11 at the bakery, and rent plus food comes to $16. If you send Kit down the street to work on the cinema instead, your cash at the end of January drops from $32 to $21, and you have one of the 18 repairs done.</p>
+<p>I borrowed the calendar from <a href="https://central.bac-lac.gc.ca/.item?app=Library&amp;id=MR45929&amp;oclc_number=694268569&amp;op=pdf#page=90"><em>Ayiti: The Cost of Life</em></a>, a game where sending a kid to school means giving up the money they could have earned that season. I wanted to see what happens when paid shifts start disappearing halfway through a calendar like that.</p>
+<p>By November, the bakery installs an automatic oven and cuts down to one shift. If Jo takes it, Kit can fix a row of seats without giving up bakery wages. Even then, losing the shift often pushes players to send Kit to the food stall instead whenever the payout looks good.</p>
+<figure><button class="zoom" aria-label="Enlarge screenshot"><img src="block10.png" alt="One bakery shift left. Jo stays and Kit takes a hammer down the street."></button><figcaption>One bakery shift left. Jo stays and Kit takes a hammer down the street.</figcaption></figure>
+<h2>The offer</h2>
+<p>The bakery offers the siblings $24 now or a share that pays $2 a month. With fourteen months left in the game, the share pays $28 total, so it beats the lump sum on paper, but the upfront cash can be the difference between covering rent and getting evicted.</p>
+<p>Where you live changes that calculation. In Orra, the port pays residents a dividend check every July. In Neral, the district grant barely covers a clinic visit. Both places get the same bakery layoff in November.</p>
+<p>There is a shorter version of this setup in the <a href="#read-paper">paper game</a>. Two households get the same total money over a year, one in steady seasonal payments and the other weighted toward winter, and only one stays housed through autumn.</p>
+<h2>Two seats in the back</h2>
+<p>A year in, Dad writes that he found the old projector under the camping gear. You can sell it to the film school for $15, or put it straight into the booth to knock four repairs off the list.</p>
+<p>Once the cinema opens, tickets bring in $3 a month and the food stall earns more from people waiting outside. Reopening the cinema ends up creating a small amount of new work on the street alongside the lost bakery shifts.</p>
+<figure><button class="zoom" aria-label="Enlarge screenshot"><img src="block23.png" alt="Opening night in Orra."></button><figcaption>Opening night in Orra.</figcaption></figure>
+</article>
+<article id="results" hidden><div class="byline">Postmortem &nbsp; / &nbsp; Ryan Foo</div>
+<h1>The month after opening night</h1>
+<p>In one playtest, Jo and Kit opened the cinema in August with $1 of unpaid bills and had $12 in the bank by September.</p>
+<p>Running the same two years again with the same street, weather, and jobs, I had them take the bakery's higher-value offer instead. They finished the last repair on the same day in August and lost the flat that evening.</p>
+<h2>What fits in a player's head</h2>
+<p>An earlier version asked you to pick from five businesses to invest in, alongside council votes, training-data royalties, and a chart. Players had a hard time telling what anyone in the game was actually doing.</p>
+<p>Tynan Sylvester's <a href="https://tynansylvester.com/2013/06/the-simulation-dream/">The Simulation Dream</a> pushed me to focus on actions a player can picture. It was easy to picture Kit walking to the cinema with a hammer, and much harder to keep track of depot share prices even though I wrote the formula myself.</p>
+<p>So I put Jo and Kit directly on the street. You drag Kit over to the cinema while Jo stays at the bakery, and you see the drop in monthly cash before you commit to the turn. If you change your mind, Kit walks back.</p>
+<p>The first automatic oven arrives in November. If both siblings are still at the bakery, Kit loses the shift, and that is the only time the game asks about ownership.</p>
+<figure><button class="zoom" aria-label="Enlarge screenshot"><img src="shift.png" alt="The offer arrives when the bakery cuts a shift."></button><figcaption>The offer arrives when the bakery cuts a shift.</figcaption></figure>
+<h2>The missing dollar</h2>
+<p>Here is what happened to those two runs in Neral. Kit started early, repairing seats in January, March, May, and July. After the layoff, Kit went back full time. Jo took the highest-paying job available each month.</p>
+<p>The bakery offered $24 up front or $2 a month. With fourteen months left, the share pays $28 total.</p>
+<div class="scroll"><table>
+<tr><th>Cash after bills</th><th>$24 now</th><th>$2 a month</th></tr>
+<tr><td>July 2029</td><td>$4</td><td>-$2</td></tr>
+<tr><td>August, opening night</td><td>-$1</td><td>-$5</td></tr>
+<tr><td>September</td><td>$12</td><td>Moved out</td></tr>
+<tr><td>December</td><td>$40</td><td>Moved out</td></tr>
+</table></div>
+<p>The landlord allows one month in arrears. In the second run they were already behind in July, so another negative month in August triggered eviction before ticket sales started in September.</p>
+<p>In a third run I kept the share, sent Kit to label data at the lab in July for $8, and returned to the cinema in August. They opened in September and finished the year with $37.</p>
+<h2>What I tested</h2>
+<p>I ran seven plans in three countries, each on the same 100 seeds, with both bakery offers. That gives <a href="street.jsonl.gz">4,200 simulated games</a>. The opening story is seed 2654435761 on the early plan. The scripts verify cash and repairs against the UI preview every month.</p>
+<p>Here is how often the family opened the cinema and kept the flat in Neral, out of 100 attempts.</p>
+<div class="scroll"><table>
+<tr><th>Jo's plan</th><th>Take $24</th><th>Take the share</th></tr>
+<tr><td>Wait for bakery shifts</td><td>0</td><td>0</td></tr>
+<tr><td>Visit Mrs. Vale</td><td>23</td><td>80</td></tr>
+<tr><td>Fix machines</td><td>13</td><td>69</td></tr>
+<tr><td>Run the food stall</td><td>22</td><td>56</td></tr>
+<tr><td>Label data, then write AI tasks</td><td>23</td><td>80</td></tr>
+<tr><td>Pick the best paying job each month</td><td>100</td><td>100</td></tr>
+<tr><td>Start the cinema early</td><td>92</td><td>46</td></tr>
+</table></div>
+<p>In the first six plans, Jo starts looking for other work in June and Kit waits until November to start repairs. Everyone splits the hospital bill and installs Dad's projector. The early plan buys a few months of ticket sales if the family lasts until opening night.</p>
+<p>The result that worries me is the sixth row. Chasing the biggest paycheck every month wins every time in this test. In Orra and Avel, all six plans that leave the bakery win with either offer. Orra leaves more room for mistakes, and Avel is still forgiving once you know when the oven is coming.</p>
+<h2>Earlier versions</h2>
+<p>I kept the <a href="baseline.jsonl.gz">first 1,800 runs</a> and <a href="tuned.jsonl.gz">the next 1,800</a>. Those builds had the investment screen and council votes. I spent a long time tuning four careers to land within three percentage points of each other in Neral, even though the UI never showed Kit actually leaving for work.</p>
+<h2>The next human test</h2>
+<p>Next, I want to pause the game in October and ask players where they expect Kit to be standing next month, and see whether people send both siblings to the cinema once they get a little ahead on rent.</p>
+</article>
+<article id="paper" hidden><div class="byline">Paper game &nbsp; / &nbsp; Ryan Foo</div>
+<h1>The Last Shift</h1>
+<h2>The paper prototype</h2>
+<p>This ten-minute game for one or two people uses four seasons and its own rules.</p>
+<p>The bakery now makes enough bread for the entire district. On Friday, it cancels your last shift.</p>
+<p>You play siblings Jo and Kit, who rent the flat above the bakery with their dad. Jo wants to reopen the courtyard cinema. Kit has promised Dad he can stay at home after his operation. Pick one promise you absolutely intend to keep. Try to keep both.</p>
+<h2>Set up</h2>
+<p>Draw four rows with columns for Jo, Kit, cash and unpaid bills. Start with <strong>4 cash</strong>. Choose a settlement for the household before spring.</p>
+<ul>
+<li><strong>Buyout</strong> gives you 12 cash now. The investor keeps the shares.</li>
+<li><strong>Shares</strong> pay you the dividend in the table each season. You can't sell them during this year.</li>
+</ul>
+<p>Read the whole forecast before playing. The figures are fictional. Each block represents the part of a season you can actually rearrange.</p>
+<div class="scroll"><table>
+<tr><th>Season</th><th>Bakery output index</th><th>Paid shifts available to both siblings combined</th><th>Pay per shift</th><th>Household food bill</th><th>Dividend if you took shares</th></tr>
+<tr><td>Spring</td><td>100</td><td>2</td><td>6</td><td>4</td><td>1</td></tr>
+<tr><td>Summer</td><td>180</td><td>1</td><td>5</td><td>2</td><td>2</td></tr>
+<tr><td>Autumn</td><td>300</td><td>1</td><td>4</td><td>1</td><td>5</td></tr>
+<tr><td>Winter</td><td>400</td><td>0</td><td>—</td><td>1</td><td>8</td></tr>
+</table></div>
+<h2>Each season</h2>
+<p>Collect the dividend if eligible. Give each sibling one action. Different siblings may do the same thing if enough shifts are open.</p>
+<ul>
+<li><strong>Work</strong> one available shift and collect its pay.</li>
+<li><strong>Stay with Dad</strong> to cover this season's care. If nobody does, pay a visiting aide 2. Dad receives care either way. Starting in summer, mark each season a sibling stays with him. He wants family there for all three seasons of his recovery.</li>
+<li><strong>Build the cinema</strong> by marking one box. [ ] Find a projector. [ ] Mend the seats. [ ] Host opening night. Either sibling can contribute. Complete all three by winter's end.</li>
+</ul>
+<p>Pay 6 rent, the food bill and any aide bill. Carry a negative balance forward as unpaid bills. If you end two consecutive seasons in the red, you move out of the district and the run ends. A zero balance counts as current.</p>
+<h2>Winter</h2>
+<p>Record whether you kept the flat, cleared all bills, spent all three recovery seasons with Dad and opened the cinema. What can you count on next spring if the winter conditions continue? Which person did the unpaid work?</p>
+<h2>Play the same year again</h2>
+<p>Change one rule at a time. Predict which block you'll change first.</p>
+<ol>
+<li><strong>The public fund.</strong> The city owns the bakery stake and pays every household 4 each season. Replace both settlement choices with this rule. Your start is still 4. Compare this with taking shares. Both pay 16 over the year. Who needs credit?</li>
+<li><strong>The lease expires.</strong> Rent rises to 9 in autumn and stays there. The building has a waiting list. Try this with either original settlement.</li>
+<li><strong>New work.</strong> A second employer offers one winter shift repairing home robots for 5. Who takes it? What happens to opening night?</li>
+</ol>
+<p>These are independent experiments. Prices, payouts and new jobs are scenario assumptions. The game doesn't calculate profits or explain where a public fund gets its initial stake. For a longer version, make the purchase price and financing playable.</p>
+<hr>
+<h2>Designer notes • read after playing</h2>
+<p>With all four shifts and one family care block in each of summer through winter, the aide costs 2 in spring. Total spending is 34. Wages pay 21. The buyout ends at 3 and shares at 7. Only one block remains for the cinema.</p>
+<p>Try working both spring shifts and skipping every later shift. Family care and the cinema both fit. Ignoring eviction, shares would end at −2 and the buyout at −6. With the buyout, you stay housed but owe 6. With shares, balances are 5, −1, −3 before eviction. With the public fund they are 8, 4, 1, −2. The same annual income bought enough time to make opening night, with bills still due. The new winter repair job alone arrives too late to rescue the evicted family.</p>
+<p>For a different ending, take shares, work all four shifts, hire the aide every season and spend three free blocks on the cinema. You'll have 1 left. Dad has professional care and misses the time you promised him. Ask players whether they consider this a success.</p>
+<p><strong>First playtest.</strong> Before revealing the arithmetic, ask players to explain why two households with identical annual income might finish in different homes. Then let them propose one rule and replay. If everyone can explain the spreadsheet but nobody remembers what they gave up, rewrite the promises with people who have experienced shift cuts or unpaid caregiving.</p>
+<h2>Reading behind the design</h2>
+<ul>
+<li><a href="https://3rdworldfarmer.org/about.html">3rd World Farmer, creators' notes</a> inspired the possibility of losing despite sensible choices.</li>
+<li><a href="https://central.bac-lac.gc.ca/.item?app=Library&amp;id=MR45929&amp;oclc_number=694268569&amp;op=pdf#page=90">Videogames for Education and Social Change, Ayiti case study</a> describes seasonal family assignments and competing definitions of success.</li>
+<li><a href="https://journals.sagepub.com/doi/10.1177/2042753014558380">Serious games, video games for good?</a> raises concerns about representation and player skepticism. Give players the ability to challenge the model.</li>
+<li><a href="https://shura.shu.ac.uk/3556/1/Habgood_Ainsworth_final.pdf">Habgood and Ainsworth on intrinsic integration</a> inspired putting the lesson inside the calendar choice.</li>
+<li><a href="https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/">Hunicke, LeBlanc and Zubek on mechanics, dynamics and aesthetics</a> informed the intended emotional progression from relief to uncertainty.</li>
+<li><a href="https://www.nber.org/papers/w25684">Acemoglu and Restrepo on automation and new tasks</a> motivated the repair job experiment. <a href="https://www.nber.org/papers/w18629">Sachs and Kotlikoff on intergenerational effects</a> suggests a sequel where the children inherit the settlement. Neither model predicts the numbers above.</li>
+</ul>
+</article>
+      <div class="end">
+        <button id="next" class="btn"></button>
+        <button class="btn primary" onclick="location.hash='game'">Play The Last Shift</button>
+      </div>
+    </div>
+
+    <footer class="meta-footer">
+      <span id="status" role="status"></span>
+      <span><a href="game.html">Direct game link</a></span>
+    </footer>
+  </main>
+
+  <dialog id="photo">
+    <div class="dialog-bar">
+      <span id="caption"></span>
+      <button class="btn" onclick="photo.close()">Close</button>
+    </div>
+    <img alt="">
+  </dialog>
+
+  <section id="player" hidden>
+    <div class="player-bar">
+      <span>The Last Shift</span>
+      <button id="return" class="btn">Back to notes</button>
+    </div>
+    <iframe title="The Last Shift game" allow="fullscreen; autoplay"></iframe>
+  </section>
+
+  <script>
+    const el = id => document.getElementById(id);
+    const buttons = [...document.querySelectorAll('[data-doc]')];
+    const pages = buttons.map(b => b.dataset.doc);
+    let active = pages[0], pos = {}, timer;
+    const player = el('player'), frame = document.querySelector('iframe'), photo = el('photo');
+
+    function tellGame(message) {
+      if (frame.hasAttribute('src')) {
+        frame.contentWindow.postMessage(message, location.protocol === 'file:' ? '*' : location.origin);
+      }
+    }
+
+    frame.onload = () => {
+      if (player.hidden) tellGame('pause');
+      else if (navigator.userActivation?.hasBeenActive) tellGame('play');
+    };
+
+    function updateProgress() {
+      const denom = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      el('progress').style.width = (Math.min(1, scrollY / denom) * 100).toFixed(1) + '%';
+    }
+
+    function navigate() {
+      const key = location.hash.slice(1).replace(/^read-/, '');
+      if (player.hidden) pos[active] = scrollY;
+      if (key === 'game') {
+        document.querySelector('main').inert = true;
+        player.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (!frame.hasAttribute('src')) frame.src = 'game.html';
+        else tellGame('play');
+        document.title = 'The Last Shift · Ryan Foo';
+        return;
+      }
+      if (!player.hidden) tellGame('pause');
+      document.querySelector('main').inert = false;
+      player.hidden = true;
+      document.body.style.overflow = '';
+      active = pages.includes(key) ? key : pages[0];
+      pages.forEach((id, i) => {
+        el(id).hidden = id !== active;
+        buttons[i].setAttribute('aria-current', id === active);
+      });
+      document.title = el(active).querySelector('h1').textContent + ' · The Last Shift';
+      const next = (pages.indexOf(active) + 1) % pages.length;
+      el('next').textContent = 'Next: ' + buttons[next].textContent;
+      el('next').onclick = () => location.hash = 'read-' + pages[next];
+      el('status').textContent = el(active).innerText.trim().split(/\s+/).length + ' words';
+      scrollTo(0, pos[active] || 0);
+      updateProgress();
+      el('copy').textContent = 'Copy text';
+    }
+
+    history.scrollRestoration = 'manual';
+    buttons.forEach(b => b.onclick = () => {
+      if (b.dataset.doc === active) scrollTo(0, 0);
+      else location.hash = 'read-' + b.dataset.doc;
+    });
+    el('play').onclick = () => location.hash = 'game';
+    el('return').onclick = () => location.hash = 'read-' + active;
+    el('copy').onclick = async () => {
+      const node = el(active), copy = el('copy');
+      try {
+        await navigator.clipboard.writeText(node.innerText.trim());
+        copy.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const sel = getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        copy.textContent = document.execCommand('copy') ? 'Copied' : 'Selected';
+        if (copy.textContent === 'Copied') sel.removeAllRanges();
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => copy.textContent = 'Copy text', 1800);
+    };
+    document.querySelectorAll('.zoom').forEach(b => b.onclick = () => {
+      const img = b.querySelector('img');
+      photo.querySelector('img').src = img.src;
+      photo.querySelector('img').alt = img.alt;
+      el('caption').textContent = img.alt;
+      photo.showModal();
+    });
+    photo.querySelector('img').onclick = () => photo.close();
+    addEventListener('scroll', updateProgress, { passive: true });
+    addEventListener('hashchange', navigate);
+    navigate();
+  </script>
+</body>
+</html>
