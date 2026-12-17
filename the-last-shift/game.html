@@ -1895,13 +1895,15 @@
       border: 1.5px solid #101522;
     }
     #brief .row button.primary:hover:enabled { box-shadow: 2.5px 2.5px 0 #c84b36 }
-    #modal:has(#ending) .footnote { margin: 10px 0 12px }
+    #modal:has(#ending) .footnote { margin: 12px 0 14px; font-size: 16px; color: #101522 }
     #modal:has(#ending) section { padding: 14px 20px 16px }
     #modal:has(#ending) h2 { margin-bottom: 8px }
     #modal:has(#ending) .verdict { margin-top: 8px }
     #modal:has(#ending) p { margin: 8px 0 }
-    #modal:has(#ending) .recap { margin-top: 10px; padding: 8px 10px }
-    #modal:has(#ending) #choices { margin-top: 10px }
+    #modal:has(#ending) .recap { margin-top: 12px; padding: 8px 10px; opacity: 0.92 }
+    #modal:has(#ending) #choices { margin-top: 10px; grid-template-columns: 1.25fr 1fr }
+    #modal:has(#ending) #choices button:last-child { background: transparent; border-color: #10152255; box-shadow: none }
+    #modal:has(#ending) #choices button:last-child:hover { background: #e6ddc9; border-color: #101522 }
     #modal.letter-card header { border-bottom-color: #b87a1e; color: #5c3c0e }
     #modal.letter-card section p:first-of-type { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: #1b2735 }
     @media (max-width: 520px) {
@@ -2285,7 +2287,7 @@
         level: "Easy",
         color: "#006445",
         x: 48,
-        y: 74,
+        y: 80,
         need: 1,
         aid: 10,
         bill: 4,
@@ -2657,7 +2659,7 @@
         shakedown: [
           "Noon visit",
           "Scooter across the shutters",
-          `At noon a ward broker parks his red scooter straight across the cinema shutters and holds out a palm for a lane contribution. Kit's thumb finds the latch on the cash tin.\n\nJo lays her hand flat on the lid. \"Ask the whole lane, then,\" she says as ${elder} steps into her doorway. The broker doesn't answer. He taps his ring twice against the ticket-booth glass.`,
+          `At noon a ward broker parks his red scooter straight across the cinema shutters and holds out an open palm. Kit reaches for the cash tin.\n\nJo sets her hand flat on the lid. \"Ask the whole lane,\" she says as ${elder} steps into her doorway. The broker doesn't answer; he taps his ring twice against the ticket-booth glass.`,
           [
             "Pay the ward broker",
             () => {
@@ -2825,7 +2827,7 @@
         crew: [
           "Film students",
           "Four pages, one worklight",
-          "Three film students fill the lobby with tripod legs, a clapperboard, and a shot list four pages long. Their director wants the cracked ticket booth before the rain clears.\n\nKit eyeballs their generator cables and grins. \"They brought a full lighting kit, Jo. Give them the afternoon and they'll wire half our ceiling for free.\"",
+          "Three film students fill the lobby with tripod legs, a clapperboard, and a shot list four pages long. Their director wants the cracked ticket booth before the rain clears.\n\nKit grins at the coiled cable drums stacked by the ticket window. \"They brought real theater lamps, Jo. Better gear than this room has seen since ninety-two.\"",
           fix("Rig lights together", 2, " · +1 shared evening", () => {
             s.together += 1;
           }),
@@ -3301,9 +3303,10 @@
       projectedDebt = after < 0;
       const mobileNarrow = typeof innerWidth === "number" && innerWidth <= 520;
       $("date").textContent = mobileNarrow ? country.name + " · " + date() : date();
+      const wxTag = streetWeather === "Rain" ? " · Rain" : streetWeather === "Festival" ? " · Festival" : "";
       $("remaining").textContent = mobileNarrow
-        ? (left === 1 ? "Final mo · Dec '29" : `${left} mo left · Dec '29`)
-        : (left === 1 ? "Final month · Ends Dec '29" : `${left} months left · Ends Dec '29`);
+        ? (left === 1 ? "Final mo · Dec '29" : `${left} mo left${wxTag}`)
+        : (left === 1 ? "Final month · Ends Dec '29" : `${left} months left · Ends Dec '29${wxTag}`);
       const arcBar = $("arcbar");
       if (arcBar) {
         arcBar.innerHTML = Array.from({ length: 24 }, (_, idx) => {
@@ -3438,11 +3441,21 @@
       else if (after < 5 && b.net < 0 && left > 1)
         hint = "Savings will dip to " + money(after) + " after bills.";
       const guidance = warning || s.notice || (hint && (!s.moved || s.film === 18) ? hint : "");
+      const ambientCue =
+        streetWeather === "Rain"
+          ? "Steady rain on the block · Garage pays +$3; Market stalls are quiet."
+          : streetWeather === "Festival"
+            ? "Street festival tonight · Market stalls are busy."
+            : s.film < 18 && s.together === 0 && s.m >= 11
+              ? "Different clocks · Separate shifts, notes left by the kettle."
+              : s.film < 18 && s.together === 0 && s.m >= 5
+                ? "Passing in the hall · Five months without an evening together."
+                : `Tap any shop below to reassign, or finish ${months[s.m % 12]}.`;
       $("prompt").innerHTML = practice
         ? `${miniIcon(1)}<b>How to Play ·</b> Follow the highlighted step.`
         : guidance
           ? `${miniIcon(i)}<b class="selected">${people[i]} selected ·</b> ${guidance}`
-          : `${miniIcon(i)}<b>${people[i]} selected</b><span> · Tap any shop below to reassign, or finish ${months[s.m % 12]}.</span>`;
+          : `${miniIcon(i)}<b>${people[i]} selected</b><span> · ${ambientCue}</span>`;
       $("prompt").classList.toggle("bad", !!danger && after < 0);
       if (!practice) placeFinger(null);
       note.hidden = !s.moment;
@@ -3481,17 +3494,25 @@
         "<div id=choices></div></section>";
       const letterScenes = new Set(["projector", "vale", "surplus", "trunk", "crew", "rebate"]);
       $("modal").classList.toggle("letter-card", !!scene && letterScenes.has(scene));
-      choices.forEach(([label, fn, tag]) => {
+      const classifyChoice = (tag) => {
+        if (!tag) return ["", ""];
+        const isDrain = /Bills \+\$|closed for/i.test(tag);
+        const isInvest = /\+\$\d+\/mo|Rent −\$|Certifies|permanently|streak/i.test(tag);
+        const hasLoss = /−\d+ repair/i.test(tag);
+        const isDeferred = /next month/i.test(tag);
+        if (isDrain) return ["is-drain", "Monthly drain"];
+        if (isInvest && hasLoss) return ["is-trade", "Trade-off"];
+        if (isInvest) return ["is-invest", "Lasting gain"];
+        if (isDeferred && hasLoss) return ["is-trade", "Defer + shift"];
+        return ["is-immediate", "One-time"];
+      };
+      const kinds = choices.map(([, , tag]) => classifyChoice(tag));
+      const showKinds = !!scene && choices.length > 1 && new Set(kinds.map((k) => k[1]).filter(Boolean)).size > 1;
+      choices.forEach(([label, fn, tag], idx) => {
         let b = document.createElement("button");
-        const isDilemmaChoice = !!scene && choices.length > 1 && !!tag;
-        if (isDilemmaChoice) {
-          const isDrain = /Bills \+\$|closed for/i.test(tag);
-          const isInvest = /\+\$\d+\/mo|Rent −\$|Certifies|permanently|streak/i.test(tag);
-          const hasLoss = /−\d+ repair/i.test(tag);
-          const cls = isDrain ? "is-drain" : (isInvest && hasLoss) ? "is-trade" : isInvest ? "is-invest" : "is-immediate";
-          const labelKind = isDrain ? "Monthly drain" : (isInvest && hasLoss) ? "Trade-off" : isInvest ? "Lasting gain" : "One-time";
-          b.className = cls;
-          b.insertAdjacentHTML("beforeend", `<em class="kind">${labelKind}</em>`);
+        if (showKinds && kinds[idx][1]) {
+          b.className = kinds[idx][0];
+          b.insertAdjacentHTML("beforeend", `<em class="kind">${kinds[idx][1]}</em>`);
         }
         b.append(document.createTextNode(label));
         if (tag) b.insertAdjacentHTML("beforeend", `<span class="tag">${tag}</span>`);
@@ -3542,7 +3563,7 @@
           "<div class='rules-dl'>" +
           `<div class='rules-row'><b class='rk'>Partners</b><ul class='rules-ul'><li><b>Jo</b> ${cup} earns +$1 at Care and Market.</li><li><b>Kit</b> ${wrench} earns +$1 at Lab and Garage, plus +1 bonus repair every 4th Cinema shift.</li></ul></div>` +
           "<div class='rules-row'><b class='rk'>Raising pay</b><ul class='rules-ul'><li>Consecutive Care shifts add streak diamonds (◆), lifting pay $7 to $13.</li><li>Finishing Lab training unlocks $12–$14 AI tasks permanently.</li></ul></div>" +
-          "<div class='rules-row'><b class='rk'>Street shifts</b><ul class='rules-ul'><li>Automatic ovens cut Bakery to 1 shift (Nov '28), then 0 (Sep '29).</li><li>Each oven adds +$2 to Garage; rainy months add +$3. Opening Cinema (18 repairs) pays +$3/mo in tickets.</li></ul></div>" +
+          "<div class='rules-row'><b class='rk'>Street shifts</b><ul class='rules-ul'><li>Automatic ovens cut Bakery to 1 shift (Nov '28), then 0 (Sep '29).</li><li>Each oven adds +$2 to Garage; rain adds +$3 to Garage and lowers Market, while festivals lift Market. Opening Cinema (18 repairs) pays +$3/mo in tickets.</li></ul></div>" +
           `<div class='rules-row'><b class='rk'>Bills &amp; aid</b><ul class='rules-ul'><li>Rent rises every six months ($9 → $13 → $16 → $19) plus $7 groceries (falling as bread gets cheaper). Clinic visits cost $${country.bill}.</li><li>${country.name} pays $${country.aid} in ${country.policy} aid twice a year.</li></ul></div>` +
           "<div class='rules-row'><b class='rk'>Marriage</b><ul class='rules-ul'><li>Once the cinema opens, send both partners there for a shared evening (forgoing wages); some events also grant one.</li><li>Five months apart shifts Newlyweds → Passing in the hall, then Different clocks at month 12. One evening restores Holding on; three reach In step.</li></ul></div>" +
           "</div>" +
@@ -3721,7 +3742,7 @@
           ]
         : [["Back to the street", move, "Bakery · Automated"]];
       const ovenBody = first
-        ? `<p>The steel oven rolls through the back door on a pallet jack, taking half the floor. When its timer chirps, a shift disappears from the wall rota. ${lost !== null ? change : ""}</p><p>The owner lays two papers on the flour bin: a buyout check or a small share in the machine's monthly take. Kit shoves his hands in his pockets. "Twenty-four bucks so one of us walks out quiet." Jo closes the rent book without looking up. "Take the cash, Kit."</p>`
+        ? `<p>The steel oven rolls through the back door on a pallet jack, taking half the floor. When its timer chirps, a shift disappears from the wall rota. ${lost !== null ? change : ""}</p><p>The owner lays two papers on the flour bin: a $24 buyout check, or a signed slip paying two dollars a month out of the machine's take. Kit stares at the humming steel door where his station used to be. "A cut of the thing that fired me." Jo closes the rent book gently. "Twenty-four gets us past winter. Holding the paper means we still own a piece of this block."</p>`
         : `<p>The second oven fills the rest of the floor. Someone has already peeled the shift rota off the wall. ${lost !== null ? change : ""}</p><p>The owner hands back the aprons in a paper bag.${s.share ? " Their paper share from November still drops two dollars into the jar each month, even as the last shift ends." : ""} The bakery lights come on at four now, and nobody is inside to see them.</p>`;
       const ovenBond = s.together >= 3 ? "In step" : s.together > 0 ? "Holding on" : s.m >= 11 ? "Different clocks" : s.m >= 5 ? "Passing in the hall" : "Newlyweds";
       popup(
@@ -4202,10 +4223,10 @@
       const w = c.canvas.width, h = c.canvas.height;
       c.save();
       c.resetTransform();
-      // Disciplined Risograph cotton-paper tooth: keeps deep navy/forest/plum skies crisp & velvety (never washed-out noise!).
+      // Disciplined Risograph cotton-paper tooth: keeps deep skies velvety and lit gold luminous!
       c.globalCompositeOperation = "source-over";
       c.fillStyle = grain;
-      c.globalAlpha = 0.24;
+      c.globalAlpha = 0.16;
       c.fillRect(0, 0, w, h);
       // Subtle warm soy-ink plate registration trim border (crisp offset teal + vermilion edge marks like a numbered print).
       c.strokeStyle = "rgba(120, 178, 192, 0.22)";
@@ -5543,13 +5564,15 @@
         oval(c, light, 155, 120, 2);
       }
       shape(c, ink, 132, 88, 216, 88, 206, 95, 142, 95);
-      rect(133, 71, 84, 19, on ? red : ink);
-      rect(137, 74, 76, 13, on ? light : slate);
-      sign(175, 84, "C I N E M A", on ? ink : pale, 10);
+      // True 3-stage Cinema Marquee progression: dark (0-5) -> work-lamp transom & dim bottom bulbs (6-11) -> warm amber sound-check (12-17) -> blazing vermilion & gold Opening Night (18/18)!
+      rect(133, 71, 84, 19, open ? red : lobby ? dusk : ink);
+      rect(137, 74, 76, 13, open ? light : lobby ? gold + "cc" : slate);
+      sign(175, 84, "C I N E M A", open ? ink : lobby ? ink : on ? gold : pale, 10);
       for (let x = 136; x < 217; x += 4)
         for (let y = 72.5; y <= 88.5; y += 16) {
           const chase = .5 + .5 * Math.cos(x * .21 + (y < 80 ? -1 : 1) * t * 4);
-          oval(c, on ? paper : dusk, x, y, on ? .7 + chase * (open ? .86 : .58) : .82);
+          const litBulb = open || (lobby && x % 8 === 0) || (on && y > 80 && x % 12 === 4);
+          oval(c, litBulb ? (open ? paper : light) : dusk, x, y, litBulb ? .72 + chase * (open ? .88 : .42) : .72);
         }
       if (wet || open) {
         for (const x of [19, 47, 178, 316]) {
@@ -6500,11 +6523,14 @@
           box(shadow, 139, 19, 44, 27);
           // Hinged open steel door angled toward Jo with stamped 1984 plate.
           cut(dusk, 186, 16, 211, 20, 211, 45, 186, 49);
+          // Soot-scorched halo around the third buzzing 1984 porcelain fuse block!
+          oval(c, ink + "bb", 165, 25, 8, 7.5);
+          oval(c, shadow + "aa", 165, 23, 11, 5.5);
           for (let row = 0; row < 2; row++)
             for (let col = 0; col < 4; col++) {
               const fx = 142 + col * 10, fy = 22 + row * 11.5;
               box(ink, fx - 0.5, fy - 0.5, 7.5, 8);
-              box(pale, fx, fy, 6.5, 7);
+              box(col === 2 && row === 0 ? "#8a8070" : pale, fx, fy, 6.5, 7);
               box(col === 2 && row === 0 ? red : gold, fx + 1.5, fy + 1.8, 3.5, 3.5);
             }
           if (Math.sin(t * 9) > 0.15) {
@@ -6514,15 +6540,18 @@
           box(red, 190, 25, 17, 11);
           box(paper, 191.8, 26.8, 13.4, 7.4);
           sans("1984", 198.5, 32.5, 4.6, red);
-          // Intimate mid-shot framing: fire inspector leaning in close tapping the scorched fuse while Jo inspects from right!
+          // Fire inspector leaning in close tapping the fuse directly with his raised hand/knuckle (zero pointer rod!) while Jo inspects from right!
           c.save();
-          c.translate(102, 92);
-          c.rotate(0.07);
+          c.translate(116, 92);
+          c.rotate(0.06);
           bystander(c, 0, 0, pale, true, 1, 1.86, 0);
           c.restore();
-          line(ink, 2.5, 116, 42, 147, 27 + Math.sin(t * 6) * 1.8);
-          box(paper, 108, 49, 13, 15);
-          line(red, 1.2, 111, 54, 119, 54);
+          // Bent sleeve + gloved hand knuckle reaching cleanly to the third fuse block!
+          line(pale, 4.2, 126, 45, 139, 34);
+          line(pale, 3.6, 139, 34, 158, 27 + Math.sin(t * 6) * 1.4);
+          dot(paper, 160, 26.5 + Math.sin(t * 6) * 1.4, 2.3);
+          box(paper, 110, 50, 13, 15);
+          line(red, 1.2, 113, 55, 121, 55);
           partner(c, 0, 246, 92, t, "worry", "point", 1.9, -1);
           break;
         }
@@ -6675,14 +6704,14 @@
           box(dusk, 28, 0, 222, 6);
           // Warm angled flashlight cone illuminating the brick face & jagged structural crack!
           cut(light + "58", 104, 44, 122, 5, 184, 5, 108, 48);
-          // Crisp structural crack starting right at the top parapet coping stone (y=0) and branching down through the brickwork!
-          line(ink, 3.4, 154, 0, 150, 9);
-          line(ink, 3.2, 150, 9, 141, 22);
-          line(ink, 3.0, 141, 22, 157, 34);
-          line(ink, 2.4, 157, 34, 146, 48);
-          line(ink, 1.8, 148, 27, 134, 34);
-          line(red + "aa", 1.2, 156, 0, 152, 9);
-          line(red + "aa", 1.2, 152, 9, 143, 22);
+          // Fine realistic stepped hairline crack through four mortar courses (no cartoon lightning bolt!).
+          line(ink, 1.4, 153, 6, 151, 14);
+          line(ink, 1.3, 151, 14, 155, 19);
+          line(ink, 1.2, 155, 19, 150, 29);
+          line(ink, 1.0, 150, 29, 153, 37);
+          line(ink, 0.85, 153, 37, 149, 44);
+          line(pale + "88", 0.7, 154, 7, 152, 14);
+          line(pale + "66", 0.6, 156, 20, 151, 29);
           // Red-stamped municipal notice pasted to the right brick pier.
           box(paper, 194, 18, 28, 22);
           box(ink, 198, 22, 18, 1.5);
@@ -6993,13 +7022,21 @@
             const ry = 11 + ((rk * 13 + t * 38) % 28);
             line(ice + "77", 0.65, rx, ry, rx - 1.5, ry + 4.5);
           }
-          // Wooden apartment hall bench: Jo bundled in two wool coats while Kit kneels fully visible on the hall floor lacing her winter boots!
-          box(ink, 36, 49, 108, 7);
-          box(steel, 38, 51, 104, 3);
-          box(ink, 44, 56, 4, 16);
-          box(ink, 132, 56, 4, 16);
-          partner(c, 0, 74, 73, t, "worry", "folded", 1.44, 1);
-          partner(c, 1, 118, 73, t, "calm", "stoop", 1.42, -1);
+          // Wooden apartment hall bench: Jo seated in two wool coats with boots cleanly on the floor, while Kit kneels on one knee visibly lacing her winter boots!
+          box(ink, 34, 48, 86, 6);
+          box(steel, 36, 50, 82, 2.5);
+          box(ink, 42, 54, 4, 19);
+          box(ink, 110, 54, 4, 19);
+          // Jo seated on bench wrapped in heavy double coats, boots resting squarely on hall floor!
+          partner(c, 0, 74, 73, t, "worry", "folded", 1.42, 1);
+          box(ink, 74, 67, 11, 6);
+          box(dusk, 75, 68, 9, 4);
+          // Kit kneeling on the hall floor right beside Jo's boots, both hands visibly tying the laces!
+          partner(c, 1, 112, 73, t, "calm", "stoop", 1.38, -1);
+          line(red, 2.6, 106, 56, 91, 65);
+          dot(pale, 89, 66, 2.1);
+          line(paper, 0.9, 85, 67, 89, 64);
+          line(paper, 0.9, 85, 69, 89, 67);
           break;
         }
         case "vale": {
@@ -7200,13 +7237,22 @@
           for (let cx = 0; cx < 24; cx += 8) box(cx % 16 ? shadow : dusk + "55", cx, 0, 6, 56);
           cut(gold + "30", 190, 0, 224, 0, 270, 74, 96, 74);
           lantern(206, 14);
-          // Proportionate leather-strapped steamer trunk on the backstage floor.
-          box(red, 142, 26, 66, 20);
-          box(shadow, 145, 29, 60, 15);
-          reel(163, 39, 9.5, 0.35);
-          reel(186, 39, 8.5, 0.35);
-          box(ink, 140, 44, 70, 20);
-          for (const x of [146, 199]) box(gold, x, 44, 4.5, 20);
+          // Open leather-strapped steamer trunk packed with TWELVE stacked silver 35mm film cans logged in blue pen (matching "twelve silver film cans"!).
+          box(red, 138, 22, 74, 24);
+          box(shadow, 141, 25, 68, 19);
+          // Masking tape note inside trunk lid: "DO NOT CUT"
+          box(pale, 152, 26.5, 46, 5);
+          sans("DO NOT CUT", 175, 30.6, 3.6, ink);
+          // Two neat rows of 6 silver metal film canisters (12 cans total!) gleaming inside the trunk!
+          for (let row = 0; row < 2; row++)
+            for (let col = 0; col < 6; col++) {
+              const cx = 144 + col * 10.6, cy = 33.5 + row * 5.2;
+              box(ink, cx, cy, 9.4, 4.4);
+              box(paper, cx + 0.6, cy + 0.5, 8.2, 3.4);
+              box(steel, cx + 1.2, cy + 1.5, 6.8, 1.3);
+            }
+          box(ink, 136, 44, 78, 20);
+          for (const x of [144, 201]) box(gold, x, 44, 4.5, 20);
           box(light, 172, 46, 6, 4.5);
           // Kit crouched right beside the open trunk holding a 35mm celluloid film strip up to the worklight!
           partner(c, 1, 238, 74, t, "cheer", "point", 1.42, -1);
