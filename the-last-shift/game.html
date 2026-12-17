@@ -1758,7 +1758,7 @@
       color: #101522;
       border-left: 1px solid #10152224;
     }
-    .person[aria-pressed="true"] strong { color: #7c2416 }
+    .person[aria-pressed="true"] strong { color: #101522 }
     .person[aria-pressed="true"] canvas { box-shadow: 0 0 0 1.5px #101522 }
     .badge {
       background: #efe8d8;
@@ -2391,7 +2391,7 @@
         c.trait +
         "</span><span>Aid: $" +
         c.aid +
-        " twice</span><span>Clinic: $" +
+        " (2×/yr)</span><span>Clinic: $" +
         c.bill +
         "</span></div>";
       $("depart").textContent = "Start in " + c.name + " ▸";
@@ -2694,7 +2694,7 @@
             "Rent a lane speaker",
             () => {
               s.boilerMonths += 3;
-              s.memories.push("Borrowed the tea-stall owner's spare speaker for the booth.");
+              s.memories.push("Rented the tea-stall owner's spare speaker for the booth.");
             },
             "Bills +$1/mo (3 mo)",
           ],
@@ -3330,14 +3330,11 @@
         $("plan" + p).insertAdjacentHTML("beforeend", pips(p, job));
         const bEl = $("badges" + p);
         if (bEl) {
-          const isTimeOff = job === CINEMA && s.film === 18;
           const earned = [];
-          if (!isTimeOff) {
-            if (s.xp[p] >= country.need) earned.push('<i class="badge ai">Lab Cert</i>');
-            if ((s.peakCare?.[p] || 0) >= 2 || s.streak[p] >= 2) earned.push('<i class="badge care">Trusted</i>');
-            if ((p === 1 && s.kitRepairs >= 4) || (s.personMonths?.[p]?.[CINEMA] || 0) >= 4) earned.push('<i class="badge cinema">Builder</i>');
-            if ((s.personMonths?.[p]?.[MARKET] || 0) >= 3) earned.push('<i class="badge market">Regular</i>');
-          }
+          if (s.xp[p] >= country.need) earned.push('<i class="badge ai">Lab Cert</i>');
+          if ((s.peakCare?.[p] || 0) >= 2 || s.streak[p] >= 2) earned.push('<i class="badge care">Trusted</i>');
+          if ((p === 1 && s.kitRepairs >= 4) || (s.personMonths?.[p]?.[CINEMA] || 0) >= 4) earned.push('<i class="badge cinema">Builder</i>');
+          if ((s.personMonths?.[p]?.[MARKET] || 0) >= 3) earned.push('<i class="badge market">Regular</i>');
           bEl.innerHTML = earned.join("");
         }
         $("pay" + p).textContent = job === CINEMA && s.film === 18
@@ -3643,7 +3640,7 @@
           : !s.win
             ? `The demolition permit arrives with ${18 - s.film} ${s.film === 17 ? "repair" : "repairs"} left.\n\nJo unscrews the brass numbers from their two seats and carries them home in a coat pocket.`
             : tragicWin
-              ? "The rent book shows a surplus every month. They leave pencil notes beside the kettle about milk and the gas meter.\n\nKit still sets two mugs on the counter out of habit, then puts one back before leaving for the booth."
+              ? "The rent book closes in the black. They leave pencil notes beside the kettle about milk and the gas meter.\n\nKit still sets two mugs on the counter out of habit, then puts one back before leaving for the booth."
               : strainedWin
                 ? `The cinema opened in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}, though the two years left them running on different clocks.\n\nThe calendar holds ${togWord} ${s.together === 1 ? "evening" : "evenings"} together. Enough to keep the thread, not enough to catch up yet.`
                 : `The last reel clicks off at eleven, and nobody hurries for the aisle. Jo locks the cash tin while Kit props the lobby doors to let the warm night air out.\n\nThe kitchen calendar marks ${togWord} evenings together, in two handwritings. Nothing else is written on those nights.`;
@@ -3747,7 +3744,6 @@
               s.projectorChoice = "installed";
               s.film += repairs;
               if (s.film === 18) s.openedAt ??= s.m;
-              s.memories.push("Bolted Kit's dad's 35mm projector into the booth on camp-box shims.");
               news("Dad’s projector is back on Bell Street");
             },
             repairs ? "+" + repairs + (repairs === 1 ? " repair" : " repairs") : "Cinema already open",
