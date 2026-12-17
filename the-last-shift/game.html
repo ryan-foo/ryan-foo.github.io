@@ -1627,6 +1627,15 @@
       color: #174636;
       border-color: #2b6e5866;
     }
+    #choices button.is-trade {
+      border-left: 4px solid #b87a1e;
+      background: #f6efe0;
+    }
+    #choices button.is-trade .kind {
+      background: #efe0bd;
+      color: #6b4308;
+      border-color: #b87a1e66;
+    }
     #choices button.is-immediate {
       border-left: 4px solid #2b4c5e;
       background: #efe7d5;
@@ -1776,7 +1785,8 @@
     #places .dest small { color: #364556 }
     #places .dest:enabled[aria-pressed="false"]:not(:hover, :focus-visible, .over, .spot) small { color: #364556 }
     #places .dest[aria-pressed="true"] span {
-      background: linear-gradient(90deg, #c84b36 28%, #101522 28%) top / 100% 3px no-repeat #e7a948;
+      background: #e7a948;
+      box-shadow: inset 0 3px 0 #c84b36, inset 1px 0 #10152230;
       color: #101522;
     }
     #places .dest[aria-pressed="true"] small { color: #101522 }
@@ -2226,7 +2236,7 @@
         <canvas id="coverArt" width="1040" height="460" aria-hidden="true"></canvas>
         <small>BELL STREET · 2028</small>
         <h1>THE LAST SHIFT</h1>
-        <div>Newlyweds Jo and Kit move above a bakery as a new compute hall opens across the river.<br>Two years of climbing rent, one shuttered cinema down the block, and only so many evenings left.</div>
+        <div>Newlyweds Jo and Kit move above a bakery as a new compute hall opens across the river.<br>Two years of climbing rent, a dark cinema down&nbsp;the&nbsp;block, and only so many evenings left.</div>
       </div>
     </div>
     <section id="landing">
@@ -2552,7 +2562,7 @@
         heatwave: [
           "Heat week",
           "The cooling surcharge",
-          "Three days at thirty-six degrees. The window unit chatters against its brackets, and a cooling surcharge slip hangs by one corner from the flat door.\n\nKit has dragged a kitchen stool in front of the floor fan and propped a cold saucer under Jo's glass. \"Six dollars for a new belt,\" he says, \"or we sleep through that rattle all summer.\"",
+          "Three days at thirty-six degrees. The window unit chatters against its brackets, and a cooling surcharge slip hangs by one corner from the flat door.\n\nKit has dragged a kitchen stool in front of the floor fan and propped a cold saucer under Jo's glass. \"Six dollars for a new belt,\" he says, \"or we sleep through that rattle till spring.\"",
           ["Fix the window unit", cash(-6), "−$6 now"],
           [
             "Let the surcharge run",
@@ -2684,7 +2694,7 @@
             "Rent a lane speaker",
             () => {
               s.boilerMonths += 3;
-              s.memories.push("Ran the booth on the tea-stall owner's borrowed speaker.");
+              s.memories.push("Borrowed the tea-stall owner's spare speaker for the booth.");
             },
             "Bills +$1/mo (3 mo)",
           ],
@@ -3480,11 +3490,11 @@
         if (isDilemmaChoice) {
           const isDrain = /Bills \+\$|closed for/i.test(tag);
           const isInvest = /\+\$\d+\/mo|Rent −\$|Certifies|permanently|streak/i.test(tag);
-          b.className = isDrain ? "is-drain" : isInvest ? "is-invest" : "is-immediate";
-          b.insertAdjacentHTML(
-            "beforeend",
-            `<em class="kind">${isDrain ? "Monthly drain" : isInvest ? "Lasting gain" : "One-time"}</em>`,
-          );
+          const hasLoss = /−\d+ repair/i.test(tag);
+          const cls = isDrain ? "is-drain" : (isInvest && hasLoss) ? "is-trade" : isInvest ? "is-invest" : "is-immediate";
+          const labelKind = isDrain ? "Monthly drain" : (isInvest && hasLoss) ? "Trade-off" : isInvest ? "Lasting gain" : "One-time";
+          b.className = cls;
+          b.insertAdjacentHTML("beforeend", `<em class="kind">${labelKind}</em>`);
         }
         b.append(document.createTextNode(label));
         if (tag) b.insertAdjacentHTML("beforeend", `<span class="tag">${tag}</span>`);
@@ -3528,16 +3538,16 @@
         country.name + " · Rules",
         "<h2>How Bell Street works</h2>" +
           "<div class='rules-strip'>" +
-          "<div><small>Timeline</small>24 months · Ends&nbsp;Dec&nbsp;2029</div>" +
-          "<div><small>Eviction</small>Two months below&nbsp;$0</div>" +
+          "<div><small>Timeline</small>24 months<br>Ends&nbsp;Dec&nbsp;2029</div>" +
+          "<div><small>Eviction</small>Two months<br>below&nbsp;$0</div>" +
           "<div><small>Goal</small>Keep flat, 18 repairs &amp; stay close</div>" +
           "</div>" +
           "<div class='rules-dl'>" +
           `<div class='rules-row'><b class='rk'>Partners</b><ul class='rules-ul'><li><b>Jo</b> ${cup} earns +$1 at Care and Market.</li><li><b>Kit</b> ${wrench} earns +$1 at Lab and Garage, plus +1 bonus repair every 4th Cinema shift.</li></ul></div>` +
           "<div class='rules-row'><b class='rk'>Raising pay</b><ul class='rules-ul'><li>Consecutive Care shifts add streak diamonds (◆), lifting pay $7 to $13.</li><li>Finishing Lab training unlocks $12–$14 AI tasks permanently.</li></ul></div>" +
           "<div class='rules-row'><b class='rk'>Street shifts</b><ul class='rules-ul'><li>Automatic ovens cut Bakery to 1 shift (Nov '28), then 0 (Sep '29).</li><li>Each oven adds +$2 to Garage; rainy months add +$3. Opening Cinema (18 repairs) pays +$3/mo in tickets.</li></ul></div>" +
-          `<div class='rules-row'><b class='rk'>Bills &amp; aid</b><ul class='rules-ul'><li>Rent rises +$3 every six months ($9 → $12 → $15). Clinic visits cost $${country.bill}.</li><li>${country.name} pays $${country.aid} in ${country.policy} aid twice a year.</li></ul></div>` +
-          "<div class='rules-row'><b class='rk'>Marriage</b><ul class='rules-ul'><li>Five months apart shifts Newlyweds → Passing in the hall, then Different clocks at month 12.</li><li>One shared evening restores Holding on; three reach In step.</li></ul></div>" +
+          `<div class='rules-row'><b class='rk'>Bills &amp; aid</b><ul class='rules-ul'><li>Rent rises every six months ($9 → $13 → $16 → $19) plus $7 groceries (falling as bread gets cheaper). Clinic visits cost $${country.bill}.</li><li>${country.name} pays $${country.aid} in ${country.policy} aid twice a year.</li></ul></div>` +
+          "<div class='rules-row'><b class='rk'>Marriage</b><ul class='rules-ul'><li>Once the cinema opens, send both partners there for a shared evening (forgoing wages); some events also grant one.</li><li>Five months apart shifts Newlyweds → Passing in the hall, then Different clocks at month 12. One evening restores Holding on; three reach In step.</li></ul></div>" +
           "</div>" +
           `<div class='rules-perk'><small>${country.name} city perk</small>${country.trait}</div>`,
         [["Back to the street"]],
@@ -3633,7 +3643,7 @@
           : !s.win
             ? `The demolition permit arrives with ${18 - s.film} ${s.film === 17 ? "repair" : "repairs"} left.\n\nJo unscrews the brass numbers from their two seats and carries them home in a coat pocket.`
             : tragicWin
-              ? "The rent book shows a surplus every month. They leave pencil notes beside the kettle about milk and the gas meter."
+              ? "The rent book shows a surplus every month. They leave pencil notes beside the kettle about milk and the gas meter.\n\nKit still sets two mugs on the counter out of habit, then puts one back before leaving for the booth."
               : strainedWin
                 ? `The cinema opened in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}, though the two years left them running on different clocks.\n\nThe calendar holds ${togWord} ${s.together === 1 ? "evening" : "evenings"} together. Enough to keep the thread, not enough to catch up yet.`
                 : `The last reel clicks off at eleven, and nobody hurries for the aisle. Jo locks the cash tin while Kit props the lobby doors to let the warm night air out.\n\nThe kitchen calendar marks ${togWord} evenings together, in two handwritings. Nothing else is written on those nights.`;
@@ -5504,12 +5514,12 @@
         c.globalAlpha = .24 + .06 * Math.sin(t * 16) + .03 * Math.sin(t * 21);
         rect(162, 97, 26, 28, paper);
         c.globalAlpha = 1;
-        // Lively opening-night neighborhood crowd with readable profile faces, scarves, hats & raised ticket stubs!
-        const coats = [dusk, slate, red, dusk, gold, shadow, dusk, slate, red, dusk, slate, red];
-        const crowdXs = [122, 129, 136, 143, 150, 175, 200, 207, 214, 221, 228, 235];
+        // Lively opening-night neighborhood crowd flanking cleanly left & right of the glowing lobby doors (zero figure behind Jo & Kit's clinking mugs!).
+        const coats = [dusk, slate, red, dusk, gold, dusk, slate, red, dusk, slate];
+        const crowdXs = [118, 125, 132, 139, 146, 204, 211, 218, 225, 232];
         for (let k = 0; k < crowdXs.length; k++) {
           const x = crowdXs[k] + .5 * Math.sin(t * 1.7 + k),
-            y = 111 + (k < 2 || k > 9 ? 3.5 : 0) + Math.sin(k * 3.1) * 1.8,
+            y = 111 + (k < 2 || k > 7 ? 3.5 : 0) + Math.sin(k * 3.1) * 1.8,
             faceDir = x < 175 ? 1 : -1;
           oval(c, ink, x, y, 2.5, 2.9);
           oval(c, pale, x + faceDir * 1.2, y + 0.3, 1.35, 1.5);
@@ -6987,14 +6997,13 @@
             const ry = 11 + ((rk * 13 + t * 38) % 28);
             line(ice + "77", 0.65, rx, ry, rx - 1.5, ry + 4.5);
           }
-          type("N I G H T   C L I N I C", 235, 55, 7.2, paper);
-          // Wooden hall bench: Jo bundled clearly in her dark-slate wool coat with cream scarf (NO ghost white rectangle!) while Kit kneels on one knee lacing her winter boots!
+          // Wooden apartment hall bench: Jo bundled in two wool coats while Kit kneels fully visible on the hall floor lacing her winter boots!
           box(ink, 36, 49, 108, 7);
           box(steel, 38, 51, 104, 3);
           box(ink, 44, 56, 4, 16);
           box(ink, 132, 56, 4, 16);
-          partner(c, 0, 74, 88, t, "worry", "folded", 1.78, 1);
-          partner(c, 1, 120, 86, t, "calm", "stoop", 1.72, -1);
+          partner(c, 0, 74, 73, t, "worry", "folded", 1.44, 1);
+          partner(c, 1, 118, 73, t, "calm", "stoop", 1.42, -1);
           break;
         }
         case "vale": {
