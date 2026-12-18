@@ -433,6 +433,38 @@
     }
     .lab-cta-note { font: 400 0.88rem/1.4 var(--font-sans); color: var(--ink-soft); }
     .lab-cta-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .lab-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .lab-presets span {
+      font: 600 0.76rem/1 var(--font-sans);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+    .lab-presets button {
+      appearance: none;
+      border: 1px solid rgba(29, 78, 216, 0.28);
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-radius: 999px;
+      padding: 0.3rem 0.68rem;
+      font: 500 0.79rem/1.15 var(--font-sans);
+      cursor: pointer;
+    }
+    .lab-presets button:hover { background: #dbeafe; border-color: #1d4ed8; }
+    .lab-scale-note {
+      font: 400 0.82rem/1.45 var(--font-sans);
+      color: var(--muted);
+      margin: -0.5rem 0 1rem;
+    }
     @media (max-width: 640px) {
       article { font-size: 1.06rem; }
       h1 + p { font-size: 1.12rem; }
@@ -477,9 +509,20 @@
 <ul>
 <li><strong>Uneven task exposure (IMF, 2024):</strong> In <a href="https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542880"><em>Gen-AI: Artificial Intelligence and the Future of Work</em></a>, IMF economists estimated that roughly <strong>40% of global employment</strong> and <strong>60% of jobs in advanced economies</strong> are exposed to AI. About half of those exposed roles are complemented by AI and become more productive; the other half face downward wage pressure or outright displacement.</li>
 <li><strong>Easy-to-learn vs. hard-to-learn work (Acemoglu, 2024):</strong> In <a href="https://economics.mit.edu/sites/default/files/2024-04/The%20Simple%20Macroeconomics%20of%20AI.pdf"><em>The Simple Macroeconomics of AI</em></a>, Daron Acemoglu argued that macro productivity grows far slower than headlines suggest (estimating roughly <strong>0.55% to 0.71%</strong> total factor productivity growth over ten years). Structured, verifiable tasks automate quickly; messy, context-heavy human judgment and physical care do not. On Bell Street, that is why automated ovens take the bakery first while neighbor Care and Garage repairs persist.</li>
-<li><strong>The race between automation and capital share (Korinek &amp; Suh, 2024):</strong> In NBER working paper <a href="https://www.nber.org/papers/w32255"><em>Scenarios for the Transition to AGI</em></a>, Anton Korinek and Donghyun Suh model wages as a race between how fast machines absorb tasks and how fast capital accumulates. When reproducible machine labor outpaces new human tasks, aggregate output can keep climbing while labor’s share of national income slides from historical averages near <strong>60%</strong> toward <strong>45% or lower</strong>. The economy grows, yet wage earners lose leverage.</li>
+<li><strong>The race between automation and capital share (Korinek &amp; Suh, 2024):</strong> In NBER working paper <a href="https://www.nber.org/papers/w32255"><em>Scenarios for the Transition to AGI</em></a>, Anton Korinek and Donghyun Suh model wages as a race between how fast machines absorb tasks and how fast capital accumulates. U.S. nonfarm labor share has already drifted down to roughly <strong>52.8% to 53%</strong> (BLS). When reproducible machine labor outpaces new human tasks, aggregate output can keep climbing while labor’s share slides toward <strong>45% or lower</strong>. The economy grows, yet wage earners lose leverage.</li>
+<li><strong>Capability speed vs. real-world adoption:</strong> Frontier AI capability is compounding fast. <strong>METR’s</strong> task-horizon benchmark (<em>Measuring AI Ability to Complete Long Software Tasks</em>) found the length of tasks autonomous models can complete 50% of the time has doubled roughly every <strong>7 months</strong> since 2019. Enterprise deployment lags capability, yet the U.S. Census Bureau’s <strong>Business Trends and Outlook Survey (BTOS)</strong> still shows employer AI adoption climbing from roughly <strong>17% to 18%</strong> in late 2025 toward <strong>25%</strong> across all employer firms (and roughly <strong>36%</strong> employment-weighted) in 2026. That gap between fast capability curves and uneven workplace rollout creates years of rolling local shocks rather than one clean transition.</li>
 <li><strong>The Baumol squeeze on local budgets:</strong> Automated goods get cheaper (on Bell Street, bread prices fall from $7 to $3 a month as ovens roll out). Fixed local bottlenecks do the opposite: housing rent climbs from $9 to $19 as the river compute hall draws money into the district. Cheaper bread does not keep a couple housed when rent and clinic bills absorb every spare dollar.</li>
 </ul>
+<h2>Benchmarked against actual household data</h2>
+<p>Bell Street compresses a two-earner household ledger to <strong>$1 ≈ $200 per month</strong> so you can do the math in your head without losing the real-world ratios:</p>
+<div class="scroll"><table>
+<tr><th>Bell Street ledger</th><th>Real-world equivalent</th><th>Actual empirical benchmark</th></tr>
+<tr><td><strong>Starting savings ($26)</strong></td><td>~$5,200 liquid cash</td><td><strong>Federal Reserve SHED (2024):</strong> 37% of U.S. adults cannot cover a $400 emergency expense in cash; 13% cannot pay it by any means.</td></tr>
+<tr><td><strong>Rent ($9 → $19/mo)</strong></td><td>$1,800 → $3,800/mo</td><td><strong>BLS Consumer Expenditure Survey (2023–24):</strong> Housing is <strong>33.4% to 34%</strong> of average household spending and rises fastest near new capital inflows.</td></tr>
+<tr><td><strong>Food ($7 → $3/mo)</strong></td><td>$1,400 → $600/mo</td><td><strong>BLS Consumer Expenditure Survey:</strong> Food averages <strong>12.8% to 12.9%</strong> of household spending; automated supply cuts goods prices long before housing falls.</td></tr>
+<tr><td><strong>Clinic shock ($4 / $8 / $12)</strong></td><td>$800 public copay vs. $2,400 ER</td><td>Universal public coverage vs. high-deductible or out-of-pocket medical bills.</td></tr>
+<tr><td><strong>Dividends &amp; UBI ($2 to $8/mo)</strong></td><td>$400 to $1,600 household/mo</td><td><strong>Alaska Permanent Fund Dividend (2024):</strong> $1,702 per resident per year (~$284/mo for a couple). <strong>OpenResearch RCT (2024):</strong> $1,000/mo per adult.</td></tr>
+</table></div>
 <h2>Three transition timelines (2025 to 2035)</h2>
 <p>Because economists disagree on how fast capability turns into deployment, it helps to compare three concrete transition timelines rather than one forecast:</p>
 <div class="scroll"><table>
@@ -615,8 +658,16 @@
         <div class="byline">Interactive Simulator &nbsp; / &nbsp; 100-Seed Monte Carlo</div>
         <h1>Post-Labor Policy Lab</h1>
         <p class="lab-lead">Adjust four post-labor policy levers below to simulate 100 deterministic Bell Street runs (400 household trajectories across four strategies) in real time, then launch the exact seed in the game.</p>
+        <p class="lab-scale-note"><strong>Empirical scale:</strong> 1 Bell Street dollar ≈ <strong>$200/month</strong> for a two-earner household (calibrated to BLS housing/food shares, Fed SHED liquidity, Alaska PFD, and OpenResearch UBI data).</p>
 
         <div class="lab-panel">
+          <div class="lab-presets" aria-label="Real-world policy benchmarks">
+            <span>Real-world presets:</span>
+            <button type="button" data-preset="alaska">Alaska PFD (~$284/mo)</button>
+            <button type="button" data-preset="openresearch">OpenResearch UBI ($1k/adult)</button>
+            <button type="button" data-preset="public">Public Health + Fast Retrain</button>
+            <button type="button" data-preset="nordic">Rent Cap + Dividend</button>
+          </div>
           <div class="lab-row">
             <div class="lab-seg" role="group" aria-label="Base city">
               <button type="button" data-city="0" aria-pressed="false">Orra (Easy)</button>
@@ -728,6 +779,26 @@
               </tr>
             </thead>
             <tbody id="labStratBody"></tbody>
+          </table>
+        </div>
+
+        <h2>How Bell Street Maps to Real-World Data</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Game Parameter</th>
+                <th>Real-World Equivalent ($1 ≈ $200/mo)</th>
+                <th>Empirical Benchmark</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Starting cash ($26)</td><td>~$5,200 liquid savings</td><td>Fed SHED (2024): 37% of US adults cannot cover a $400 shock in cash.</td></tr>
+              <tr><td>Rent ($9 → $19/mo)</td><td>$1,800 → $3,800/mo</td><td>BLS CEX (2023–24): Housing is 33.4%–34% of average household spending.</td></tr>
+              <tr><td>Food ($7 → $3/mo)</td><td>$1,400 → $600/mo</td><td>BLS CEX: Food is ~12.8%–12.9% of spending; automated goods deflate first.</td></tr>
+              <tr><td>Clinic ($4 vs. $12)</td><td>$800 public copay vs. $2,400 ER</td><td>Universal public coverage vs. high-deductible / out-of-pocket shock.</td></tr>
+              <tr><td>Basic income ($2–$8)</td><td>$400–$1,600 household/mo</td><td>Alaska PFD (2024: $1,702/person/yr) up to OpenResearch RCT ($1,000/adult/mo).</td></tr>
+            </tbody>
           </table>
         </div>
       </article>
@@ -1171,10 +1242,10 @@
             b.setAttribute('aria-pressed', String(+b.dataset.val === state[p]))
           );
         }
-        el('vUbi').textContent = `$${state.ubi}`;
-        el('vBill').textContent = `$${state.bill}`;
+        el('vUbi').textContent = `$${state.ubi} (~$${(state.ubi * 200).toLocaleString()}/mo)`;
+        el('vBill').textContent = `$${state.bill} (~$${(state.bill * 200).toLocaleString()})`;
         el('vNeed').textContent = `${state.need} mo`;
-        el('vRent').textContent = state.rentCap >= 19 ? 'Uncapped ($19)' : `Cap $${state.rentCap}`;
+        el('vRent').textContent = state.rentCap >= 19 ? 'Uncapped ($3.8k)' : `Cap $${state.rentCap} (~$${(state.rentCap * 200).toLocaleString()})`;
         el('seedTag').textContent = state.seed;
 
         const fmtDelta = (d, invert = false, suffix = '%') => {
@@ -1216,6 +1287,16 @@
         el('labSummary').innerHTML = `<strong>${c.name}</strong> · Basic income <strong>$${state.ubi}/mo</strong> · Clinic <strong>$${state.bill}</strong> · Lab <strong>${state.need} mo</strong> · ${state.rentCap >= 19 ? 'Uncapped rent' : 'Rent cap <strong>$' + state.rentCap + '</strong>'}`;
       }
 
+      const PRESETS = {
+        alaska: { city: 2, ubi: 2, bill: 12, need: 3, rentCap: 19 },
+        openresearch: { city: 2, ubi: 8, bill: 12, need: 3, rentCap: 19 },
+        public: { city: 2, ubi: 0, bill: 4, need: 1, rentCap: 19 },
+        nordic: { city: 1, ubi: 4, bill: 4, need: 1, rentCap: 13 },
+      };
+      document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+        state = { ...state, ...PRESETS[b.dataset.preset] };
+        syncUI();
+      });
       document.querySelectorAll('[data-city]').forEach(b => b.onclick = () => {
         const ci = +b.dataset.city, c = CITIES[ci];
         state = { ...state, city: ci, ubi: 0, bill: c.bill, need: c.need, rentCap: 19 };
