@@ -2502,7 +2502,24 @@
     #summary .in:hover:enabled { background:#fff1c7; box-shadow:0 2px #966232 }
     #summary .in:active:enabled { background:#f0dfbb; box-shadow:inset 0 1px 2px #10152239 }
     #summary .in:focus-visible { position:relative; z-index:1 }
-    #quick, .receipt { grid-template-columns:repeat(3,minmax(0,1fr)) auto }
+    #quick, .receipt { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; gap:4px 10px }
+    #guide .receipt { padding:7px 9px; margin:7px 0 4px; background:#e7dfd0; border:1px solid #10152226; text-align:left }
+    #guide .receipt b { font-size:17px }
+    #guide .expenses { margin:0 0 6px; font:600 12px/1.2 var(--sans); color:#7c2416 }
+    #guide ul.tut-goals { list-style:none; margin:8px 0 10px; padding:0; display:grid; gap:6px }
+    #guide ul.tut-goals li { padding-left:10px; border-left:3px solid #c84b36; font:14.5px/1.32 var(--sans); color:#1a2433 }
+    #guide ul.tut-goals b { color:#101522 }
+    #guide footer .cue {
+      margin-left:auto;
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:7px 11px;
+      background:#f4dfd6;
+      border:1.5px solid #c84b36;
+      color:#7c2416;
+      font:700 13.5px/1.15 var(--sans);
+    }
     #quick > span, .receipt > span { display:grid; gap:4px; white-space:nowrap; color:#435264; min-width:0 }
     #quick b, .receipt b { font:650 clamp(17px,1.86cqw,24px)/1 var(--sans); color:var(--ink) }
     :is(#quick,.receipt) .inflow b { color:#14604c }
@@ -9675,9 +9692,22 @@
         }
       }
       const {x,y,space} = best || {x:mid, y:margin,space:innerHeight-2*margin};
+      let fx = x, fy = y;
+      // On desktop, when highlighting a left/center shop (#dest1 Care or #dest2 Cinema),
+      // keep the card parked to the right so the player sees the storefront and character walk!
+      const spotEl = document.querySelector("main .spot");
+      if (innerWidth >= 780 && spotEl && (spotEl.id === "dest1" || spotEl.id === "dest2")) {
+        const sr = anchor(spotEl).getBoundingClientRect();
+        const rightX = Math.min(innerWidth - w - 16, sr.right + 18);
+        const sceneBox = $("scene").getBoundingClientRect();
+        if (rightX + w <= innerWidth - 8 && rightX >= sr.right + 8) {
+          fx = rightX;
+          fy = Math.max(sceneBox.top + 12, Math.min(sr.top - h - 10, sceneBox.top + 28));
+        }
+      }
       guide.style.maxHeight=Math.max(100,space)+"px";
-      guide.style.left=x+"px";
-      guide.style.top=y+"px";
+      guide.style.left=fx+"px";
+      guide.style.top=Math.max(margin, Math.min(innerHeight - Math.min(h, space) - margin, fy))+"px";
       placeFinger($("advance") ? null : targets.find(el => el.closest("button")));
     }
     addEventListener("resize", place);
@@ -9689,29 +9719,38 @@
       clearFocus();
       lessonEvents = new AbortController();
       const pages = [
-        ["project", "A cinema of their own",
-          `Jo and Kit have two years to reopen it. ${survival} For the happiest ending, spend <b>three evenings together</b>. Practice won’t change your game.`, "Try a month"],
-        ["who1 walker1", "Meet Kit", "Kit does two repairs every fourth cinema shift. He earns $1 extra at the Lab and Garage. Tap Kit.", null, "Select Kit"],
-        ["dest2", "A shift without pay", "Send Kit to the Cinema. The first repair costs him his $11 bakery shift.", null, "Choose Cinema"],
-        ["month", "Pay January’s bills", "Jo earns $11. Rent and food cost $16. That leaves <b>$21</b> and one repair done.", null, "Finish January"],
-        ["quick", "January is paid", "Jo earned $11. Bills came to $16, so they used $5 of their savings. Tap the cash figures to see February’s plan.", "Plan February"],
-        ["who0 walker0", "Meet Jo", "Jo earns $1 extra at Care and Market. Tap Jo to choose her next job.", null, "Select Jo"],
-        ["dest1", "Visit " + neighborName(), `Jo earns <b>${money(pay(CARE, 0))}</b> this month. Each month in a row adds $2, up to ${money(14 + country.careBonus)}. Skip a month and her pay resets.`, null, "Choose Care"],
-        ["hours bond", "An evening together", togetherThisMonth(s.roles)
-          ? `They’ll have <b>${money(s.cash+calc().net)} after bills</b> and an evening together. ${fromHome ? "Your game starts fresh in January." : "Your own plan is safe."}`
-          : "Kit’s back at the bakery. In <b>Work hours</b>, try <b>Both leave early</b>. They’ll earn $3 less each." +
-            (fromHome ? " Your game starts fresh in January." : " Your own plan is safe."),
-          fromHome ? "Choose a city" : "Back to my game"],
+        ["project bond quick", "How to win",
+          `<ul class="tut-goals">
+            <li><b>Reopen the cinema:</b> finish 18 repairs in 24 months.</li>
+            <li><b>Keep the flat:</b> don’t end 2 months in a row below $0.</li>
+            <li><b>Stay close:</b> share 3 evenings together.</li>
+          </ul>`, "Start practice ▸"],
+        ["who1 walker1", "Meet Kit",
+          "Jo and Kit are good at different jobs. <b>Kit</b> earns <b>+$1</b> at Lab and Garage, and does <b>2 repairs</b> every 4th Cinema shift.",
+          null, "Tap Kit on the street or his card ↑"],
+        ["dest2", "Fix the cinema",
+          "Send Kit to <b>Cinema</b>. Repairs pay <b>$0</b>, so he gives up his $11 bakery shift. Watch the cash bar below update live.",
+          null, "Tap Cinema ↓"],
+        ["month", "Finish January",
+          "Jo earns <b>$11</b> at the bakery. Rent and food cost <b>$16</b>. They’ll finish January with <b>$21</b> and <b>1 repair</b> done.",
+          null, "Tap Finish January ↘"],
+        ["who0 walker0", "Meet Jo",
+          "January is paid (<b>$21 left</b>). Now try <b>Jo</b>. She earns <b>+$1</b> at Care and Market.",
+          null, "Tap Jo on the street or her card ↑"],
+        ["dest1", "Build a Care streak",
+          `Send Jo to <b>Care</b> (<b>${money(pay(CARE, 0))}</b> this month). Going back each month adds <b>+$2</b>, up to <b>${money(14 + country.careBonus)}</b>. Skip a month and pay resets.`,
+          null, "Tap Care ↓"],
+        ["hours", "Work hours & ovens",
+          "New ovens end Bakery jobs in Nov ’28 and Sep ’29. Tap <b>Work hours</b> anytime to work late (<b>+$3</b>) or have both leave early for an evening together.",
+          fromHome ? "Choose a city ▸" : "Back to my game ▸"],
       ];
       const [ids, title, copy, action, cue] = pages[n];
       const targets = ids.split(" ").map($);
-      const receipt = ids === "quick" && s.lastReceipt;
+      const receipt = n === 4 && s.lastReceipt;
       const person = targets[0].dataset.person;
       const final = n === pages.length - 1;
       if (final) {
-        // Give the lesson two paid jobs so the real schedule has an evening to try.
-        s.roles[1] = BAKERY;
-        practice.onHours = () => lesson(n);
+        practice.onHours = () => show();
         show();
       }
       const main = document.querySelector("main");
@@ -9726,24 +9765,19 @@
         else if (targets.includes(el)) el.inert = false;
         else for (const child of el.children) if (!active.has(child)) child.inert = true;
       }
+      const bodyHtml = copy.startsWith("<ul") ? copy : `<p>${copy}</p>`;
       guide.innerHTML = `<header>Practice · ${date()}<span>${n + 1} / ${pages.length}</span></header>
         <progress max="${pages.length}" value="${n + 1}"></progress>
-        <section><h2>${title}</h2>${receipt ? paidBreakdown(receipt) : ""}<p>${copy}</p><footer>
-        ${final ? '<button id="tryHours">Work hours</button>' : "<button id=quit>Skip</button>"}
-        ${action ? `<button id=advance>${action}</button>` : person != null
-          ? `<button id=choosePerson>${miniIcon(+person)}${cue}</button>` : `<button id=chooseStep>${cue}</button>`}
+        <section><h2>${title}</h2>${receipt ? paidBreakdown(receipt) : ""}${bodyHtml}<footer>
+        ${final ? "" : "<button id=quit>Skip</button>"}
+        ${action ? `<button id=advance>${action}</button>` : `<span class="cue">${person != null ? miniIcon(+person) : ""}${cue}</span>`}
         </footer></section>`;
       guide.scrollTop = 0;
-      if (final) $("tryHours").onclick = hours;
-      else $("quit").onclick = leave;
-      const direct = $("choosePerson") || $("chooseStep");
-      if (direct) direct.onclick = () => targets[0].click();
+      if (!final) $("quit").onclick = leave;
       practice.drop = person == null ? null : +person === 1 ? CINEMA : CARE;
       const next = () => lesson(n + 1);
       if (action) {
         $("advance").onclick = final ? leave : next;
-        // Let a tap on the highlighted cinema or receipt advance the explainer
-        // without opening a different popup. The last step uses the real buttons.
         if (!final) for (const target of targets) target.addEventListener("click", event => {
           event.stopImmediatePropagation();
           next();
