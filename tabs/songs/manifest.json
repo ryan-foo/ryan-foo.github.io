@@ -1,0 +1,20 @@
+{
+  "songs": [
+    {
+      "slug": "starcraft-terran-1-ebunny",
+      "file": "songs/starcraft-terran-1-ebunny.json",
+      "title": "Terran Theme 1",
+      "subtitle": "StarCraft \u00b7 Acoustic Fingerstyle",
+      "artist": "Glenn Stafford",
+      "arranger": "Ebunny",
+      "tuning": "E A D G B e",
+      "capo": "None",
+      "difficulty": "Intermediate",
+      "duration": "2:52",
+      "sectionCount": 7,
+      "chordCount": 17,
+      "youtubeId": "Qcs71xReOHw",
+      "updated": "2026-12-18"
+    }
+  ]
+}
