@@ -307,11 +307,139 @@
     }
     #player .btn:hover { background: rgba(255, 255, 255, 0.18); }
     iframe { width: 100%; flex: 1; border: none; }
+    /* Interactive Post-Labor Policy Lab */
+    .lab-lead { font: 400 1.05rem/1.55 var(--font-sans); color: var(--ink-soft); margin: 0 0 1.25rem; }
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      margin: 1.25rem 0 1.5rem;
+      font-family: var(--font-sans);
+    }
+    .lab-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .lab-seg {
+      display: inline-flex;
+      border: 1px solid rgba(17, 17, 17, 0.2);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .lab-seg button {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 0.42rem 0.78rem;
+      font: 500 0.85rem/1.1 var(--font-sans);
+      cursor: pointer;
+    }
+    .lab-seg button:last-child { border-right: 0; }
+    .lab-seg button[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .lab-seed {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font: 500 0.85rem var(--font-sans);
+      color: var(--muted);
+    }
+    .lab-seed input {
+      width: 82px;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid rgba(17, 17, 17, 0.22);
+      border-radius: 5px;
+      font: 600 0.85rem var(--font-mono);
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.25rem;
+    }
+    .lab-ctrl label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font: 600 0.85rem/1.2 var(--font-sans);
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+    .lab-ctrl label b { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+    .lab-ctrl .lab-seg { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+    .lab-ctrl .lab-seg button { padding: 0.42rem 0.25rem; text-align: center; font-size: 0.8rem; }
+    .lab-ctrl small { display: block; margin-top: 0.3rem; font: 400 0.78rem/1.35 var(--font-sans); color: var(--muted); }
+    .lab-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+      font-family: var(--font-sans);
+    }
+    .lab-kpi {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 7px;
+      padding: 0.75rem 0.85rem;
+    }
+    .lab-kpi span { display: block; font: 500 0.76rem/1.2 var(--font-sans); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .lab-kpi strong { display: block; font: 700 1.45rem/1.15 var(--font-sans); color: var(--ink); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+    .lab-kpi em { display: block; font-style: normal; font: 600 0.78rem/1.2 var(--font-sans); margin-top: 0.2rem; color: var(--muted); }
+    .lab-kpi em.up { color: #15803d; }
+    .lab-kpi em.down { color: #b91c1c; }
+    .lab-chart-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 7px;
+      padding: 0.85rem 0.95rem 0.75rem;
+      margin: 1rem 0;
+      font-family: var(--font-sans);
+    }
+    .lab-chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .lab-chart-head h3 { margin: 0; font: 600 0.95rem/1.2 var(--font-sans); color: var(--ink); }
+    .lab-legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font: 500 0.78rem var(--font-sans); color: var(--muted); }
+    .lab-legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 1px; }
+    .lab-chart-box svg { display: block; width: 100%; height: auto; }
+    .lab-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-sans);
+    }
+    .lab-cta-note { font: 400 0.88rem/1.4 var(--font-sans); color: var(--ink-soft); }
+    .lab-cta-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     @media (max-width: 640px) {
       article { font-size: 1.06rem; }
       h1 + p { font-size: 1.12rem; }
       nav { gap: 0.2rem 0.9rem; }
       .btn.subtle { margin-left: 0; }
+      .lab-controls { grid-template-columns: 1fr; }
+      .lab-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -331,6 +459,7 @@
 
     <nav aria-label="Essays">
       <button data-doc="why">Why we made it</button>
+      <button data-doc="lab">Policy Lab</button>
       <button data-doc="essay">Design</button>
       <button data-doc="results" id="report">Postmortem</button>
       <button data-doc="paper">Paper game</button>
@@ -339,12 +468,32 @@
 
     <div class="sheet"><article id="why" ><div class="byline">Why we made it &nbsp; / &nbsp; Ryan Foo</div>
 <h1>Why we made The Last Shift</h1>
-<p>We made <em>The Last Shift</em> after speaking with <a href="https://www.clovisvt.com">Clovis Vinant-Tang</a> about <a href="https://www.postlabor.dev/thesis">post-labor economics</a>. Their work looks at what comes after wage labor: how to share the income and ownership from automated systems so people have the security to spend time on care or projects of their own.</p>
+<p>We made <em>The Last Shift</em> after speaking with <a href="https://www.clovisvt.com">Clovis Vinant-Tang</a> about <a href="https://www.postlabor.dev/thesis">post-labor economics</a> (co-founded with Connie Li). Their thesis asks a blunt question: if AI and robotics decouple production from human wages, how do you distribute ownership and security so people can still pay rent, care for their neighbors, and build projects of their own?</p>
 <p>Those arguments usually live in essays and policy talks. We wanted to see how they feel inside a single household budget.</p>
 <figure><video controls playsinline preload="metadata" poster="block23.png"><source src="trailer.mp4" type="video/mp4"></video><figcaption>Gameplay trailer: Bell Street, unexpected bills, bakery layoffs, and opening night.</figcaption></figure>
-<p>In the game, newlyweds Jo and Kit move into a flat above a bakery on Bell Street as a new AI data center opens across the river. They want to reopen the cinema down the block. A machine takes over one baker’s job in November 2028 and the other in September 2029. You decide who earns money, who fixes the cinema and when they can afford a night together.</p>
-<p>Playing through the budget shows why timing matters. The bakery share pays more over fourteen months than the cash buyout, yet it can still get you evicted in summer if rent comes due before the dividends add up. Where you live changes the outcome just as much. In Orra, where the port pays residents an annual dividend, the November layoff gives you room to fix up the cinema. In Neral, where public aid is small, the same oven pushes you back into gig work.</p>
-<p>You can play the same two years twice. The second time, switch on basic income. Jo and Kit each get a dollar a month, even on days they work for free. See whether that changes what you do with Dad’s projector.</p>
+<p>In the game, newlyweds Jo and Kit move into a flat above a bakery on Bell Street as a new compute hall lights up across the river. They want to reopen the neighborhood cinema down the block. A machine takes over one baker’s job in November 2028 and the other in September 2029. You decide who earns money, who fixes the cinema, and when they can afford a night together.</p>
+<h2>How a post-labor transition actually happens</h2>
+<p>Most public debate treats automation like a light switch: either nothing changes, or every job vanishes on a Tuesday. The actual economic research points to something messier, slower, and harder on household cash flow.</p>
+<ul>
+<li><strong>Uneven task exposure (IMF, 2024):</strong> In <a href="https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542880"><em>Gen-AI: Artificial Intelligence and the Future of Work</em></a>, IMF economists estimated that roughly <strong>40% of global employment</strong> and <strong>60% of jobs in advanced economies</strong> are exposed to AI. About half of those exposed roles are complemented by AI and become more productive; the other half face downward wage pressure or outright displacement.</li>
+<li><strong>Easy-to-learn vs. hard-to-learn work (Acemoglu, 2024):</strong> In <a href="https://economics.mit.edu/sites/default/files/2024-04/The%20Simple%20Macroeconomics%20of%20AI.pdf"><em>The Simple Macroeconomics of AI</em></a>, Daron Acemoglu argued that macro productivity grows far slower than headlines suggest (estimating roughly <strong>0.55% to 0.71%</strong> total factor productivity growth over ten years). Structured, verifiable tasks automate quickly; messy, context-heavy human judgment and physical care do not. On Bell Street, that is why automated ovens take the bakery first while neighbor Care and Garage repairs persist.</li>
+<li><strong>The race between automation and capital share (Korinek &amp; Suh, 2024):</strong> In NBER working paper <a href="https://www.nber.org/papers/w32255"><em>Scenarios for the Transition to AGI</em></a>, Anton Korinek and Donghyun Suh model wages as a race between how fast machines absorb tasks and how fast capital accumulates. When reproducible machine labor outpaces new human tasks, aggregate output can keep climbing while labor’s share of national income slides from historical averages near <strong>60%</strong> toward <strong>45% or lower</strong>. The economy grows, yet wage earners lose leverage.</li>
+<li><strong>The Baumol squeeze on local budgets:</strong> Automated goods get cheaper (on Bell Street, bread prices fall from $7 to $3 a month as ovens roll out). Fixed local bottlenecks do the opposite: housing rent climbs from $9 to $19 as the river compute hall draws money into the district. Cheaper bread does not keep a couple housed when rent and clinic bills absorb every spare dollar.</li>
+</ul>
+<h2>Three transition timelines (2025 to 2035)</h2>
+<p>Because economists disagree on how fast capability turns into deployment, it helps to compare three concrete transition timelines rather than one forecast:</p>
+<div class="scroll"><table>
+<tr><th>Timeline</th><th>Pace of displacement</th><th>What happens to wages &amp; capital</th><th>Bell Street parallel</th></tr>
+<tr><td><strong>Incremental (Acemoglu band)</strong></td><td>Routine software, data tagging, and standard production automate over 8 to 12 years.</td><td>Modest GDP lift; workers retrain into adjacent service and maintenance roles if training stays affordable.</td><td><strong>Orra (Easy):</strong> 1-month Lab retraining, $4 public clinic, and a $10 port dividend buffer the November layoff.</td></tr>
+<tr><td><strong>Bifurcated (IMF baseline)</strong></td><td>Cognitive and routine roles compress in waves over 3 to 6 years while local housing and care costs climb.</td><td>High-capital earners pull ahead; displaced workers crowd into care, gig stalls, and repair work with thinner margins.</td><td><strong>Avel (Medium):</strong> 2-month retraining and rising rent force real trade-offs between cinema repairs and shared evenings.</td></tr>
+<tr><td><strong>Rapid capital-heavy (Korinek AGI band)</strong></td><td>Fast task substitution outpaces retraining; local data-work contracts dry up or vanish mid-transition.</td><td>Labor share drops sharply; without a cash floor or shared ownership, liquidity shocks trigger eviction before long-term gains arrive.</td><td><strong>Neral (Hard):</strong> 3-month training, $12 private clinic bills, and a Lab that may never open or floods mid-run, wiping out sunk training.</td></tr>
+</table></div>
+<h2>Why timing and cash floors matter more than total payout</h2>
+<p>Playing through Jo and Kit’s ledger shows a pattern that macro averages hide: <strong>liquidity kills before solvency does.</strong></p>
+<p>When the first oven arrives in November 2028, the bakery share ($2 a month for 14 months = $28) pays more in total than the $24 buyout. Yet in our 4,200 simulated runs, taking the share still gets fragile households evicted in summer if a clinic bill or rent hike hits before the dividends add up. Where you live shifts the same decision completely. In Orra, where the port pays residents an annual dividend, the layoff gives you room to fix the cinema. In Neral, where public aid is $2 and a private clinic costs $12, the exact same oven pushes you back into overtime and gig work.</p>
+<p>Empirical cash-transfer data points in the same direction. In the <strong>2024 OpenResearch three-year randomized trial</strong> (3,000 low-income adults across Texas and Illinois, with 1,000 receiving <strong>$1,000 a month</strong> unconditionally), recipients did not stop working. They trimmed paid hours by only <strong>1.3 to 1.4 hours a week</strong>, putting that margin into caregiving, bills, and deliberate job search. On Bell Street, switching on basic income ($1 per person a month) works the same way: it rarely turns a bad strategy into riches, but it buys the agency to keep Dad’s projector instead of pawning it, and to take three evenings together instead of burning out the marriage.</p>
+<h2>Run your own timeline simulations</h2>
+<p>You do not have to take those numbers on faith. Open the interactive <strong><a href="#read-lab">Policy Lab</a></strong> to tune four policy levers yourself (basic income, public clinic bills, retraining speed, and rent caps), watch 100 simulated Bell Street timelines recalculate live across four household strategies, and click <strong>Play Seed</strong> to test that exact block and policy in the game.</p>
 <p>The other notes here cover <a href="#read-essay">the design</a>, <a href="#read-results">a postmortem from 4,200 simulated runs</a>, and <a href="#read-paper">a paper version</a> you can play in ten minutes.</p>
 </article>
 <article id="essay" hidden><div class="byline">Design notes &nbsp; / &nbsp; Ryan Foo</div>
@@ -462,6 +611,126 @@
 <li><a href="https://www.nber.org/papers/w25684">Acemoglu and Restrepo on automation and new tasks</a> motivated the repair job experiment. <a href="https://www.nber.org/papers/w18629">Sachs and Kotlikoff on intergenerational effects</a> suggests a sequel where the children inherit the settlement. Neither model predicts the numbers above.</li>
 </ul>
 </article>
+      <article id="lab" hidden>
+        <div class="byline">Interactive Simulator &nbsp; / &nbsp; 100-Seed Monte Carlo</div>
+        <h1>Post-Labor Policy Lab</h1>
+        <p class="lab-lead">Adjust four post-labor policy levers below to simulate 100 deterministic Bell Street runs (400 household trajectories across four strategies) in real time, then launch the exact seed in the game.</p>
+
+        <div class="lab-panel">
+          <div class="lab-row">
+            <div class="lab-seg" role="group" aria-label="Base city">
+              <button type="button" data-city="0" aria-pressed="false">Orra (Easy)</button>
+              <button type="button" data-city="1" aria-pressed="false">Avel (Medium)</button>
+              <button type="button" data-city="2" aria-pressed="true">Neral (Hard)</button>
+            </div>
+            <div class="lab-seed">
+              <label for="labSeed">Seed</label>
+              <input id="labSeed" type="number" min="1" max="999999" value="5678">
+              <button type="button" id="labRand" class="btn">Random</button>
+              <button type="button" id="labReset" class="btn">City defaults</button>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="lab-ctrl">
+              <label>Basic income (household / mo) <b id="vUbi">$0</b></label>
+              <div class="lab-seg" data-param="ubi">
+                <button type="button" data-val="0" aria-pressed="true">$0</button>
+                <button type="button" data-val="2">$2</button>
+                <button type="button" data-val="4">$4</button>
+                <button type="button" data-val="6">$6</button>
+                <button type="button" data-val="8">$8</button>
+              </div>
+              <small>Unconditional monthly floor, paid even on unpaid cinema or rest shifts.</small>
+            </div>
+
+            <div class="lab-ctrl">
+              <label>Clinic bill (medical shock) <b id="vBill">$12</b></label>
+              <div class="lab-seg" data-param="bill">
+                <button type="button" data-val="12" aria-pressed="true">$12 Private</button>
+                <button type="button" data-val="8">$8 Mixed</button>
+                <button type="button" data-val="4">$4 Public</button>
+              </div>
+              <small>Private clinics wipe out emergency cash; public clinics prevent debt spirals.</small>
+            </div>
+
+            <div class="lab-ctrl">
+              <label>Lab retraining time <b id="vNeed">3 mo</b></label>
+              <div class="lab-seg" data-param="need">
+                <button type="button" data-val="3" aria-pressed="true">3 mo</button>
+                <button type="button" data-val="2">2 mo</button>
+                <button type="button" data-val="1">1 mo</button>
+              </div>
+              <small>Months tagging photos at $8 before certifying for $12+ AI answer review.</small>
+            </div>
+
+            <div class="lab-ctrl">
+              <label>Rent ceiling (2028 to 2029) <b id="vRent">Uncapped ($19)</b></label>
+              <div class="lab-seg" data-param="rentCap">
+                <button type="button" data-val="19" aria-pressed="true">Uncapped</button>
+                <button type="button" data-val="16">Cap $16</button>
+                <button type="button" data-val="13">Cap $13</button>
+              </div>
+              <small>Default rent climbs $9 → $13 → $16 → $19 as the river compute hall expands.</small>
+            </div>
+          </div>
+
+          <div class="lab-cta">
+            <div class="lab-cta-note" id="labSummary"></div>
+            <div class="lab-cta-btns">
+              <button type="button" id="labPlay" class="btn primary">Play Seed #5678 under this policy ▸</button>
+              <a id="labDirect" class="btn" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-kpis">
+          <div class="lab-kpi"><span>Opened Cinema</span><strong id="kWin">—</strong><em id="dWin"></em></div>
+          <div class="lab-kpi"><span>Eviction Rate</span><strong id="kEvict">—</strong><em id="dEvict"></em></div>
+          <div class="lab-kpi"><span>3+ Evenings</span><strong id="kEven">—</strong><em id="dEven"></em></div>
+          <div class="lab-kpi"><span>Median Final Cash</span><strong id="kCash">—</strong><em id="dCash"></em></div>
+        </div>
+
+        <div class="lab-chart-box">
+          <div class="lab-chart-head">
+            <h3>24-Month Household Cash Timeline (Jan 2028 to Dec 2029)</h3>
+            <div class="lab-legend">
+              <span><i style="background:#1d4ed8"></i>Your policy median</span>
+              <span><i style="background:#9ca3af;border-top:2px dashed #6b7280;height:0"></i>City baseline</span>
+              <span><i style="background:#dc2626"></i>Seed #<span id="seedTag">5678</span> trace</span>
+            </div>
+          </div>
+          <svg id="cashChart" viewBox="0 0 700 225" role="img" aria-label="24-month cash balance simulation chart"></svg>
+        </div>
+
+        <div class="lab-chart-box">
+          <div class="lab-chart-head">
+            <h3>Cinema Repairs &amp; Shared Evenings Timeline</h3>
+            <div class="lab-legend">
+              <span><i style="background:#15803d"></i>Median repairs (target 18)</span>
+              <span><i style="background:#d97706"></i>Avg shared evenings (target 3)</span>
+              <span><i style="background:#9ca3af;border-top:2px dashed #6b7280;height:0"></i>Baseline repairs</span>
+            </div>
+          </div>
+          <svg id="progressChart" viewBox="0 0 700 185" role="img" aria-label="24-month cinema repair and shared evening timeline"></svg>
+        </div>
+
+        <h2>Outcomes by Household Strategy</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Household Strategy</th>
+                <th>Baseline Win %</th>
+                <th>Your Policy Win %</th>
+                <th>Evictions</th>
+                <th>Avg Evenings</th>
+              </tr>
+            </thead>
+            <tbody id="labStratBody"></tbody>
+          </table>
+        </div>
+      </article>
       <div class="end">
         <button id="next" class="btn"></button>
         <button class="btn primary" onclick="location.hash='game'">Play The Last Shift</button>
@@ -503,6 +772,12 @@
       }
     }
 
+    addEventListener('message', e => {
+      if (e.source !== frame.contentWindow) return;
+      if (e.origin !== location.origin && !(location.protocol === 'file:' && e.origin === 'null')) return;
+      if (typeof e.data?.resume === 'string') el('play').textContent = e.data.resume;
+    });
+
     frame.onload = () => {
       if (player.hidden) tellGame('pause');
       else if (navigator.userActivation?.hasBeenActive) tellGame('play');
@@ -511,6 +786,14 @@
     function updateProgress() {
       const denom = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       el('progress').style.width = (Math.min(1, scrollY / denom) * 100).toFixed(1) + '%';
+    }
+
+    function launchGameUrl(url) {
+      document.querySelector('main').inert = true;
+      player.hidden = false;
+      document.body.style.overflow = 'hidden';
+      frame.src = url;
+      document.title = 'The Last Shift · Ryan Foo';
     }
 
     function navigate() {
@@ -538,7 +821,9 @@
       const next = (pages.indexOf(active) + 1) % pages.length;
       el('next').textContent = 'Next: ' + buttons[next].textContent;
       el('next').onclick = () => location.hash = 'read-' + pages[next];
-      el('status').textContent = el(active).innerText.trim().split(/\s+/).length + ' words';
+      el('status').textContent = active === 'lab'
+        ? '100 seeds · 4 strategies · instant browser simulation'
+        : el(active).innerText.trim().split(/\s+/).length + ' words';
       scrollTo(0, pos[active] || 0);
       updateProgress();
       el('copy').textContent = 'Copy text';
@@ -576,6 +861,388 @@
       photo.showModal();
     });
     photo.querySelector('img').onclick = () => photo.close();
+
+    // --- Interactive Post-Labor Policy Lab Simulator ---
+    (function initPolicyLab() {
+      const CITIES = [
+        { name: 'Orra', aid: 10, bill: 4, need: 1, labBonus: 1, careBonus: 0, hustleBonus: 0, labRisk: false },
+        { name: 'Avel', aid: 6, bill: 8, need: 2, labBonus: 0, careBonus: 1, hustleBonus: 0, labRisk: false },
+        { name: 'Neral', aid: 2, bill: 12, need: 3, labBonus: 0, careBonus: 0, hustleBonus: 1, labRisk: true },
+      ];
+      const OPENS = [0, 0, 0, 2, 4, 6];
+      const BAKERY = 0, CARE = 1, CINEMA = 2, MARKET = 3, LAB = 4, GARAGE = 5;
+      const STRATS = [
+        { id: 'pragmatist', name: 'Rent Pragmatist' },
+        { id: 'caregiver', name: 'Loyal Caregiver' },
+        { id: 'investor', name: 'Lab Investor' },
+        { id: 'dreamer', name: 'Cinema Dreamer' },
+      ];
+
+      let state = { city: 2, ubi: 0, bill: 12, need: 3, rentCap: 19, seed: 5678 };
+
+      function runOne(k, cfg, stratId) {
+        let r = k >>> 0;
+        const rnd = (n) => {
+          r = (Math.imul(r, 1664525) + 1013904223) >>> 0;
+          return Math.floor((n * r) / 4294967296);
+        };
+        const cuts = [2 + rnd(5), 7 + rnd(4), 11 + rnd(6), 17 + rnd(4)];
+        const weather = Array.from({ length: 24 }, () => rnd(6));
+        r ^= Math.imul(cfg.city + 1, 0x9e3779b9);
+        const take = (arr) => arr.splice(rnd(arr.length), 1)[0];
+        const dates = Array.from({ length: 21 }, (_, i) => i + 2).filter(m => m !== 10 && m !== 12 && m !== 20);
+        const labStop = !cfg.labRisk ? 99 : rnd(4) === 0 ? 4 : take(dates.filter(m => m >= 7 && m <= 19));
+        if (cfg.labRisk && dates.includes(labStop)) dates.splice(dates.indexOf(labStop), 1);
+        const choices = dates.filter(m => m !== 22);
+        const eventMonths = [];
+        const evCount = 5 + rnd(3);
+        while (choices.length && eventMonths.length < evCount) {
+          const m = take(choices);
+          if (eventMonths.some(x => Math.abs(x - m) < 2)) continue;
+          eventMonths.push(m);
+          dates.splice(dates.indexOf(m), 1);
+        }
+        const shockMonths = new Set();
+        const shockCount = Math.min(dates.length, 5 + rnd(4));
+        for (let i = 0; i < shockCount; i++) shockMonths.add(take(dates));
+
+        let cash = 26, film = 0, together = 0, debt = 0, share = false;
+        let kitRepairs = 0, xp = [0, 0], streak = [0, 0], tired = [false, false];
+        let cashTrace = [26], filmTrace = [0], evenTrace = [0];
+
+        const ovens = (m) => Number(m >= 10) + Number(m >= 20);
+        const cap = (job, m) => {
+          if (m < OPENS[job]) return 0;
+          if (job === LAB && m >= labStop) return 0;
+          if (job === BAKERY) return 2 - ovens(m);
+          return (job === CARE || job === MARKET || job === GARAGE) ? 1 : 2;
+        };
+        const mkt = (m) => {
+          const [, trade, calls] = [
+            ['Rain', -3, 3], ['Payday', 1, 0], ['Market day', 3, 0],
+            ['Quiet', 0, 0], ['Festival', 5, 0], ['Lunch rush', 1, 2],
+          ][weather[Math.min(m, 23)]];
+          return {
+            food: 7 + cfg.hustleBonus + trade + Math.floor(m / 10) + (film === 18 ? 3 : 0),
+            service: 7 + cfg.hustleBonus + 2 * ovens(m) + calls,
+          };
+        };
+        const wageOf = (job, i, m) => {
+          if (!cap(job, m)) return 0;
+          const kn = Number(i ? (job === GARAGE || job === LAB) : (job === CARE || job === MARKET));
+          const tf = tired[i] ? -1 : 0;
+          if (job === BAKERY) return (m < 5 ? 11 : m < 10 ? 10 : 8) + tf;
+          if (job === CARE) return [7, 9, 11, 13][streak[i]] + cfg.careBonus + kn + tf;
+          if (job === MARKET) return mkt(m).food + kn + tf;
+          if (job === LAB) return (xp[i] >= cfg.need ? 12 + cfg.labBonus : 8) + kn + tf;
+          if (job === GARAGE) return mkt(m).service + kn + tf;
+          return 0;
+        };
+
+        for (let m = 0; m < 24; m++) {
+          const rawRent = m < 6 ? 9 : m < 12 ? 13 : m < 18 ? 16 : 19;
+          const rent = Math.min(rawRent, cfg.rentCap);
+          const food = 7 - cuts.filter(c => c <= m).length;
+          const aid = (m === 6 || m === 18) ? cfg.aid : 0;
+          const tickets = film === 18 ? 3 : 0;
+          const div = share ? 2 : 0;
+          const baseNet = aid + cfg.ubi + tickets + div - rent - food;
+
+          // Pick roles & pace for the strategy
+          let r0 = BAKERY, r1 = BAKERY, pace = [0, 0];
+          const bestPaid = (i, exclude = -1) => {
+            let best = -1, bestW = -99;
+            for (const j of [BAKERY, CARE, MARKET, LAB, GARAGE]) {
+              if (j === exclude && cap(j, m) <= 1) continue;
+              if (!cap(j, m)) continue;
+              let score = wageOf(j, i, m);
+              if (stratId === 'caregiver' && i === 0 && j === CARE) score += 3.5;
+              if (stratId === 'investor' && j === LAB && xp[i] < cfg.need && m < 16) score += 5;
+              if (score > bestW) { bestW = score; best = j; }
+            }
+            return best === -1 ? CINEMA : best;
+          };
+
+          const needRep = 18 - film, left = 24 - m;
+          const buffer = stratId === 'dreamer' ? 4 : stratId === 'pragmatist' ? 14 : 9;
+          const kitWantRepair = film < 18 && (needRep >= left - 2 || (m >= 1 && (stratId === 'dreamer' || cash >= buffer)));
+          if (kitWantRepair) {
+            r1 = CINEMA;
+            r0 = bestPaid(0);
+          } else {
+            r0 = bestPaid(0);
+            r1 = bestPaid(1, r0);
+          }
+          // If cinema is open and they have cushion, take evenings together!
+          if (film === 18 && together < 3 && cash + baseNet >= 6) {
+            r0 = CINEMA; r1 = CINEMA;
+          } else if (debt > 0 || cash + baseNet + wageOf(r0, 0, m) + wageOf(r1, 1, m) < 0) {
+            // Emergency cash pivot
+            r0 = bestPaid(0);
+            r1 = bestPaid(1, r0);
+            if (cash + baseNet + wageOf(r0, 0, m) + wageOf(r1, 1, m) < 0) {
+              if (!tired[0] && r0 !== CINEMA) pace[0] = 1;
+              if (!tired[1] && r1 !== CINEMA) pace[1] = 1;
+            }
+          } else if (together < 3 && m >= 14 && r0 !== CINEMA && r1 !== CINEMA && cash + baseNet + wageOf(r0, 0, m) + wageOf(r1, 1, m) - 6 >= (stratId === 'dreamer' ? 4 : 12)) {
+            pace = [-1, -1];
+          }
+
+          const pay0 = r0 === CINEMA ? 0 : wageOf(r0, 0, m) + (pace[0] < 0 ? -3 : pace[0] > 0 ? 3 : 0);
+          const pay1 = r1 === CINEMA ? 0 : wageOf(r1, 1, m) + (pace[1] < 0 ? -3 : pace[1] > 0 ? 3 : 0);
+          cash += baseNet + pay0 + pay1;
+
+          // Repairs & shared evenings
+          if (film === 18 && r0 === CINEMA && r1 === CINEMA) {
+            together++;
+            tired = [false, false];
+          } else if (pace[0] < 0 && pace[1] < 0) {
+            together++;
+            tired = [false, false];
+          } else {
+            for (const [i, job] of [[0, r0], [1, r1]]) {
+              if (job === CINEMA && film < 18) {
+                const add = i === 1 && kitRepairs % 4 === 3 ? 2 : 1;
+                if (i === 1) kitRepairs++;
+                film = Math.min(18, film + add);
+              } else if (pace[i] > 0) tired[i] = true;
+              else if (pace[i] < 0) tired[i] = false;
+            }
+          }
+
+          // Streaks & Lab XP
+          streak[0] = r0 === CARE ? Math.min(3, streak[0] + 1) : 0;
+          streak[1] = r1 === CARE ? Math.min(3, streak[1] + 1) : 0;
+          if (r0 === LAB && xp[0] < cfg.need) xp[0]++;
+          if (r1 === LAB && xp[1] < cfg.need) xp[1]++;
+
+          // Scheduled story beats & shocks
+          const nm = m + 1;
+          if (nm === 10) {
+            if (cash < 10) cash += 24;
+            else share = true;
+          } else if (nm === 12) {
+            if (debt > 0 || cash < 2) cash += 15;
+            else film = Math.min(18, film + 4);
+          } else if (nm === labStop) {
+            xp = [0, 0];
+          } else if (eventMonths.includes(nm)) {
+            const evRoll = rnd(100);
+            if (evRoll < 22) {
+              // Fever / clinic shock directly scaled by policy clinic bill!
+              if (cash >= cfg.bill + 2) cash -= cfg.bill;
+              else { cash -= Math.round(cfg.bill / 2); film = Math.max(0, film - 1); }
+            } else if (evRoll < 52) {
+              // Local squeeze / audit / shakedown
+              if (cash >= 9) cash -= 6;
+              else film = Math.max(0, film - 1);
+            } else if (evRoll < 78) {
+              // Neutral / minor boost
+              cash += 6;
+            } else {
+              film = Math.min(18, film + 1);
+            }
+          } else if (shockMonths.has(nm)) {
+            const sr = rnd(100);
+            if (sr < 45 + cfg.city * 10) cash -= (3 + cfg.city);
+            else cash += 3;
+          }
+
+          debt = cash < 0 ? debt + 1 : 0;
+          cashTrace.push(cash);
+          filmTrace.push(film);
+          evenTrace.push(together);
+          if (debt >= 2) {
+            while (cashTrace.length < 25) {
+              cashTrace.push(cash);
+              filmTrace.push(film);
+              evenTrace.push(together);
+            }
+            return { win: false, evicted: true, together, cash, film, cashTrace, filmTrace, evenTrace };
+          }
+        }
+        const win = film === 18 && cash >= 0;
+        return { win, evicted: false, together, cash, film, cashTrace, filmTrace, evenTrace };
+      }
+
+      function evaluatePolicy(cfg) {
+        const cashByM = Array.from({ length: 25 }, () => []);
+        const filmByM = Array.from({ length: 25 }, () => []);
+        const evenByM = Array.from({ length: 25 }, () => []);
+        const byStrat = {};
+        let wins = 0, evicts = 0, evens3 = 0, total = 0;
+        const finals = [];
+
+        for (const st of STRATS) {
+          let sw = 0, se = 0, sev = 0;
+          for (let i = 1; i <= 100; i++) {
+            const k = (Math.imul(2654435761, i) >>> 0);
+            const res = runOne(k, cfg, st.id);
+            total++;
+            if (res.win) { wins++; sw++; }
+            if (res.evicted) { evicts++; se++; }
+            if (res.together >= 3) evens3++;
+            sev += res.together;
+            finals.push(res.cash);
+            for (let m = 0; m < 25; m++) {
+              cashByM[m].push(res.cashTrace[m]);
+              filmByM[m].push(res.filmTrace[m]);
+              evenByM[m].push(res.evenTrace[m]);
+            }
+          }
+          byStrat[st.id] = { winPct: sw, evictPct: se, avgEven: sev / 100 };
+        }
+        const pct = (arr, q) => {
+          const s = arr.slice().sort((a, b) => a - b);
+          return s[Math.min(s.length - 1, Math.floor(q * s.length))];
+        };
+        const seedRun = runOne(cfg.seed, cfg, 'pragmatist');
+        return {
+          winPct: Math.round((wins / total) * 100),
+          evictPct: Math.round((evicts / total) * 100),
+          even3Pct: Math.round((evens3 / total) * 100),
+          medCash: pct(finals, 0.5),
+          cashMed: cashByM.map(a => pct(a, 0.5)),
+          cashLo: cashByM.map(a => pct(a, 0.15)),
+          cashHi: cashByM.map(a => pct(a, 0.85)),
+          filmMed: filmByM.map(a => pct(a, 0.5)),
+          evenAvg: evenByM.map(a => a.reduce((x, y) => x + y, 0) / a.length),
+          seedCash: seedRun.cashTrace,
+          byStrat,
+        };
+      }
+
+      function renderCharts(cur, base) {
+        const W = 700, H = 225, L = 46, R = 28, T = 20, B = 28;
+        const allY = [...cur.cashLo, ...cur.cashHi, ...base.cashMed, ...cur.seedCash, -10, 50];
+        const minY = Math.min(-15, Math.floor(Math.min(...allY) / 10) * 10);
+        const maxY = Math.max(50, Math.ceil(Math.max(...allY) / 10) * 10);
+        const sx = (m) => L + (m / 24) * (W - L - R);
+        const sy = (v) => T + ((maxY - v) / (maxY - minY)) * (H - T - B);
+        const pathOf = (arr) => arr.map((v, m) => `${m ? 'L' : 'M'}${sx(m).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+        const band = cur.cashHi.map((v, m) => `${m ? 'L' : 'M'}${sx(m).toFixed(1)},${sy(v).toFixed(1)}`).join(' ')
+          + ' ' + cur.cashLo.slice().reverse().map((v, i) => `L${sx(24 - i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ') + ' Z';
+
+        const ticks = [0, 6, 12, 18, 24];
+        const labels = ["Jan '28", "Jul '28", "Jan '29", "Jul '29", "Dec '29"];
+        el('cashChart').innerHTML = `
+          <rect x="${L}" y="${sy(0)}" width="${W - L - R}" height="${Math.max(0, sy(minY) - sy(0))}" fill="rgba(185,28,28,0.06)"/>
+          ${[minY, 0, Math.round(maxY / 2), maxY].map(v => `
+            <line x1="${L}" y1="${sy(v)}" x2="${W - R}" y2="${sy(v)}" stroke="${v === 0 ? '#dc2626' : 'rgba(17,17,17,0.09)'}" stroke-dasharray="${v === 0 ? '4 3' : ''}"/>
+            <text x="${L - 6}" y="${sy(v) + 4}" text-anchor="end" font-size="11" fill="${v === 0 ? '#b91c1c' : '#6b7280'}">${v < 0 ? '−$' + Math.abs(v) : '$' + v}</text>
+          `).join('')}
+          ${[[10, 'Oven 1'], [20, 'Oven 2']].map(([m, txt]) => `
+            <line x1="${sx(m)}" y1="${T}" x2="${sx(m)}" y2="${H - B}" stroke="rgba(185,28,28,0.35)" stroke-dasharray="3 3"/>
+            <text x="${sx(m) + 4}" y="${T + 11}" font-size="10.5" font-weight="600" fill="#991b1b">${txt}</text>
+          `).join('')}
+          <path d="${band}" fill="rgba(29,78,216,0.12)"/>
+          <path d="${pathOf(base.cashMed)}" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="${pathOf(cur.seedCash)}" fill="none" stroke="#dc2626" stroke-width="1.6" opacity="0.8"/>
+          <path d="${pathOf(cur.cashMed)}" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+          ${ticks.map((m, idx) => `<text x="${sx(m)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#6b7280">${labels[idx]}</text>`).join('')}
+        `;
+
+        const PH = 185, syp = (v) => T + ((18 - v) / 18) * (PH - T - B);
+        const sye = (v) => T + ((4 - Math.min(4, v)) / 4) * (PH - T - B);
+        const pPath = (arr, fn) => arr.map((v, m) => `${m ? 'L' : 'M'}${sx(m).toFixed(1)},${fn(v).toFixed(1)}`).join(' ');
+        el('progressChart').innerHTML = `
+          ${[0, 6, 12, 18].map(v => `
+            <line x1="${L}" y1="${syp(v)}" x2="${W - R}" y2="${syp(v)}" stroke="rgba(17,17,17,0.09)"/>
+            <text x="${L - 6}" y="${syp(v) + 4}" text-anchor="end" font-size="11" fill="#6b7280">${v}</text>
+          `).join('')}
+          <path d="${pPath(base.filmMed, syp)}" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="${pPath(cur.filmMed, syp)}" fill="none" stroke="#15803d" stroke-width="2.6"/>
+          <path d="${pPath(cur.evenAvg, sye)}" fill="none" stroke="#d97706" stroke-width="2.4"/>
+          <text x="${W - R}" y="${syp(18) - 5}" text-anchor="end" font-size="10.5" fill="#15803d" font-weight="600">18/18 Open</text>
+          ${ticks.map((m, idx) => `<text x="${sx(m)}" y="${PH - 8}" text-anchor="middle" font-size="11" fill="#6b7280">${labels[idx]}</text>`).join('')}
+        `;
+      }
+
+      function syncUI() {
+        const c = CITIES[state.city];
+        const cfg = { ...c, city: state.city, ubi: state.ubi, bill: state.bill, need: state.need, rentCap: state.rentCap, seed: state.seed };
+        const baseCfg = { ...c, city: state.city, ubi: 0, bill: c.bill, need: c.need, rentCap: 19, seed: state.seed };
+        const cur = evaluatePolicy(cfg);
+        const base = evaluatePolicy(baseCfg);
+
+        document.querySelectorAll('[data-city]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.city === state.city)));
+        for (const p of ['ubi', 'bill', 'need', 'rentCap']) {
+          document.querySelectorAll(`[data-param="${p}"] button`).forEach(b =>
+            b.setAttribute('aria-pressed', String(+b.dataset.val === state[p]))
+          );
+        }
+        el('vUbi').textContent = `$${state.ubi}`;
+        el('vBill').textContent = `$${state.bill}`;
+        el('vNeed').textContent = `${state.need} mo`;
+        el('vRent').textContent = state.rentCap >= 19 ? 'Uncapped ($19)' : `Cap $${state.rentCap}`;
+        el('seedTag').textContent = state.seed;
+
+        const fmtDelta = (d, invert = false, suffix = '%') => {
+          if (!d) return ['Same as ' + c.name + ' baseline', ''];
+          const good = invert ? d < 0 : d > 0;
+          return [`${d > 0 ? '+' : ''}${d}${suffix} vs baseline`, good ? 'up' : 'down'];
+        };
+        const [dw, cw] = fmtDelta(cur.winPct - base.winPct);
+        const [de, ce] = fmtDelta(cur.evictPct - base.evictPct, true);
+        const [dv, cv] = fmtDelta(cur.even3Pct - base.even3Pct);
+        const [dc, cc] = fmtDelta(cur.medCash - base.medCash, false, '').map((v, i) => i === 0 && v.startsWith('+') ? '+$' + v.slice(1) : i === 0 && v.startsWith('-') ? '−$' + v.slice(1) : v);
+
+        el('kWin').textContent = cur.winPct + '%';
+        el('dWin').textContent = dw; el('dWin').className = cw;
+        el('kEvict').textContent = cur.evictPct + '%';
+        el('dEvict').textContent = de; el('dEvict').className = ce;
+        el('kEven').textContent = cur.even3Pct + '%';
+        el('dEven').textContent = dv; el('dEven').className = cv;
+        el('kCash').textContent = (cur.medCash < 0 ? '−$' : '$') + Math.abs(cur.medCash);
+        el('dCash').textContent = dc; el('dCash').className = cc;
+
+        renderCharts(cur, base);
+
+        el('labStratBody').innerHTML = STRATS.map(st => {
+          const b = base.byStrat[st.id], r = cur.byStrat[st.id];
+          return `<tr>
+            <td>${st.name}</td>
+            <td>${b.winPct}%</td>
+            <td><strong>${r.winPct}%</strong></td>
+            <td>${r.evictPct}%</td>
+            <td>${r.avgEven.toFixed(1)}</td>
+          </tr>`;
+        }).join('');
+
+        const url = `game.html?play=1&city=${state.city}&seed=${state.seed}&ubi=${state.ubi}&bill=${state.bill}&need=${state.need}&rentCap=${state.rentCap}`;
+        el('labPlay').textContent = `Play Seed #${state.seed} in ${c.name} under this policy ▸`;
+        el('labPlay').onclick = () => launchGameUrl(url);
+        el('labDirect').href = url;
+        el('labSummary').innerHTML = `<strong>${c.name}</strong> · Basic income <strong>$${state.ubi}/mo</strong> · Clinic <strong>$${state.bill}</strong> · Lab <strong>${state.need} mo</strong> · ${state.rentCap >= 19 ? 'Uncapped rent' : 'Rent cap <strong>$' + state.rentCap + '</strong>'}`;
+      }
+
+      document.querySelectorAll('[data-city]').forEach(b => b.onclick = () => {
+        const ci = +b.dataset.city, c = CITIES[ci];
+        state = { ...state, city: ci, ubi: 0, bill: c.bill, need: c.need, rentCap: 19 };
+        syncUI();
+      });
+      document.querySelectorAll('[data-param] button').forEach(b => b.onclick = () => {
+        const p = b.parentElement.dataset.param;
+        state[p] = +b.dataset.val;
+        syncUI();
+      });
+      el('labSeed').oninput = () => {
+        const n = Math.max(1, Math.min(999999, Math.floor(Number(el('labSeed').value) || 5678)));
+        state.seed = n;
+        syncUI();
+      };
+      el('labRand').onclick = () => {
+        state.seed = 1000 + Math.floor(Math.random() * 90000);
+        el('labSeed').value = state.seed;
+        syncUI();
+      };
+      el('labReset').onclick = () => {
+        const c = CITIES[state.city];
+        state = { ...state, ubi: 0, bill: c.bill, need: c.need, rentCap: 19 };
+        syncUI();
+      };
+      syncUI();
+    })();
     addEventListener('scroll', updateProgress, { passive: true });
     addEventListener('hashchange', navigate);
     navigate();

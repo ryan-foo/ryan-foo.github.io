@@ -1841,7 +1841,7 @@
       .yearbook > summary { padding: 5px 0 }
       #modal:has(#ending) #choices { margin-top: 4px; gap: 6px }
       #modal:has(#ending) #choices button { padding: 4px 6px; min-height: 40px }
-      #modal:has(#ending) #ending { height: 52px; width: 100%; object-fit: cover; margin-block: 4px 2px }
+      #modal:has(#ending) #ending { height: 52px; width: 100%; object-fit: contain; background:#101a22; margin-block: 4px 2px }
       #modal:has(#ending) .tip { font-size: 13px; margin-top: 4px; line-height: 1.18 }
       #modal:has(#ending) p.reason { font-size: 14px; line-height: 1.2; margin: 3px 0 }
       #modal:has(#ending) .verdict { font-size: 13px }
@@ -2258,7 +2258,14 @@
     #hours { min-width:112px; padding:4px 8px; font-size:15px }
     #hours small { font-size:12px }
     #prompt,#prompt.bad { min-height:0; height:34px; padding:0; margin:2px 0; background:none; border:none }
-    #hint { width:100%; max-width:100%; height:100%; min-width:0; display:flex; gap:8px; align-items:center;
+    #prompt { display:flex; align-items:stretch }
+    #undoPlan {
+      flex:none; padding:0 9px; margin:1px 0 2px 4px; font:700 13px/1 var(--sans);
+      border:1px solid var(--ink); box-shadow:0 1px var(--ink); background:#f9f3e5; color:var(--ink)
+    }
+    #undoPlan:hover { background:#ffe3a2 }
+    #undoPlan:focus-visible { outline:2px solid #13706b; outline-offset:-3px }
+    #hint { flex:1; width:100%; max-width:100%; height:100%; min-width:0; display:flex; gap:8px; align-items:center;
       text-align:left; padding:0 5px 0 2px; color:#324152; background:none; border:0; box-shadow:none; font:500 14px/1.15 var(--sans) }
     #hint b { display:inline-flex; gap:5px; align-items:center; font:700 14px/1 var(--sans); color:#833322 }
     #hint b::before { content:"?"; border:1.5px solid; border-radius:50%; width:16px; height:16px;
@@ -2474,6 +2481,16 @@
       #places .dest span { font-size:11.5px }
       #places .dest small { letter-spacing:-.35px }
     }
+    .shiftWord { font-style:normal }
+    @media (max-width:720px), (max-height:590px) {
+      .shiftWord { display:none }
+    }
+    @media (min-width:521px) and (max-height:530px) {
+      #places #dest2 small { font-size:clamp(9px,1.25vw,12px); letter-spacing:-.3px; word-spacing:-1px }
+    }
+    @media (min-width:521px) and (max-width:620px) and (max-height:530px) {
+      #places #dest2 small { letter-spacing:-.42px; word-spacing:-1.7px }
+    }
     #guide #chooseStep { background:var(--gold); color:var(--ink) }
     .learning.dragging #guide { opacity:0; pointer-events:none }
     .learning.dragging #shade { opacity:.4 }
@@ -2502,7 +2519,20 @@
     #summary .in:hover:enabled { background:#fff1c7; box-shadow:0 2px #966232 }
     #summary .in:active:enabled { background:#f0dfbb; box-shadow:inset 0 1px 2px #10152239 }
     #summary .in:focus-visible { position:relative; z-index:1 }
-    #quick, .receipt { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; gap:4px 10px }
+    .receipt { display:grid; grid-template-columns:1.12fr 1fr .92fr auto; gap:4px 6px }
+    #quick { grid-template-columns:repeat(5,max-content); justify-content:space-between; gap:3px }
+    #quick em { font:700 1em/1.2 var(--sans); color:#823323; text-decoration:underline; text-underline-offset:3px }
+    #quick i { font-style:normal }
+    #quick > span > span::first-letter { text-transform:uppercase }
+    @container (max-width:805px) and (min-width:470px) {
+      #quick i { display:none }
+    }
+    @media (max-width:352px) { #quick i { display:none } }
+    @container (min-width:470px) and (max-width:570px) {
+      #summary #quick { padding-inline:4px }
+      #quick em { font-size:11px }
+      #quick em span { display:none }
+    }
     #guide .receipt { padding:7px 9px; margin:7px 0 4px; background:#e7dfd0; border:1px solid #10152226; text-align:left }
     #guide .receipt b { font-size:17px }
     #guide .expenses { margin:0 0 6px; font:600 12px/1.2 var(--sans); color:#7c2416 }
@@ -2510,15 +2540,12 @@
     #guide ul.tut-goals li { padding-left:10px; border-left:3px solid #c84b36; font:14.5px/1.32 var(--sans); color:#1a2433 }
     #guide ul.tut-goals b { color:#101522 }
     #guide footer .cue {
-      margin-left:auto;
-      display:inline-flex;
-      align-items:center;
-      gap:5px;
-      padding:7px 11px;
-      background:#f4dfd6;
-      border:1.5px solid #c84b36;
-      color:#7c2416;
-      font:700 13.5px/1.15 var(--sans);
+      margin-left:auto; display:inline-flex; align-items:center; gap:4px;
+      color:#852f1d; font:700 14px/1.15 var(--sans);
+    }
+    @media (max-height:400px) and (min-width:521px) {
+      #guide:has(.tut-goals) { width:410px; max-width:88vw }
+      #guide ul.tut-goals { margin-block:6px; gap:4px }
     }
     #quick > span, .receipt > span { display:grid; gap:4px; white-space:nowrap; color:#435264; min-width:0 }
     #quick b, .receipt b { font:650 clamp(17px,1.86cqw,24px)/1 var(--sans); color:var(--ink) }
@@ -2551,10 +2578,16 @@
       min-width:0; padding:7px 5px; margin:0 0 0 9px;
       border:2px solid var(--ink); box-shadow:0 3px var(--ink); background:#bc4831; color:#fff7e5;
       font:600 clamp(16px,1.8cqw,23px)/1.05 var(--serif);
-      transition:transform .09s ease, box-shadow .09s ease;
+      transition:background-color .09s ease, box-shadow .09s ease;
     }
-    #summary #month:not(.spot):hover:enabled { background:#a73925; transform:translateY(-1px); box-shadow:0 4px var(--ink) }
-    #summary #month:not(.spot):active:enabled { transform:translateY(2px); box-shadow:0 1px var(--ink) }
+    #summary #month:not(.spot):hover:enabled { background:#a73925; box-shadow:0 4px var(--ink) }
+    #summary #month:not(.spot):active:enabled { box-shadow:inset 0 2px #1015224a,0 1px var(--ink) }
+    #summary #month:has(small) { background:#922411; padding-block:2px; font-size:16px }
+    #summary #month small { display:block; font:700 13px/1.12 var(--sans); margin-top:2px }
+    @container (max-width:720px) {
+      #summary #month:has(small) { font:700 12px/1.1 var(--sans); padding-inline:1px }
+      #summary #month small { font-size:12px }
+    }
     #summary #month.spot { outline:3px solid var(--gold); outline-offset:1px }
     @container (max-width:930px) {
       #summary { grid-template-columns:minmax(0,2fr) minmax(0,1.03fr) minmax(0,.95fr) minmax(134px,1.05fr) }
@@ -2571,9 +2604,7 @@
       #quick b { font-size:15px }
     }
     @container (min-width:480px) and (max-width:630px) {
-      #summary { grid-template-columns:1.3fr 1fr .92fr 1.1fr }
-      #quick { grid-template-columns:1fr auto }
-      #quick :is(.inflow,.outflow) { display:none }
+      #summary { grid-template-columns:minmax(0,2.35fr) minmax(0,.85fr) minmax(0,.79fr) minmax(98px,1fr) }
       #summary #month { padding-inline:3px; font-size:14px }
     }
     @media (max-width:520px) {
@@ -2646,25 +2677,151 @@
     #nightName { display:block; font:italic 500 clamp(18px,2.2vw,30px)/1.06 var(--serif) }
     #nightNote { display:block; margin-top:3px; color:#ffe1a2; font:500 clamp(12px,1.45vw,16px)/1.25 var(--sans) }
     #nightNote:empty { display:none }
-    #nightDone {
+    #nightDone, #nightPlay {
       padding:6px 14px; min-height:44px; border:1px solid #ffedbf66; border-radius:1px;
       font:600 clamp(14px,1.5vw,18px)/1.1 var(--sans);color:#fff1cb;background:#080b1699;box-shadow:none;
     }
-    #nightDone:hover, #nightDone:focus-visible { color:#14172b;background:#fff1cb }
+    #nightPlay { margin-left:auto }
+    #night :is(#nightDone,#nightPlay):is(:hover,:focus-visible) { color:#14172b;background:#fff1cb }
     #nightDone:focus:not(:focus-visible) { outline:none }
+    #night[data-playing] > footer { background:none }
+    #night[data-playing][data-scene="opening"] footer > div { opacity:0; animation:none }
+    #night[data-playing] #nightDone:not(:hover,:focus-visible) {
+      color:#fff2cbcc; background:#04101c66; border-color:transparent; font-size:14px
+    }
+    @media(max-width:450px) {
+      #night footer { gap:6px; padding-inline:10px }
+      #night #nightPlay, #night #nightDone { padding:6px 9px }
+    }
     @media (prefers-reduced-motion:no-preference) {
       #night[open] footer > div { animation:nightTitles 1.15s 1.6s both }
+      #night[open][data-scene="opening"]:not([data-playing]) footer > div { animation:nightTitles .38s both }
       #night[open] #nightDone:not(:focus-visible) { animation:nightTitles .52s .2s both }
       @keyframes nightTitles { from { opacity:0 } to { opacity:1 } }
     }
     .replays button { margin:4px; padding:8px; min-height:40px; font-size:15px }
+    /* A page from the same account book as the strip below the street. */
+    #paid {
+      width:min(465px,94vw); padding:0; max-height:calc(100dvh - 22px); overflow:hidden;
+      color:var(--ink); background-color:#f7f1e3;
+      background-image:radial-gradient(#83582612 .7px,transparent .9px); background-size:4px 4px;
+      border:2px solid var(--ink); box-shadow:4px 5px var(--print);
+      font:500 16px/1.3 var(--sans);
+      --inset:clamp(13px,4.4vw,24px);
+    }
+    #paid[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto }
+    #paid::backdrop { background:#0c111bcc }
+    body:has(#paid[open]) #modal[open] { opacity:0 }
+    body:has(#paid[open]) #modal::backdrop { background:transparent }
+    #paid header {
+      padding:18px var(--inset) 11px; border-bottom:2px solid var(--ink); align-items:baseline;
+      flex-wrap:wrap; gap:4px;
+    }
+    #paid header h2 { font:600 clamp(22px,6vw,30px)/1.08 var(--serif) }
+    #paid header span { color:#495565; font:600 14px/1 var(--sans) }
+    #paid .reportBody { overflow:auto; overscroll-behavior:contain; padding:16px var(--inset) 2px }
+    .receipt { font:600 14px/1.1 var(--sans); gap:6px }
+    #paid .receipt b, #budgetBook .receipt b { font-size:clamp(17px,5vw,23px) }
+    #budgetBook .receipt { margin-block:13px; padding-block:14px; border-block:1px solid #10152250 }
+    #paid .bottomLine, #modal #budgetBook .adjusted {
+      margin:10px 0 7px; padding:0 0 12px; border-bottom:1px solid #10152242;
+      font:500 15px/1.25 var(--sans);
+    }
+    #paid .adjusted { margin:10px 0 0; color:#374656; font:600 14px/1.25 var(--sans) }
+    #paid .shortfall { color:#922411; font-weight:700 }
+    .workLine, .moneyLine { display:flex; align-items:center; gap:6px; min-height:29px; padding-block:2px }
+    .payNote { color:#414f5a; margin:0 0 5px 28px; font:500 13px/1.25 var(--sans) }
+    .workLine .mini-icon { flex:0 0 22px; width:22px; height:22px; margin:0 }
+    :is(.moneyLine,.workLine) strong { margin-left:auto; color:#604004; white-space:nowrap; font-weight:700 }
+    :is(.moneyLine,.workLine) .earned { color:#14604c }
+    .moneyLine .spent { color:#953f2d }
+    .billLines { margin-block:7px 10px; padding-top:7px; border-top:1px dashed #10152260 }
+    #paid .resultsLine {
+      display:flex; flex-wrap:wrap; gap:3px 12px; justify-content:space-between;
+      padding-top:11px; border-top:1px solid #10152275; color:#2b475a;
+      font:650 15px/1.3 var(--sans);
+    }
+    #paid .memory { margin:12px 0 0; font:italic 18px/1.25 var(--serif) }
+    #paid #turningPoint { border-top:2px solid var(--print); margin-top:13px; padding:11px 0 0; border-bottom:0 }
+    #paid #turningPoint p { margin:3px 0 }
+    #paid footer { padding:14px var(--inset) 19px }
+    #paid button, .reportLinks #lastReport {
+      width:100%; min-height:45px; border:2px solid var(--ink); box-shadow:0 2px var(--ink);
+      background:#b4442f; color:#fff8e7; font:600 20px/1.2 var(--serif); padding:9px;
+    }
+    #paid button:hover { background:#993624 }
+    #modal #comparison, #modal .lastTime {
+      margin:9px 0; padding:8px 10px; font:500 14px/1.32 var(--sans);
+      color:#253848; background:#ebe1cb; border-left:3px solid #a83e26
+    }
+    #comparison b { display:block; color:var(--ink) }
+    @media (max-height:800px) {
+      #modal:has(#ending) #comparison { font:500 13px/1.24 var(--sans); padding:4px 6px; margin:4px 0 }
+      #modal:has(#comparison) .verdict :is(td,th) { padding-block:2px }
+      #modal:has(#comparison) #choices { margin-top:6px }
+      #modal:has(#comparison) .yearbook > summary { padding-block:5px }
+    }
+    .reportLinks { margin:10px 0 }
+    .reportLinks .reportHistory summary { color:#2b4c5e; padding:11px 0; font:700 15px/1.3 var(--sans) }
+    .reportHistory button {
+      display:flex; justify-content:space-between; align-items:center; width:100%;
+      min-height:42px; border:none; border-top:1px solid #10152242; box-shadow:none; background:transparent;
+      font:600 15px/1.2 var(--sans); color:#263d4b; padding:7px 5px; text-decoration:underline
+    }
+    .reportHistory button b { color:var(--ink); font-variant-numeric:tabular-nums }
+    .reportLinks #lastReport { font:650 15px/1.2 var(--sans); color:var(--ink); background:#eee3cb }
+    .reportLinks button:hover, .reportLinks #lastReport:hover { background:#ffe2a8 }
+    #reportNext:focus-visible, .reportLinks button:focus-visible { outline:3px solid #13706b; outline-offset:2px }
+    #budgetBook { font:500 16px/1.3 var(--sans) }
+    .rentFlight { flex:1; position:relative; height:23px; margin-inline:6px; overflow:hidden }
+    .banknote { display:none }
+    .banknote::before { content:"$" }
+    @media (prefers-reduced-motion:no-preference) {
+      body:not(:has(#night[open])) .banknote {
+        display:block; position:absolute; top:3px; left:0; width:30px; height:17px; opacity:0;
+        color:#11483c; text-align:center; background:#a6d3a5; border:3px double #21664d;
+        font:700 11px/11px var(--sans); animation:rentAway 1.06s var(--delay,.15s) ease-in-out forwards;
+      }
+      .banknote:nth-child(2) { --delay:.32s }
+      .banknote:nth-child(3) { --delay:.49s }
+      @keyframes rentAway {
+        0% { opacity:0; transform:rotate(-10deg) }
+        14%,80% { opacity:1 }
+        50% { transform:rotate(8deg) }
+        100% { left:calc(100% - 30px); opacity:0; transform:rotate(-10deg) }
+      }
+    }
+    @media (max-width:424px), (max-height:550px) {
+      #paid, #budgetBook { font-size:14px }
+      .receipt { font-size:12px; gap:4px }
+      #paid header { padding-block:13px 8px }
+      #paid header span { font-size:12px }
+      #paid .reportBody { padding-top:12px }
+      #paid .bottomLine, #paid .resultsLine { font-size:14px }
+      #paid footer { padding-block:10px 14px }
+      .workLine,.moneyLine { min-height:26px }
+      #modal:has(#budgetBook) section { padding:12px 13px 15px }
+    }
+    @media (max-height:400px) and (min-width:521px) {
+      #paid { width:min(625px,95vw); --inset:14px; max-height:calc(100dvh - 14px) }
+      #paid header { padding-block:7px 4px }
+      #paid header h2 { font-size:21px }
+      #paid .reportBody { display:grid; grid-template-columns:1.35fr 1fr; column-gap:16px; align-content:start; padding-top:8px }
+      #paid .reportBody > :not(.workLines,.billLines) { grid-column:1/-1 }
+      #paid .receipt b { font-size:17px }
+      #paid .bottomLine { margin:5px 0; padding-bottom:4px }
+      #paid .billLines { border:0; border-left:1px dashed #10152260; margin:0; padding:0 0 0 16px }
+      #paid .resultsLine { margin-top:5px; padding-top:5px }
+      #paid footer { padding-block:6px 9px }
+      #paid button { min-height:40px; padding:5px }
+    }
   </style>
   <main>
     <article>
       <header>
         <strong id="date"></strong>
         <span id="cityChip"></span>
-        <div id="arc" title="24-month run · Ends Dec 2029">
+        <div id="arc" title="You have until December 2029 to open the cinema.">
           <div id="arcbar" aria-hidden="true"></div>
           <span id="remaining"></span>
         </div>
@@ -2708,7 +2865,10 @@
         </button>
         <button id="hours" onclick="hours()"><span id="shiftName">Work hours</span><small id="hoursState"></small></button>
       </div>
-      <div id="prompt"><button id="hint" onclick="hint()"><b>Hint</b><span id="suggestion" aria-live="polite"></span><span aria-hidden="true">›</span></button></div>
+      <div id="prompt">
+        <button id="hint" onclick="hint()"><b>Hint</b><span id="suggestion" aria-live="polite"></span><span aria-hidden="true">›</span></button>
+        <button id="undoPlan" onclick="undoPlan()" aria-label="Undo last plan change" hidden>Undo</button>
+      </div>
       <div class="map in">
         <div id="moment" role="status" hidden></div>
         <div id="scene">
@@ -2744,10 +2904,11 @@
       </div>
       <div id="summary" role="group" aria-label="This month’s plan">
         <button class="in" id="quick" onclick="budget()" aria-haspopup="dialog">
-          <span>Cash now<b id="cashNow"></b></span>
+          <em>Budget<span> ›</span></em>
+          <span><span><i>Cash </i>now</span><b id="cashNow"></b></span>
           <span class="inflow">Income<b id="income"></b></span>
           <span class="outflow">Bills<b id="bills"></b></span>
-          <span class="total">Cash left<b id="balance"></b></span>
+          <span class="total"><span><i>Cash </i>left</span><b id="balance"></b></span>
         </button>
         <button class="in target" id="project" onclick="s.film === 18 ? playNight('opening') : hint(2)" aria-haspopup="dialog">
           <span class="what">Cinema</span>
@@ -2974,7 +3135,7 @@
       </div>
     </section>
   </dialog>
-  <aside id="paid" role="status" hidden></aside>
+  <dialog id="paid" aria-labelledby="reportTitle"></dialog>
   <div id="shade" hidden></div>
   <aside id="guide" hidden aria-live="polite"></aside>
   <div id="finger" hidden aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4C14 2.3 15.3 1 17 1C18.7 1 20 2.3 20 4V14.5C20.9 13.9 22 13.7 23.1 14.1C24.1 14.5 24.8 15.3 25 16.3C25.8 15.9 26.8 15.9 27.7 16.4C28.8 17 29.4 18.2 29.3 19.5L28.5 26.5C28.1 30.3 24.9 33 21.1 33H16.2C13.5 33 11 31.6 9.5 29.3L6.2 23.8C5.4 22.5 5.8 20.8 7 19.9C8.2 19 9.9 19.3 10.9 20.4L14 23.5V4Z" fill="#f5d07a" stroke="#101522" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="4" r="1.4" fill="#c84b36"/></svg></div>
@@ -2983,6 +3144,7 @@
     <canvas id="nightFilm" role="img" width="1" height="1" onclick="$('night').close()"></canvas>
     <footer>
       <div><span id="nightName"></span><small id="nightNote"></small></div>
+      <button id="nightPlay" hidden onclick="playNight($('night').dataset.scene,true)">Play</button>
       <button id="nightDone" onclick="$('night').close()">Continue ›</button>
     </footer>
   </dialog>
@@ -3290,6 +3452,7 @@
           title = "A long night";
           story = `${people[i]} sat up with a sick neighbor until the first bus went by.`;
           s.tired[i] = true;
+          s.tiredFrom[i] = "a night with a sick neighbor";
           effect = `${people[i]} earns $1 less until they rest`;
           break;
         case "theft":
@@ -3416,6 +3579,11 @@
         ];
       };
       const careBonus = s.streak[0] < 3 ? " · +$2 if Jo works at Care this month" : "";
+      // A new fee extends the existing $1 charge instead of stacking another one.
+      const addCharge = (name, months) => {
+        s.feeName = s.boilerMonths ? "Monthly charges" : name;
+        s.boilerMonths += months;
+      };
       const charge = months => s.boilerMonths
         ? `Extend the $1 monthly charge by ${months} months`
         : `Pay $1 a month for ${months} months`;
@@ -3469,7 +3637,7 @@
           [
             "Rent a fan",
             () => {
-              s.boilerMonths += 8;
+              addCharge("Fan rental", 8);
             },
             charge(8),
           ],
@@ -3519,6 +3687,7 @@
             "Work at the docks",
             () => {
               s.cash += 14;
+              s.overnight = "Ride home from the docks";
               s.fatigue += 3;
             },
             "+$14 now · +$3 on this month’s bills",
@@ -3536,6 +3705,7 @@
             "Use buckets",
             () => {
               repair(-1);
+              s.overnight = "Water damage";
               s.fatigue += 3;
             },
             "−1 repair · +$3 on this month’s bills",
@@ -3564,7 +3734,7 @@
             "Pay him",
             () => {
               s.cash -= 5;
-              s.boilerMonths += 4;
+              addCharge("Protection money", 4);
               s.memories.push("Paid the man at the cinema door to leave them alone.");
             },
             "−$5 now · " + charge(4),
@@ -3595,7 +3765,7 @@
           [
             "Rent a speaker",
             () => {
-              s.boilerMonths += 3;
+              addCharge("Speaker rental", 3);
               s.memories.push("Rented a speaker from the tea shop.");
             },
             charge(3),
@@ -3630,7 +3800,7 @@
           [
             "Spend the evening together",
             () => {
-              s.boilerMonths += 4;
+              addCharge("Lamp oil", 4);
               s.together += 1;
             },
             charge(4) + " · +1 evening together",
@@ -3791,7 +3961,9 @@
         options.map(([label, apply, tag]) => [
           label,
           () => {
+            const cashBefore = s.cash;
             apply();
+            if (s.cash !== cashBefore) s.cashSource = heading;
             // The same choice can give them an evening and the final repair.
             markOpening();
             news(heading + " · " + label + " · " + (id === "van" && s.moment ? s.moment[2] : tag));
@@ -3822,7 +3994,7 @@
         ...calendar(random), events: [], memories: [],
         change: null, outage: null, damage: 0, extraCost: 0, extraIncome: 0, extraJob: null, extraPay: 0,
         basicIncome, previous,
-        pace: [0, 0], tired: [false, false],
+        pace: [0, 0], tired: [false, false], tiredFrom: ["", ""],
         kitRepairs: 0, rentDiscount: 0, boilerMonths: 0,
         stallUpgrade: 0, stallClosedUntil: 0, bakeryClosedUntil: 0, fatigue: 0, ticketBonus: 0,
         m: 0,
@@ -3852,16 +4024,16 @@
         months: places.map(() => 0),
         moment: null,
         notice: "",
-        moved: false,
+        moved: false, edits: [], reports: [], offer: null,
       };
       historyLog = [];
       mobileBlockOverride = null;
       $("modal").close();
-      $("paid").hidden = true;
+      $("paid").close();
       news(country.name + " · " + country.headline);
       news("Cinema needs 18 repairs by December 2029 · Volunteers welcome");
       news("A machine will take over one bakery job in November 2028 and the other in September 2029.");
-      news("Jo and Kit move in above the bakery. Across the river, the new AI data center lights up.");
+      news("Jo and Kit move in above the bakery. Across the river, the new compute hall lights up.");
       resetMotion();
       clearPendingAudio();
       show();
@@ -4013,7 +4185,14 @@
             "A film counts as rest. They get an evening together if both are off."}</p>
         ${s.roles.some(j=>j!==CINEMA) ? "<p>A late shift pays $3 extra. After that, the worker earns $1 less each month and can’t work late until they rest.</p>" : ""}
         <div class="forecast" aria-live="polite" id="hoursResult"></div></div>`,
-        [["Apply hours", () => { s.pace = draft; practice?.onHours?.(); }], ["Cancel"]]);
+        [["Apply hours", () => {
+          if (draft.some((h,i)=>h !== s.pace[i])) {
+            rememberPlan();
+            changeNote = null;
+            s.pace = draft;
+          }
+          practice?.onHours?.();
+        }], ["Cancel"]]);
       const buttons = $("schedule").querySelectorAll("[data-hours]");
       const preview = () => {
         for(const key of buttons)
@@ -4056,12 +4235,15 @@
     }
     // One calculation for both the preview and the settlement. Only completed
     // repairs earn ticket income. No signup fees or separate investment screen.
+    let policyOverrides = null;
     function rentAt(m) {
-      return m < 6 ? 9 : (m < 12 ? 13 : m < 18 ? 16 : 19) - s.rentDiscount;
+      const base = m < 6 ? 9 : (m < 12 ? 13 : m < 18 ? 16 : 19) - s.rentDiscount;
+      return policyOverrides?.rentCap ? Math.min(base, policyOverrides.rentCap) : base;
     }
+    const soloRepairs = i => i && s.kitRepairs % 4 === 3 ? 2 : 1;
     function repairCount(i, roles = s.roles) {
       const left = 18 - s.film - Number(i === 1 && roles[0] === CINEMA);
-      return Math.max(0, Math.min(left, i && s.kitRepairs % 4 === 3 ? 2 : 1));
+      return Math.max(0, Math.min(left, soloRepairs(i)));
     }
     function togetherThisMonth(roles, pace = s.pace) {
       return roles.every((job, i) => job === CINEMA ? s.film === 18 : pace[i] < 0);
@@ -4081,7 +4263,7 @@
       const tickets = s.film === 18 ? 3 + s.ticketBonus : 0;
       const boiler = Number(s.boilerMonths > 0), fatigue = s.fatigue;
       const cost = rent + food + hospital + boiler + fatigue + s.extraCost;
-      const ubi = s.basicIncome ? 2 : 0;
+      const ubi = policyOverrides?.ubi != null ? policyOverrides.ubi : s.basicIncome ? 2 : 0;
       const income = wages + aid + ubi + div + tickets + s.extraIncome;
       return {
         earnings, boiler, fatigue, ubi,
@@ -4181,9 +4363,13 @@
       }
       const same = current(offer);
       const moves = offer.roles.map((j,i)=>j!==s.roles[i]?people[i]+" → "+places[j]:"").filter(Boolean);
+      const planLine = offer.evening ? "They’ll spend the evening together."
+        : !offer.repairs ? "These jobs pay the most for these hours."
+        : remaining === offer.repairs ? "The cinema opens this month."
+        : offer.cash < s.cash ? `This plan uses ${money(s.cash-offer.cash)} of their savings.`
+        : "They can cover the bills and fix the cinema.";
       const line = offer.cash<0 ? "Even the best pay leaves a shortfall."
-        : same ? offer.evening ? "An evening together is planned." :
-          offer.repairs ? "Repairs are in the plan." : "Best pay for these hours."
+        : same ? planLine
         : offer.evening ? moves.length ? "Try two early shifts together." : "Work hours › Both leave early"
         : offer.pace.some((h,i)=>h===1 && h!==s.pace[i]) ? offer.repairs ? "Work late to finish the cinema." : "Work late to cover the bills."
         : moves.length === 1 ? "Try " + moves[0].replace(" → ", " at ") + " · " + money(offer.cash) + " left"
@@ -4212,8 +4398,9 @@
         : same ? "That’s your current plan."
         : delta < 0 ? "You’ll have " + money(-delta) + " less than with your current plan."
         : delta > 0 ? "You’ll have " + money(delta) + " more than with your current plan."
-        : "You’ll have the same cash after bills.";
+        : "Cash after bills is the same as in your current plan.";
       const apply = () => {
+        rememberPlan();
         changeNote = null;
         s.roles = [...p.roles];
         s.pace = [...p.pace];
@@ -4235,87 +4422,156 @@
         hint();
       };
     }
-    function paidBreakdown(r) {
-      const amount = (label, value) => `<span>${label}<b>${money(value)}</b></span>`;
-      return `<div class="receipt">${amount("Started", r.start)}${amount("Income", r.income)}${amount("Spent", r.cost)}${amount("Left", r.start + r.net)}</div>
-        <div class="expenses">Rent ${money(-r.rent)} · Food ${money(-r.food)}${r.cost > r.rent + r.food ? " · Other " + money(r.rent + r.food - r.cost) : ""}</div>`;
+    // Capture the plan before step() rolls the street forward. The next month's jobs,
+    // prices and events must never change a receipt, including a replay from the budget.
+    function payNote(job, i) {
+      if (job === CINEMA) return "";
+      const notes = [];
+      if (country.hustleBonus && (job === MARKET || job === GARAGE))
+        notes.push(`Includes ${country.name}’s ${money(country.hustleBonus)} bonus.`);
+      if (s.tired[i] && s.pace[i] === 0)
+        notes.push(s.tiredFrom[i] ? `Earns $1 less after ${s.tiredFrom[i]}.` : "Tired · $1 less.");
+      return notes.join(" ");
     }
-    let receiptTimer;
-    function finishMonth() {
-      if (s.end || $("night").open || $("modal").open || $("atlas").open) return;
-      const {film, together} = s;
-      inspect();
-      const r = s.lastReceipt = { start: s.cash, month: months[s.m % 12], ...calc() };
-      step();
-      const paid = $("paid");
-      paid.hidden = true;
-      clearTimeout(receiptTimer);
-      if (practice) return;
-      if ($("modal").open) {
-        const section = $("modal").querySelector(".yearbook") || $("modal").querySelector("section");
-        section.insertAdjacentHTML("beforeend",
-          `<details><summary>${r.month} paid · ${money(r.start + r.net)} left</summary>${paidBreakdown(r)}</details>`);
-      } else if (s.change && (s.damage || s.outage != null || s.extraCost >= 7 || s.change.kind === "meal")) {
-        const { title, story, effect } = s.change;
-        popup(date() + " · Bell Street", `<div id="turningPoint"><h2>${title}</h2><p>${story}</p>
-          <b>${effect}</b></div><h3>${r.month} · Paid</h3>${paidBreakdown(r)}`, [["Plan " + months[s.m % 12]]]);
-      }
-      earnedNight(s, film, together);
-      if ($("night").open || s.moment || $("modal").open) return;
-      const rect = $("quick").getBoundingClientRect();
-      paid.innerHTML = `<b>${r.month} paid</b>${paidBreakdown(r)}${'<em class="banknote" aria-hidden="true">$</em>'.repeat(3)}<i aria-hidden="true">Rent ${money(-r.rent)}</i>`;
-      if (s.change) paid.insertAdjacentHTML("beforeend", `<div class="change"><b>${s.change.title}</b><br>${s.change.story}<br><b>${s.change.effect}</b></div>`);
-      paid.hidden = false;
-      paid.style.left = Math.max(8, Math.min(innerWidth - paid.offsetWidth - 8, rect.left)) + "px";
-      const labels = $("dest0").querySelector("span").getBoundingClientRect();
-      const ceiling = $("streetArt").getBoundingClientRect().top;
-      const receiptTop = Math.max(6, Math.min(ceiling + 5, labels.top - paid.offsetHeight - 6));
-      paid.style.top = receiptTop + "px";
-      const runUp = rect.top - receiptTop - paid.offsetHeight;
-      paid.style.setProperty("--from-balance", runUp + "px");
-      paid.classList.toggle("noRoom", runUp<54);
-      paid.style.setProperty("--money-start", Math.max(30, rect.left + rect.width/2 - paid.getBoundingClientRect().left - 16) + "px");
-      receiptTimer = setTimeout(() => paid.hidden = true, s.change ? 4800 : 2700);
-    }
-    function budget() {
+    function monthBook() {
       const b = calc();
       const last = s.lastReceipt;
-      const since = last ? s.cash - last.start - last.net : 0;
-      const lines = [
-        ["Opening savings", s.cash],
-        ...people.map((name, i) => [
-          name + " · " + places[s.roles[i]],
-          b.earnings[i],
-        ]),
-        ["Bakery payments", b.div],
-        ["Ticket sales", b.tickets],
-        [country.policy, b.aid],
-        [s.change?.title, s.extraIncome || -s.extraCost],
-        ["Basic income · $1 each", b.ubi],
-        ["Rent", -b.rent],
-        ["Food", -b.food],
-        ["Hospital visit", -b.hospital],
-        ["Utility surcharge", -b.boiler], ["Overnight recovery", -b.fatigue],
-        ["Savings after bills", s.cash + b.net],
+      return {
+        ...b, m:s.m, offer:s.offer, start:s.cash, month:months[s.m % 12], year:2028 + Math.floor(s.m/12),
+        shifts:s.roles.map((job,i)=>({
+          job, name:job === LAB ? (s.xp[i] >= country.need ? "Checking AI" : "Tagging photos") : places[job],
+          pay:b.earnings[i], note:payNote(job,i), repair:job===CINEMA ? repairCount(i) : 0,
+          film:job===CINEMA && s.film===18, pace:job===CINEMA ? 0 : s.pace[i]
+        })),
+        film:s.film + b.repairs, evening:togetherThisMonth(s.roles), together:s.together,
+        extraCost:s.extraCost, extraIncome:s.extraIncome,
+        feeName:s.feeName, overnight:s.overnight, aidName:`July aid from ${country.name}`, extraName:s.change?.title,
+        since:last ? s.cash - last.start - last.net : 0, source:s.cashSource, lastMonth:last?.month
+      };
+    }
+    function cashAdjustment(r) {
+      return r.since ? `<p class="adjusted">${r.source || "Cash change"} · ${plus(r.since)} since ${r.lastMonth}’s report</p>` : "";
+    }
+    function totals(r, preview = false) {
+      const left = r.start+r.net;
+      return `<div class="receipt">
+        <span>${preview?"Cash now":"Started"}<b>${money(r.start)}</b></span>
+        <span class="inflow">Income<b>${plus(r.income)}</b></span>
+        <span class="outflow">Bills<b>${money(-r.cost)}</b></span>
+        <span class="total${left<0?" shortfall":""}">Cash left<b>${money(left)}</b></span>
+      </div>`;
+    }
+    function paidBreakdown(r) {
+      return totals(r) + `<div class="expenses">Rent ${money(-r.rent)} · Food ${money(-r.food)}${r.cost>r.rent+r.food?" · Other "+money(r.rent+r.food-r.cost):""}</div>`;
+    }
+    function bookRows(r, animate = false) {
+      const shifts = r.shifts.map(({name,pay,note,repair,film,pace},i)=>{
+        const result = repair ? repairWords(repair) : film ? "Rest" : pay ? plus(pay) : "No pay";
+        const shift = pace > 0 ? " · late" : pace < 0 ? " · early" : "";
+        return `<div class="workLine">${miniIcon(i)}<span><b>${people[i]}</b> · ${name}${shift}</span>
+          <strong class="${pay ? "earned" : ""}">${result}</strong></div>
+          ${note ? `<div class="payNote">${note}</div>` : ""}`;
+      }).join("");
+      const moneyLine = ([name,value]) => value ? `<div class="moneyLine"><span>${name}</span>
+        ${name==="Rent" && animate ? '<span class="rentFlight" aria-hidden="true">'+ '<i class="banknote"></i>'.repeat(3) + '</span>' : ""}
+        <strong class="${value>0?"earned":"spent"}">${plus(value)}</strong></div>` : "";
+      const extra = [
+        ["Basic income · $1 each",r.ubi],["Bakery share",r.div],["Ticket sales",r.tickets],
+        [r.aidName,r.aid],[r.extraName,r.extraIncome]
       ];
+      const costs = [
+        ["Rent",-r.rent],["Food",-r.food],["Clinic visit",-r.hospital],
+        [r.feeName || "Monthly charge",-r.boiler],[r.overnight || "Overnight costs",-r.fatigue],[r.extraName,-r.extraCost]
+      ];
+      return `<div class="workLines">${shifts}${extra.map(moneyLine).join("")}</div>
+        <div class="billLines">${costs.map(moneyLine).join("")}</div>`;
+    }
+    function showReport(r, past = false) {
+      const card = $("paid");
+      if (card.open) return;
+      const left = r.start+r.net;
+      const budgetLine = left < 0
+        ? r.evicted ? "Two months below $0. They lost the flat."
+          : r.final ? `They finished ${money(-left)} short.`
+          : "Get back to $0 next month to keep the flat."
+        : r.start < 0 ? "They’re out of debt."
+        : r.net < 0 ? `They used ${money(-r.net)} of their savings.`
+        : r.net > 0 ? `They saved ${money(r.net)} this month.` : "Their income covered the bills exactly.";
+      const event = r.next;
+      const progress = r.film === 18 ? "Cinema open" : `${r.film} of 18 repairs`;
+      const dates = r.together + Number(r.evening);
+      const next = past ? "Back to " + past : r.final ? "See results" :
+        (r.decision ? "Continue to " : "Plan ") + r.nextMonth;
+      card.innerHTML = `<header><h2 id="reportTitle">${r.month} report</h2><span>${country.name} · ${r.year}</span></header>
+        <div class="reportBody">
+          ${totals(r)}${cashAdjustment(r)}
+          <p class="bottomLine${left<0?" shortfall":""}">${budgetLine}</p>
+          ${bookRows(r,!past)}
+          <div class="resultsLine"><span>${progress}</span><span>${dates} ${dates===1?"evening":"evenings"} together${r.evening?" (+1)":""}</span></div>
+          ${r.memory ? `<p class="memory">${r.memory}</p>` : ""}
+          ${event ? `<div id="turningPoint"><b>${r.nextMonth} · ${event.title}</b><p>${event.story}</p><strong>${event.effect}</strong></div>` : ""}
+        </div>
+        <footer><button id="reportNext" autofocus>${next}</button></footer>`;
+      const run = s;
+      const close = () => {
+        if (!card.open) return;
+        card.close();
+        // A free repair or supper at the start of next month can earn a second scene.
+        if (!past) {
+          earnedNight(run,r.film,dates);
+          if (r.final && run.win && run.together>=3) sound("embrace");
+        }
+      };
+      $("reportNext").onclick = close;
+      card.oncancel = e => { e.preventDefault(); close(); };
+      card.showModal();
+      $("reportNext").focus({preventScroll:true});
+      card.querySelector(".reportBody").scrollTop = 0;
+    }
+    function finishMonth() {
+      if (s.end || $("paid").open || $("night").open || $("modal").open || $("atlas").open) return;
+      const {film,together} = s;
+      inspect();
+      const r = monthBook();
+      s.lastReceipt = r;
+      // step() can open the verdict or the next offer synchronously.
+      if (!practice) s.reports[s.m] = r;
+      s.offer = null;
+      s.edits.length = 0;
+      step();
+      if (practice) return;
+      r.final = s.end;
+      r.evicted = s.debt===2;
+      r.nextMonth = months[s.m%12];
+      r.decision = $("modal").open;
+      r.next = !s.end && s.change ? {...s.change} : null;
+      // Keep milestones on the same page as the work that earned them.
+      if (s.moment && !r.next && s.moment[0] !== 18) {
+        if (s.moment[0] || s.together===together || ![1,3].includes(s.together)) r.memory = s.moment[2];
+        s.moment = null;
+        $("moment").hidden = true;
+      }
+      showReport(r);
+      // An earned night plays above the report, which in turn protects any pending choice.
+      earnedNight(s, film, together, r.film, r.together + Number(r.evening));
+    }
+    function reportLinks(source) {
+      const [last, ...older] = s.reports.filter(Boolean).reverse();
+      if (!last) return "";
+      const link = (r, latest) => `<button type="button" data-report="${r.m}"
+        ${latest ? 'id="lastReport"' : ""} onclick="showReport(s.reports[${r.m}], '${source}')">${latest
+          ? "View " + r.month + " report · " + r.year
+          : r.month + " " + r.year + "<b>" + money(r.start+r.net) + "</b>"}</button>`;
+      return `<div class="reportLinks">${link(last,true)}
+        ${older.length ? `<details class="reportHistory"><summary>Earlier reports (${older.length})</summary>
+          ${older.map(r=>link(r,false)).join("")}</details>` : ""}</div>`;
+    }
+    function budget() {
+      const r = monthBook();
       popup(
-        country.name + " · Monthly ledger",
-        "<h2>" +
-          months[s.m % 12] + " " + (2028 + Math.floor(s.m / 12)) +
-          "</h2><dl>" +
-          lines
-            .map(([name, n], i) =>
-              !n && i > 2 && i < lines.length - 1
-                ? ""
-                : "<dt>" +
-                  name +
-                  "</dt><dd>" +
-                  (i === 0 || i === lines.length - 1 ? money(n) : plus(n)) +
-                  "</dd>",
-            )
-            .join("") +
-          "</dl>" + (last ? `<h3>${last.month} · Paid</h3>${paidBreakdown(last)}` : "") +
-          (since ? `<p>Since then, your choices changed savings by ${plus(since)}, leaving ${money(s.cash)}.</p>` : "") +
+        country.name + " · Budget",
+        `<div id="budgetBook"><h2>${r.month} plan</h2>${totals(r,true)}${cashAdjustment(r)}${bookRows(r)}
+          ${lastTime(r)}${reportLinks("budget")}</div>` +
           (s.previous ? `<details><summary>Last time on this street</summary><p>${s.previous.basicIncome ? "With basic income" : "Without basic income"}, they finished month ${s.previous.m} with ${money(s.previous.cash)}, ${s.previous.film} repairs and ${s.previous.together} ${s.previous.together===1?"evening":"evenings"} together.</p></details>` : ""),
         [["Back to the street"]],
       );
@@ -4337,97 +4593,104 @@
       }
       return plus(pay(job, i));
     }
-    function describe(i, job) {
+    // One answer for the street, keyboard focus and screen readers.
+    // Lead with what the selected person would actually get on these hours.
+    function jobTip(i, job) {
+      const who = people[i], other = people[1-i], here = s.roles[i] === job;
+      const payday = `${who} ${here ? "earns" : "would earn"} ${money(pay(job,i))}`;
+      const lastMonth = s.m === 23;
+      if (job === s.outage)
+        return ["No power", "The power cut has stopped work here.", lastMonth ? "Pick another job for December." : "Work starts again next month."];
+      if (job === LAB && labClosed())
+        return s.labStop === opens[LAB]
+          ? ["Never opens", "The city couldn’t get power to the Lab.", "The Garage and Market still pay an extra $1 here."]
+          : ["Closed for good", "The river flooded the Lab. The company left town.", "Jo and Kit keep their pay, but lose their Lab training."];
+      if (s.m < opens[job]) {
+        const opensIn = "Opens in " + months[opens[job]];
+        if (job === MARKET) return [opensIn, "Sell food at a street stall.", "Rain cuts pay by $3. A festival adds $5."];
+        if (job === GARAGE) return [opensIn, "Take repair calls around the neighborhood.", "Each new bakery oven adds $2 to the pay here."];
+        if (country.labRisk) return ["May opening at risk", "Without power, the Lab may never open.", "Even if it opens, a flood could close it for good."];
+        return [opensIn, `${who} can earn ${money(8+i)} a month tagging photos.`,
+          `After ${country.need===1?"one month":"two months"}, ${who} can earn ${money(12+country.labBonus+i)} checking AI answers.`];
+      }
+      if (!capacity(job)) {
+        if (job === BAKERY && s.m >= 20)
+          return ["No jobs left", "Machines now bake all the bread.", "The Garage pays more for fixing those machines."];
+        const until = job === BAKERY ? s.bakeryClosedUntil : s.stallClosedUntil;
+        return ["Closed", job === BAKERY ? "Inspectors shut the bakery." : "Inspectors shut the market stalls.",
+          until < 24 ? `Work starts again in ${months[until % 12]}.` : "It won’t reopen before the game ends."];
+      }
+      if (!available(job, i)) return [`${other} works here`, "There’s only one job here.",
+        `Move ${other} to another building first.`];
       switch (job) {
         case BAKERY:
-          return s.m >= 20 ? "The ovens bake bread without a baker now."
-            : s.m >= 10 ? "A second machine takes the last job in Sep 2029."
-            : "Machines replace one baker in Nov 2028 and the other in Sep 2029.";
-        case CARE:
-          return `Visit ${neighborName()} monthly for up to ${money(13 + country.careBonus + knack(i, job))} before hours. Skipping resets pay.`;
-        case CINEMA:
-          return s.film === 18
-            ? `Tickets pay $${3 + s.ticketBonus} monthly. Send both for an evening together without wages.`
-            : `Unpaid. After 18 repairs, tickets pay $${3 + s.ticketBonus} monthly. Kit doubles every fourth repair shift.`;
-        case MARKET:
-          return "Rain costs $3. Festivals add $5. Filmgoers add $3 once the cinema opens.";
-        case LAB:
-          if (labClosed()) return s.labStop === opens[LAB] ? "The city couldn’t power the Lab." : "The river flooded the Lab. Its training no longer counts.";
-          return (s.xp[i] >= country.need
-            ? "Check AI answers for " + money(pay(job, i)) + " a month."
-            : `Tag photos for ${money(8 + i)}. After ${country.need} ${country.need === 1 ? "month" : "months"}, check AI answers for ${money(12 + country.labBonus + i)}.`) +
-            (country.labRisk ? " Flood risk." : "");
-        case GARAGE:
-          return "Each bakery oven adds $2 in repairs. Rain adds $3, lunch rush $2.";
-      }
-    }
-    function breakdown(i, job, compact = false) {
-      if (job === s.outage) return "Power returns next month.";
-      if (job === LAB && labClosed()) return "No Lab jobs for the rest of the game.";
-      if (job === LAB && country.labRisk && s.m < opens[LAB]) return "A decision on power is due in May. The Lab may never open.";
-      if (job === LAB && s.m + 1 === s.labStop) return "Last paid month. Floodwater will close the Lab.";
-      const wait = opens[job] - s.m;
-      if (wait > 0)
-        return `Closed until ${months[opens[job]]} 2028 · opens in ${wait} ${wait === 1 ? "month" : "months"}`;
-      if (job === MARKET && !capacity(job)) return "Inspection · closed for " + (s.stallClosedUntil - s.m) + " mo";
-      if (job === BAKERY && s.m < s.bakeryClosedUntil) return "Sealing order · closed for " + (s.bakeryClosedUntil - s.m) + " mo";
-      if (!capacity(job)) return "Machines bake all the bread now";
-      if (!available(job, i)) return "Move " + people[1 - i] + " to free this shift";
-      const { weather, trade, calls, growth, machines, crowd, food, hustle } = market();
-      const term = (n, label) => n ? " " + (n < 0 ? "− " : "+ ") + money(Math.abs(n)) + " " + label : "";
-      const wage = money(pay(job, i));
-      const hours = hoursPay(job, i);
-      const bonus = term(job === s.extraJob ? s.extraPay : 0, "extra work") + term(knack(i, job), people[i]) + term(hours, hours > 0 ? "late" : s.pace[i] < 0 ? "early" : "tired");
-      const total = bonus + " = " + wage;
-      const personal = bonus ? total : "";
-      switch (job) {
-        case MARKET:
-          if (compact) return money(food - trade) + " stall" + term(trade, weather) + total;
-          return money(marketBase + hustle) + term(growth, "growth") + term(trade, weather) + term(crowd, "cinema") +
-            term(s.stallUpgrade, "awning") + total;
-        case GARAGE: {
-          const parts = ["Base " + money(garageBase + hustle)];
-          if (machines) parts.push("+" + money(machines) + " " + "oven repairs");
-          if (calls) parts.push("+" + money(calls) + " " + weather.toLowerCase());
-          if (knack(i, job)) parts.push("+$1 " + people[i]);
-          if (job === s.extraJob) parts.push(plus(s.extraPay) + " extra work");
-          if (hours) parts.push(plus(hours) + (hours > 0 ? " late" : s.pace[i] < 0 ? " early" : " tired"));
-          return parts.join(" · ");
+          return s.m >= 10 ? [payday, "One baker still has a job.", "A second machine takes over in September 2029."] :
+            [payday, s.m < 5 ? "Both can bake here. Pay drops to $10 in June." : "Jo and Kit can both bake here.",
+              "In November, a machine replaces one baker."];
+        case CARE: {
+          const start = 7 + country.careBonus + knack(i,job);
+          return [payday, s.streak[i] === 3
+            ? `Visit ${neighborName()} each month to keep the top rate.`
+            : `Visit ${neighborName()} every month to earn $2 more each time.`,
+            `The top rate is ${money(start+6)}. If ${who} skips a month, ${who === "Jo" ? "her" : "his"} rate resets to ${money(start)}.`];
         }
-        case CARE:
-          return `This month · ${money(basePay(job, i))} for visit ${s.streak[i] < 3 ? s.streak[i] + 1 : "4+"}${personal}`;
-        case LAB:
-          return s.xp[i] === country.need ? `This month · $${12 + (country.labBonus || 0)} checking AI answers` + personal
-            : `This month · $8 tagging photos${personal} · ${s.xp[i]}/${country.need} mo trained`;
-        case BAKERY:
-          return `${capacity(job)} paid shift${capacity(job) === 1 ? "" : "s"} at ${wage}` +
-            (s.m < 5 ? " · $10 from June" : s.m < 10 ? " · $8 from November" : " · Until September 2029");
-        case CINEMA:
-          if (s.film === 18) return `${s.together} ${s.together === 1 ? "evening" : "evenings"} off together so far`;
-          if (s.film === 17) return "One repair left · only one volunteer needed";
-          return s.film + "/18 repaired" + (i ? " · Kit’s 4th shift adds 1 (" + (s.kitRepairs % 4 + 1) + "/4)" : "");
+        case CINEMA: {
+          const tickets = money(3+s.ticketBonus);
+          if (s.film === 18) {
+            const free = s.roles[1-i] === CINEMA || s.pace[1-i] < 0;
+            return [free ? "Evening together" : `${who} rests`,
+              `Tickets bring in ${tickets} a month even if both work elsewhere.`,
+              free ? `${who} can watch a film with ${other} instead of earning wages.` :
+                `Have ${other} leave early or come here too for an evening together.`];
+          }
+          const left = 18-s.film;
+          const both = s.roles[1-i] === CINEMA;
+          if (both && left <= soloRepairs(1-i))
+            return [`${other} can finish`, `${other} can make the last ${left === 1 ? "repair" : "two repairs"} alone.`,
+              `${who} can take a paid job instead.`];
+          const count = repairCount(i);
+          const shift = count === 2 ? "Every fourth shift, Kit makes two repairs without pay."
+            : i && count === 1 && soloRepairs(i) === 2
+              ? both ? "Jo and Kit make one each. That finishes the last two repairs."
+                : "There’s only one repair left, even on Kit’s bonus shift."
+            : here ? i ? `Unpaid shift ${s.kitRepairs % 4 + 1} of 4. Kit makes two repairs on the fourth.`
+              : "Jo spends the month fixing the cinema without pay."
+            : `${who} would give up ${money(pay(s.roles[i],i))} to ${both?"help "+other:"fix the cinema"}.`;
+          const after = Math.max(0,left-count-(both ? soloRepairs(1-i) : 0));
+          const result = !after ? lastMonth ? "That opens the cinema just in time." : `The cinema opens. Tickets bring in ${tickets} a month starting next month.`
+            : lastMonth ? `They’d still need ${repairWords(after)} by the end of this month.`
+            : `${repairWords(after)} to go after that. Tickets will earn ${tickets} a month.`;
+          return [`${who} · ${repairWords(count)}`, shift, result];
+        }
+        case MARKET: {
+          const {weather, trade, crowd} = market();
+          const boost = job === s.extraJob ? `Extra orders add ${money(s.extraPay)} this month.` :
+            trade < 0 ? "Rain keeps shoppers home. Pay drops by $3." :
+            trade > 0 ? `${weather} brings more shoppers. Pay goes up by ${money(trade)}.` : "It’s a quiet day at the food stalls.";
+          return [payday, boost, crowd ? "Moviegoers add $3 to the pay here." : "Once the cinema opens, this job pays $3 more."];
+        }
+        case LAB: {
+          const need = country.need-s.xp[i];
+          const work = need > 0 ? "Tag photos to learn the job." : `${who} checks answers written by AI.`;
+          if (s.m+1 === s.labStop) return [payday, "This is the last month of Lab work.", "A flood will close the Lab and end the training."];
+          if (need > 0) return [payday, work,
+            `After ${need===1?"one more month":need+" more months"}, ${who} can earn ${money(12+country.labBonus+i)} checking AI answers.`];
+          return [payday, work, country.labRisk ? "A flood could still close the Lab for good." : "Taking another job won’t erase the training."];
+        }
+        case GARAGE: {
+          const {calls, machines} = market();
+          const service = job === s.extraJob ? `Extra work adds ${money(s.extraPay)} this month.` :
+            calls ? `${calls===3?"Rain":"The lunch rush"} brings more repair calls. That adds ${money(calls)}.` : "Fix machines and take repair calls.";
+          return [payday, service, machines ? `Bakery repairs add ${money(machines)} to this shift.` :
+            "Each new bakery oven adds $2 to the pay here."];
+        }
       }
-    }
-    function statusFor(i, job) {
-      if (job === s.outage) return "No power";
-      if (job === LAB && country.labRisk && s.m < opens[LAB]) return "May?";
-      if (job === LAB && labClosed()) return labReason();
-      if (s.m < opens[job]) return "Closed · " + destination(job, i);
-      if (job === MARKET && !capacity(job)) return "Inspection";
-      if (job === BAKERY && s.m < s.bakeryClosedUntil) return "Sealed";
-      if (!capacity(job)) return "No bakery jobs left";
-      if (!available(job, i)) return "Taken by " + people[1 - i];
-      if (job !== CINEMA) {
-        if (s.roles[i] === job) return plus(pay(job, i)) + " this month";
-        return `Preview · ${people[i]} would earn ${plus(pay(job, i))}`;
-      }
-      return destination(job, i);
     }
     let inspectTimer;
     function inspect(job, mouse = false, person = null) {
       const card = $("inspect");
       clearTimeout(inspectTimer);
-      card.hidden = job == null || !!drag || !!practice || s.end || $("modal").open || $("atlas").open;
+      card.hidden = job == null || !!drag || !!practice || s.end || $("modal").open || $("atlas").open || $("paid").open;
       if (card.hidden) return;
       const i = person ?? s.selected;
       const line = s.tired[i] ? (i ? "I fell asleep with my boots on." : "I put the sugar in the fridge again.") : i
@@ -4435,10 +4698,11 @@
         : (s.film === 18 ? "Two tickets, please." : s.streak[0] ? "I know just how they take their tea." : "I know who’s still got a key.");
       card.dataset.job = job;
       card.dataset.personTip = person ?? "";
+      const [outcome,description,detail] = jobTip(i,job);
       card.innerHTML = person == null
-        ? `<header>${places[job]}<span>${statusFor(i, job)}</span></header><div>${describe(i, job)}</div><strong>${breakdown(i, job, $("scene").clientWidth < 560)}</strong>`
+        ? `<header>${places[job]}<span>${outcome}</span></header><div>${description}</div><strong>${detail}</strong>`
         : `<header>${people[i]}<span>${places[job]} · ${destination(job, i)}</span></header>
-          <div>“${line}”</div><strong>${i ? "+$1 at Lab and Garage. Two repairs every fourth Cinema shift." : "+$1 at Care and Market."}</strong>`;
+          <div>“${line}”</div><strong>${i ? "Kit earns $1 extra at the Lab and Garage. Every fourth cinema shift, he makes two repairs." : "Jo earns $1 extra at Care and the Market."}</strong>`;
       if (matchMedia("(any-pointer:coarse)").matches) {
         const close = document.createElement("button");
         close.id = "dismissTip";
@@ -4455,7 +4719,7 @@
       card.style.left = left + "px";
       card.style.setProperty("--tip", Math.max(10, Math.min(card.offsetWidth - 10, center - left)) + "px");
       if (!mouse && matchMedia("(any-pointer: coarse)").matches)
-        inspectTimer = setTimeout(() => card.hidden = true, 2700);
+        inspectTimer = setTimeout(() => card.hidden = true, 6500);
     }
     function refreshInspect() {
       const card = $("inspect");
@@ -4488,6 +4752,22 @@
       s.notice = "";
       show();
     }
+    // Only draft changes are reversible. An offer, a purchase or a payday is never an edit.
+    function rememberPlan() {
+      if (practice) return;
+      const {roles, pace, selected, moved, notice} = s;
+      s.edits.push({roles:[...roles], pace:[...pace], selected, moved, notice});
+    }
+    function undoPlan() {
+      if (practice || s.end || !s.edits.length || document.querySelector("dialog[open]")) return;
+      const focused = document.activeElement === $("undoPlan");
+      Object.assign(s, s.edits.pop());
+      changeNote = null;
+      mobileBlockOverride = null;
+      inspect();
+      show();
+      if (focused && !s.edits.length) $("who" + s.selected).focus({preventScroll:true});
+    }
     function assign(job, i = s.selected) {
       if (
         s.end ||
@@ -4497,6 +4777,7 @@
         !available(job, i)
       )
         return false;
+      if (job !== s.roles[i]) rememberPlan();
       s.selected = i;
       mobileBlockOverride = null;
       sound("place:" + job);
@@ -4520,7 +4801,7 @@
     function placeFinger(el) {
       const f = $("finger");
       if (!f) return;
-      if (!el || $("modal").open || $("atlas").open || s?.end) {
+      if (!el || $("modal").open || $("atlas").open || $("paid").open || s?.end) {
         f.hidden = true;
         return;
       }
@@ -4608,13 +4889,18 @@
         }).join("");
       }
       $("locality").textContent = "Bell Street · " + country.name;
-      $("month").textContent = "Finish " + months[s.m % 12] + " ›";
+      $("undoPlan").hidden = !!practice || s.end || !s.edits.length;
+      const loseFlat = !s.end && s.debt === 1 && after < 0;
+      $("month").textContent = "Finish " + months[s.m % 12];
+      if (loseFlat) $("month").insertAdjacentHTML("beforeend","<small>Lose the flat</small>");
       const hBtn = $("hours"), hState = $("hoursState");
       if (hBtn && hState) {
         const pJob = s.roles[i];
         const pLabel = pJob === CINEMA ? (s.film === 18 ? "Film" : "Repairs") : s.pace[i] > 0 ? "Late +$3" : s.pace[i] < 0 ? "Early −$3" : s.tired[i] ? "Tired −$1" : "Regular";
         $("shiftName").textContent = "Work hours";
-        hState.textContent = `${people[i]} · ${pLabel.replace(" ", "\u00a0")}`;
+        hBtn.setAttribute("aria-label", "Work hours for Jo and Kit. " + people[i] + " · " + pLabel);
+        hState.textContent = s.roles.every((j,p)=>j !== CINEMA && !s.pace[p] && !s.tired[p])
+          ? "Jo & Kit" : `${people[i]} · ${pLabel.replace(" ", "\u00a0")}`;
         hBtn.classList.toggle("alert", !!s.tired[i] && pJob !== CINEMA && s.pace[i] >= 0);
       }
       for (const [p, job] of s.roles.entries()) {
@@ -4637,6 +4923,8 @@
           if ((s.personMonths?.[p]?.[MARKET] || 0) >= 3) earned.push('<i class="badge market">Regular</i>');
           bEl.innerHTML = earned.join("");
         }
+        if (p === 1 && job === CINEMA && repairCount(p) === 2)
+          $("plan1").innerHTML = 'Cinema · 4th<i class="shiftWord"> shift</i>';
         $("pay" + p).textContent = destination(job, p);
       }
       for (const [job, name] of places.entries()) {
@@ -4645,10 +4933,12 @@
         btn.disabled = !available(job, i);
         btn.dataset.taken = String(capacity(job) > 0 && !available(job, i));
         btn.setAttribute("aria-pressed", s.roles[i] === job);
-        btn.querySelector("small").innerHTML = value + (pips(btn.disabled ? 1 - i : i, job));
+        const quote = btn.disabled || value === "Together" ? value : people[i] + " · " + value.replace(/^\+/, "");
+        btn.querySelector("small").innerHTML = quote + pips(btn.disabled ? 1 - i : i, job);
         const slot = btn.parentElement;
         slot.tabIndex = btn.disabled ? 0 : -1;
-        const label = [name, statusFor(i, job), describe(i, job), breakdown(i, job)].join(". ");
+        const [outcome,description,detail] = jobTip(i,job);
+        const label = `${name}. ${!btn.disabled && !outcome.includes(people[i]) ? people[i] + " · " : ""}${outcome}. ${description} ${detail}`;
         btn.setAttribute("aria-label", label);
         if (btn.disabled) slot.setAttribute("aria-label", label);
         else slot.removeAttribute("aria-label");
@@ -4657,12 +4947,14 @@
       updatePlan(b);
       const danger = s.debt || after < 0;
       let warning = "";
-      if (left === 1 && after < 0)
-        warning = "Need $0+ to keep the flat.";
+      if (loseFlat)
+        warning = `Need ${money(-after)} to keep the flat.`;
+      else if (left === 1 && after < 0)
+        warning = "Finish with at least $0 to win.";
       else if (s.debt)
-        warning = after < 0 ? "Reach $0 now or lose the flat." : "Clears debt.";
+        warning = "This plan clears their debt.";
       else if (after < 0)
-        warning = `Below $0 (${money(after)}) · clear next month.`;
+        warning = `${money(-after)} short · Reach $0 next month.`;
       else if (s.film < 18 && s.m >= 12 && 18 - s.film - b.repairs > left - 1)
         warning = `${18 - s.film} repairs left · ${left} ${left===1?"month":"months"}`;
       const note = $("moment");
@@ -4717,6 +5009,9 @@
         if (tag) b.insertAdjacentHTML("beforeend", `<span class="tag">${tag}</span>`);
         b.onclick = () => {
           $("modal").close();
+          // Only decisions on the street belong to the comparison. Exclude menus and notices.
+          if (scene && choices.length > 1 && !practice)
+            s.offer = {scene, title:$("modal").querySelector("h2").textContent, label};
           // Don't replay last month's wages over this month's new offers.
           if (scene) floats = [];
           const run = s, {film, together} = s;
@@ -4764,7 +5059,7 @@
         <div class="menu-grid">
           <button id="menuRules" onclick="$('modal').close(); help()">Rules<small>Pay, rent &amp; win goals</small></button>
           <button id="menuTeach" onclick="$('modal').close(); tutorial()">How to Play<small>Guided practice turn</small></button>
-          <button id="menuNews" onclick="$('modal').close(); archive()">Gazette<small>${historyLog.length} street notes</small></button>
+          <button id="menuNews" onclick="$('modal').close(); archive()">Gazette<small>${s.lastReceipt ? "Reports &amp; street notes" : historyLog.length + " street notes"}</small></button>
           <button id="menuCities" onclick="$('modal').close(); restart()">Cities<small>Switch city or restart</small></button>
         </div><label class="toggleTips"><input id="showTips" type="checkbox" ${showTips ? "checked" : ""} onchange="showTips=this.checked"> Show hints on the street</label>${replayLinks()}`,
         [["Back to the street"]],
@@ -4774,7 +5069,7 @@
       if ($("menuBtn")) $("menuBtn").classList.remove("has-news");
       popup(
         "News archive",
-        "<div id=feed>" +
+        reportLinks("Gazette") + "<div id=feed>" +
           historyLog.map((x) => "<p>" + x + "</p>").join("") +
           "</div>",
         [["Close"]],
@@ -4791,13 +5086,13 @@
       const wrench = '<svg width="13" height="13" viewBox="0 0 17 17" fill="none" stroke="#7c2416" stroke-width="1.8" style="vertical-align:-2px"><path d="M14 7A5 5 0 0 1 9 8L4 14A2 2 0 0 1 1 11L7 6Q6 1 11 1L9 4L12 7L15 4Z"/></svg>';
       const rent = ["Jan–Jun 2028", "Jul–Dec 2028", "Jan–Jun 2029", "Jul–Dec 2029"]
         .map((label, i) => `<span class="${i > 1 ? "warn" : ""}"><small>${label}</small>${money(rentAt(6 * i))} a month</span>`).join("");
-      const lab = labClosed() ? describe(1, LAB)
+      const lab = labClosed() ? jobTip(1, LAB).slice(1).join(" ")
         : `Kit earns $9 a month at the Lab while training. After ${country.need} ${country.need === 1 ? "month" : "months"}, he earns ${money(13 + country.labBonus)}.`;
       popup(
         country.name + " · Rules",
         `<div id="rules">
           <h2>How to play</h2>
-          <p>Tap a person, then a building. Or drag them there. Tap <b>Hint</b> for a plan.</p>
+          <p>Tap a person, then a building, or drag them. Try a <b>Hint</b>. <b>Undo</b> works until you finish the month.</p>
           <ul class="rules-list">
             <li><b>Keep the flat.</b> Avoid ending two months in a row below $0.</li>
             <li><b>Win.</b> Finish 18 repairs by December 2029 with at least $0 left.</li>
@@ -4827,6 +5122,7 @@
             </ul>
           </details>
           <details><summary>How much are the bills?</summary>
+            <p>Open <b>Budget</b> to check the plan. Find past reports there or in the <b>Gazette</b>. Each report shows what came in, what they spent and what they fixed.</p>
             <div class="rules-bar">${rent}</div>
             <p>Food starts at $7 a month and gets cheaper as bread prices fall. A private clinic visit costs ${money(country.bill)}.</p>
             <p>${country.name} pays ${money(country.aid)} in aid each July. ${s.basicIncome ? "Basic income adds $1 per person every month." : "Basic income is off for this game."}</p>
@@ -4839,7 +5135,8 @@
       );
     }
     function compareIncome() {
-      const previous = { basicIncome: s.basicIncome, cash: s.cash, film: s.film, together: s.together, m: s.m };
+      const {basicIncome, cash, film, together, m, reports} = s;
+      const previous = {basicIncome, cash, film, together, m, reports};
       priority = 0;
       reset(seed, !s.basicIncome, previous);
       s.notice = s.basicIncome ? "Same street · $2 basic income a month" : "Same street · no basic income";
@@ -4883,6 +5180,50 @@
           : "The projector runs every night. Two seats in the back row stay empty.",
       };
     }
+    function lastTime(r) {
+      const old = s.previous?.reports?.[r.m];
+      if (!old) return "";
+      const delta = r.start + r.net - old.start - old.net;
+      const gap = !delta ? "This plan leaves the same amount."
+        : `This plan leaves ${money(Math.abs(delta))} ${delta > 0 ? "more" : "less"}.`;
+      const left = old.start + old.net;
+      const balance = left < 0 ? money(-left) + " short" : money(left) + " left";
+      return `<p class="lastTime">${r.month} ${r.year} last time · ${balance}. ${gap}</p>`;
+    }
+    function comparePlans() {
+      if (!s.previous?.reports) return "";
+      const length = Math.min(s.m, s.previous.m);
+      const note = (title, text) => `<p id="comparison"><b>${title}</b> ${text}</p>`;
+      const shift = x => x.job === CINEMA ? x.film ? "a film" : "cinema repairs" :
+        `${x.pace < 0 ? "an early" : x.pace > 0 ? "a late" : "a regular"} ${places[x.job]} shift`;
+      const offerName = offer => offer ? "“" + offer.title + "”" : "No offer";
+      for (let m=0; m<length; m++) {
+        const old = s.previous.reports[m], now = s.reports[m];
+        if (!old || !now) return "";
+        const when = `${now.month} ${now.year}`;
+        // Offers arrive before shifts. A different offer is not a different answer.
+        const a = old.offer, b = now.offer;
+        if (a?.scene !== b?.scene)
+          return note(`Different offers · ${when}`, `${offerName(a)} last time. ${offerName(b)} this time.`);
+        if (a?.label !== b?.label)
+          return note(`First change · ${when}`, `${b.title} · “${a.label}” last time, “${b.label}” this time.`);
+        for (const [i,work] of now.shifts.entries()) {
+          const prior = old.shifts[i];
+          if (prior.job !== work.job || prior.pace !== work.pace)
+            return note(`First change · ${when}`, `${people[i]} went from ${shift(prior)} to ${shift(work)}.`);
+        }
+      }
+      if (!length) return "";
+      const both = length === s.m && length === s.previous.m;
+      const withIncome = s.basicIncome ? s : s.previous, without = s.basicIncome ? s.previous : s;
+      const delta = withIncome.cash - without.cash;
+      const savings = !delta ? "They finished with the same cash." :
+        withIncome.cash < 0 && without.cash < 0
+          ? `With basic income they owed ${money(Math.abs(delta))} ${delta>0?"less":"more"}.`
+          : `They had ${money(Math.abs(delta))} ${delta>0?"more":"less"} with basic income.`;
+      return note(`Same jobs, hours and choices for ${both ? "" : "the first "}${length} ${length===1?"month":"months"}.`,
+        both ? savings : `They lasted longer ${withIncome.m > without.m ? "with" : "without"} basic income.`);
+    }
     function resultsTable() {
       const runs = s.previous ? [s, s.previous] : [s];
       const row = (name, value, tone = () => "") =>
@@ -4905,6 +5246,8 @@
       s.moment = null;
       sound(s.win && !s.tragicWin ? "win" : "lose");
       const { title, reason, tip, scene } = endingText();
+      const comparison = comparePlans();
+      const nextTip = tip ? `<p class="tip"><b>Next time</b> · ${tip}</p>` : "";
       const opened = s.film === 18 && s.openedAt != null
         ? `Opened in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}` : "";
       const deal = s.share ? money(s.shareTotal) + " in monthly payments"
@@ -4930,16 +5273,21 @@
         ? `<div class="memories"><small>From Bell Street</small><ul>${runNotes.map(m => `<li>${m}</li>`).join("")}</ul></div>`
         : "";
       const picture = s.tragicWin ? "Two empty seats in the back row"
+        : s.win && s.together >= 3 ? "Jo and Kit hug in the back row of their cinema"
         : s.win ? "Jo and Kit in the back row" : "Jo and Kit outside the cinema in the rain";
       popup(
         `${s.win ? "You won" : "Game over"} · ${country.name} · ${date()}`,
         `<h2>${title}</h2>
         <p class="reason">${reason}</p>
-        <canvas id="ending" width="640" height="148" aria-label="${picture}"></canvas>
+        <canvas id="ending" width="1280" height="296" aria-label="${picture}"></canvas>
         ${resultsTable()}
-        ${tip ? `<p class="tip"><b>Next time</b> · ${tip}</p>` : ""}
+        ${comparison || nextTip}
         <details class="yearbook">
           <summary>Jo and Kit’s yearbook</summary>
+          ${comparison ? nextTip : ""}
+          ${s.lastReceipt ? `<details class="yearEnd"><summary>Final bills · ${s.lastReceipt.month} ${s.lastReceipt.year}</summary>
+            ${paidBreakdown(s.lastReceipt)}</details>` : ""}
+          ${reportLinks("yearbook")}
           <p class="footnote">${scene}</p>
           ${memoriesHtml}
           ${replayLinks()}
@@ -4995,6 +5343,7 @@
               () => {
                 move();
                 s.cash += severance;
+                s.cashSource = "Bakery payout";
                 s.payout = severance;
                 s.memories.push("Took $24 from the bakery in November.");
                 news("Jo and Kit bank the $24 bakery buyout");
@@ -5052,6 +5401,7 @@
             () => {
               s.projectorChoice = "sold";
               s.cash += 15;
+              s.cashSource = "Projector sale";
               s.memories.push("Sold Kit's dad's 16mm projector to the film school for $15.");
               news("Film school buys Dad’s projector for $15");
             },
@@ -5091,6 +5441,7 @@
       const b = calc();
       receipt(b);
       s.cash += b.net;
+      s.cashSource = null;
       s.shareTotal += b.div;
       sound("settle", b.net);
       // A month spent finishing the room is still a work month.
@@ -5111,9 +5462,12 @@
         news(s.moment[1] + " · " + s.moment[2]);
       }
       for (const [i, job] of s.roles.entries()) {
-        if (job === CINEMA ? off : s.pace[i] < 0) s.tired[i] = false;
-        else if (job !== CINEMA && s.pace[i] > 0) {
+        if (job === CINEMA ? off : s.pace[i] < 0) {
+          s.tired[i] = false;
+          s.tiredFrom[i] = "";
+        } else if (job !== CINEMA && s.pace[i] > 0) {
           s.tired[i] = true;
+          s.tiredFrom[i] = "working late";
           news(people[i] + " worked late. Regular pay drops by $1 until they rest.");
         }
         s.pace[i] = 0;
@@ -5208,7 +5562,7 @@
         !e.repeat &&
         e.code === "Space" &&
         !$("modal").open &&
-        !$("atlas").open && !$("night").open &&
+        !$("atlas").open && !$("night").open && !$("paid").open &&
         !e.target.closest("button,[role=button]")
       ) {
         e.preventDefault();
@@ -5275,8 +5629,12 @@
       }));
     }
     function wireStreet() {
-      addEventListener("pointerdown", e => { $("paid").hidden = true; if(!e.target.closest("#inspect")) inspect(); }, true);
-      addEventListener("keydown", () => { $("paid").hidden = true; inspect(); }, true);
+      // Holding a key must never dismiss a report or accept a new offer.
+      addEventListener("keydown", e => {
+        if (e.repeat && (e.key === "Enter" || e.code === "Space")) e.preventDefault();
+      }, true);
+      addEventListener("pointerdown", e => { if(!e.target.closest("#inspect")) inspect(); }, true);
+      addEventListener("keydown", () => inspect(), true);
       for (const [id, name] of places.entries()) {
         const b = document.createElement("button");
         b.id = "dest" + id;
@@ -5296,11 +5654,17 @@
       addEventListener("keydown", e => {
         if (practice || !s || s.end || e.altKey || e.ctrlKey || e.metaKey ||
             document.querySelector("dialog[open]") || e.target.closest("input,textarea,select,[contenteditable]")) return;
+        const explainKeys = () => {
+          if (showTips && !s.m && !s.moved && !priority && !s.pace.some(Boolean) && !$("hint").classList.contains("urgent"))
+            $("suggestion").textContent = "J/K select · ← → jobs · Enter assigns";
+        };
+        if (e.key === "Tab" || e.key === "ArrowLeft" || e.key === "ArrowRight") explainKeys();
         if (e.code === "KeyJ" || e.code === "KeyK") {
           e.preventDefault();
           const button = $(e.code === "KeyJ" ? "who0" : "who1");
           button.click();
           button.focus();
+          explainKeys();
           return;
         }
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -7150,9 +7514,62 @@
             0.65,
           );
     }
+    // Jo's blue sleeve crosses Kit's back. His far hand rests on her shoulder.
+    function backRowHug(c, t) {
+      const fill = (col,path) => { c.fillStyle=col; c.fill(new Path2D(path)); };
+      const dark="#091624", edge="#ffdf9e", hem="#a74631", cap="#365f6f";
+      const breath=Math.sin(t*1.75), lean=Math.sin(t*.83);
+      c.save();
+      c.translate(101+lean*1.5,4+breath*.65);
+      c.rotate(lean*.022);
+      fill(dark,"M-39 90 L-38 50 Q-37 40 -24 38 L-22 25 L16 24 L24 37 Q38 38 43 51 L49 90Z");
+      fill(cap,"M-37 84 L-36 50 Q-35 41 -24 40 L-11 39 L2 64 L-2 85Z");
+      fill("#1b3545","M-37 85 L-35 54 L-29 63 L-23 51 L-13 83Z");
+      fill("#b4e0d6","M-37 57 L-37 49 Q-35 39 -23 40 L-24 43 L-32 46Z");
+      // Kit, turned away from the screen.
+      fill(hem,"M-4 86 L-6 49 L3 36 L24 35 Q38 39 41 51 L47 86Z");
+      fill("#e37141","M25 37 Q41 38 42 54 L42 70 L38 64 L30 48 L18 41Z");
+      fill("#702d2b","M8 52 L24 46 L37 72 L43 83 L-5 83 L-7 56Z");
+      fill(edge,"M20 34 Q42 36 43 55 L39 51 L34 43 L23 39Z");
+      c.save(); c.translate(-breath*.49,0); c.rotate(.11);
+      fill(dark,"M-7 28 L-7 9 L-2 9 L-5 4 L6 6 L10 1 L17 4 L28 4 L26 8 L33 10 L29 17 L30 24 L24 34 L10 38 L0 30Z");
+      fill("#f0bf75","M-6 9 L0 9 L-4 5 L6 6 L10 1 L17 4 L28 4 L26 8 L33 10 L28 15 L26 11 L19 8 L15 9 L10 5 L5 9Z");
+      fill("#e7a16c","M-4 17 L5 21 L9 26 Q10 20 13 23 Q16 27 10 29 L8 34 L-2 32 L-7 26 L-9 25Z");
+      fill(dark,"M-5 21 L0 23 L-4 23Z");
+      c.restore();
+      c.save();c.translate(breath*.65,breath*.32);c.rotate(-.12);
+      fill("#ab5a28","M-6 30 L5 33 L21 31 L28 27 L30 36 L21 41 L-2 41Z");
+      fill("#e8a43e","M-6 30 L7 34 L22 31 L28 27 L30 34 L22 38 L4 40 L-6 37Z");
+      fill(edge,"M-5 30 L8 33 L22 30 L28 27 L28 30 L23 32 L7 36Z");
+      c.restore();
+      // Jo shuts her eyes as she tucks her cheek into the scarf.
+      c.save();c.translate(-12+breath*.5,30);c.rotate(.26+lean*.02);
+      fill(dark,"M-16 -3 Q-20 -19 -5 -21 Q8 -23 15 -13 L13 -6 L18 -1 L14 8 L7 15 L-22 16Z");
+      fill("#ffe1ac","M-6 -5 L11 -13 L13 -5 L16 -1 L13 0 L11 7 L5 9 L1 6Z");
+      fill("#db8f62","M-6 -5 L-2 -7 L5 6 L1 6Z");
+      fill(dark,"M4 -5 Q8 -3 11 -6 Q9 -1 4 -5Z");
+      fill("#9a5141","M9 3 L13 2 Q12 4 9 3Z");
+      fill("#527f89","M-20 13 L-15 -6 L-14 4 L-9 13 L-18 10Z");
+      fill(dark,"M-21 -9 L-18 -18 Q-11 -27 3 -25 L13 -20 L17 -16 L24 -15 L14 -11 L-16 -6Z");
+      fill(cap,"M-18 -10 L-17 -17 Q-10 -27 2 -24 L14 -17 L11 -15Z");
+      fill("#97c7c6","M-20 -9 L-5 -14 L14 -18 L21 -15 L12 -13 L-16 -8Z");
+      fill("#ffedc3","M-17 -17 Q-10 -27 3 -24 L10 -20 Q-3 -24 -17 -15Z");
+      c.restore();
+      fill("#d46038","M-38 59 Q-44 58 -41 52 L-34 44 L-29 47Z");
+      fill("#f0ac78","M-39 50 L-35 42 L-30 40 L-24 41 L-24 44 L-29 44 L-34 50Z");
+      // Her near arm tightens, the hand following the upper sleeve.
+      c.translate(0,breath*.75);
+      fill(dark,"M-27 51 Q-21 41 -10 49 L3 59 L20 53 L31 63 L12 73 Q2 78 -7 73 L-26 63Z");
+      fill(cap,"M-26 51 Q-20 43 -12 49 L3 61 L20 55 L26 64 L7 73 Q2 75 -7 71 L-23 62Z");
+      fill("#224252","M-24 58 L-3 68 L9 69 L22 63 L24 65 L6 74 L-6 72Z");
+      fill("#9cc9c6","M-23 48 Q-16 44 -9 50 L4 60 L21 54 L20 57 L3 63 L-12 51Z");
+      fill("#ffe1ac","M20 55 L24 50 L28 47 L30 48 L28 52 L36 49 L38 51 L32 54 L39 52 L40 55 L36 58 L37 59 L30 63 L25 63Z");
+      fill("#cb8459","M25 61 L32 59 L40 55 L35 60 L29 63 L25 63Z");
+      c.restore();
+    }
     function finale(c, t) {
       c.save();
-      c.scale(2, c.canvas.height / 84);
+      c.scale(c.canvas.width / 320, c.canvas.height / 84);
       const block = (color, x, y, w, h) => {
         c.fillStyle = color;
         c.fillRect(x, y, w, h);
@@ -7256,9 +7673,17 @@
         }
         c.globalAlpha = 1;
         block(paper, 162, 9, 121, 43);
+        // The same red umbrella, printed on the last frame of the reel.
+        c.save();
+        c.translate(222,23);c.rotate(-.13);
+        c.fillStyle="#d83b2c";
+        c.fill(new Path2D("M-13 1 Q-9 -7 0 -7 Q9 -7 13 1 Q8 -1 5 1 Q0 -1 -5 1 Q-10 -1 -13 1"));
+        c.strokeStyle=ink; c.lineWidth=.86;
+        c.stroke(new Path2D("M0 -7 L0 -9 M0 0 V5 Q-2 8 -3 5"));
+        c.restore();
         c.fillStyle = ink;
-        c.fillText("BELL STREET", 223, 34);
-        stroke(c, red, .8, 204, 39, 242, 39);
+        c.font = "italic 12px 'Newsreader', Georgia, serif";
+        c.fillText("One More Block", 223, 43, 108);
         for (const x of [8, 20]) {
           oval(c, dusk, x, 10, 5.5);
           oval(c, ink, x, 10, 2);
@@ -7273,9 +7698,17 @@
             oval(c, color, x, y + 11, 9 + row, 9);
           }
         }
-        partner(c, 0, 90, 98, t, "calm", "rest", 1.56, 1);
-        partner(c, 1, 122, 98, t, "calm", "rest", 1.5, 1);
+        if (s.together >= 3) backRowHug(c, t);
+        else {
+          partner(c, 0, 90, 98, t, "calm", "rest", 1.56, 1);
+          partner(c, 1, 122, 98, t, "calm", "rest", 1.5, 1);
+        }
         for (const x of [90, 122]) {
+          if (s.together >= 3) {
+            oval(c, "#8c3930", x-5, 85, 14.8, 8);
+            oval(c, "#291925", x-5, 86, 14.8, 8);
+            continue;
+          }
           block(red, x - 11, 74, 22, 10);
           block(shadow, x - 9, 76, 18, 8);
           block(ink, x - 13, 78, 3, 6);
@@ -9153,12 +9586,15 @@
     }
 
     // Keep a scene above a pending choice. Closing it never accepts that choice.
+    const footstep = 66/116; // 66 pavement units between steps at 116 units a second
+    const filmLines = ["Wasn’t that your street?", "Three blocks ago."];
+    const nightLength = { roof:7, three:12, opening:20 };
     const nights = {
       roof: ["Their first evening", "Jo and Kit watch the last ferry cross the river. Jo leans against Kit."],
-      three: ["Three evenings together", "Lanterns drift above the roof as Jo rests her head on Kit’s shoulder."],
-      opening: ["Opening night", "On screen, the last ferry passes their roof."],
+      three: ["Three evenings together", "Kit offers Jo a hand. They waltz at the aquarium as a manta ray glides overhead."],
+      opening: ["Opening night", `In One More Block two strangers share a red umbrella. “${filmLines[0]}” “${filmLines[1]}” They kiss in the rain.`],
     };
-    let nightTime = 0, paintedAt = -1;
+    let nightTime = 0, paintedAt = -1, playMotion = false, nightTake = 0;
     function replayLinks() {
       const earned = ["roof","three","opening"].filter(name =>
         name === "opening" ? s.film === 18 : s.together >= (name === "three" ? 3 : 1));
@@ -9166,11 +9602,11 @@
         ? `<details class="replays"><summary>Watch again</summary>${earned.map(name =>
           `<button onclick="playNight('${name}')">${nights[name][0]}</button>`).join("")}</details>` : "";
     }
-    function earnedNight(run, film, evenings) {
+    function earnedNight(run, film, evenings, afterFilm=s.film, afterEvenings=s.together) {
       if (run !== s || practice || (s.end && !s.win)) return;
-      const name = film < 18 && s.film === 18 ? "opening" :
-        evenings < 3 && s.together >= 3 ? "three" :
-        evenings === 0 && s.together > 0 ? "roof" : "";
+      const name = film < 18 && afterFilm === 18 ? "opening" :
+        evenings < 3 && afterEvenings >= 3 ? "three" :
+        evenings === 0 && afterEvenings > 0 ? "roof" : "";
       if (!name) return;
       // The Gazette keeps the written version. Don't ask for a second dismissal.
       if (s.moment && (s.moment[0] === 18 || s.moment[0] === 0)) {
@@ -9179,7 +9615,7 @@
       }
       playNight(name);
     }
-    function playNight(name) {
+    function playNight(name, motion=false) {
       const panel = $("night");
       panel.dataset.scene = name;
       $("nightName").textContent = nights[name][0];
@@ -9187,30 +9623,42 @@
       const backRow = evenings >= 3 ? "Jo leans on Kit’s shoulder in the back row."
         : evenings ? "Jo and Kit watch side by side." : "The hall is full except for Jo and Kit’s two empty seats.";
       $("nightFilm").setAttribute("aria-label", (name === "opening" ? backRow + " " : "") + nights[name][1]);
-      $("nightNote").textContent = name === "opening" ? money(3+s.ticketBonus) + " a month in ticket sales" : "";
+      $("nightNote").textContent = name !== "opening" ? "" : s.end && s.openedAt === 23
+        ? "The lights go down on the last night of December." : money(3+s.ticketBonus) + " a month in ticket sales";
       nightTime = 0;
       paintedAt = -1;
-      panel.showModal();
+      playMotion = motion;
+      if (!panel.open) panel.showModal();
       $("nightDone").focus({preventScroll:true});
       paintNight(0);
-      sound("afterhours", name);
+      nightTake++;
+      refreshSoundscape();
     }
     function paintNight(dt) {
-      const still = reduceMotion.matches;
+      const still = reduceMotion.matches && !playMotion;
+      const panel = $("night"), name = panel.dataset.scene;
       nightTime += dt;
       const film = $("nightFilm");
       const ratio = Math.min(devicePixelRatio || 1, 2, 1600/film.clientWidth, 1450/film.clientHeight);
       const w = Math.round(film.clientWidth*ratio), h = Math.round(film.clientHeight*ratio);
       if (!w || !h) return;
-      const t = still ? 5.5 : nightTime;
+      // Keep 24 fps on a 60 Hz display by alternating two and three refreshes per frame.
+      const t = still ? (name==="opening" ? 18 : 5.5) : Math.floor(nightTime*24)/24;
+      const playing = !still && (name==="opening" ? t<17.72 : name==="three" && t<7.63);
+      if (paintedAt<0 || playing!==panel.hasAttribute("data-playing")) {
+        panel.toggleAttribute("data-playing",playing);
+        $("nightDone").textContent = playing ? "Skip" : "Continue ›";
+      }
+      const play = $("nightPlay");
+      if (play.hidden === still) play.hidden = !still;
       if (film.width !== w || film.height !== h) {
         film.width = w; film.height = h;
-      } else if (paintedAt >= 0 && Math.abs(t-paintedAt) < 1/24) return;
-      drawNight(film.getContext("2d"), $("night").dataset.scene, t, countries.indexOf(country), s.openingEvenings ?? s.together);
+      } else if (t===paintedAt) return;
+      drawNight(film.getContext("2d"), name, t, countries.indexOf(country), s.openingEvenings ?? s.together);
       paintedAt = t;
     }
 
-    // Bell Street after hours. The picture on opening night is the view from their roof.
+    // Bell Street after hours.
     // Everything on this reel is decorative. Animation never samples the game's random deck.
     function drawNight(c, kind, time, city, evenings) {
       const {width, height} = c.canvas;
@@ -9255,16 +9703,15 @@
         glow(x,y,13*r,"#f2a945",.4);
         dot("#ffc35770",x,y,r*1.7); dot("#fff1c7",x,y,r);c.restore();
       }
-      // The same moon crosses both the roof and the little film.
-      function harbor(w,h,film) {
-        const water = h * (film ? .72 : .60), mx=w*.345, my=water*(film?.48:.59), mr=Math.min(w*.081,h*.103);
-        const day = film ? Math.floor(t * 15) / 15 : t;
+      function harbor(w,h) {
+        const water = h*.60, mx=w*.345, my=water*.59, mr=Math.min(w*.081,h*.103);
+        const day = t;
         rect(band(0,water*1.07, voidInk, tones[0], tones[1], tones[2],tones[3]),0,0,w,water+3);
         glow(mx,my,mr*5,tones[5],.26);
         glow(w*.74,water,w*.36,tones[3],.19);
         for(let i=1;i<=186;i++){
           const x=noise(i)*w, y=noise(i+287)*water*.85;
-          const size=(.38+noise(i+45)**5*1.34)*(film?.78:1);
+          const size=.38+noise(i+45)**5*1.34;
           c.save();c.globalAlpha*=(.6+.28*sin(day*.96+i*73))*(1-y/water*.66);
           dot(i%7?"#f9f6d6":tones[5], x,y,size);
           if(i%29===0){
@@ -9405,7 +9852,7 @@
         }
       }
       function roof() {
-        harbor(W,H,false);
+        harbor(W,H);
         const y=H*.83, x=W*.55, size=Math.min(W/860,H/680)*1.15;
         // Rooftop silhouettes. The railing meets the figures at the elbow.
         for (const side of [0,1]){
@@ -9442,23 +9889,683 @@
           }
           c.restore();
         }
-        if(kind==="three"){
-          for(let i=0;i<29;i++){
-            const f=(noise(i+214)+t*.021)%1, lx=(noise(201+i)*.86+.08)*W+sin(t*.53+i)*13;
-            const ly=(.77-.76*f)*H,r=(2+noise(i+519)*6)*Math.min(1,H/650);
-            c.save();c.globalAlpha*=Math.min(1,sin(f*Math.PI)*4)*ease(.55,2.8);
-            glow(lx,ly,r*6,"#ffac53",.65);
-            poly("#fcb053",lx-r,ly-r,lx,ly-r*1.5,lx+r,ly-r,lx+r*.68,ly+r,lx-r*.64,ly+r);
-            dot("#ffefd2",lx,ly+r*.35,r*.52,r*.72);c.restore();
-          }
-        }
         couple(x,y+5,size);
         rect(band(y+24,H-y-24,"#060b1400","#060b14ec","#060b14"),0,y+24,W,H-y);
       }
+      // A slow waltz after hours at the aquarium.
+      function aquarium() {
+        const floor = H*.805, water = floor-12;
+        const size = Math.min(W/450,H/605), tall=Math.max(0,1-W/H);
+        const mint="#bcf9db", deep="#071a2c", ink="#061020";
+        const light = ["#9fe7cb","#94f5cc","#fae3ae"][city];
+        rect(band(0,water,"#092435","#126176","#28868d","#165a69","#0b3045"),0,0,W,H);
+        const sun=W*(.41+.035*sin(t*.5));
+        glow(sun,.02*H,Math.max(W*.54,H*.81),light,.96);
+        glow(W*.48,H*.58,Math.min(W*.68,H*.61),light,.44);
+        // Flickering seams on the water surface, with long columns of broken light.
+        for(let i=0;i<32;i++){
+          const u=noise(i+378), x=W*u, dw=W*(.005+.07*noise(i+20));
+          const drift=(x-W*.68)*.44+H*.042*sin(i*14+t*.51);
+          c.save(); c.globalAlpha*=.085+.11*sin(i+t*.67)**2;
+          poly(band(0,water,light,light+"00"),x,-1,x+dw,-1,x+drift+dw*1.8,water,x+drift,water);
+          c.restore();
+        }
+        for(let i=0;i<136;i++){
+          const x=W*noise(i+912)+sin(i*13+t*.83)*9, y=(.008+.055*noise(i+125)**2)*H;
+          const len=7+noise(i*5)*76;
+          poly(i%2?"#caffd938":"#10465635",x-len,y,x,y-1.5+sin(i+t)*2,x+len*.6,y,x+12,y+3);
+        }
+        // Small silver fish bank as a school, the highlights rolling across them in a wave.
+        function shoal(n,layer) {
+          for(let i=0;i<n;i++){
+            const v=noise(i*3+7*layer), k=noise(i+543);
+            const u=(v+1+(layer?1:-1)*(t*(.024+.005*k)%1))%1;
+            const x=(u*1.1-.05)*W;
+            const y=(layer?.42-.18*u:.23+.15*u)+.095*sin(u*5+t*.36+layer*2)
+              +(k-.5)*(.06+.2*noise(i+91))+.012*sin(t*1.5+i*3);
+            c.save(); c.translate(x,y*water);c.rotate((layer?-.18:.15)+.23*cos(u*5+t*.36+layer*2));
+            const s=(.25+.78*noise(i+32))*(layer?1.23:.84)*size;
+            c.scale(layer?s:-s,s);
+            c.globalAlpha*=(.24+.55*sin(4*u+t*.77+i*.36)**8);
+            const color=layer?"#d2fdda":"#083946";
+            poly(color,-6,0,-2,-2.3,3,-2,7,0,1,2,-5,1,-10,3+sin(8*t+i),-9,-3);
+            c.restore();
+          }
+        }
+        shoal(116,0);
+        // A ray seen from underneath. The wingtips lag the shoulders, then glide.
+        function ray(x,y,r,phase,far) {
+          c.save(); c.translate(x,y); c.scale(r,r); c.rotate(-.13+.067*sin(phase));
+          const beat=sin(phase), tip=sin(phase-1.1);
+          const skin=far?"#134858":"#083144", flank=far?"#1a5968":"#115169";
+          const belly=far?"#38858b":"#7ac2bd";
+          paint(`M-50 3 C-156 ${20-beat*10} -199 ${61-16*tip} -303 ${32+14*tip} C-222 ${58-16*tip} -175 ${20-beat*10} -53 -3Z`,skin);
+          paint(`M-71 -5 Q-10 ${-70+beat*14} ${28+tip*22} ${-103+tip*25} Q82 ${-137+tip*32} 121 ${-112+29*tip} Q68 ${-93+24*tip} 73 -11Z`,flank);
+          paint(`M-48 -7 Q8 ${-71+beat*16} ${27+tip*22} ${-99+tip*25} Q82 ${-135+tip*32} 122 ${-112+29*tip} Q69 ${-123+26*tip} 39 -7Z`,skin);
+          paint("M-94 4 L-75 -9 L-78 -20 L-58 -12 Q22 -59 76 -26 Q95 -31 108 -20 L98 -15 L73 -14 L74 12 Q104 28 117 7 Q117 31 87 33 L55 28 Q-16 44 -94 4Z",skin);
+          paint("M-77 3 Q-35 -16 10 -22 L57 -23 Q91 -12 77 12 L96 26 Q79 25 68 20 Q35 29 -15 26Z",belly);
+          paint("M18 -17 Q59 -28 77 -15 L68 13 L56 23 L12 21 Q31 4 18 -17Z",far?belly:"#baebce");
+          paint("M69 -15 Q75 -8 67 13 Q82 5 75 -14Z",skin);
+          dot(far?flank:mint,75,-20,2.3);
+          for(let j=0;j<5;j++){
+            const x=27+6*j;
+            paint(`M${x} -14 q6 4 1 10 M${x-3} 6 q4 5 -1 10`,null,flank,1.3);
+          }
+          const hand=147+beat*34, end=76+tip*54;
+          paint(`M-74 2 C-115 ${18+beat*24} -150 ${hand} -232 ${end} Q-170 ${hand-1} -49 ${78+beat*22} Q35 56 60 15 Q-25 -14 -74 2Z`,skin);
+          paint(`M-69 4 Q-127 ${60+beat*30} -168 ${end+21} Q-101 ${93+beat*22} -46 ${71+beat*20} Q35 49 49 19 L-8 8Z`,flank);
+          paint(`M-56 9 Q-84 ${43+beat*14} -127 ${80+beat*23} Q-17 ${70+beat*20} 38 19Z`,belly);
+          if(!far) {
+            paint("M-78 -7 Q-2 -49 59 -30 Q10 -46 -78 -7Z",mint);
+            for(let j=0;j<17;j++)dot("#135464ac",noise(j+72)*64-57,noise(j+104)*10+17,1+noise(j)*2.1);
+          }
+          c.restore();
+        }
+        const sail = ease(0,10.7)+.35*ease(10.7,17);
+        ray(W*(.77+.33*sail),water*(.28+.03*sin(.8*t)),size*.44,1.65*t+2,true);
+        ray(W*(.055+.82*sail),water*(.337+.18*tall+.029*sin(.96*t)),Math.min(W/407,H/512),1.43*t,false);
+        shoal(81,1);
+        for(let i=0;i<147;i++) {
+          const x=W*noise(i+319)+9*sin(.8*t+i), y=water*(1-(noise(i+45)+t*(.01+.021*noise(i+334)))%1);
+          dot(i%5?"#e1f9d84b":"#e2f7c3a1",x,y,.48+noise(i*9)*1.3);
+        }
+        // Reefs, large fans of kelp and the dark, curved edges of the viewing window.
+        for(const side of [0,1]) {
+          c.save(); if(side){c.translate(W,0);c.scale(-1,1)}
+          for(let j=0;j<2;j++) {
+            const color=j?deep:"#0e4052";
+            const bank=W*(j?.32:.58);
+            for(let i=0;i<27;i++){
+              const x=bank*(i/26), h=(1-x/bank)**2*(.13+.32*noise(i+748*side))*water;
+              const y=water-h;
+              dot(color,x,water,bank*.1,h*.4+9);
+              if(i%3===0)continue;
+              const a=cos(t*.69+i)*13;
+              paint(`M${x-6} ${water} Q${x+12} ${y+h*.5} ${x+a} ${y} Q${x+28} ${y+h*.47} ${x+5} ${water}Z`,color);
+            }
+          }
+          paint(`M0 0 H${W*.21} Q${W*.05} 9 ${W*.048} ${water*.34} L${W*.052} ${floor} H0Z`,ink);
+          rect("#c4f6cb40",W*.054,water*.32,1.2,water*.72);
+          c.restore();
+        }
+        rect(ink,0,water,W,H-water);
+        rect(band(floor,H-floor,"#4e888d","#1c4658","#050e20"),0,floor,W,H-floor);
+        for(let i=0;i<24;i++){
+          const x=W*noise(i+42),d=(x-sun)*.39, w=W*.12*noise(i+61);
+          poly(i%3?"#7be2cc19":"#04153128",x,floor,x+w,floor,x+w+d,H,x+d,H);
+        }
+        for(let i=0;i<4;i++)rect("#072332aa",0,floor+H*.016*i*i,W,1.8);
+        const y=floor+H*.034;
+        c.save(); c.translate(W*.5,y);c.scale(size,size);
+        c.save();c.scale(1,-.83);c.globalAlpha=.39;dance();c.restore();
+        dot("#071528ad",0,0,136,5);
+        dance();
+        c.restore();
+        rect(band(y,H-y,"#05132300","#040a1aef"),0,y,W,H-y);
+      }
+      function dance() {
+        // Feet come down on the first beat. Kit leads up, Jo steps under the arch.
+        const offer=ease(.58,1.62), reach=ease(1.35,2.45), up=ease(2.65,3.97)-ease(5.6,7.25);
+        const cross=ease(2.61,4.48), turn=ease(3.78,5.56), hold=ease(5.48,7.63);
+        const swing=sin(t*2.42)*hold, twirl=sin(Math.PI*turn), angle=turn*tau;
+        const jo=-73+19*reach+47*cross-17*hold+swing*6, kit=69-17*offer-24*hold+swing*6;
+        const handX=5-23*up+11*twirl+29*hold+swing*6, handY=-116-100*up-32*hold+sin(t*3)*1.7;
+        const dark="#040f20", skin="#f2c594", trim="#92e5d3", blue="#22677a", red="#a3382c";
+        // Two links, bent away from the chest. Both cuffs end at the same point.
+        function sleeve(x,y,hx,hy,side,col,rim) {
+          const dx=hx-x, dy=hy-y, d=Math.max(1,Math.hypot(dx,dy));
+          const bend=Math.sqrt(Math.max(0,40*40-d*d*.25))*.79;
+          const ex=(x+hx)*.5-side*dy*bend/d, ey=(y+hy)*.5+side*dx*bend/d;
+          c.save(); c.lineJoin="round"; c.lineCap="round";
+          const path=`M${x} ${y} L${ex} ${ey} L${hx} ${hy}`;
+          paint(path,null,dark,16); paint(path,null,col,12);
+          c.translate(0,-4.4);paint(path,null,rim,1.9);c.restore();
+          dot(skin,hx,hy,5,4.3);
+        }
+        let kitArm;
+        function dancer(isKit) {
+          const dir=isKit?-1:1, x=isKit?kit:jo;
+          const near=isKit?offer:reach, side=isKit?-1:cos(angle);
+          const away=Math.max(0,-Math.sin(angle));
+          const step=isKit?offer+hold:reach+cross*2+hold;
+          const beat=sin(step*Math.PI), bounce=Math.abs(beat)*3;
+          const h=(isKit?0:11)-bounce+Math.sin(t*3.65)*1.6;
+          const lean=(isKit?7*offer:4*reach)+hold*5+swing*2*dir;
+          const color=isKit?red:blue, front=isKit?"#db5b39":"#419298", edge=isKit?"#ffbd68":trim;
+          const shoulder=x+dir*lean*.72, sy=h-151;
+          const hx=handX+(isKit?2:-2), hy=handY+(isKit?0:3);
+          const freeX=x-dir*(25+(isKit?4:57*twirl))+dir*(isKit?90:64)*hold;
+          const freeY=h-86-(isKit?28:42)*hold-(isKit?0:32)*twirl;
+          const hand=x+dir*23+(hx-x-dir*23)*near, wrist=sy+68+(hy-sy-68)*near;
+          const behind=isKit || sin(angle)<-.06;
+          if(behind) sleeve(shoulder,sy,hand,wrist,dir,color,edge);
+          else sleeve(shoulder,sy,freeX,freeY,-dir,"#122c42",blue);
+          c.save(); c.translate(x,0);
+          for(const leg of [-1,1]){
+            const lift=13*Math.max(0,leg*beat)+twirl*(leg===1?16:0)+
+              (!isKit && leg===-1 ? 15*hold*(.65+.35*swing) : 0);
+            const foot=leg*(14+9*near-8*hold)*side+8*beat+(isKit?0:-9*twirl)-dir*lift;
+            const knee=foot*.42+dir*lift*1.2;
+            paint(`M${leg*8} ${h-91} L${knee} ${-48-lift*.25} L${foot} ${-6-lift}`,null,dark,isKit?14:10);
+            c.save(); c.translate(foot,-lift); c.scale(side>=0?1:-1,1);c.rotate(-.02*lift);
+            paint("M-7 0 L-6 -14 L4 -14 L7 -7 L16 -4 L17 0Z",dark);
+            line("#5c968e",1,-5,-13,3,-13);c.restore();
+          }
+          c.translate(0,h);c.scale(dir,1);c.transform(1,0,-lean/183,1,0,0);
+          if(isKit) {
+            paint("M-14 -166 L8 -167 L20 -146 L15 -100 L24 -72 L-29 -72 L-22 -117 L-24 -149Z","#702930",dark,3);
+            paint("M-10 -163 L13 -162 L20 -143 L13 -125 L17 -86 L-3 -80 L-14 -127Z",red);
+            paint("M-9 -161 L15 -162 L4 -144 L9 -137 L1 -110Z",front);
+            line(edge,2,17,-141,12,-111);
+            line("#3a1921",3,-24,-105,-12,-100);
+            for(let j=0;j<3;j++)dot("#ffc57b",6,-123+j*13,1.5);
+          } else {
+            const out=twirl*28;
+            paint(`M-13 -165 L10 -164 L20 -141 L12 -115 Q20 -97 ${37+out} -59 Q6 ${-48+twirl*12} ${-44-out} ${-62-twirl*18} L-15 -116 L-21 -145Z`,"#102d44",dark,2.7);
+            paint(`M-11 -161 L14 -155 L13 -112 L${32+out} -62 L1 -57 L-12 -76 L-6 -60 L${-31-out} ${-63-twirl*15} L-13 -118Z`,blue);
+            paint(`M10 -118 L${33+out} -62 L18 -60 L1 -118Z`,front);
+            line(trim,1.8,13,-114,34+out,-62);
+            line(dark,5,-15,-115,14,-114);line("#d8ba73",2,1,-115,7,-115);
+          }
+          // The brim, nose and scarf turn in depth. Don't flatten the head on the half turn.
+          c.save();c.translate(-1,-182);c.rotate(.08*near+hold*.23+(isKit?.09:-.22)*up);
+          const face=side*dir;
+          if(!isKit)paint(`M-19 -9 Q-20 6 ${-30-23*twirl} 23 L4 29 L17 11 L17 -12Z`,dark);
+          paint("M-20 -3 L-15 -18 L2 -23 L17 -15 L18 8 L11 19 L-10 19 L-19 9Z",dark);
+          if(away<.85){
+            c.save();c.translate(face*8,0);c.scale((face<0?-1:1)*(1-.77*away),1);
+            paint("M-12 -4 L7 -10 L9 0 L14 4 L9 6 L6 15 L-1 15 L-9 8Z",isKit?"#d69265":skin);
+            paint("M-11 -4 L-3 8 L5 15 L-5 14 L-13 6Z","#ac674f");
+            line(dark,1.9,1,0,6,-1);
+            c.restore();
+          }
+          if(isKit){
+            paint("M-22 -4 L-19 -19 L-12 -18 L-11 -24 L-3 -22 L9 -25 L10 -21 L22 -17 L19 -9 L-3 -7 L-11 -1Z",dark);
+            paint("M-21 -12 L-19 -19 L-12 -18 L-11 -24 L-3 -22 L9 -25 L10 -21 L22 -17 L14 -17 L7 -21 L-4 -18 L-10 -20 L-12 -15 L-17 -16Z",trim);
+          }else{
+            paint("M-21 -8 L-18 -19 Q2 -31 17 -18 L22 -9Z",blue);
+            paint("M-20 -13 L-18 -19 Q0 -31 17 -18 Q1 -26 -20 -13Z","#dfffe6");
+            poly(trim,-22,-11,18,-12,21+10*face,-9,-21+10*face,-7);
+          }
+          c.restore();
+          if(isKit) {
+            const end=sin(t*2)*4;
+            poly("#ce792a",-19,-171,16,-165,23,-156,-15,-158,-34,-140,-48,-139+end,-42,-151+end,-29,-155);
+            poly("#ffcc60",-19,-171,17,-166,22,-159,-18,-164,-32,-149,-46,-144+end,-42,-151+end,-28,-156);
+          }else paint("M-14 -163 L11 -168 L18 -156 L-13 -157Z","#bde2cf");
+          c.restore();
+          if(isKit) kitArm=()=>sleeve(shoulder+9,sy+6,freeX,freeY,1-2*hold,color,edge);
+          else if(behind)sleeve(shoulder-9,sy+6,freeX,freeY,-1,color,edge);
+          else sleeve(shoulder-9,sy+4,hand,wrist,dir,color,edge);
+        }
+        dancer(true);
+        if(hold<.31)kitArm();
+        dancer(false);
+        if(hold>=.31)kitArm();
+      }
+      // One More Block, a short made for the first screening. All distances in
+      // the tracking shot are measured on the pavement, including the footfalls.
+      function oneMoreBlock(w,h,push) {
+        const ink="#081822", cream="#fff0bc", scarlet="#ec4133";
+        const last=t>=14.45, cut=t>=6.38 && !last;
+        const smile=ease(10.96,12.32), meet=ease(12.25,14.18);
+        const tilt=ease(12.83,14.35);
+        const paper="#ffe6af", green="#143c3a";
+        const unit=Math.min(w/(686-320*push),h/(596-105*push));
+        const floor=Math.min(h*.81,h*.504+175*unit);
+        const move=(last?8:t)*66/footstep, center=w*(.684-.17*push);
+        const wide=w/unit, high=h/unit, feet=floor/unit;
+        // The tram has passed the corner by the time we come back to the street.
+        function row() {
+          const x0=Math.floor(move/420);
+          for(let i=x0-1;i<x0+wide/420+2;i++){
+            const a=420*i-move, lit=i%2===0;
+            c.save(); c.translate(a,-41);
+            rect(lit?"#133433":"#10232b",-1,-high,422,high);
+            for(let j=0;j<4;j++){
+              const y=-286-130*j;
+              for(let k=0;k<4;k++){
+                const x=23+102*k;
+                const on=noise(17*i+4*j+k)>.61;
+                rect(on?"#d18248":"#214441",x,y-89,65,82);
+                rect(on?"#f6cd80":"#132d31",x+6,y-86,52,64);
+                rect(ink,x+27,y-90,5,83);rect(ink,x-4,y-25,74,4);
+              }
+              rect("#081920",0,y,420,10);
+            }
+            rect(ink,0,-266,420,270);
+            rect(lit?"#36887a":"#81623b",11,-245,399,232);
+            rect(band(-224,220,...(lit?["#fdd992","#df8752","#622c2a"]:["#89deab","#438f77","#1b443f"])),18,-225,384,213);
+            rect(lit?"#fff1a8":"#bcffbf",20,-219,372,7);
+            // Separate panes with dark transoms, a counter and pendant lights.
+            for(let j=0;j<3;j++){
+              const x=78+j*131;
+              line(ink,2,x,-218,x,-155);
+              poly(ink,x-25,-136,x-4,-158,x+4,-158,x+25,-136);
+              dot(cream,x,-135,14,3.5);glow(x,-133,48,"#ffce75",.57);
+              if(noise(i*5+j)>.33){
+                dot("#19282a",x+24,-86,15,18);dot("#19282a",x+26,-50,27,32);
+              }
+              rect(ink,x-65,-224,8,211);
+            }
+            rect(ink,12,-169,396,6);rect(ink,10,-58,400,50);
+            for(let j=0;j<7;j++){
+              const x=24+noise(j+81*i)*359;
+              rect("#193332",x,-71,7,14);rect("#193332",x+2,-80,3,11);
+              rect("#d3d27a",x,-66,6,3);
+            }
+            poly(lit?"#53292c":"#1a4541",-4,-265,424,-265,440,-227,-15,-227);
+            rect(lit?"#ca4e37":"#336e62",-14,-228,454,14);
+            rect("#0b1c25",0,-300,19,300);
+            rect("#10202a",328,-238,66,235);
+            rect("#1e3c3e",338,-200,43,108);
+            line("#f8e19b",2,343,-98,343,-73);
+            // Vertical neon reflected in the shop on the opposite corner.
+            rect("#071825",52,-419,62,182);
+            rect(lit?"#985338":"#22605a",58,-412,50,169);
+            for(let j=0;j<3;j++){
+              const y=-382+j*54;
+              glow(81,y,88,lit?"#ff633b":"#57ffc3",.49);
+              c.beginPath();
+              if(lit)c.arc(83,y,15,0,tau);
+              else { c.moveTo(63,y); c.lineTo(81,y-18); c.lineTo(100,y); c.lineTo(81,y+18); c.closePath() }
+              c.lineWidth=4;c.strokeStyle=lit?"#ffca79":"#9cffe0";c.stroke();
+              if(lit)line(c.strokeStyle,2.5,62,y,103,y);
+              else line(c.strokeStyle,2.5,78,y+8,89,y-7);
+            }
+            rect(ink,398,-high,12,high);rect("#29635a",399,-high,3,high);
+            c.restore();
+          }
+        }
+        function street() {
+          rect("#0e2a2d",0,0,w,h);
+          c.save(); c.translate(0,floor); c.scale(unit,unit);
+          rect(band(-45,high-feet+45,"#315955","#1c4945","#0a1c26"),0,-45,wide,high+48);
+          c.save(); c.translate(0,-82); c.scale(1,-1);c.globalAlpha=.53;row();c.restore();
+          row();
+          for(let i=0;i<5;i++){
+            const y=-410+i*11;
+            const sag=74+i*5;
+            const x=-(move*.69%804);
+            for(let j=x-804;j<wide+804;j+=804) {
+              paint(`M${j} ${y} q402 ${sag} 804 0`,null,i?"#071b24":"#3e6354",i?2.6:5);
+            }
+          }
+          for(let i=0;i<wide+650;i+=650){
+            const x=i+110-(move%650);
+            rect(ink,x,-465,9,429);rect("#446b54",x+1,-448,2,398);
+            paint(`M${x+4} -432 q9 -41 56 -29 l9 5`,null,ink,8);
+            poly(ink,x+38,-442,x+57,-463,x+76,-463,x+98,-442);
+            dot(cream,x+69,-443,22,4);glow(x+69,-435,163,"#ffe090",.45);
+            poly("#ffde7721",x+48,-442,x+93,-442,x+215,-14,x-85,-14);
+          }
+          // Long pools of light broken by the edge of the kerb.
+          for(let j=0;j<8;j++)rect(j%2?"#f9dda145":"#081922bc",0,-43+j*2.4,wide,2);
+          for(let j=0;j<wide+240;j+=186){
+            const x=j-move%186;
+            line("#0b212899",2,x,-34,x+(x-wide*.5)*.31,high-feet);
+          }
+          for(let i=0;i<108;i++){
+            const x=(noise(i+68)*wide+wide-move%wide)%wide, y=noise(i+87)*(high-feet+29)-22;
+            rect(i%3?"#f1dd8a42":"#0b25317a",x,y,4+noise(i+36)*85,1.2+noise(i+144)*2.6);
+          }
+          c.restore();
+        }
+        function rain(near=false) {
+          const u=Math.max(.5,Math.min(w/600,h/372));
+          const len=(near?24:15)*u;
+          c.beginPath();
+          for(let i=0;i<(near?63:325);i++){
+            const speed=(.77+noise(i+84)*.57)*(near?970:750)*u;
+            const x=(noise(i+1046)*(w+len)+w+len-t*.267*speed%(w+len))%(w+len), y=(noise(i+88)*(h+len)+t*speed)%(h+len);
+            c.moveTo(x,y-len);c.lineTo(x-len*.267,y);
+          }
+          c.strokeStyle=near?"#d5fae644":"#c3f9d163";c.lineWidth=(near?1.28:.75)*u;c.stroke();
+        }
+        // Eight ribs fold out from one ferrule. Tipping it towards the camera
+        // brings the canopy between us and the two faces.
+        function umbrella(x,y,s,angle,tip) {
+          c.save(); c.translate(x,y); c.scale(s,s);c.rotate(angle);
+          c.scale(1,1+.43*tip);
+          paint("M-169 17 C-153 -43 -92 -83 0 -85 Q139 -76 169 17 Q136 -8 95 11 Q45 -11 0 10 Q-48 -13 -93 12 Q-134 -6 -169 17Z","#921e28");
+          paint("M-169 17 C-157 -47 -86 -90 0 -85 Q-131 -66 -93 12 Q-132 -5 -169 17Z","#ce2b29");
+          paint("M-93 12 Q-106 -61 0 -85 Q-7 -37 0 10 Q-49 -11 -93 12Z",scarlet);
+          paint("M0 -85 Q93 -72 95 11 Q47 -11 0 10Z","#fd6239");
+          paint("M0 -85 Q137 -77 169 17 Q145 -6 95 11 Q96 -58 0 -85Z","#d33227");
+          paint("M-169 16 Q-141 -58 -41 -79 Q-141 -65 -169 16Z","#fc8355");
+          paint("M4 -85 Q124 -80 163 0 Q124 -72 4 -85Z","#ffb170");
+          paint("M-94 12 Q-102 -58 0 -85 Q86 -73 95 11 M0 -85 Q-6 -1 0 10",null,"#7d122681",1.45);
+          for(const p of [-169,-93,0,95,169])dot(ink,p,Math.abs(p)>160?17:p?12:10,1.75);
+          line(ink,3,0,-82,0,-96);dot("#ffdb88",0,-95,1.9);
+          c.restore();
+        }
+        function walkers() {
+          const gait=t/(2*footstep), bob=last?1.5*sin(1.6*t):3*cos(gait*tau*2);
+          const sway=last?2*sin(1.3*t):4*sin(gait*tau);
+          const handle=6+sway, top=-284+bob+(last?56+23*(1-ease(14.88,16)):0);
+          const angle=last?-.13+.01*sway:.064+.004*sway;
+          const ax=handle+Math.sin(angle)*(156+top);
+          function walk(tall) {
+            const stride=gait+(tall?0:.57);
+            const x=last?(tall?-24:26):tall?-34:32;
+            c.save();c.translate(x,0);c.lineJoin="round";
+            if(last && !tall)c.scale(-1,1);
+            for(let j=0;j<2;j++){
+              // The planted shoe travels left at exactly the speed of the street.
+              const f=(stride+j*.5)%1;
+              const swing=Math.max(0,(f-.5)*2);
+              const rise=last?(!tall && j===0?24:0):Math.sin(swing*Math.PI)*21;
+              const toe=last?(j?-10:-23-rise):(swing?-33*cos(swing*Math.PI):33-132*f);
+              const knee=toe*.55+rise*1.47;
+              const fy=-9-rise;
+              paint(`M${j?4:-6} -121 L${knee} ${-63-rise*.45} L${toe} ${fy}`,null,j?"#0a1b24":"#102933",tall?20:14);
+              c.save(); c.translate(toe,fy);c.rotate(.034*rise);
+              paint("M-10 -5 L7 -5 L11 0 L24 3 L25 9 L-11 9Z","#081520");
+              line("#9cbba1",1,-11,8,24,8);
+              c.restore();
+            }
+            c.translate(0,bob+(tall?0:20));
+            const lean=last?10:0;
+            c.transform(1,0,-lean/235,1,0,0);
+            // Loose hems, a long pea coat and a belted, pale raincoat.
+            if(tall) {
+              paint("M-20 -222 L9 -222 L29 -192 L20 -150 L27 -64 L-52 -67 L-35 -130 L-33 -191Z",ink);
+              paint("M-19 -217 L8 -217 L22 -190 L16 -144 L18 -73 L-43 -73 L-27 -130 L-29 -164Z",green);
+              paint("M-33 -148 L-24 -192 L-19 -216 L-13 -144 L-25 -72 L-44 -72Z","#102e2f");
+              paint("M3 -215 L14 -209 L22 -181 L11 -185 L20 -180 L15 -164Z","#3d6451");
+              paint("M-22 -218 L-24 -235 L12 -234 L17 -209Z","#bc592e");
+              line("#80a973",2,-21,-218,-34,-192);
+            } else {
+              const flutter=5*sin(t*4);
+              paint(`M-19 -217 L12 -216 L23 -193 L13 -155 L34 -95 Q12 -82 ${-57+flutter} -92 L-24 -152 L-26 -205Z`,paper);
+              paint(`M-26 -200 L-15 -172 L-16 -146 L${-39+flutter} -91 L${-57+flutter} -92 L-24 -152Z`,"#b87443");
+              paint("M-19 -213 L5 -217 L17 -204 L9 -199 L17 -193 L4 -170Z","#fff7ce");
+              rect("#ad6d45",-23,-154,39,5);
+              if(!last){
+                line(ink,3,-16,-204,-29,-133);
+                paint("M-44 -142 Q-30 -148 -9 -143 L-9 -111 L-15 -106 L-49 -108Z","#863d27",ink,2);
+                rect("#cb673b",-43,-139,32,11);rect(cream,-26,-131,4,6);
+              }
+            }
+            // He ducks under the canopy when she glances up at the corner.
+            const glance=ease(4.1,5.26);
+            c.save(); c.translate(0,-235+glance*(tall?4:-2));
+            c.rotate(last?.18:.035*sin(t*3.5)+(tall?.16:-.18)*glance);
+            paint("M-19 -21 L13 -22 L20 -8 L20 -1 L26 6 L20 9 L17 20 L-7 20Z",tall?"#e0a16a":"#ffcc87");
+            line(ink,2.2,10,-3,17,-4);
+            if(tall) {
+              paint("M-26 7 Q-37 -7 -27 -17 Q-35 -30 -17 -29 Q-9 -43 2 -32 Q22 -38 25 -24 Q35 -14 14 -12 L-5 -10 L-4 5 L-13 2 L-15 15 L-21 13Z",ink);
+              dot("#ad643d",-9,5,5.4,7);line("#853b28",1.8,12,12,18,11);
+              c.beginPath();c.arc(17,-1,7,0,tau);c.lineWidth=1.6;c.strokeStyle=ink;c.stroke();
+              line(ink,1.6,-6,2,13,-3);line(cream,1.1,19,-7,22,-4);
+            } else {
+              paint("M-4 -33 Q17 -30 23 -13 L17 -10 L11 -19 L12 -9 L-3 3 Q-8 23 2 28 Q-22 40 -42 24 C-25 16 -46 -22 -4 -33Z","#351c24");
+              paint("M-37 26 Q-28 20 -30 -3 Q-31 -28 -6 -31 Q-25 -24 -22 -4 Q-18 22 -37 26Z","#6f3029");
+              dot("#ffd576",-4,10,3.3,5.5);line("#bb3b2c",2,14,12,19,11);
+            }
+            c.restore();
+            if(tall){
+              const hand=handle-x;
+              const y=-156-bob;
+              const end=last?hand+27:hand;
+              paint(`M-19 -193 L-9 -139 L${end} ${y}`,null,ink,24);
+              paint(`M-19 -194 L-8 -142 L${end-6} ${y-1}`,null,"#24504a",17);
+              dot("#df9859",end,y,8,8);
+            } else {
+              const wrist=last?34:6+7*cos(stride*tau);
+              paint(`M-12 -193 L-17 -156 L${wrist} -168`,null,"#bb8054",23);
+              paint(`M-11 -198 L-13 -158 L${wrist} -171`,null,"#ffe5ad",17);
+              dot("#ffbe73",wrist,-175,6,7);
+            }
+            c.restore();
+          }
+          walk(true);
+          line(ink,4,ax,top,handle,-142);
+          paint(`M${handle} -142 q0 18 -13 13 l-2 -5`,null,ink,4);
+          walk(false);
+          umbrella(ax,top,1,angle,last?.56:0);
+        }
+        function tracking() {
+          c.save();
+          if(last && t<15.95){
+            // Match the first frame across the cut on the red canopy, then pull clear.
+            const z=1+(Math.max(w/232,h/76)/unit-1)*(1-ease(14.45,15.95));
+            c.translate(center,floor-273*unit); c.scale(z,z); c.translate(-center,-floor+273*unit);
+          }
+          street();
+          rain();
+          c.save();c.translate(center,floor);c.scale(unit,unit);
+          dot("#0a1723ab",0,0,135,7);
+          c.save();c.globalAlpha=.41;c.scale(1,-.66);walkers();c.restore();
+          for(let j=0;j<29;j++){
+            const x=noise(j+225)*312-156;
+            rect(j%4?"#95dbb94f":"#f4b55781",x,(noise(j+219)*157+t*12)%151,noise(j+33)*58+5,1.5);
+          }
+          walkers();
+          // A raindrop breaks each reflected pool for a fraction of a second.
+          for(let i=0;i<25;i++){
+            const age=(t*2.1+noise(i*37))%1;
+            const x=(wide*noise(i+293)-move%wide+wide)%wide-center/unit;
+            const y=(high-feet)*noise(i+297);
+            c.beginPath();c.ellipse(x,y,3+age*18,1+age*2.1,0,0,tau);
+            c.lineWidth=1.3-age;c.strokeStyle="#f4eeb685";c.stroke();
+          }
+          c.restore();
+          rain(true);
+          c.restore();
+          const title=1-ease(2.24,3.18)+ease(15.57,16.62);
+          if(title>0) {
+            c.save(); c.globalAlpha*=title;
+            const shade=c.createLinearGradient(0,0,w*.60,0);
+            shade.addColorStop(0,"#021824e8");shade.addColorStop(.46,"#072426d0");shade.addColorStop(1,"#04192600");
+            rect(shade,0,0,w,h);
+            const pt=Math.min(w*.085,h*.177);
+            c.translate(w*.255,h*.47); c.rotate(-.07); c.textAlign="center";
+            c.fillStyle=cream;c.font=`italic ${pt}px 'Newsreader', Georgia, serif`;
+            c.fillText("One More",0,0,w*.408);
+            c.font=`italic ${pt*1.54}px 'Newsreader', Georgia, serif`;
+            c.fillText("Block",0,pt*1.21,w*.4);c.restore();
+          }
+        }
+        // Reverse angles. Glasses on the left, a brass earring on the right.
+        function portrait(glasses, speaking, turn) {
+          const hair=glasses?"#071722":"#311924";
+          const face=glasses?"#e1975b":"#ffbc7d", shade=glasses?"#a04c39":"#d56a49";
+          const lit=glasses?"#ffd58d":"#ffe09b";
+          const begins=glasses?9.88:7.23;
+          const talking=speaking && t>begins && t<begins+(glasses?1.06:1.37);
+          const say=talking?(.12+.88*sin((t-begins)*12)**2):0;
+          const grin=glasses?smile:.41*ease(8.14,8.99)+.59*ease(11.84,12.6);
+          const blink=at=>ease(at,at+.088)-ease(at+.104,at+.22);
+          const closed=Math.min(1,blink(glasses?9.53:8.77)+ease(glasses?12.96:13.1,13.54));
+          const shy=glasses?ease(9.25,9.55)-ease(9.71,10.16):ease(6.64,7.08)-ease(7.54,8.01);
+          const flutter=sin(t*4)*3;
+          if(!glasses) {
+            paint(`M-106 -9 C-106 96 -118 114 ${-175+flutter} 127 Q-91 175 12 131 L28 -5Z`,hair);
+            paint(`M-96 17 Q-115 130 ${-165+flutter} 127 Q-131 145 -49 129Z`,"#662337");
+          }
+          paint("M-73 -3 L-64 122 L-125 181 L69 172 L7 114 L17 58Z",shade);
+          paint("M-20 29 L29 54 L5 106 L11 138 L-39 125Z",face);
+          if(glasses){
+            paint("M-213 460 L-212 237 Q-202 168 -111 147 L-80 118 L26 137 L101 205 L158 465Z",green);
+            paint("M-152 155 L-84 118 L41 270 L-84 210 L-67 186Z","#266358");
+            paint("M-3 157 L74 174 L78 225 L69 230 L134 342Z","#477452");
+            paint("M-86 71 L14 101 L35 88 L67 206 L-28 162 L-91 119Z","#a4392a");
+            paint("M-86 71 L4 95 L34 87 L38 108 L10 109 L-61 90Z","#db6437");
+            line("#6e2f2b",4,-28,135,32,147);
+          }else{
+            paint("M-276 449 L-247 227 Q-231 173 -74 134 L25 131 L119 257 L144 450Z",paper);
+            paint("M-71 133 L41 225 L-81 200 L-75 168 L-129 156Z","#c77952");
+            paint("M-85 153 L-40 112 L9 131 L116 321 L-58 199 L-35 191Z","#fff0b7");
+            paint("M-176 171 L-157 163 L-119 315 L-131 324Z","#733227");
+          }
+          c.save(); c.translate(0,3*say+shy*8+2*sin(t*3));
+          c.rotate((glasses?.035:-.11)+shy*.118+(glasses?.13:-.16)*turn-.029*grin);
+          // Cut-paper cheek, jaw and the little wedge of light along the nose.
+          if(glasses) {
+            paint("M-82 -50 Q-42 -115 52 -83 Q84 -71 80 -23 L76 -7 L100 25 L81 33 L81 50 L76 58 L76 84 Q75 101 52 100 L-19 68 L-68 4Z",face);
+            paint("M-47 -24 L24 -56 L15 25 L-3 35 L27 80 L-14 60 L-57 18Z",shade);
+            paint("M67 -71 L80 -47 L78 -7 L100 25 L84 21 L65 -5Z",lit);
+            paint("M-17 63 L52 90 L74 81 Q73 104 50 100 L-13 70Z","#9a4d3e");
+            paint("M-89 47 L-108 -2 Q-130 -27 -113 -53 C-143 -85 -112 -116 -96 -112 Q-98 -148 -49 -140 Q-30 -167 0 -145 Q37 -160 53 -137 Q102 -138 93 -105 Q116 -75 80 -63 Q65 -48 53 -57 Q31 -43 28 -62 L3 -48 L-20 -46 L-36 14 L-66 12 L-64 46Z",hair);
+            paint("M-116 -59 Q-142 -93 -96 -112 Q-97 -145 -49 -140 Q-25 -164 -3 -146 Q-35 -149 -43 -126 Q-83 -129 -87 -101 Q-119 -101 -116 -59Z","#35736c");
+            paint("M-42 11 Q-70 -22 -76 2 Q-78 32 -45 38 L-38 27Z",shade);
+            paint("M-63 9 Q-64 -2 -52 14 L-55 24",null,"#69332c",3);
+          } else {
+            paint("M-72 -49 Q-25 -139 64 -75 Q80 -63 72 -10 L90 22 L74 29 L73 45 L68 55 L66 76 Q65 96 39 91 Q-21 77 -56 30Z",face);
+            paint("M-50 -6 L9 -45 L-14 25 Q13 78 59 89 Q16 101 -51 45Z",shade);
+            paint("M66 -44 L71 -15 L90 22 L75 18 L62 25Z",lit);
+            paint(`M-14 -23 Q-2 67 ${16+flutter} 114 Q-52 161 ${-149+flutter} 116 C-94 83 -146 -33 -93 -84 Q-62 -149 9 -133 Q68 -131 89 -57 L69 -46 L48 -71 L60 -39 L29 -30 L15 -60 L19 -26 L-5 -7Z`,hair);
+            paint(`M-131 115 C-89 74 -149 -18 -86 -92 Q-66 -124 -29 -128 C-118 -77 -53 88 ${-96+flutter} 125Z`,"#642338");
+            paint("M-93 -81 Q-64 -140 9 -133 Q31 -130 40 -119 Q-52 -148 -93 -81Z","#ca593f");
+            paint("M-24 10 Q-36 -5 -45 7 Q-50 29 -23 35Z",shade);
+            const a=-31+sin(t*5)*2.3;
+            line("#f8cb74",2,-32,30,a,42);
+            dot("#ffe397",-32,29,4);dot("#ffbf55",a,50,6.5,12);dot("#ffedac",a-2,45,2.3,5);
+            dot("#9a403b",33,29,1.7);
+          }
+          // A glance, a blink, then a smile. The doorway light runs through the lenses.
+          c.save(); c.translate(glasses?48:43,glasses?-4:-2);
+          c.rotate(.07*shy-.08*grin);
+          const brow=(glasses?-20:-17)-(speaking?3:0)+4*shy;
+          paint(`M-25 ${brow+4} Q-9 ${brow-8} 12 ${brow} L11 ${brow+3} Q-8 ${brow-2} -25 ${brow+4}Z`,hair);
+          if(closed<.95){
+            c.save(); c.scale(1,(1-closed)*(1-.38*grin));
+            paint("M-17 1 Q-2 -10 12 -1 Q4 11 -17 1Z",lit);
+            dot(hair,6-7*shy,0,5.4,6);
+            dot("#fff4cb",7-7*shy,-2,1.55);c.restore();
+          }
+          paint(`M-21 -2 L-16 0 Q-2 ${-11+closed*20+4*grin} 12 0 Q-3 ${-4+closed*18+3*grin} -16 3Z`,hair);
+          c.restore();
+          if(glasses) {
+            line(hair,4,-54,4,22,-6);
+            c.beginPath();c.arc(51,-1,29,0,tau);c.strokeStyle=hair;c.lineWidth=4;c.stroke();
+            paint("M29 -13 Q42 -33 63 -22 L29 11Z","#fff9cd31");
+            paint("M75 -14 Q95 -19 90 9",null,hair,3.5);
+            line(cream,1.5,65,-24,75,-14);
+          }
+          c.save(); c.translate(glasses?79:72,glasses?49:43);
+          const lip=glasses?"#783229":"#b02f2f";
+          paint(`M-23 ${2-8*grin} Q-15 1 -7 -2 L3 0 L1 ${4+say*8} L-8 ${6+say*7}Z`,lip);
+          paint(`M-25 ${1-9*grin} Q-15 3 1 1 Q-6 ${2+15*say} -25 ${1-9*grin}Z`,hair);
+          if(say>.38)line("#ffd8a0",1.4,-11,1,-2,1);
+          c.restore(); c.restore();
+        }
+        function closeup() {
+          const ask=t<9.26, answer=t>=9.26 && t<11.93;
+          const both=!(ask||answer);
+          // Behind the glass the trams keep moving, even during their pause.
+          rect(band(0,h,"#111b28",answer?"#287565":"#5e4539",answer?"#65b889":"#ba5939","#14252b"),0,0,w,h);
+          for(let j=0;j<17;j++){
+            const x=(noise(j+15)*w+(.1*t*w))%(w*1.14)-.07*w;
+            const y=h*(.28+.36*noise(j+44));
+            const r=Math.min(w,h)*(.012+.055*noise(j+3));
+            const color=(j%3?"#ffbd64":"#b6edaa");
+            glow(x,y,r*4,color,.59);dot(color+"91",x,y,r);
+            rect(color+"40",x-r*.65,y,r*.43,.47*h);
+          }
+          rain();
+          const unit=Math.min(w/(both?505:425),h/(both?522:444))*(1+.047*smile+.07*meet);
+          const high=h*.46, dx=both?140-57*meet:0;
+          const center=both?w*.5:w*(ask?.64:.36);
+          // Ribs seen from underneath the canopy.
+          c.save();c.translate(w*.5,high);
+          const rx=Math.max(w*.53,unit*327), edge=Math.max(high*.39,unit*123);
+          c.scale(rx/420,1);
+          paint(`M-436 -${h} H436 V${4-edge*.25} Q180 ${-edge*1.46} 0 ${-edge} Q-298 ${-edge*1.44} -436 ${-edge*.38}Z`,"#72202c");
+          paint(`M-423 -${h} H423 V${-edge*.54} Q226 ${-edge*1.85} 0 ${-edge*1.19} Q-234 ${-edge*1.72} -423 ${-edge*.57}Z`,"#9a282b");
+          for(const d of [-1,1]) {
+            line("#311f2a",5,d*393,-edge*.48,0,-edge*1.42);
+            line("#a14a38",2,d*397,-edge*.47,0,-edge*1.41);
+          }
+          c.restore();
+          line(ink,unit*5,w*.5-154*unit,0,w*.5-206*unit,h);
+          function actor(glasses,x,dy,mag=1) {
+            c.save(); c.translate(x,high+dy*unit); c.scale((glasses?1:-1)*unit*mag,unit*mag);
+            portrait(glasses,!both,meet); c.restore();
+          }
+          if(both){
+            actor(true,center-dx,-18+meet*16);
+            actor(false,center+dx,28-meet*8);
+          }else{
+            actor(answer,center,5+(answer?0:4)*sin(t*2));
+            // The soft outline of the listener holds the near edge of the frame.
+            c.save(); c.translate(ask?0:w,high); c.scale((ask?1:-1)*unit,unit);
+            c.translate(0,Math.cos(t*1.5)*6);
+            paint(`M-80 ${-high/unit} L20 ${-high/unit} Q139 -142 107 -80 L96 -37 L115 8 L98 14 Q101 66 62 85 L66 123 Q153 161 158 219 L168 ${h/unit} H-80Z`,ask?ink:"#271622");
+            if(ask){
+              c.beginPath();c.arc(96,-33,26,0,tau);c.lineWidth=5;c.strokeStyle=ink;c.stroke();
+            } else {
+              paint("M-10 -244 Q108 -241 117 -98 Q62 49 142 90 Q71 144 -36 133Z","#271622");
+              dot("#e4a349",59,55,6,13);
+            }
+            c.restore();
+          }
+          // A low strip of darkness below the shoulders keeps the type readable on tall glass.
+          rect(band(high+unit*236,unit*171,"#04111b00","#04111b"),0,high+unit*236,w,h);
+          if(tilt>0){
+            const z=Math.max(w/274,h/91);
+            umbrella(w*.5,h*(-.35+tilt*1.39),z,-.075,1);
+          }
+          const line1=t>=7.04 && t<9.26, line2=t>=9.77 && t<11.87;
+          if(line1||line2){
+            c.save();
+            const pt=Math.min(w*.061,Math.max(h*.056,w*.024));
+            const y=Math.min(h*.843,h-12-pt*1.35);
+            rect(band(y-pt*2.7,pt*3.9,"#04111b00","#04111baf","#04111be5"),0,y-pt*2.7,w,h);
+            c.translate(w*.5,y); c.textAlign="center";
+            c.font=`500 ${pt}px Georgia, serif`; c.fillStyle="#fff3cf";
+            c.fillText(filmLines[line1?0:1],0,0,w*.85);c.restore();
+          }
+        }
+        function tram() {
+          // A brass-and-green streetcar wipes to the reverse angle.
+          const k=(t-5.68)/1.4, car=w*1.36;
+          if(k<=0 || k>=1)return;
+          c.save();c.translate(w-k*(car+w),0);
+          rect(ink,0,0,car,h); rect("#163634",6,h*.06,car-12,h*.84);
+          rect("#dc923b",2,h*.64,car-4,h*.035);rect("#ecbc6b",2,h*.695,car-4,h*.012);
+          const span=car/5, row=Math.min(span*.49,h*.26);
+          for(let j=0;j<5;j++){
+            c.save();c.translate((j+.5)*span,0);
+            rect(band(.09*h,h*.51,"#ec954f","#fad68c","#7e5538"),-.45*span,.09*h,.90*span,.5*h);
+            c.beginPath();c.rect(-.45*span,h*.09,.9*span,h*.50);c.clip();
+            for(const k of [1,2]){
+              const x=(k===1?-.31:.31)*span;
+              line("#7a472f",3,x,h*.09,x,h*.26);
+              line("#7a472f",4,x-9,h*.26,x+9,h*.26);
+            }
+            if(j!==1){
+              // Shoulders, collars and profiles silhouetted in each lit window.
+              c.save();c.translate((noise(j+11)-.5)*.21*span,h*.591);
+              const r=row*(.84+.42*noise(j+31));
+              c.scale((j%2?1:-1)*r,r);
+              paint("M-.63 .09 Q-.58 -.39 -.21 -.48 L-.16 -.57 Q-.42 -.75 -.28 -1.04 Q-.20 -1.30 .14 -1.19 Q.3 -1.14 .27 -.91 L.34 -.78 L.26 -.76 L.22 -.63 L.11 -.62 L.10 -.48 Q.56 -.37 .62 .1Z","#24232a");
+              if(!j)dot("#24232a",-.28,-1.11,.15);
+              if(j===2)rect("#24232a",-.38,-1.09,.81,.065);
+              line("#70503b",.055,-.26,-.54,.19,-.47);
+              c.restore();
+            }
+            rect(ink,-.46*span,h*.21,span*.92,h*.021);
+            poly("#ffecaa46",-span*.24,h*.09,span*.15,h*.09,-span*.22,h*.58,-span*.42,h*.58);
+            c.restore();
+          }
+          lamp(car*.062,h*.817,Math.min(w,h)*.029);
+          rect("#a8f7c423",0,h*.29,car,h*.035);
+          c.restore();
+        }
+        if(cut)closeup();else tracking();
+        tram();
+      }
       function opening() {
-        const mid=W/2, sw=Math.min(W*.75,H*1.32), sh=Math.min(H*.57,sw*.84);
+        const mid=W/2, sw=Math.min(W*(W<H?.858:.75),H*1.32), sh=Math.min(H*.57,sw*.88);
         const top=(H*.73-sh)*.67, left=mid-sw/2, bottom=top+sh;
-        const volume=ease(.15,1.65);
+        const volume=ease(.08,.99);
+        const push=ease(2.35,4.3)-ease(15.18,17.72);
+        if(push===1){ oneMoreBlock(W,H,push); return; }
+        const pw=sw+(W-sw)*push, ph=sh+(H-sh)*push;
+        c.translate(left*(1-push),top*(1-push));
+        c.scale(pw/sw,ph/sh);c.translate(-left,-top);
         rect(band(0,H,voidInk,tones[4],"#070911"),0,0,W,H);
         glow(mid,bottom*.83,sw*.82,tones[5],.48*volume);
         // Wooden fluting, a curtain and six little lamps on the proscenium.
@@ -9497,16 +10604,38 @@
           line("#d69e57",2,mid,top-12,mid+sin(a)*41,top-12-cos(a)*33);
         }
         rect("#0a101a",left-10,top-10,sw+20,sh+20);
-        c.save();c.translate(left,top);c.beginPath();c.rect(0,0,sw,sh);c.clip();
-        // Gate weave is confined to the movie. The auditorium stays still.
-        c.translate(sin(Math.floor(16*t)*73)*.45-.5,sin(Math.floor(16*t)*37)*.45-.5);
-        harbor(sw+2,sh+2,true);
-        rect("#f7ecb616",0,0,sw+2,sh+2);
-        c.globalAlpha*=1-volume;
-        rect("#071020",0,0,sw+2,sh+2);c.restore();
+        function project() {
+          c.save(); c.translate(left,top); c.beginPath(); c.rect(0,0,sw,sh); c.clip();
+          c.scale(sw/pw,sh/ph);
+          // Only the print weaves in its gate.
+          c.translate(sin(Math.floor(16*t)*73)*.4-.5,sin(Math.floor(16*t)*37)*.4-.5);
+          oneMoreBlock(pw+2,ph+2,push);
+          if(volume<1){
+            c.globalAlpha*=1-volume;
+            rect("#071020",0,0,pw+2,ph+2);
+          }
+          c.restore();
+        }
+        project();
+        if(t<1.02) {
+          // Velvet parts on the projector click. Keep the title clear for two beats.
+          const fold=sw*.5*(1-ease(.11,1.02));
+          for(const dir of [-1,1]){
+            c.save(); c.translate(mid-dir*sw*.5,top-3);c.scale(dir,1);
+            rect("#471822",0,0,fold,sh+7);
+            for(let j=0;j<13;j++){
+              const u=j*fold/13, pitch=fold/13;
+              const velvet=c.createLinearGradient(u,0,u+pitch,0);
+              velvet.addColorStop(0,"#35101a");velvet.addColorStop(.42,"#99322f");velvet.addColorStop(1,"#491221");
+              rect(velvet,u,0,pitch,sh+7);
+            }
+            rect("#d99949",fold-2,0,2,sh+7);
+            c.restore();
+          }
+        }
         // Projector rays and particles at different focal depths.
         c.save();
-        c.globalAlpha*=volume*(.97+.025*sin(t*14));
+        c.globalAlpha*=volume*(1-push)*(.97+.025*sin(t*14));
         const beam=band(-10,bottom,"#ffebc029","#def8ee0d","#c9faed1b");
         poly(beam,W*.78,-20,W*.84,-20,left+sw,bottom,left,bottom);
         poly("#fcf6df0b",W*.783,-20,W*.793,-20,left+sw*.32,bottom,left+28,bottom);
@@ -9577,9 +10706,11 @@
         rect(band(H*.86,H*.14,"#06091200","#060912f7"),0,H*.86,W,H*.14);
       }
       c.save(); c.scale(scale,scale);
-      const zoom=1+ease(0,7)*.022;
+      const zoom=theater?1:1+ease(0,7)*.022;
       c.translate(W*.5,H*.55);c.scale(zoom,zoom);c.translate(-W*.5,-H*.55);
-      if(theater)opening();else roof();
+      if(theater)opening();
+      else if(kind==="three")aquarium();
+      else roof();
       c.restore();
       c.save();
       const shade=c.createRadialGradient(width*.5,height*.48,.15*width,width*.5,height*.48,Math.hypot(width,height)*.55);
@@ -9591,7 +10722,8 @@
 
     let last = 0, elapsed = 0;
     function frame(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const wallTime = Math.max(0,(now-last)/1000);
+      const dt = Math.min(.05,wallTime);
       last = now;
       if (!document.hidden) {
         if (!reduceMotion.matches) {
@@ -9601,7 +10733,7 @@
           previewReveal = 1;
         }
         const t = reduceMotion.matches ? 1 : elapsed;
-        if ($("night").open) paintNight(dt);
+        if ($("night").open) paintNight(wallTime);
         else if (!$("atlas").open) draw(t);
         else if (!$("cover").hidden) {
           if (!staticCover || !reduceMotion.matches) drawCover(t);
@@ -9639,7 +10771,7 @@
     }
     function leave() {
       clearFocus();
-      $("paid").hidden = true;
+      $("paid").close();
       document.body.classList.remove("learning");
       guide.hidden = $("shade").hidden = true;
       ({ s, seed, historyLog, mobileBlockOverride, mobileCamX } = practice);
@@ -9721,27 +10853,27 @@
       const pages = [
         ["project bond quick", "How to win",
           `<ul class="tut-goals">
-            <li><b>Reopen the cinema:</b> finish 18 repairs in 24 months.</li>
-            <li><b>Keep the flat:</b> don’t end 2 months in a row below $0.</li>
-            <li><b>Stay close:</b> share 3 evenings together.</li>
+            <li><b>Make 18 repairs</b> in 24 months to open the cinema. Finish with at least $0.</li>
+            <li><b>Keep the flat.</b> Avoid two months in a row below $0.</li>
+            <li>For the happiest ending, share <b>three evenings</b>.</li>
           </ul>`, "Start practice ▸"],
         ["who1 walker1", "Meet Kit",
-          "Jo and Kit are good at different jobs. <b>Kit</b> earns <b>+$1</b> at Lab and Garage, and does <b>2 repairs</b> every 4th Cinema shift.",
-          null, "Tap Kit on the street or his card ↑"],
+          "Kit is good with tools. He earns <b>$1 more</b> at the Lab and Garage. Every fourth cinema shift, he makes <b>two repairs</b>.",
+          null, "Tap Kit or his card"],
         ["dest2", "Fix the cinema",
-          "Send Kit to <b>Cinema</b>. Repairs pay <b>$0</b>, so he gives up his $11 bakery shift. Watch the cash bar below update live.",
-          null, "Tap Cinema ↓"],
+          "Kit can give up <b>$11</b> at the bakery to make <b>one repair</b>. Once the cinema opens, tickets bring in $3 a month.",
+          null, "Tap Cinema"],
         ["month", "Finish January",
           "Jo earns <b>$11</b> at the bakery. Rent and food cost <b>$16</b>. They’ll finish January with <b>$21</b> and <b>1 repair</b> done.",
-          null, "Tap Finish January ↘"],
+          null, "Tap Finish January"],
         ["who0 walker0", "Meet Jo",
-          "January is paid (<b>$21 left</b>). Now try <b>Jo</b>. She earns <b>+$1</b> at Care and Market.",
-          null, "Tap Jo on the street or her card ↑"],
-        ["dest1", "Build a Care streak",
-          `Send Jo to <b>Care</b> (<b>${money(pay(CARE, 0))}</b> this month). Going back each month adds <b>+$2</b>, up to <b>${money(14 + country.careBonus)}</b>. Skip a month and pay resets.`,
-          null, "Tap Care ↓"],
-        ["hours", "Work hours & ovens",
-          "New ovens end Bakery jobs in Nov ’28 and Sep ’29. Tap <b>Work hours</b> anytime to work late (<b>+$3</b>) or have both leave early for an evening together.",
+          "Jo earns <b>$1 extra</b> at Care and the Market.",
+          null, "Tap Jo or her card"],
+        ["dest1", "Visit " + neighborName(),
+          `Jo earns <b>${money(pay(CARE, 0))}</b> this month. Each month she comes back, she earns <b>$2 more</b>, up to ${money(14 + country.careBonus)}. Missing a month resets her pay.`,
+          null, "Tap Care"],
+        ["hours", "An evening together",
+          "Kit’s back at the bakery. Try <b>Work hours</b> → <b>Both leave early</b> now or later. They’ll earn $3 less each and share an evening.",
           fromHome ? "Choose a city ▸" : "Back to my game ▸"],
       ];
       const [ids, title, copy, action, cue] = pages[n];
@@ -9750,7 +10882,14 @@
       const person = targets[0].dataset.person;
       const final = n === pages.length - 1;
       if (final) {
-        practice.onHours = () => show();
+        s.roles[1] = BAKERY;
+        practice.onHours = () => {
+          const off = togetherThisMonth(s.roles);
+          guide.querySelector("section p").innerHTML = off
+            ? `They’ll have <b>${money(s.cash+calc().net)} after bills</b> and their first evening together. In the real game, <b>Hint</b> can help you plan the next one.`
+            : "For an evening together, choose <b>Both leave early</b> in Work hours. Or start the game and try it later.";
+          place();
+        };
         show();
       }
       const main = document.querySelector("main");
@@ -10121,7 +11260,7 @@
 
       // Active voice-group caps for foley and story layers so rapid clicks stay crisp & bounded.
       const cueGroups = {};
-      function getCueGroup(name, fadePrev = 0.025, dest = foleyBus) {
+      function releaseCue(name, fadePrev) {
         const now = audio.currentTime;
         const prev = cueGroups[name];
         if (prev && fadePrev > 0) {
@@ -10132,7 +11271,11 @@
             try { src.stop(now + fadePrev + 0.01); } catch {}
           }
           setTimeout(() => { try { prev.gain.disconnect(); } catch {} }, Math.ceil((fadePrev + 0.05) * 1000));
+          delete cueGroups[name];
         }
+      }
+      function getCueGroup(name, fadePrev = 0.025, dest = foleyBus) {
+        releaseCue(name,fadePrev);
         const gain = audio.createGain();
         gain.gain.value = 1;
         gain.connect(dest);
@@ -10173,7 +11316,7 @@
         level.linearRampToValueAtTime(0, time + duration + tail);
         const target = opts.group ? opts.group.gain : isMusic ? musicGroup.gain : isStory ? storyBus : foleyBus;
         source.connect(filter).connect(panner).connect(envelope).connect(target);
-        if (isMusic && spec[2]) envelope.connect(room);
+        if (isMusic && !opts.group && spec[2]) envelope.connect(room);
         if (opts.group) opts.group.sources.add(source);
         else if (isMusic) musicGroup.sources.add(source);
         if (pool) pool.add(source);
@@ -10544,23 +11687,138 @@
         master.gain.setTargetAtTime(active ? 0.92 : 0, now, active ? 0.05 : 0.014);
       }
 
-      function night(name, city) {
-        const now = audio.currentTime + .005;
+      // Hold the street score under the picture. The whole film has its own
+      // fader, including notes that haven't started yet when someone skips.
+      function endNight() {
+        if (!cueGroups.night) return;
+        releaseCue("night",.078);
+        duckMusic(1,0,.46);
+        duckAmbience(envActive?1:0,0,.52);
+      }
+      function night(name, city, offset=0) {
+        const now = audio.currentTime+.005;
         const group = getCueGroup("night", .085, storyBus);
+        const note = (voice, pitch, delay, amount, duration, options) => {
+          if (delay+.055<offset) return;
+          play(voice,pitch,now+Math.max(0,delay-offset),duration,amount,
+            {group, music:true, ...options});
+        };
+        if (name!=="roof") {
+          // A milestone and its film can arrive on the same click.
+          releaseCue("story",.21);
+          const length=Math.max(0,nightLength[name]-.86-offset);
+          duckAmbience(.025,length,1.4);
+          duckMusic(.012,length,1.65);
+          if(name==="three") waltz(note);
+          else blockScore(note,group,now,offset);
+          return;
+        }
         const chord = [[53, 60, 64, 71], [50, 57, 62, 64], [57, 60, 64, 71]][city];
-        const note = (voice, pitch, delay, amount, duration, options) =>
-          play(voice, pitch, now + delay, duration, amount, {group, story:true, ...options});
         duckAmbience(.35, 4, 1.7);
         duckMusic(.44, 3.6, 2.4);
-        if (name === "opening") note("reel", 39, .3, .046, .98, {pan:.3});
         note("pad", chord[0], .19, .09, 3.55, {tail:1.75});
         note("pad", chord[2], .42, .045, 3.4, {tail:1.65,pan:-.24});
         note("felt", chord[1], 1.42, .058, 1.45, {pan:-.25});
         note("chime", chord[3], 2.31, .038, 1.55, {pan:.18,tail:1.25});
         note("felt", chord[2], 3.17, .05, 1.2, {pan:.28,tail:1.1});
       }
+
+      // Three beats. The piano takes the upbeats, the cello lifts with Jo's
+      // hand, and the glass notes follow the turn back down to the floor.
+      function waltz(note) {
+        // A lightly struck glass key. Generate its sample only on the first dance.
+        if(!bank.celesta) voice("celesta",72,4.4,(t,p)=>
+          (.75*sin(p)+.14*sin(2.009*p)*exp(-1.8*t)+.16*sin(4.12*p)*exp(-3.6*t)+
+            .09*sin(8.4*p)*exp(-13*t))*(1-exp(-172*t))*exp(-1.32*t));
+        const bars=["Gm9","C7sus4","Am7","Dm9","BbM9","Cadd9","F6add9"];
+        bars.forEach((symbol,i)=>{
+          const [root,fifth,a,b,c,d]=arrangement[symbol].split(" ").map(midi);
+          const at=.34+i*1.5;
+          note("bass",root,at,.112,1.14,{tail:.4});
+          note("pad",fifth,at,.044,1.24,{tail:.76,pan:.16});
+          note("felt",a,at+.46,.066,.72);
+          note("felt",c,at+.49,.049,.66,{pan:.13});
+          note("felt",b,at+.95,.065,.64);
+          note("felt",d,at+.99,.043,.59,{pan:.19});
+        });
+        for(const [start,key,duration] of [
+          [.27,"D3",1.29],[1.68,"F3",.8],[2.6,"G3",.46],[3.07,"A3",1.41],
+          [4.6,"C4",.58],[5.3,"A3",.81],[6.13,"F3",1.14],[7.57,"E3",.64],
+          [8.28,"D3",.54],[8.93,"C3",1.81],
+        ]) note("cello",midi(key),start,.092,duration,{attack:.14,tail:.51,pan:-.19,hz:1120});
+        for(const [at,key] of [[1.34,69],[2.84,67],[3.58,69],[4.09,72],[4.35,76],
+          [4.87,77],[5.11,76],[5.38,72],[5.86,69],[6.86,65],[8.86,67],[9.44,69],[10.39,72]]){
+          note("celesta",key,at,.063,1.08,{tail:.65,pan:.28,hz:3600});
+          note("chime",key,at+.33,.012,1.04,{pan:-.26});
+          note("felt",key-12,at+.053,.034,.83);
+        }
+      }
+
+      // One More Block. Two steps to a guitar figure, then leave the question
+      // hanging for a full beat. The streetcar bell travels right to left.
+      function blockScore(note,group,now,offset) {
+        // A short nail attack, then the higher partials die away before the string.
+        if(!bank.nylon) voice("nylon",57,5,(t,p)=>{
+          const bend=p+.28*(1-exp(-50*t))+.042*sin(t*23);
+          return (.59*sin(bend)+.31*sin(2.001*bend)*exp(-1.7*t)+
+            .22*sin(3.004*bend)*exp(-3.2*t)+.09*sin(5.018*bend)*exp(-5.3*t)+
+            .19*sin(8.4*p+sin(p*3.1))*exp(-88*t))*exp(-1.13*t);
+        });
+        const step=footstep;
+        note("reel",39,.21,.072,.92,{pan:.3});
+        const bars=["Fmaj9","Am7","BbM9","Gm9","Am7","Dm9","C7sus4","F6add9"];
+        bars.forEach((symbol,i)=>{
+          const [root,fifth,a,b,c,d]=arrangement[symbol].split(" ").map(midi);
+          const at=.56+4*i*step;
+          const soft=i===3 || i===4;
+          note("bass",root,at,soft?.065:.117,1.75,{tail:.46});
+          note("nylon",a,at+.02,.088,1.53,{pan:-.29,hz:2950});
+          note("nylon",c,at+.063,.069,1.13,{pan:-.22,hz:3100});
+          if(soft) return;
+          note("nylon",b,at+1.48*step,.082,.78,{pan:.04,hz:2950});
+          note("bass",fifth,at+2.04*step,.063,.68);
+          note("nylon",d,at+2.67*step,.078,.94,{pan:.03,hz:3000});
+          note("brush",54,at+step,.032,.58,{pan:.39});
+          note("brush",58,at+3*step,.026,.42,{pan:.22});
+        });
+        for(const [at,key,len] of [
+          [1.08,"A4",1],[1.99,"C5",.38],[2.31,"G4",1.05],[3.84,"E4",.7],[4.51,"C4",1],
+          [7.18,"D4",.63],[7.93,"F4",.52],[8.52,"A4",.72],
+          [10.21,"E4",.4],[10.61,"G4",.52],[11.12,"C4",.98],
+          [12.04,"F4",1.1],[12.94,"A4",.63],[13.42,"D5",1.22],[15.12,"C5",1.4],
+          [16.65,"A4",1.38],[17.55,"G4",.74],[18.03,"F4",1.16],
+        ])note("felt",midi(key),at,.089,len,{tail:.97,pan:.15});
+        note("cello",50,11.71,.068,1.9,{attack:.44,tail:.9});
+        note("cello",48,14.01,.064,2.04,{attack:.35,tail:.8});
+        note("pad",53,15.87,.059,2.4,{attack:.72,tail:1.3});
+        note("chime",72,16.63,.041,1.47,{pan:-.29});
+        note("reel",42,17.16,.036,.69,{pan:.24});
+        note("tram",77,5.42,.052,.8,{pan:.57});
+        note("tram",77,5.76,.062,.94,{pan:.36});
+        for(let i=0;i<6;i++)
+          note("relay",41,5.78+i*.215,.035,.21,{pan:.6-i*.24,hz:820});
+        // Reuse the street's noise samples for rain on cloth and the rumble of rails.
+        function wash(buffer,start,end,lo,hi,gain,attack,tail,pan,to) {
+          if(offset>=end) return;
+          const at=now+Math.max(0,start-offset), stop=now+end-offset;
+          const src=audio.createBufferSource(), g=audio.createGain(), side=audio.createStereoPanner();
+          src.buffer=buffer;src.loop=true;
+          src.connect(mkFilter("highpass",lo)).connect(lowpass(hi)).connect(side).connect(g).connect(group.gain);
+          g.gain.setValueAtTime(0,at);
+          g.gain.linearRampToValueAtTime(gain,Math.min(at+attack,stop));
+          g.gain.setValueAtTime(gain,stop);
+          g.gain.linearRampToValueAtTime(0,stop+tail);
+          side.pan.setValueAtTime(pan,at);side.pan.linearRampToValueAtTime(to,stop);
+          group.sources.add(src);
+          src.onended=()=>{group.sources.delete(src);src.disconnect();g.disconnect()};
+          src.start(at);src.stop(stop+tail+.01);
+        }
+        wash(pinkBuf,.4,15.1,550,3200,.043,3.4,2.22,-.15,.08);
+        wash(whiteBuf,2,14,2800,6500,.019,1.7,2.74,.23,-.24);
+        wash(pinkBuf,5.2,6.41,60,376,.225,1,.75,.8,-.8);
+      }
       return {
-        bar, fade, play, night, cycleMusicGroup, getCueGroup,
+        bar, fade, play, night, endNight, cycleMusicGroup, getCueGroup,
         duckMusic, duckAmbience, setEnvironment, tickEnvironment,
         musicBus, foleyBus, storyBus, ambienceBus,
       };
@@ -10776,8 +12034,6 @@
           flipPage(score, turn, now, variation, g);
           return;
         }
-        if (kind === "afterhours") return score.night(value, ci);
-
         // Intimate screening cues (1 partner vs 2 partners).
         if (kind === "screening") {
           const g = score.getCueGroup("story", 0.04, score.storyBus);
@@ -10847,6 +12103,19 @@
           return;
         }
 
+        // When the last report lifts, the rising figure from the aquarium
+        // returns, transposed to the city's final chord.
+        if (kind === "embrace") {
+          const g = score.getCueGroup("story",.09,score.storyBus);
+          const [root,third,fifth]=[[53,57,60],[50,53,57],[57,60,64]][ci];
+          score.duckMusic(.40,2.7,1.3);
+          hit(g,true,"cello",root-12,.08,.095,2.05,{tail:1});
+          hit(g,true,"guitar",third,.26,.082,1.8,{pan:-.31});
+          hit(g,true,"felt",fifth,.69,.074,1.63);
+          hit(g,true,"chime",third+12,1.19,.045,1.6,{pan:.24});
+          hit(g,true,"felt",root+12,1.73,.061,1.65);
+          return;
+        }
         // Endings.
         if (kind === "win" || kind === "lose") {
           const g = score.getCueGroup("story", 0.05, score.storyBus);
@@ -11062,9 +12331,25 @@
         score.setEnvironment(currentCity(), wet, active);
       }
 
+      let scoredTake = 0;
+      function leaveNight() {
+        if (!scoredTake) return;
+        score.endNight();
+        scoredTake = 0;
+      }
+      $("night").addEventListener("close", () => {
+        if (!$("night").open) leaveNight();
+      });
+
       function schedule(force = false) {
         if (!audio || audio.state !== "running" || !score) return;
         syncEnvironment();
+        const panel = $("night");
+        if (panel.open && scoredTake !== nightTake) {
+          const scene = panel.dataset.scene;
+          if (nightTime < nightLength[scene]) score.night(scene,currentCity(),nightTime);
+          scoredTake = nightTake;
+        }
         score.tickEnvironment();
         const target = resolveTarget();
         const activeCity = currentCity();
@@ -11156,7 +12441,7 @@
         try {
           localStorage.setItem(preference, muted ? "off" : "on");
         } catch {}
-        if (muted) stop();
+        if (muted) { leaveNight(); stop(); }
         else start();
         controls();
       }
@@ -11189,7 +12474,10 @@
       });
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) stop(true);
-        else if (audio) start();
+        else {
+          last = performance.now();
+          if (audio) start();
+        }
       });
       window.addEventListener("pagehide", () => stop(true));
       window.addEventListener("pageshow", () => {
@@ -11212,14 +12500,50 @@
     const grain = makeGrain();
     wireStreet();
     const music = installMusic();
-    reset(Date.now() >>> 0);
-    requestAnimationFrame(frame);
-    home();
+    const qs = new URLSearchParams(location.search);
+    if (qs.get("play") === "1") {
+      const ci = Math.max(0, Math.min(2, Number(qs.get("city") || 0)));
+      const customSeed = Number(qs.get("seed")) || (Date.now() >>> 0);
+      chosen = ci;
+      const baseCountry = countries[ci];
+      const bill = qs.has("bill") ? Math.max(2, Math.min(16, Number(qs.get("bill")))) : baseCountry.bill;
+      const need = qs.has("need") ? Math.max(1, Math.min(3, Number(qs.get("need")))) : baseCountry.need;
+      const aid = qs.has("aid") ? Math.max(0, Math.min(16, Number(qs.get("aid")))) : baseCountry.aid;
+      const ubi = qs.has("ubi") ? Math.max(0, Math.min(10, Number(qs.get("ubi")))) : null;
+      const rentCap = qs.has("rentCap") ? Math.max(9, Math.min(19, Number(qs.get("rentCap")))) : null;
+      policyOverrides = { ubi, rentCap: rentCap && rentCap < 19 ? rentCap : null };
+      country = Object.assign({}, baseCountry, { bill, need, aid });
+      countries[ci] = country;
+      reset(customSeed, (ubi ?? 0) > 0);
+      const parts = [
+        country.name,
+        `Seed #${customSeed}`,
+        ubi != null ? `Basic income $${ubi}/mo` : "",
+        `Clinic $${bill}`,
+        `Lab ${need} mo`,
+        policyOverrides.rentCap ? `Rent cap $${policyOverrides.rentCap}` : "Uncapped rent",
+      ].filter(Boolean);
+      news("Policy Lab · " + parts.join(" · "));
+      requestAnimationFrame(frame);
+      show();
+    } else {
+      reset(Date.now() >>> 0);
+      requestAnimationFrame(frame);
+      home();
+    }
   </script>
 <script>
 addEventListener('message',e=>{
   if(e.source===parent && (e.origin===location.origin || (location.protocol==='file:' && e.origin==='null'))){
-    if(e.data==='pause')music.setReading(true)
+    if(e.data==='pause'){
+      music.setReading(true)
+      const resume = $('atlas').open || !s ? 'Play The Last Shift'
+        : practice ? 'Resume practice'
+        : $('night').open ? 'Resume the scene'
+        : $('paid').open ? 'Read ' + $('reportTitle').textContent
+        : s.end ? 'View results' : 'Resume ' + months[s.m%12]
+      parent.postMessage({resume}, location.protocol==='file:' ? '*' : location.origin)
+    }
     if(e.data==='play')music.setReading(false)
   }
 })
