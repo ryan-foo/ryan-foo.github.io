@@ -919,25 +919,6 @@
       font: 20px/1.44 var(--sans);
       color: #f8f2e4;
     }
-    #briefing .mod {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      align-items: center;
-      font: 500 17px/1.35 var(--sans);
-      color: #f7f1e3;
-    }
-    #briefing .mod span {
-      padding: 5px 12px;
-      background: #172133;
-      border: 1px solid rgba(239, 232, 216, 0.24);
-    }
-    #briefing .mod span.trait {
-      background: #272219;
-      border-color: rgba(231, 169, 72, 0.5);
-      color: #f5d07a;
-      font-weight: 700;
-    }
     #advance,
     #choices button:only-child,
     #atlas .primary {
@@ -1122,7 +1103,9 @@
     #modal h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.02em }
     #modal p { font: 16px/1.54 var(--sans); min-height: 0 }
     #modal:has(#feed) p, #modal .footnote { min-height: 0 }
-    #modal .status-line { display: block; font: 600 14px/1.4 var(--sans); color: #2d4152; margin-top: 4px }
+    #modal .status-line { display:flex; align-items:center; gap:6px 18px; flex-wrap:wrap; font:650 15px/1.4 var(--sans); color:#2d4152; margin-top:7px }
+    #modal .status-line span { white-space:nowrap }
+    #modal .ink, #guide .ink { color:#883721 }
     #modal dt:last-of-type, #modal dd:last-of-type {
       border-top: 2px solid var(--ink);
       font-weight: bold;
@@ -1503,7 +1486,7 @@
       cursor: pointer;
     }
     .city-cmp button b { display: block; font: 700 12.5px/1.2 var(--serif); color: #101522 }
-    .city-cmp button[aria-current="true"] {
+    .city-cmp button[aria-pressed="true"] {
       background: #f5efe0;
       border-color: #101522;
       border-left: 3.5px solid #c84b36;
@@ -1531,7 +1514,6 @@
       #rules summary { padding: 9px 0 }
     }
     .career-line { font: 500 12px/1.35 var(--sans); color: #3d4d5c; margin-top: 4px }
-    @media (max-width: 520px) { .city-cmp { display: none } }
     .verdict {
       border-collapse: collapse;
       width: 100%;
@@ -1546,9 +1528,6 @@
     .verdict .shortfall { color: #902d21 }
     .verdict .met { color: #175b40 }
     .footnote { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #10152238; font: italic 15px/1.45 var(--serif); color: #2d4152 }
-    .rules-list { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px }
-    .rules-list li { padding-left: 11px; border-left: 2px solid #c84b36; font: 16px/1.33 var(--sans) }
-    .rules-list b { color: #101522 }
     @media(max-width: 420px) {
       .person { align-items: center }
       .person span span { margin-left: 0; font-size: 11.5px; display: block }
@@ -1698,31 +1677,28 @@
       border-top: 2px solid #c84b36;
     }
     #briefing { border-block: 1px solid #10152228 }
-    #briefing .brief-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px }
-    #briefing strong { color: #101522 }
-    #briefing .diff-stamp {
-      font: 700 10.5px/1 var(--sans);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 3px 7px;
-      border: 1px solid #10152255;
-      background: #e5dcc8;
-      color: #243040;
-      flex: 0 0 auto;
-    }
-    #briefing .diff-stamp[data-level="Hard"] { border-color: #c84b36; color: #7c2416; background: #eedbd2 }
-    #briefing .diff-stamp[data-level="Easy"] { border-color: #2b6e58; color: #174636; background: #dde8de }
-    #briefing p { color: #243040 }
-    #briefing .mod span {
-      background: #e5dcc8;
-      border: 1px solid #10152238;
-      color: #1a2433;
-    }
-    #briefing .mod span.trait {
-      background: #e7a94842;
-      border: 1px solid #10152248;
-      border-left: 3.5px solid #c84b36;
-      color: #101522;
+    #briefing { margin-bottom:0 }
+    #briefing .cityTerms { display:flex; align-items:baseline; gap:1em }
+    #briefing .cityTerms strong { margin-right:auto; color:var(--ink) }
+    #briefing .cityTerms span, #briefing > span { color:#314657; font:500 clamp(13px,2vw,16px)/1.3 var(--sans) }
+    #briefing .cityTerms span b { font-size:1em }
+    #briefing .cityTerms span:first-of-type b { color:#14604c }
+    #briefing .cityTerms span:last-of-type b { color:#953f2d }
+    #briefing p { color:#243040; margin-bottom:5px }
+    #compareCities { margin:0 0 6px; color:#2b4c5e }
+    #compareCities summary { font:650 14px/1.25 var(--sans); padding:10px 0; cursor:pointer; width:max-content }
+    #compareCities summary:hover { text-decoration:underline }
+    #compareCities button { font:500 14px/1.3 var(--sans); align-content:start }
+    #compareCities button b { margin-bottom:6px; font-size:17px }
+    #compareCities button span { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 4px }
+    #compareCities button:enabled:hover { background:#f5e4bc }
+    #compareCities button:focus-visible, #compareCities summary:focus-visible { outline:2px solid #872f1f }
+    @media (max-width:620px) {
+      #briefing .cityTerms { gap:.6em }
+      #compareCities .city-cmp { grid-template-columns:1fr }
+      #compareCities button { font-size:13px }
+      #compareCities button b { font-size:16px }
+      #compareCities button span { display:inline; margin-right:.5em }
     }
     #brief .row button:not(.primary) {
       background: #f5efe0;
@@ -1818,8 +1794,6 @@
     #modal:has(#ubi) #choices { grid-template-columns: 1fr; margin-top: 9px }
     #modal:has(#ubi) #choices button { min-height: 46px; padding: 9px 12px }
     @media (max-width: 680px) {
-      #briefing .mod { font-size: 15px; gap: 5px 8px }
-      #briefing .mod span { padding: 4px 8px }
       #briefing p { font: 15px/1.32 var(--sans); margin: 5px 0 8px }
       #briefing { padding-block: 8px; margin-block: 6px 10px }
       #atlas #brief { padding: 9px 12px 14px }
@@ -1834,7 +1808,7 @@
       #modal:has(#ending) section, #modal:has(#rules) section, #modal:has(#vignette) section { padding: 9px 12px 11px }
       #modal:has(#ending) header, #modal:has(#rules) header, #modal:has(#vignette) header { padding: 7px 12px; font-size: 12px }
       #modal:has(#ending) h2, #modal #rules h2 { font-size: 23px; margin-bottom: 5px }
-      #modal:has(#ending) p, #modal #rules p, .rules-list li { font-size: 15px; line-height: 1.24; margin: 4px 0 }
+      #modal:has(#ending) p, #modal #rules p { font-size: 15px; line-height: 1.24; margin: 4px 0 }
       #modal:has(#ending) .tip { margin: 6px 0 0; line-height: 1.2 }
       #ending { margin-block: 6px 1px }
       .verdict th, .verdict td { padding-block: 2px; line-height: 1.23 }
@@ -1853,14 +1827,11 @@
       #modal:has(#vignette) #choices button { padding-block: 7px }
       #modal:has(#vignette) p { line-height: 1.3; margin-block: 5px }
       #modal:has(#vignette) #choices { padding-top: 8px }
-      .rules-list { margin: 9px 0; gap: 0 }
       #rules summary { padding: 7px 0 }
       #modal:has(#rules) #choices button { padding: 7px 0; min-height: 44px }
     }
     @media (max-height: 600px) and (max-width: 360px) {
-      #briefing .mod { font-size: 14px; gap: 4px }
       #briefing p { font-size: 14px }
-      #briefing .mod span { padding: 3px 6px }
       #briefing strong { font-size: 26px }
       #sea:has(#cover[hidden]) > svg { min-height: 136px; max-height: 146px }
       #modal:has(#vignette) p { font-size: 15px }
@@ -2059,18 +2030,16 @@
       font: 700 13.5px/1.15 var(--sans);
       transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
     }
-    #hours small {
-      display: block;
-      font: 600 11px/1.1 var(--sans);
-      color: #465466;
-      margin-top: 2px;
-    }
+    #hours .ink { color:#813923; width:22px; height:22px; margin-bottom:3px }
     #hours.alert {
       background: #eedbd2;
       border-color: #c84b36;
       box-shadow: 0 3px 0 #c84b36;
     }
-    #hours.alert small { color: #8c2315 }
+    @media (min-width:521px) and (max-height:590px) {
+      #people #hours { flex-direction:row; gap:6px }
+      #hours .ink { width:17px; height:17px; margin:0 }
+    }
     #hours:hover:enabled {
       background: #f5d07a;
       transform: translateY(-1px);
@@ -2174,35 +2143,13 @@
       border: 1.5px solid #101522;
       box-shadow: 0 3px 0 #101522;
       font: 700 15px/1.2 var(--serif);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .menu-grid button small {
-      font: 600 12px/1.2 var(--sans);
-      color: #465466;
+      text-align: center;
+      min-height: 48px;
     }
     .menu-grid button:hover:enabled {
       background: #f5d07a;
       box-shadow: 0 4px 0 #c84b36;
       transform: translateY(-1px);
-    }
-    .menu-latest {
-      margin: 12px 0 4px;
-      padding: 9px 11px;
-      background: #e4dbc6;
-      border-left: 3px solid #c84b36;
-      font: 500 13.5px/1.4 var(--sans);
-      color: #1a2433;
-    }
-    .menu-latest b {
-      display: block;
-      font: 700 10.5px/1 var(--sans);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #7c2416;
-      margin-bottom: 4px;
     }
     @media (min-width: 681px) and (max-height: 850px) {
       main { padding-block: 4px; width: clamp(675px, calc((100dvh - 305px) * 2.21 + 36px), 100%) }
@@ -2231,7 +2178,6 @@
       .person b { font-size: 16px }
       .person strong { padding-left: 6px; font-size: 13px }
       #hours { min-width: 58px; padding: 4px 6px; font-size: 11.5px; box-shadow: 0 2px 0 #101522 }
-      #hours small { font-size: 9.5px }
       #scene { margin: 0 -2px; width: calc(100% + 4px); padding-bottom: 4px }
       #places { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0 4px; margin-top: 4px }
       #places .dest { padding: 0 }
@@ -2256,7 +2202,6 @@
     .person[aria-pressed=true], .person[aria-pressed=true]:hover:enabled { background:#ffe3a2; border-color:#101522 }
     .person svg.pip,.dest svg.pip { display:none }
     #hours { min-width:112px; padding:4px 8px; font-size:15px }
-    #hours small { font-size:12px }
     #prompt,#prompt.bad { min-height:0; height:34px; padding:0; margin:2px 0; background:none; border:none }
     #prompt { display:flex; align-items:stretch }
     #undoPlan {
@@ -2268,8 +2213,8 @@
     #hint { flex:1; width:100%; max-width:100%; height:100%; min-width:0; display:flex; gap:8px; align-items:center;
       text-align:left; padding:0 5px 0 2px; color:#324152; background:none; border:0; box-shadow:none; font:500 14px/1.15 var(--sans) }
     #hint b { display:inline-flex; gap:5px; align-items:center; font:700 14px/1 var(--sans); color:#833322 }
-    #hint b::before { content:"?"; border:1.5px solid; border-radius:50%; width:16px; height:16px;
-      display:inline-grid; place-items:center; font:bold 12px var(--sans) }
+    #hint b .ink { width:19px; height:19px }
+    #hint.urgent b { color:#98230d }
     #prompt #hint span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0 }
     #hint span:last-child { font:700 18px var(--serif); margin-inline-start:auto }
     #hint:hover { background:#eadfc3 }
@@ -2301,10 +2246,21 @@
     #schedule button b { display:block }
     #schedule button[aria-pressed=true], .focusOptions button[aria-pressed=true] { background:#ffda8d; box-shadow:inset 0 -3px #a23a25 }
     #schedule button:hover:enabled,.focusOptions button:hover:enabled { border-color:#a33218 }
-    #schedule #bothEarly { display:flex; padding-inline:10px; align-items:center; justify-content:space-between; width:100% }
+    #schedule #bothEarly { display:flex; gap:6px; align-items:center; padding:8px 10px; text-align:left; width:100% }
+    #schedule #bothEarly[hidden] { display:none }
+    #bothEarly b { margin-left:auto; white-space:nowrap }
+    #bothEarly .ink { color:#872f1f }
+    #schedule .shiftLabels { text-align:center; margin:0; padding:0; font-size:clamp(13px,2.2vw,16px) }
+    #schedule .shiftLabels small { color:#444f60; font-size:.88em }
+    #schedule .shiftRow button { font-size:clamp(16px,3vw,19px); font-weight:700 }
+    #schedule .shiftRow button:disabled { font-size:14px }
+    #schedule #hoursResult { margin-top:10px; padding-bottom:0 }
+    #schedule #hoursResult small { display:block; margin-top:4px; font:500 14px/1.2 var(--sans) }
+    #schedule #shiftEffect { padding:7px 0 0; margin-bottom:0; color:#7c291b }
+    #modal .shiftLabels { align-items:start }
     .forecast { color:#114837; font:700 clamp(17px,3vw,22px)/1.15 var(--sans); padding-block:8px }
     .forecast.shortfall { color:#99240c }
-    #modal:has(#schedule) #choices, #modal:has(#advice) #choices { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) }
+    #modal:has(#schedule) #choices, #modal:has(#advice) #choices { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); margin-top:12px }
     #modal:is(:has(#schedule),:has(#advice)) #choices button { padding:9px 4px; min-height:43px; font-size:17px }
     #modal:is(:has(#schedule),:has(#advice)) #choices button:first-child { background:var(--gold) }
     #modal:has(#advice) #choices button:only-child { grid-column:1/-1 }
@@ -2321,7 +2277,6 @@
       #people .person strong { font-size:16px; padding-left:6px }
       #places { padding:0 4px; gap:4px }
       #hours { min-width:96px; font-size:14px }
-      #hours small { font-size:11px }
       #inspect:not([hidden]) { padding:6px 9px; font-size:13px }
     }
     @media (min-width:521px) and (max-width:610px) {
@@ -2350,7 +2305,6 @@
       #people .person span span { font-size:12px; white-space:normal; line-height:1.15; min-width:0 }
       #people .person strong { grid-column:2; margin:0; text-align:left; font-size:13px; border:0; padding:0; white-space:nowrap; letter-spacing:-.15px }
       #hours { min-width:0; font-size:13px; padding:4px 3px }
-      #hours small { white-space:normal; font-size:11px; margin-top:5px; text-wrap:balance }
       #hint,#hint b { font-size:13px }
       #prompt,#prompt.bad { margin:1px 0 0; height:33px }
       #scene { margin-inline:0; width:100%; overflow:clip }
@@ -2393,7 +2347,6 @@
     }
     @media (max-width:520px) {
       #streetArt { height:clamp(140px,calc(100dvh - 411px),calc(86vw - 22px)) }
-      #hours small { font-size:10.5px }
       #hours { font-size:12px }
       #people .person span span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100% }
       #people .person > span { min-width:0 }
@@ -2404,7 +2357,6 @@
       #people .person { gap:2px; padding-inline:3px }
       #people .person canvas { width:22px }
       #hours { font-size:11px; padding:3px }
-      #hours small { font-size:10px }
     }
     @media (min-width:521px) and (max-height:530px) {
       main { width:clamp(520px,calc((100dvh - 202px) * 2.21 + 204px),100vw); max-width:100vw; padding:0 2px; margin:auto }
@@ -2420,7 +2372,6 @@
       #people .person strong { padding:0; border:0; font-size:12px }
       #people .person b { font-size:16px }
       #hours { font-size:13px }
-      #hours small { margin-top:2px }
       #prompt, #prompt.bad { grid-area:tip; margin:0; height:25px }
       #hint { font-size:13px }
       .map { grid-area:map; min-width:0 }
@@ -2471,7 +2422,6 @@
       #places .dest span { font-size:15px }
       #places .dest small { font-size:11px }
       #hours { font-size:14px; min-width:94px }
-      #hours small { font-size:11px }
       #arcbar { display:none }
       article > header { gap:6px }
     }
@@ -2521,7 +2471,13 @@
     #summary .in:focus-visible { position:relative; z-index:1 }
     .receipt { display:grid; grid-template-columns:1.12fr 1fr .92fr auto; gap:4px 6px }
     #quick { grid-template-columns:repeat(5,max-content); justify-content:space-between; gap:3px }
-    #quick em { font:700 1em/1.2 var(--sans); color:#823323; text-decoration:underline; text-underline-offset:3px }
+    #quick em { color:#823323; line-height:1 }
+    #quick .ink { width:1.7em; height:1.7em }
+    #summary .what .ink { margin-right:.3em; color:#883721 }
+    #summary .met .what .ink { color:#135440 }
+    @container (min-width:470px) and (max-width:620px) {
+      #summary .what .ink { display:none }
+    }
     #quick i { font-style:normal }
     #quick > span > span::first-letter { text-transform:uppercase }
     @container (max-width:805px) and (min-width:470px) {
@@ -2536,9 +2492,18 @@
     #guide .receipt { padding:7px 9px; margin:7px 0 4px; background:#e7dfd0; border:1px solid #10152226; text-align:left }
     #guide .receipt b { font-size:17px }
     #guide .expenses { margin:0 0 6px; font:600 12px/1.2 var(--sans); color:#7c2416 }
-    #guide ul.tut-goals { list-style:none; margin:8px 0 10px; padding:0; display:grid; gap:6px }
-    #guide ul.tut-goals li { padding-left:10px; border-left:3px solid #c84b36; font:14.5px/1.32 var(--sans); color:#1a2433 }
-    #guide ul.tut-goals b { color:#101522 }
+    #firstPay { margin:16px 0 0; font:600 clamp(12px,2.5vw,15px)/1.25 var(--sans) }
+    #modal:has(#ubi) .policy:hover, .policy:has(:checked) { background:#f7e2ae }
+    ul.tut-goals { list-style:none; margin:14px 0; padding:0; display:grid; gap:12px }
+    ul.tut-goals li { display:flex; align-items:center; gap:10px; color:#1a2433; font:400 clamp(15px,2vw,18px)/1.35 var(--sans) }
+    .tut-goals .ink { width:1.45em; height:1.45em; color:#883721 }
+    #guide ul.tut-goals { margin:8px 0 10px; gap:6px }
+    #guide ul.tut-goals li { font-size:14.5px; line-height:1.32 }
+    #rules ul.tut-goals li { font-size:15px }
+    @media (max-height:660px) {
+      ul.tut-goals { margin:9px 0; gap:6px }
+      #rules ul.tut-goals li { font-size:14px }
+    }
     #guide footer .cue {
       margin-left:auto; display:inline-flex; align-items:center; gap:4px;
       color:#852f1d; font:700 14px/1.15 var(--sans);
@@ -2815,7 +2780,93 @@
       #paid footer { padding-block:6px 9px }
       #paid button { min-height:40px; padding:5px }
     }
+    .ink { width:1.25em; height:1.25em; vertical-align:-.24em; flex:none; fill:currentColor; pointer-events:none }
+    [data-music] .ink { width:20px; height:20px; vertical-align:middle }
+    #atlas header [data-music], nav [data-music] { padding:4px 7px !important; display:inline-grid; place-items:center }
+    #atlas header [data-music] { width:40px; height:34px }
+    #atlas header { padding-block:5px }
+    #undoPlan .ink { height:18px; width:20px }
+    #people .person b .ink { width:.8em; height:.8em; color:#833322; vertical-align:baseline; margin-left:.25em }
+    #places .dest small .ink { width:.98em; height:.98em; margin-right:.25em; vertical-align:-.1em }
+    #places .dest:enabled small .ink { color:#863520 }
+    #places .dest:disabled small .ink { color:#ddb978 }
+    /* These three open something, so they get the same ink edge as every other key. */
+    #summary .in { box-shadow:0 2px var(--ink) }
+    /* The open table repeats these terms. Drop them so Start stays on screen. */
+    #briefing:has(+ #compareCities[open]) :is(.cityTerms span, .labTerm) { display:none }
+    #compareCities button .risk { white-space:nowrap }
+    @media (min-width:621px) {
+      #compareCities button { display:grid }
+    }
+    #modal:has(#ubi) #choices { margin-top:16px }
+    @media (max-width:520px) { #cityChip { margin-right:4px } }
+    /* 320 x 568: the shop signs sit right behind the arrows. Keep the tap area, show less of it. */
+    @media (max-width:325px) and (min-height:566px) and (max-height:600px) {
+      #blockBar { top:0 }
+      #blockBar button {
+        display:flex; justify-content:center; align-items:flex-start;
+        border:0; box-shadow:none; font-size:18px; line-height:17px;
+        background:linear-gradient(#0b121d,#0b121d) top/100% 18px no-repeat;
+      }
+    }
+    @media (max-width:520px) and (min-height:720px) {
+      body { display:grid; align-items:safe center; min-height:100dvh }
+      #streetArt { height:min(calc(100dvh - 442px), calc(86vw - 22px)) }
+      article > header { padding-block:5px 9px }
+      article nav button, article nav [data-music] { min-height:40px }
+      #people .person { height:74px }
+      #people .person span span, #people .person strong { font-size:13px }
+      #prompt,#prompt.bad { height:40px }
+      #places .dest span { min-height:50px; padding-block:7px }
+      #summary .in { min-height:60px }
+    }
   </style>
+  <!-- Cut to a 24-unit grid so the same ink marks work in a sentence and on a button. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <symbol id="ink-reel" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M10 2a9.5 9.5 0 1 0 0 19c6 .8 9-2.3 13 .4l.7-4c-3.2-1.4-5.5-.7-8.2.1A9.4 9.4 0 0 0 10 2zm-1 2.1 3.7.4-1.4 4-2.3-.2zM4 7l3.5 2.3-.8 2.1-4-.8zm-1 7.5 4-1.2 1.3 1.8-2.8 3zm7.4.6 2.1-.8 2.2 3.4-4 1.4zm3.1-4.9 3.6-1.7.4 4.4-4-.5zM9 11.5a1 1 0 1 1 2 0 1 1 0 0 1-2 0zm8.1 7.6 1.5-.4-.1 1.2-1.5.4zm3.2-.6 1.5.1-.1 1.1-1.5-.1z"/>
+      </symbol>
+      <symbol id="ink-night" viewBox="0 0 24 24">
+        <path d="M14 1.5C6 4.7 5 14.9 12.9 18a9 9 0 0 0 9.2-1.6C17.4 27.3.8 22.6 2 10.9 2.6 5 8 .9 14 1.5ZM16.7 4l1.6 4.4L22 10l-3.9 1.4-1.9 4.4-1.3-4.6-4.2-1.8L15 8z"/>
+      </symbol>
+      <symbol id="ink-clock" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M6 5 7.5 1h9L18 5h2l2 2 .3 15h-4l-.5-1.6H6.3L6 22H2l.4-15 2-2zm3-2-.5 2h7L15 3zm-3 9.6a6 6 0 1 0 12 0 6 6 0 1 0-12 0z"/>
+        <path d="m8.8 10.3 3.1 2 3.4-3.4 1.1 1.4-4.3 4.9-4.3-3.4z"/>
+      </symbol>
+      <symbol id="ink-wallet" viewBox="0 0 24 24">
+        <path d="M3 8 15 1l1.4 2-2 .8L6 8l13-5 1.6 4-2.3.3-.5-1.6L10 8.5 20 8q2 0 2 2v1.4l-4 .4a3.7 3.7 0 1 0 .3 7.4l4-.5.1 2.6L4 23 1 10zM23 13l.2 4-5.3.6c-2.8.2-3-4-.3-4.2z" fill-rule="evenodd"/>
+        <circle cx="18" cy="15.5" r=".9" fill="var(--paper,#f8f3e6)"/>
+      </symbol>
+      <symbol id="ink-sound" viewBox="0 0 24 24">
+        <path d="M1 9h4L14 3l-.5 18L5 15H1zm15-1 1.3-1a7.4 7.4 0 0 1 0 10l-1.5-1.2a5.7 5.7 0 0 0 .2-7.8zm3-3 1.4-1.3a12 12 0 0 1 0 16.6l-1.6-1.5q5.7-6.5.2-13.8z"/>
+      </symbol>
+      <symbol id="ink-muted" viewBox="0 0 24 24">
+        <path d="M1 9h4L14 3l-.5 18L5 15H1zm16.3-1L20 10.4l2.6-2.7L24 9.2 21.5 12l2.4 2.6-1.5 1.6-2.5-2.7-2.9 2.7-1.4-1.6 2.7-2.7-2.5-2.5z"/>
+      </symbol>
+      <symbol id="ink-undo" viewBox="0 0 24 24">
+        <path d="M1 10 10 2l-.1 5C25 6 27 21 10.5 22c11.4-4.9 6.1-10.6-.7-10L10 17z"/>
+      </symbol>
+      <symbol id="ink-idea" viewBox="0 0 24 24">
+        <path d="M11 4 10.5 0h3L13 4zM5.2 7 1.7 4.2l1.8-1.8 3 3.3zm12-1.4 3.3-3 1.7 2-3.6 2.6zM8.9 18C8.4 15 5.7 14 6 10.8a6.1 6.1 0 0 1 12.2.7c-.1 2.4-2.5 4.2-3 6.5h-2.5l.5-5.8 1.2-1-1-.8-1.4 1.5-1.6-1.4-.9 1.1 1.3.9.4 5.5zm.2 1.3 6-.2-.3 2-1.5.1-.2 1.7H11l-.2-1.6H9.4z"/>
+      </symbol>
+      <symbol id="ink-lock" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M5 9C5-1 19-1 19 9h2l.2 13-18 .4L3 9zm3 0h8C16 2.6 8 2.8 8 9zm2 3.8q-1.4 2.2.9 3.2l-.8 3.4 3.9-.1-.9-3.3c3.4-2 .1-5.8-3.1-3.2z"/>
+      </symbol>
+      <symbol id="ink-cup" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M2 8.5 18.2 8l-.2 1.3c6.8-3.5 8 7.3-1.8 7.2l-2.3 2.1-7.2.2Q2.6 16.7 2 8.5Zm15.8 3-.7 2.9q6-1.2 3.3-3.5-1.4-.4-2.6.6ZM1 20l19.2-.2-2.4 2.5L4 22.5zM6.6 7C3 5.6 8.5 3.4 6.3 1q4.3 1.6.3 6Zm5.1-.2c-3.5-1.7 1-3.5.4-6.5q3.1 2.5-.4 6.5Z"/>
+      </symbol>
+      <symbol id="ink-spanner" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M10 10Q7.3.7 17.5 1.5l-4.2 4.3 1.4 3.1 3.1.9L22 5.6c1.4 6.1-3 9.1-8.4 8L6 22c-3.2 3-7.3-1.9-4.1-4.5zm-6.7 9.4a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z"/>
+      </symbol>
+      <symbol id="ink-ticket" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" transform="rotate(-14 12 12)" d="M2 5h21l-1.5 2.4L23 10l-1.5 2.3 1.5 2.2-1.5 2L23 19H2v-4a3 3 0 0 0 0-6zm5 2v10h1.8V7zm9 0v10h1.8V7z"/>
+      </symbol>
+      <symbol id="ink-home" viewBox="0 0 24 24">
+        <path d="M0 11 12 1l5 4.4V3h3v5l4 3.5-2 2L12 5 2 13.3zm4 2 8-6.1 8 6.3v9H14v-6h-4l-.2 6-6 .2z"/>
+      </symbol>
+    </defs>
+  </svg>
   <main>
     <article>
       <header>
@@ -2828,14 +2879,14 @@
         <span id="wxChip" hidden></span>
         <span id="locality" class="edition" hidden></span>
         <nav>
-          <button id="menuBtn" onclick="openMenu()">Menu</button>
+          <button id="menuBtn" aria-haspopup="dialog" onclick="openMenu()">Menu</button>
           <button data-music></button>
         </nav>
       </header>
       <div id="people">
         <button
           class="person"
-          id="who0"
+          id="who0" aria-keyshortcuts="J" aria-description="Jo earns $1 more at Care and Market."
           onclick="selectPerson(0)"
           data-person="0"
         >
@@ -2845,12 +2896,12 @@
             height="72"
             aria-hidden="true"
           ></canvas
-          ><span><b>Jo<svg width="15" height="15" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.6"><title>+$1 Care &amp; Market</title><path d="M1 5H12V9Q12 14 7 14H6Q1 14 1 9ZM12 6H14Q17 10 12 10M4 3L3 1M8 3L7 1M1 16H13"/></svg></b><span><span id="plan0" style="display:inline"></span><span class="badges" id="badges0"></span></span></span
+          ><span><b>Jo<svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-cup"/></svg></b><span><span id="plan0" style="display:inline"></span><span class="badges" id="badges0"></span></span></span
           ><strong id="pay0"></strong>
         </button>
         <button
           class="person"
-          id="who1"
+          id="who1" aria-keyshortcuts="K" aria-description="Kit earns $1 more at the Lab and Garage. Every fourth cinema shift counts twice."
           onclick="selectPerson(1)"
           data-person="1"
         >
@@ -2860,14 +2911,14 @@
             height="72"
             aria-hidden="true"
           ></canvas
-          ><span><b>Kit<svg width="15" height="15" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.6"><title>+$1 Lab &amp; Garage · Bonus repair every 4th Cinema shift</title><path d="M14 7A5 5 0 0 1 9 8L4 14A2 2 0 0 1 1 11L7 6Q6 1 11 1L9 4L12 7L15 4Z"/></svg></b><span><span id="plan1" style="display:inline"></span><span class="badges" id="badges1"></span></span></span
+          ><span><b>Kit<svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-spanner"/></svg></b><span><span id="plan1" style="display:inline"></span><span class="badges" id="badges1"></span></span></span
           ><strong id="pay1"></strong>
         </button>
-        <button id="hours" onclick="hours()"><span id="shiftName">Work hours</span><small id="hoursState"></small></button>
+        <button id="hours" onclick="hours()" aria-haspopup="dialog"><svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-clock"/></svg>Work hours</button>
       </div>
       <div id="prompt">
-        <button id="hint" onclick="hint()"><b>Hint</b><span id="suggestion" aria-live="polite"></span><span aria-hidden="true">›</span></button>
-        <button id="undoPlan" onclick="undoPlan()" aria-label="Undo last plan change" hidden>Undo</button>
+        <button id="hint" onclick="hint()" aria-haspopup="dialog" title="Get a hint"><b><svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-idea"/></svg>Hint</b><span id="suggestion" aria-live="polite"></span><span aria-hidden="true">›</span></button>
+        <button id="undoPlan" onclick="undoPlan()" aria-label="Undo last plan change" title="Undo last plan change" hidden><svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-undo"/></svg></button>
       </div>
       <div class="map in">
         <div id="moment" role="status" hidden></div>
@@ -2904,19 +2955,19 @@
       </div>
       <div id="summary" role="group" aria-label="This month’s plan">
         <button class="in" id="quick" onclick="budget()" aria-haspopup="dialog">
-          <em>Budget<span> ›</span></em>
+          <em><svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-wallet"/></svg></em>
           <span><span><i>Cash </i>now</span><b id="cashNow"></b></span>
           <span class="inflow">Income<b id="income"></b></span>
           <span class="outflow">Bills<b id="bills"></b></span>
           <span class="total"><span><i>Cash </i>left</span><b id="balance"></b></span>
         </button>
         <button class="in target" id="project" onclick="s.film === 18 ? playNight('opening') : hint(2)" aria-haspopup="dialog">
-          <span class="what">Cinema</span>
+          <span class="what"><svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-reel"/></svg>Cinema</span>
           <span class="progress"><strong id="film"></strong><span class="gain" id="filmGain"></span></span>
           <span id="reel" class="track" aria-hidden="true"></span>
         </button>
         <button class="in target" id="bond" onclick="hours()" aria-haspopup="dialog">
-          <span class="what">Evenings</span>
+          <span class="what"><svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-night"/></svg>Evenings</span>
           <span class="progress"><strong id="bondState"></strong><span class="gain" id="bondGain"></span></span>
           <span id="bondDots" class="track" aria-hidden="true"></span>
         </button>
@@ -3117,7 +3168,7 @@
         <canvas id="coverArt" width="1040" height="460" aria-hidden="true"></canvas>
         <small>BELL STREET · 2028</small>
         <h1>THE LAST SHIFT</h1>
-        <div>Jo and Kit just got married. They live above the bakery.<br>They dream of their own cinema.</div>
+        <div>Newlyweds Jo and Kit live above the bakery.<br>They dream of reopening the cinema.</div>
       </div>
     </div>
     <section id="landing">
@@ -3128,7 +3179,8 @@
     </section>
     <section id="brief" hidden>
       <canvas id="cityPreview" width="960" height="128" aria-hidden="true"></canvas>
-      <div id="briefing"></div>
+      <div id="briefing" aria-live="polite" aria-atomic="true"></div>
+      <details id="compareCities"><summary>Compare cities</summary><div class="city-cmp"></div></details>
       <div class="row">
         <button onclick="home()">◂ Back</button
         ><button class="primary" id="depart" onclick="startCountry()"></button>
@@ -3152,6 +3204,7 @@
   <script>
     const $ = (id) => document.getElementById(id);
     const people = ["Jo", "Kit"];
+    const stampIcon = name => `<svg class="ink" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#ink-${name}"/></svg>`;
     // Storefront order is also the walking route on the canvas.
     const BAKERY = 0,
       CARE = 1,
@@ -3181,10 +3234,8 @@
         need: 1,
         aid: 10,
         bill: 4,
-        story:
-          "The port never sleeps. Every July, the city shares some of its earnings with the people who live here.",
         policy: "Housing Credit",
-        trait: "After one month of training, Lab work pays $1 extra",
+        trait: "The port shares its profits. Trained Lab workers earn $1 extra.",
         labBonus: 1,
         careBonus: 0,
         hustleBonus: 0,
@@ -3199,10 +3250,8 @@
         need: 2,
         aid: 6,
         bill: 8,
-        story:
-          "The last tram leaves earlier every year. Older neighbors pay for help with errands.",
         policy: "Neighbor Care",
-        trait: "Each Care shift pays $1 extra",
+        trait: "The last tram leaves early. Neighbors pay $1 extra for Care.",
         labBonus: 0,
         careBonus: 1,
         hustleBonus: 0,
@@ -3218,10 +3267,8 @@
         labRisk: true,
         aid: 2,
         bill: 12,
-        story:
-          "The river floods the market every summer. When the power goes out, neighbors share generators.",
         policy: "Street Fund",
-        trait: "Market & Garage pay $1 extra. The Lab may never open or may flood and close for good.",
+        trait: "Market and Garage pay $1 extra. The Lab may never open. A flood can close it for good.",
         labBonus: 0,
         careBonus: 0,
         hustleBonus: 1,
@@ -3262,6 +3309,16 @@
             "</b></button>",
         )
         .join("");
+      const compare = $("compareCities");
+      compare.open = false;
+      compare.querySelector(".city-cmp").innerHTML = countries.map((c,i) =>
+        `<button type="button" onclick="pick(${i}, true)">
+          <b>${c.name} · ${c.level}</b>
+          <span>July aid <strong>${plus(c.aid)}</strong></span>
+          <span>Clinic <strong>${money(-c.bill)}</strong></span>
+          <span>Lab training <strong>${c.need} mo</strong></span>
+          ${c.labRisk ? '<span class="risk">Lab at risk</span>' : ""}
+        </button>`).join("");
       pick(chosen, false);
       $("pins").children[chosen].focus();
     }
@@ -3272,56 +3329,47 @@
       Array.from($("pins").children).forEach((p, j) =>
         p.setAttribute("aria-pressed", j === i),
       );
-      const cmpHtml =
-        "<div class=city-cmp aria-label='Compare all three cities'>" +
-        countries
-          .map(
-            (x, idx) =>
-              `<button type=button aria-current="${idx === i}" onclick="pick(${idx}, true)"><b>${x.name} · ${x.level}</b>Aid $${x.aid} · Clinic $${x.bill} · ${x.labRisk ? "Lab at risk" : x.need + " mo training"}</button>`,
-          )
-          .join("") +
-        "</div>";
-      $("briefing").innerHTML =
-        "<div class=brief-head><strong>" +
-        c.name +
-        "</strong><span class=diff-stamp data-level='" +
-        c.level +
-        "'>" +
-        c.level +
-        "</span></div><p>" +
-        c.story +
-        "</p><div class=mod><span class=trait>" +
-        c.trait +
-        "</span><span>Aid: $" +
-        c.aid +
-        " (each July)</span><span>Clinic: $" +
-        c.bill +
-        "</span></div>" +
-        cmpHtml;
+      $("compareCities").querySelectorAll("button").forEach((button, j) =>
+        button.setAttribute("aria-pressed", j === i));
+      $("briefing").innerHTML = `
+        <div class="cityTerms"><strong>${c.name}</strong>
+          <span>July aid <b>${plus(c.aid)}</b></span><span>Clinic <b>${money(-c.bill)}</b></span></div>
+        <p>${c.trait}</p>
+        <span class="labTerm">Lab training · ${c.need} ${c.need===1?"month":"months"}</span>`;
       $("depart").textContent = "Start in " + c.name + " ▸";
       drawCityPreview(lastFrame || 0);
       refreshSoundscape();
       if (clicked) sound("city:" + i);
     }
-    const dream = "Jo and Kit want to reopen the cinema. Soon, machines will take both their bakery jobs.";
-    const survival = "Finish <b>18 repairs</b> by December 2029 with <b>$0 or more</b>. Two months in a row below $0 cost them their flat.";
-    const happiness = "For the happiest ending, spend <b>three evenings together</b>. Both can leave work early or watch a film once the cinema opens.";
+    function goals() {
+      return `<ul class="tut-goals">
+        <li>${stampIcon("reel")}<span>Finish <b>18 repairs</b> by December 2029 with <b>$0 or more</b>.</span></li>
+        <li>${stampIcon("home")}<span>Two months in a row below $0 cost them the flat.</span></li>
+        <li>${stampIcon("night")}<span>Share <b>three evenings</b> for the happiest ending.</span></li>
+      </ul>`;
+    }
     const priorities = ["Balanced", "Savings", "Cinema", "Evening off"];
     let priority = 0, showTips = true;
     function introduction() {
       $("atlas").close();
       popup("Bell Street · January 2028",
-        `<h2>A cinema of their own</h2><p>${dream}</p><p>${survival}</p><p>${happiness}</p>`,
+        `<h2>A cinema of their own</h2><p>Within two years, machines will take both bakery jobs.</p>${goals()}`,
         [["Choose a city", world]], "projector");
     }
     function january() {
       priority = 0;
+      const plan = monthBook();
+      const fixedIncome = policyOverrides?.ubi != null;
       popup(country.name + " · January 2028",
-        `<h2>The first paycheck</h2>
-        <p>They have <b>${money(s.cash)}</b>. The bakery pays <b>$11 each</b>. Rent and food cost <b>${money(calc().cost)}</b>.</p>
-        <p>Tap a person, then a building. You can change their jobs until you finish the month.</p>
-        <label class="policy"><input type="checkbox" id="ubi"><span><b>Basic income</b><br>Each gets $1 every month, even without work. Replay the same street at the end to compare.</span></label>`,
+        `<h2>${money(plan.earnings[0])} each at the bakery</h2>
+        <p>Choose a person, then a building. You can change jobs until payday.</p>
+        <label class="policy"><input type="checkbox" id="ubi" ${fixedIncome ? "disabled" : ""} ${plan.ubi ? "checked" : ""}><span><b>Basic income</b> · ${fixedIncome ? money(plan.ubi) + " per month (fixed)" : "+$1 each per month"}</span></label>
+        <div id="firstPay" aria-live="polite" aria-atomic="true">${totals(plan,true)}</div>`,
         [["Plan January", () => { s.basicIncome = $("ubi").checked; }]]);
+      $("ubi").onchange = () => {
+        const extra = ($("ubi").checked ? 2 : 0) - plan.ubi;
+        $("firstPay").innerHTML = totals({...plan, income:plan.income+extra, net:plan.net+extra},true);
+      };
     }
     function startCountry() {
       country = countries[chosen];
@@ -3554,8 +3602,12 @@
     ][countries.indexOf(country)];
     const neighborName = () => neighborMeta()[0];
     function progressLine() {
-      const evenings = s.together === 1 ? "1 evening" : s.together + " evenings";
-      return `<b class="status-line">Savings ${money(s.cash)} · ${s.film}/18 repairs · ${evenings}</b>`;
+      const stat = (icon, value, label) => `<span role="img" aria-label="${label}" title="${label}">${stampIcon(icon)} ${value}</span>`;
+      return `<b class="status-line">
+        ${stat("wallet",money(s.cash),"Cash now " + money(s.cash))}
+        ${stat("reel",s.film+"/18",s.film+" of 18 repairs")}
+        ${stat("night",s.together>=3?s.together:s.together+"/3",s.together+" evenings together")}
+      </b>`;
     }
     function dilemma(id) {
       const alias = { petition: "leasehold", boiler: "heatwave", rush: "subcontract", leak: "typhoon" };
@@ -3593,7 +3645,7 @@
         fireaudit: [
           "Fire inspection",
           "A burnt wire",
-          "The fuse box sparks when the inspector taps it.\n\nAn electrician can wire up a second projector for extra shows. Kit can patch the wire for free if he reopens the wall.",
+          "The fuse box spits sparks. An electrician can wire a second projector. Kit can patch the fault by reopening the wall.",
           [
             "Call the electrician",
             () => {
@@ -3615,7 +3667,7 @@
         leasehold: [
           "Rent",
           "A chance to cut the rent",
-          `Jo’s share of the lawyer’s fee is $4. The rent cut pays it back ${s.m < 6 ? "by August" : "in two months"}.\n\nOr the neighbors can help carry the cinema seats upstairs tonight.`,
+          `The tenants meet tonight to hire a lawyer. Jo can join them or help the neighbors carry cinema seats upstairs.`,
           [
             "Join the tenants",
             () => {
@@ -3632,7 +3684,7 @@
         heatwave: [
           "Heat wave",
           "The fan broke",
-          "The air conditioner stops. Jo and Kit take turns sitting in front of the fridge.\n\nThey can fix the fan now or rent one for a dollar a month.",
+          "Jo and Kit take turns sitting in front of the open fridge.",
           ["Fix the fan", cash(-6), "−$6 now"],
           [
             "Rent a fan",
@@ -3645,7 +3697,7 @@
         retrain: [
           "Bakery workers",
           "A Saturday class",
-          "The port will pay for Jo and Kit to train at the Lab. They just need $3 for the books.\n\nIf they skip the class, they can take $9 instead and have the evening together.",
+          "The port covers Lab training, except for books. Skip class and they can spend Saturday together.",
           [
             "Take the Lab course",
             () => {
@@ -3668,7 +3720,7 @@
         seismic: [
           "Earthquake",
           "A crack above the door",
-          "The cups rattled once at four in the morning. By breakfast, Kit could see daylight through the cinema wall.\n\nA builder can help with the next repair. Doing it alone means taking down two rows of bricks.",
+          "At four, the cups rattled. By breakfast, Kit could see daylight through the cinema wall.",
           [
             "Hire the builder",
             () => {
@@ -3682,7 +3734,7 @@
         subcontract: [
           "Night shift",
           "An extra shift at the docks",
-          "The foreman offers $14 to unload a ship tonight. The ride home costs $3.\n\n“Or we could stay here,” Kit says. “I’ll hold the ladder.”",
+          "A ship needs unloading tonight. They’d have to pay for a ride home.\n\n“Or we could stay here,” Kit says. “I’ll hold the ladder.”",
           [
             "Work at the docks",
             () => {
@@ -3699,7 +3751,7 @@
         typhoon: [
           "Storm",
           "The cellar is flooding",
-          "Water is coming down the cinema steps. Kit catches a film can as it floats by.\n\nThey can rent a pump now or spend the night with buckets and pay for the damage.",
+          "Water pours down the cinema steps. Kit catches a film can as it floats by.",
           ["Rent a pump", cash(-6), "−$6 now"],
           [
             "Use buckets",
@@ -3714,7 +3766,7 @@
         buscut: [
           "Public transport",
           "No more late trams",
-          `${elder} is at the stop with two bags of groceries. ${subj} offers Jo $8 for a hand getting home.\n\nTwo electricians also need a lift. They’ll work on the cinema for free.`,
+          `${elder} waits at the stop with two bags of groceries. Two electricians need a lift too. They’ll fix the cinema in return.`,
           [
             "Carry the groceries",
             () => {
@@ -3728,8 +3780,8 @@
         // --- NERAL (bustling, frayed megacity events) ---
         shakedown: [
           "Protection money",
-          "A demand for money",
-          "A man blocks the cinema door with his scooter. He wants $5 now and a dollar a month.\n\n“Call the neighbors,” Jo says. “They’ll help us fix whatever he breaks.”",
+          "A scooter across the door",
+          "The rider wants a monthly payment to leave them alone.\n\n“Call the neighbors,” Jo says. “They’ll help us fix whatever he breaks.”",
           [
             "Pay him",
             () => {
@@ -3752,7 +3804,7 @@
         riot: [
           "Break-in",
           "Someone stole a speaker",
-          "While the power was out, someone broke into the cinema and took a speaker.\n\nThey can buy a replacement or rent a spare from the tea shop for three months.",
+          "The speaker vanished during the blackout. The tea shop has a spare for rent.",
           [
             "Buy a speaker",
             () => {
@@ -3774,7 +3826,7 @@
         bakerylockout: [
           "Inspection",
           "The bakery is shut",
-          "An inspector shuts the bakery for two months. Behind the glass the dough is still rising.\n\nA man across the street offers to reopen it today for $6.",
+          "The inspector seals the doors. The dough keeps rising. A man offers to reopen the bakery today.",
           ["Pay to reopen", cash(-6), "−$6 now · Bakery stays open"],
           [
             "Wait two months",
@@ -3788,7 +3840,7 @@
         brownout: [
           "Power cut",
           "The market goes dark",
-          "The stall owners want to buy a generator. Without it, Jo and Kit will need to buy lamp oil.\n\nJo has already lit two lamps at home. “When did we last have dinner together?”",
+          "The stalls need a generator. Jo lights two oil lamps at home. “When did we last have dinner together?”",
           [
             "Help buy the generator",
             () => {
@@ -3810,7 +3862,7 @@
         fever: [
           "Clinic visit",
           "Jo has a fever",
-          `Jo is shivering under two coats. Kit ties her boots for her.\n\nThe private clinic can see her now. The public clinic costs half as much${s.film ? ", but a night in line costs them a repair" : " if they wait until morning"}.`,
+          `Jo shivers under two coats. Kit ties her boots. The private clinic can see her now. The public queue stretches until morning.`,
           ["Go to the private clinic", cash(-country.bill), money(-country.bill) + " now"],
           [
             "Wait at the public clinic",
@@ -3824,7 +3876,7 @@
         surplus: [
           "Bakery",
           "Forty extra loaves",
-          "A customer cancels an order just as the bread comes out of the oven.\n\nJo could sell the loaves outside. Kit wants to invite the neighbors over for supper.",
+          "The order falls through as the loaves come out. Kit starts counting chairs for supper.",
           ["Sell the bread", cash(7), "+$7 now"],
           [
             "Share supper",
@@ -3838,7 +3890,7 @@
         permit: [
           "Market",
           "The wind tore the roof off",
-          "Rain is falling straight into the onion crates. A new cover would let the stall stay open in bad weather.\n\nIt costs $5. The free replacement won’t arrive for two months.",
+          "Rain fills the onion crates. A free cover will take two months to arrive.",
           [
             "Buy a new cover",
             () => {
@@ -3859,7 +3911,7 @@
         trunk: [
           "Projection booth",
           "Twelve cans of film",
-          "The cat leads Kit to a trunk behind the screen. Inside are twelve films the cinema last showed in 1998.\n\nA collector wants the whole set. Jo wants to sell tickets.",
+          "The cat leads Kit to a trunk of films last shown in 1998. A collector wants the lot. Jo wants to sell tickets.",
           [
             "Keep the films",
             () => {
@@ -3880,7 +3932,7 @@
         vale: [
           "A neighbor’s offer",
           `An aisle seat for ${elder}`,
-          `${elder} offers $10 to put ${poss} name on an aisle seat. ${subj} promises to come to every show.\n\nOr ${poss} grandson can spend Sunday fixing the speakers.`,
+          `${subj} wants ${poss} name on the seat and promises to come every night. Or ${poss} grandson can fix the speakers.`,
           [
             "Reserve the seat",
             () => {
@@ -3897,7 +3949,7 @@
         crew: [
           "Film students",
           "Can we film here?",
-          "Three students want to film a scene in the old ticket booth.\n\nThey can pay $12 or spend the evening helping Jo and Kit fix the lights.",
+          "Three students want the ticket booth for a scene. They offer cash or an evening’s work.",
           fix("Fix the lights together", 2, " · +1 evening together", () => {
             s.together += 1;
           }),
@@ -3906,7 +3958,7 @@
         developer: [
           "Hotel offer",
           "A buyer for the seats",
-          "A hotel wants three rows of velvet seats. The buyer sits down to test the springs.\n\n“If he likes them that much,” Jo says, “imagine what people would pay to sit here.”",
+          "A hotel buyer tests the velvet seats.\n\n“If he likes them that much,” Jo says, “imagine what people would pay to sit here.”",
           [
             "Sell three rows",
             () => {
@@ -3924,7 +3976,7 @@
         van: [
           "Night market",
           "Will the van get through?",
-          "Jo can earn $4 packing peaches or buy a crate for $6 and sell it for $20.\n\nOnly half the vans crossed the bridge last week. If hers turns back, the peaches will spoil.",
+          "Jo can pack peaches or buy a crate to sell across the bridge. If the van turns back, the peaches spoil.",
           ["Pack for the trader", cash(4), "+$4 guaranteed"],
           [
             "Buy the crate",
@@ -3935,13 +3987,13 @@
                 : [0, "Turned back", "The bridge stays shut. By noon the fruit has split. They lose the $6."];
               s.memories.push(s.moment[2]);
             },
-            "50% chance of +$14 · 50% chance of −$6",
+            "50% chance of +$14, else −$6",
           ],
         ],
         rebate: [
           country === countries[0] ? "Port rebate" : "District rebate",
           "A refund in the mail",
-          "The power company has returned their deposit. “They even got our name right,” Jo says.\n\nThey can keep the cash or ask the company to send someone to fix the cinema lights.",
+          "The power company sends back their deposit. “They even got our name right,” Jo says.",
           [
             "Keep the cash",
             () => {
@@ -4127,10 +4179,10 @@
       s.xp = [0, 0];
       const headline = cancelled ? "The Lab never opens" : "The river takes the Lab";
       const detail = cancelled
-        ? "The power company took back the transformer this morning. The hiring sign is down for good."
-        : "By dawn the water reached the keyboards. The company is leaving Neral. It won’t reopen the Lab.";
-      const loss = lost ? ` You lose ${lost} ${lost === 1 ? "month" : "months"} of Lab training, but keep the wages.` : "";
-      const move = displaced.length ? ` ${displaced.join(" and ")} moved to the Cinema for now. It pays no wages.` : "";
+        ? "The power company took back the transformer. The hiring sign is gone."
+        : "By dawn the water reached the keyboards. The company is leaving Neral.";
+      const loss = lost ? ` You lose ${lost} ${lost === 1 ? "month" : "months"} of training and keep past wages.` : "";
+      const move = displaced.length ? ` ${displaced.join(" and ")} moved to the cinema without pay.` : "";
       s.notice = "Lab closed · Try the Garage or Market for extra pay.";
       s.memories.push(headline + "." + loss);
       news(headline + "." + loss + move);
@@ -4163,52 +4215,93 @@
       return s.tired[i] ? -1 : pace * 3;
     }
     function hours() {
+      // The shortcut previews the same paid pair as Hint. Nothing is booked until Apply.
+      const repairs = s.film < 18 && s.roles.includes(CINEMA);
+      const alternative = repairs ? advice(3).offer : null;
+      const canSwitch = alternative?.evening;
       const draft = [...s.pace];
-      const working = s.roles.every(j => j !== CINEMA);
-      const paired = s.roles.includes(CINEMA) && s.film !== 18;
-      const shifts = people.map((name,i) => {
-        const job = s.roles[i];
-        const options = [-1, 0, 1].map(pace => {
-          const late = pace === 1 && s.tired[i];
-          const label = ["Early", "Regular", "Late"][pace+1];
-          return `<button data-hours="${i}" data-pace="${pace}" aria-label="${name} · ${label}" ${late?"disabled":""}>
-            ${label}<b>${late ? "Tired" : money(payAt(job,i,pace))}</b></button>`;
+      let roles = s.roles, previousPace;
+      const labels = ["Early", "Regular", "Late"];
+      const shift = (job,i) => {
+        const name = people[i];
+        const who = `<b>${name}<small>${places[job]}</small></b>`;
+        const options = labels.map((label,n) => {
+          const pace = n - 1, blocked = pace === 1 && s.tired[i];
+          const amount = blocked ? "Tired" : money(payAt(job,i,pace));
+          const note = blocked ? "Unavailable until rested" : pace < 0 ? "Rest" :
+            pace > 0 && s.m < 23 ? "Tired next month" : "";
+          return `<button data-hours="${i}" data-pace="${pace}" aria-label="${name} · ${label} · ${amount}${note ? ". " + note : ""}" ${blocked?"disabled":""}>${amount}</button>`;
         }).join("");
-        return `<div class="shiftRow"><b>${name}<small>${places[job]}</small></b>${job === CINEMA ?
-          `<span>${s.film === 18 ? "Watching a film · rest" : "Repairs · no pay"}</span>` : options}</div>`;
-      }).join("");
-      popup(date() + " · Work hours", `<div id="schedule"><h2>This month’s shifts</h2>
-        ${shifts}
-        ${working ? '<button id="bothEarly">Both leave early <b>+1 evening</b></button>' : ""}
-        <p>${paired ? "Repairs take a full shift. For an evening together, pick two paid jobs and leave early." :
-            working ? "Leave early to rest. If both do, they get an evening together." :
-            "A film counts as rest. They get an evening together if both are off."}</p>
-        ${s.roles.some(j=>j!==CINEMA) ? "<p>A late shift pays $3 extra. After that, the worker earns $1 less each month and can’t work late until they rest.</p>" : ""}
-        <div class="forecast" aria-live="polite" id="hoursResult"></div></div>`,
+        return `<div class="shiftRow">${who}${job === CINEMA ?
+          `<span>${s.film === 18 ? "Film · rest" : "Repairs · unpaid"}</span>` : options}</div>`;
+      };
+      popup(date() + " · Work hours", `<div id="schedule">
+        <div id="shifts"></div>
+        <button id="bothEarly"></button>
+        <p id="shiftEffect"></p>
+        <div class="forecast" aria-live="polite" aria-atomic="true" id="hoursResult"></div></div>`,
         [["Apply hours", () => {
-          if (draft.some((h,i)=>h !== s.pace[i])) {
+          if (roles !== s.roles || draft.some((h,i)=>h !== s.pace[i])) {
             rememberPlan();
             changeNote = null;
+            if (roles !== s.roles) {
+              s.roles = [...roles];
+              s.moved = true;
+              mobileBlockOverride = null;
+            }
             s.pace = draft;
           }
           practice?.onHours?.();
         }], ["Cancel"]]);
-      const buttons = $("schedule").querySelectorAll("[data-hours]");
+      const pair = $("bothEarly");
       const preview = () => {
-        for(const key of buttons)
+        for (const key of $("shifts").querySelectorAll("[data-hours]"))
           key.setAttribute("aria-pressed", draft[key.dataset.hours] === +key.dataset.pace);
-        const cash = s.cash + calc(s.roles, draft).net;
-        const evening = togetherThisMonth(s.roles,draft);
-        $("bothEarly")?.setAttribute("aria-pressed", evening);
+        const cash = s.cash + calc(roles, draft).net;
+        const evening = togetherThisMonth(roles,draft);
+        const effect = $("shiftEffect");
+        const paying = roles.map(j => j !== CINEMA);
+        const late = draft.some((h,i) => h > 0 && paying[i]);
+        const tired = s.tired.some((v,i) => v && paying[i]);
+        effect.textContent = (late && s.m < 23) || tired
+          ? "Tired workers earn $1 less and can’t work late. Leave early to rest."
+          : repairs && !canSwitch ? "Repairs take a full shift. Two early shifts would leave them short." : "";
+        effect.hidden = !effect.textContent;
+        pair.setAttribute("aria-pressed", repairs ? roles !== s.roles : evening);
+        const changes = roles !== s.roles ? roles.map((j,i)=>j===s.roles[i]?"":people[i]+" at "+places[j]).filter(Boolean).join(", ") : "";
         $("hoursResult").classList.toggle("shortfall",cash<0);
-        $("hoursResult").textContent = money(cash) + " after bills" + (evening ? " · +1 evening" : "");
+        $("hoursResult").innerHTML = `${money(cash)} after bills${evening ? " · +1 evening" : ""}${changes ? "<small>"+changes+"</small>" : ""}`;
       };
-      for(const key of buttons) key.onclick = () => {
-        draft[key.dataset.hours] = +key.dataset.pace;
+      function renderShifts() {
+        const paid = roles.filter(j => j !== CINEMA).length;
+        const head = paid ? `<div class="shiftRow shiftLabels" aria-hidden="true">
+          <b></b><b>Early<small>Rest</small></b><b>Regular</b><b>Late${s.m<23 ? "<small>−$1 later</small>" : ""}</b>
+        </div>` : "";
+        $("shifts").innerHTML = head + roles.map(shift).join("");
+        for (const key of $("shifts").querySelectorAll("[data-hours]")) key.onclick = () => {
+          draft[key.dataset.hours] = +key.dataset.pace;
+          preview();
+        };
+        const early = paid === 1 ? people[roles.findIndex(j=>j!==CINEMA)] + " leaves early" : "Both leave early";
+        $("choices").firstElementChild.textContent = roles === s.roles ? "Apply hours" : "Apply plan";
+        pair.hidden = repairs ? !canSwitch : !paid;
+        pair.innerHTML = roles !== s.roles ? stampIcon("undo") + "Restore jobs"
+          : stampIcon("night") + (repairs ? "Switch jobs & leave early" : early) + "<b>+1 evening</b>";
         preview();
+      }
+      pair.onclick = () => {
+        if (canSwitch) {
+          const restore = roles !== s.roles;
+          if (!restore) previousPace = [...draft];
+          roles = restore ? s.roles : alternative.roles;
+          draft.splice(0,2,...(restore ? previousPace : alternative.pace));
+          renderShifts();
+        } else {
+          roles.forEach((j,i)=>{ if (j !== CINEMA) draft[i] = -1; });
+          preview();
+        }
       };
-      if (working) $("bothEarly").onclick = () => { draft.fill(-1); preview(); };
-      preview();
+      renderShifts();
     }
     function pay(job, i) {
       return payAt(job,i,s.pace[i]);
@@ -4363,14 +4456,14 @@
       }
       const same = current(offer);
       const moves = offer.roles.map((j,i)=>j!==s.roles[i]?people[i]+" → "+places[j]:"").filter(Boolean);
-      const planLine = offer.evening ? "They’ll spend the evening together."
-        : !offer.repairs ? "These jobs pay the most for these hours."
+      const planLine = offer.evening ? "Evening together planned."
+        : !offer.repairs ? "Best pay for these hours."
         : remaining === offer.repairs ? "The cinema opens this month."
-        : offer.cash < s.cash ? `This plan uses ${money(s.cash-offer.cash)} of their savings.`
-        : "They can cover the bills and fix the cinema.";
-      const line = offer.cash<0 ? "Even the best pay leaves a shortfall."
+        : offer.cash < s.cash ? `Uses ${money(s.cash-offer.cash)} of savings.`
+        : "Bills covered. Repairs underway.";
+      const line = offer.cash<0 ? "Even the best pay falls short."
         : same ? planLine
-        : offer.evening ? moves.length ? "Try two early shifts together." : "Work hours › Both leave early"
+        : offer.evening ? moves.length ? "Try two early shifts." : "Both can leave early."
         : offer.pace.some((h,i)=>h===1 && h!==s.pace[i]) ? offer.repairs ? "Work late to finish the cinema." : "Work late to cover the bills."
         : moves.length === 1 ? "Try " + moves[0].replace(" → ", " at ") + " · " + money(offer.cash) + " left"
         : moves.length ? moves.join(" · ") : "Change shifts to cover the bills.";
@@ -4389,16 +4482,16 @@
       const effect = p.evening ? " · +1 evening" : p.repairs ? " · +" + p.repairs + (p.repairs===1?" repair":" repairs") : "";
       const delta = p.cash-chosen.cash;
       const deadline = !p.repairs && s.film < 18 && 18-s.film >= 24-s.m;
-      const reason = focus === 3 && !p.evening && p.cash >= 0 ? "An evening off would leave them short. Pay the bills first."
+      const reason = focus === 3 && !p.evening && p.cash >= 0 ? "An evening off leaves them short."
         : p.cash < 0 ? (s.debt || s.m === 23 ? "They can’t reach $0 this month." : "Get back to $0 next month to keep the flat.")
         : p.pace.some((h,i)=>h>0 && p.roles[i]!==CINEMA) ? (s.m === 23
-          ? "Working late adds $3. There’s no shift tomorrow."
-          : "A late shift adds $3 now. Tired workers earn $1 less until they rest.")
+          ? "Last month. Working late adds $3."
+          : "Late shifts add $3 now, then cost $1 a month until rest.")
         : deadline ? "They still need " + (18-s.film) + " repairs in " + (24-s.m) + " months."
-        : same ? "That’s your current plan."
-        : delta < 0 ? "You’ll have " + money(-delta) + " less than with your current plan."
-        : delta > 0 ? "You’ll have " + money(delta) + " more than with your current plan."
-        : "Cash after bills is the same as in your current plan.";
+        : same ? "Already planned."
+        : delta < 0 ? money(-delta) + " less than your plan."
+        : delta > 0 ? money(delta) + " more than your plan."
+        : "Same cash as your plan.";
       const apply = () => {
         rememberPlan();
         changeNote = null;
@@ -4412,10 +4505,9 @@
           <div class="forecast ${p.cash<0?"shortfall":""}">${money(p.cash)} after bills${effect}</div>
           <p>${reason}</p>
           <details><summary>Change focus · ${priorities[focus]}</summary>
-            <p>What should the next hint help with? This won’t change how you win.</p>
             <div class="focusOptions">${priorities.map((label,i)=>`<button aria-pressed="${i===focus}" data-focus="${i}">${label}</button>`).join("")}</div>
           </details>
-        </div>`, same ? [["Back to the street"]] : [["Try this plan",apply,"You can still change it"],["Keep my plan"]]);
+        </div>`, same ? [["Back"]] : [["Try this plan",apply],["Keep mine"]]);
       for(const button of $("advice").querySelectorAll("[data-focus]"))button.onclick=()=>{
         priority=+button.dataset.focus;
         $("modal").close();
@@ -4476,7 +4568,7 @@
         ${name==="Rent" && animate ? '<span class="rentFlight" aria-hidden="true">'+ '<i class="banknote"></i>'.repeat(3) + '</span>' : ""}
         <strong class="${value>0?"earned":"spent"}">${plus(value)}</strong></div>` : "";
       const extra = [
-        ["Basic income · $1 each",r.ubi],["Bakery share",r.div],["Ticket sales",r.tickets],
+        [r.ubi === 2 ? "Basic income · $1 each" : "Basic income",r.ubi],["Bakery share",r.div],["Ticket sales",r.tickets],
         [r.aidName,r.aid],[r.extraName,r.extraIncome]
       ];
       const costs = [
@@ -4495,8 +4587,8 @@
           : r.final ? `They finished ${money(-left)} short.`
           : "Get back to $0 next month to keep the flat."
         : r.start < 0 ? "They’re out of debt."
-        : r.net < 0 ? `They used ${money(-r.net)} of their savings.`
-        : r.net > 0 ? `They saved ${money(r.net)} this month.` : "Their income covered the bills exactly.";
+        : r.net < 0 ? `Used ${money(-r.net)} of savings.`
+        : r.net > 0 ? `Saved ${money(r.net)}.` : "Income matched bills.";
       const event = r.next;
       const progress = r.film === 18 ? "Cinema open" : `${r.film} of 18 repairs`;
       const dates = r.together + Number(r.evening);
@@ -4569,11 +4661,11 @@
     function budget() {
       const r = monthBook();
       popup(
-        country.name + " · Budget",
-        `<div id="budgetBook"><h2>${r.month} plan</h2>${totals(r,true)}${cashAdjustment(r)}${bookRows(r)}
+        r.month + " · Budget",
+        `<div id="budgetBook">${totals(r,true)}${cashAdjustment(r)}${bookRows(r)}
           ${lastTime(r)}${reportLinks("budget")}</div>` +
           (s.previous ? `<details><summary>Last time on this street</summary><p>${s.previous.basicIncome ? "With basic income" : "Without basic income"}, they finished month ${s.previous.m} with ${money(s.previous.cash)}, ${s.previous.film} repairs and ${s.previous.together} ${s.previous.together===1?"evening":"evenings"} together.</p></details>` : ""),
-        [["Back to the street"]],
+        [["Back"]],
       );
     }
     function destination(job, i) {
@@ -4600,89 +4692,89 @@
       const payday = `${who} ${here ? "earns" : "would earn"} ${money(pay(job,i))}`;
       const lastMonth = s.m === 23;
       if (job === s.outage)
-        return ["No power", "The power cut has stopped work here.", lastMonth ? "Pick another job for December." : "Work starts again next month."];
+        return ["No power", "No shifts this month.", lastMonth ? "Pick another job for December." : "Reopens next month."];
       if (job === LAB && labClosed())
         return s.labStop === opens[LAB]
-          ? ["Never opens", "The city couldn’t get power to the Lab.", "The Garage and Market still pay an extra $1 here."]
-          : ["Closed for good", "The river flooded the Lab. The company left town.", "Jo and Kit keep their pay, but lose their Lab training."];
+          ? ["Never opens", "No power for the Lab.", "Garage and Market pay $1 extra."]
+          : ["Closed for good", "The river flooded the Lab.", "They keep past wages and lose training."];
       if (s.m < opens[job]) {
         const opensIn = "Opens in " + months[opens[job]];
-        if (job === MARKET) return [opensIn, "Sell food at a street stall.", "Rain cuts pay by $3. A festival adds $5."];
-        if (job === GARAGE) return [opensIn, "Take repair calls around the neighborhood.", "Each new bakery oven adds $2 to the pay here."];
-        if (country.labRisk) return ["May opening at risk", "Without power, the Lab may never open.", "Even if it opens, a flood could close it for good."];
-        return [opensIn, `${who} can earn ${money(8+i)} a month tagging photos.`,
-          `After ${country.need===1?"one month":"two months"}, ${who} can earn ${money(12+country.labBonus+i)} checking AI answers.`];
+        if (job === MARKET) return [opensIn, "Sell food at the stalls.", "Rain −$3 · Festival +$5"];
+        if (job === GARAGE) return [opensIn, "Repair machines around town.", "Each new bakery oven adds $2."];
+        if (country.labRisk) return ["May opening at risk", "Without power, the Lab may never open.", "Floods can close it for good."];
+        return [opensIn, `${who} starts at ${money(8+i)} tagging photos.`,
+          `After ${country.need===1?"one month":country.need+" months"}, ${money(12+country.labBonus+i)} checking AI answers.`];
       }
       if (!capacity(job)) {
         if (job === BAKERY && s.m >= 20)
-          return ["No jobs left", "Machines now bake all the bread.", "The Garage pays more for fixing those machines."];
+          return ["No jobs left", "Machines bake all the bread.", "Fix them at the Garage."];
         const until = job === BAKERY ? s.bakeryClosedUntil : s.stallClosedUntil;
         return ["Closed", job === BAKERY ? "Inspectors shut the bakery." : "Inspectors shut the market stalls.",
           until < 24 ? `Work starts again in ${months[until % 12]}.` : "It won’t reopen before the game ends."];
       }
       if (!available(job, i)) return [`${other} works here`, "There’s only one job here.",
-        `Move ${other} to another building first.`];
+        `Move ${other} first.`];
       switch (job) {
         case BAKERY:
-          return s.m >= 10 ? [payday, "One baker still has a job.", "A second machine takes over in September 2029."] :
-            [payday, s.m < 5 ? "Both can bake here. Pay drops to $10 in June." : "Jo and Kit can both bake here.",
-              "In November, a machine replaces one baker."];
+          return s.m >= 10 ? [payday, "One shift left.", "Machines take over in September 2029."] :
+            [payday, s.m < 5 ? "Two shifts. Pay falls to $10 in June." : "Two shifts available.",
+              "A machine replaces one baker in November."];
         case CARE: {
           const start = 7 + country.careBonus + knack(i,job);
           return [payday, s.streak[i] === 3
-            ? `Visit ${neighborName()} each month to keep the top rate.`
-            : `Visit ${neighborName()} every month to earn $2 more each time.`,
-            `The top rate is ${money(start+6)}. If ${who} skips a month, ${who === "Jo" ? "her" : "his"} rate resets to ${money(start)}.`];
+            ? `Keep visiting ${neighborName()} for the top rate.`
+            : `Visit ${neighborName()} monthly for $2 raises.`,
+            `Max ${money(start+6)}. Miss a month and pay resets to ${money(start)}.`];
         }
         case CINEMA: {
           const tickets = money(3+s.ticketBonus);
           if (s.film === 18) {
             const free = s.roles[1-i] === CINEMA || s.pace[1-i] < 0;
             return [free ? "Evening together" : `${who} rests`,
-              `Tickets bring in ${tickets} a month even if both work elsewhere.`,
-              free ? `${who} can watch a film with ${other} instead of earning wages.` :
-                `Have ${other} leave early or come here too for an evening together.`];
+              `Tickets pay ${tickets} a month wherever they work.`,
+              free ? `Watch a film together. No wages.` :
+                `${other} can join in by leaving early.`];
           }
           const left = 18-s.film;
           const both = s.roles[1-i] === CINEMA;
           if (both && left <= soloRepairs(1-i))
-            return [`${other} can finish`, `${other} can make the last ${left === 1 ? "repair" : "two repairs"} alone.`,
-              `${who} can take a paid job instead.`];
+            return [`${other} can finish`, `Only ${repairWords(left)} left.`,
+              `${who} can take a paid shift.`];
           const count = repairCount(i);
-          const shift = count === 2 ? "Every fourth shift, Kit makes two repairs without pay."
+          const shift = count === 2 ? "Kit’s fourth shift counts twice. No pay."
             : i && count === 1 && soloRepairs(i) === 2
-              ? both ? "Jo and Kit make one each. That finishes the last two repairs."
-                : "There’s only one repair left, even on Kit’s bonus shift."
-            : here ? i ? `Unpaid shift ${s.kitRepairs % 4 + 1} of 4. Kit makes two repairs on the fourth.`
-              : "Jo spends the month fixing the cinema without pay."
-            : `${who} would give up ${money(pay(s.roles[i],i))} to ${both?"help "+other:"fix the cinema"}.`;
+              ? both ? "Jo and Kit finish with one each."
+                : "Only one repair left on Kit’s bonus shift."
+            : here ? i ? `Unpaid shift ${s.kitRepairs % 4 + 1}/4. The fourth counts twice.`
+              : "Jo fixes the cinema without pay."
+            : `${who} gives up ${money(pay(s.roles[i],i))} in wages.`;
           const after = Math.max(0,left-count-(both ? soloRepairs(1-i) : 0));
-          const result = !after ? lastMonth ? "That opens the cinema just in time." : `The cinema opens. Tickets bring in ${tickets} a month starting next month.`
-            : lastMonth ? `They’d still need ${repairWords(after)} by the end of this month.`
-            : `${repairWords(after)} to go after that. Tickets will earn ${tickets} a month.`;
+          const result = !after ? lastMonth ? "The cinema opens just in time." : `Open! Tickets pay ${tickets} monthly from next month.`
+            : lastMonth ? `Still ${repairWords(after)} short at the deadline.`
+            : `${repairWords(after)} left. Tickets pay ${tickets} a month once open.`;
           return [`${who} · ${repairWords(count)}`, shift, result];
         }
         case MARKET: {
           const {weather, trade, crowd} = market();
           const boost = job === s.extraJob ? `Extra orders add ${money(s.extraPay)} this month.` :
-            trade < 0 ? "Rain keeps shoppers home. Pay drops by $3." :
-            trade > 0 ? `${weather} brings more shoppers. Pay goes up by ${money(trade)}.` : "It’s a quiet day at the food stalls.";
-          return [payday, boost, crowd ? "Moviegoers add $3 to the pay here." : "Once the cinema opens, this job pays $3 more."];
+            trade < 0 ? "Rain cuts pay by $3." :
+            trade > 0 ? `${weather} adds ${money(trade)}.` : "Quiet day at the stalls.";
+          return [payday, boost, crowd ? "Moviegoers add $3." : "Add $3 once the cinema opens."];
         }
         case LAB: {
           const need = country.need-s.xp[i];
-          const work = need > 0 ? "Tag photos to learn the job." : `${who} checks answers written by AI.`;
-          if (s.m+1 === s.labStop) return [payday, "This is the last month of Lab work.", "A flood will close the Lab and end the training."];
+          const work = need > 0 ? "Tag photos to train." : `${who} checks AI answers.`;
+          if (s.m+1 === s.labStop) return [payday, "This is the last month of Lab work.", "Flooding ends training next month."];
           if (need > 0) return [payday, work,
-            `After ${need===1?"one more month":need+" more months"}, ${who} can earn ${money(12+country.labBonus+i)} checking AI answers.`];
-          return [payday, work, country.labRisk ? "A flood could still close the Lab for good." : "Taking another job won’t erase the training."];
+            `After ${need===1?"one more month":need+" more months"}, earn ${money(12+country.labBonus+i)} checking AI answers.`];
+          return [payday, work, country.labRisk ? "A flood could still close the Lab for good." : "You keep your training if you switch jobs."];
         }
         case GARAGE: {
           const {calls, machines} = market();
           const service = job === s.extraJob ? `Extra work adds ${money(s.extraPay)} this month.` :
-            calls ? `${calls===3?"Rain":"The lunch rush"} brings more repair calls. That adds ${money(calls)}.` : "Fix machines and take repair calls.";
-          return [payday, service, machines ? `Bakery repairs add ${money(machines)} to this shift.` :
-            "Each new bakery oven adds $2 to the pay here."];
+            calls ? `${calls===3?"Rain":"The lunch rush"} adds ${money(calls)} in calls.` : "Take repair calls.";
+          return [payday, service, machines ? `Bakery repairs add ${money(machines)}.` :
+            "Each new bakery oven adds $2."];
         }
       }
     }
@@ -4702,7 +4794,7 @@
       card.innerHTML = person == null
         ? `<header>${places[job]}<span>${outcome}</span></header><div>${description}</div><strong>${detail}</strong>`
         : `<header>${people[i]}<span>${places[job]} · ${destination(job, i)}</span></header>
-          <div>“${line}”</div><strong>${i ? "Kit earns $1 extra at the Lab and Garage. Every fourth cinema shift, he makes two repairs." : "Jo earns $1 extra at Care and the Market."}</strong>`;
+          <div>“${line}”</div><strong>${i ? "Lab &amp; Garage +$1. Every fourth cinema shift counts twice." : "Care &amp; Market +$1."}</strong>`;
       if (matchMedia("(any-pointer:coarse)").matches) {
         const close = document.createElement("button");
         close.id = "dismissTip";
@@ -4828,8 +4920,8 @@
       $("balance").textContent = money(left);
       $("quick").classList.toggle("bad", left < 0);
       const label = `Cash now ${money(cash)}. Income ${money(book.income)}. Bills ${money(book.cost)}. ${money(left)} left.`;
-      $("quick").setAttribute("aria-label", label + " See the budget.");
-      $("quick").title = "See what Jo and Kit earn and where the money goes.";
+      $("quick").setAttribute("aria-label", "Budget. " + label);
+      $("quick").title = "Budget and past reports";
       function progress(id, count, extra, max) {
         $(id).innerHTML = Array.from({length:max},(_,n)=>
           `<i class="${n<count?"done":n<count+extra?"planned":""}"></i>`).join("");
@@ -4850,7 +4942,7 @@
       progress("bondDots",s.together,Number(evening),3);
       const time = evening ? "They’ll have an evening together this month." : "Plan an evening together in Work hours.";
       $("bond").title = time;
-      $("bond").setAttribute("aria-label", `${s.together} evenings together so far. Aim for three. ${time}`);
+      $("bond").setAttribute("aria-label", `Evenings together. ${s.together} so far. Aim for three. ${time}`);
     }
     const repairWords = n => n === 1 ? "1 repair" : n + " repairs";
     let streetWeather, projectedDebt;
@@ -4893,16 +4985,12 @@
       const loseFlat = !s.end && s.debt === 1 && after < 0;
       $("month").textContent = "Finish " + months[s.m % 12];
       if (loseFlat) $("month").insertAdjacentHTML("beforeend","<small>Lose the flat</small>");
-      const hBtn = $("hours"), hState = $("hoursState");
-      if (hBtn && hState) {
-        const pJob = s.roles[i];
-        const pLabel = pJob === CINEMA ? (s.film === 18 ? "Film" : "Repairs") : s.pace[i] > 0 ? "Late +$3" : s.pace[i] < 0 ? "Early −$3" : s.tired[i] ? "Tired −$1" : "Regular";
-        $("shiftName").textContent = "Work hours";
-        hBtn.setAttribute("aria-label", "Work hours for Jo and Kit. " + people[i] + " · " + pLabel);
-        hState.textContent = s.roles.every((j,p)=>j !== CINEMA && !s.pace[p] && !s.tired[p])
-          ? "Jo & Kit" : `${people[i]} · ${pLabel.replace(" ", "\u00a0")}`;
-        hBtn.classList.toggle("alert", !!s.tired[i] && pJob !== CINEMA && s.pace[i] >= 0);
-      }
+      const schedule = s.roles.map((job,p) => people[p] + " · " + (job === CINEMA
+        ? (s.film === 18 ? "Film" : "Repairs")
+        : s.pace[p] > 0 ? "Late +$3" : s.pace[p] < 0 ? "Early −$3" : s.tired[p] ? "Tired −$1" : "Regular"));
+      $("hours").setAttribute("aria-label", "Work hours. " + schedule.join(". "));
+      $("hours").title = schedule.join(" / ");
+      $("hours").classList.toggle("alert", s.roles.some((job,p) => job !== CINEMA && s.tired[p] && s.pace[p] >= 0));
       for (const [p, job] of s.roles.entries()) {
         $("who" + p).setAttribute("aria-pressed", i === p);
         $("plan" + p).textContent =
@@ -4927,14 +5015,21 @@
           $("plan1").innerHTML = 'Cinema · 4th<i class="shiftWord"> shift</i>';
         $("pay" + p).textContent = destination(job, p);
       }
+      $("places").setAttribute("aria-label", `Choose a shift for ${people[i]}. Pay and repairs are for ${people[i]}.`);
       for (const [job, name] of places.entries()) {
         const btn = $("dest" + job),
           value = destination(job, i);
         btn.disabled = !available(job, i);
         btn.dataset.taken = String(capacity(job) > 0 && !available(job, i));
         btn.setAttribute("aria-pressed", s.roles[i] === job);
-        const quote = btn.disabled || value === "Together" ? value : people[i] + " · " + value.replace(/^\+/, "");
-        btn.querySelector("small").innerHTML = quote + pips(btn.disabled ? 1 - i : i, job);
+        // Name the current worker once. Disambiguate a shared door if their quotes differ.
+        const otherHere = s.roles[1 - i] === job;
+        const identify = !btn.disabled && value !== "Together" &&
+          (s.roles[i] === job || otherHere && value !== destination(job, 1 - i));
+        const mark = !capacity(job) && s.m < opens[job] ? stampIcon("lock") :
+          !btn.disabled && knack(i,job) ? stampIcon(i ? "spanner" : "cup") : "";
+        const quote = identify ? people[i] + " · " + value.replace(/^\+/, "") : value;
+        btn.querySelector("small").innerHTML = mark + quote + pips(btn.disabled ? 1-i : i,job);
         const slot = btn.parentElement;
         slot.tabIndex = btn.disabled ? 0 : -1;
         const [outcome,description,detail] = jobTip(i,job);
@@ -4965,8 +5060,8 @@
       const changed = changeNote?.run === s && changeNote.month === s.m &&
         changeNote.selected === i && changeNote.after === after && changeNote.text;
       const tip = practice || s.end || !showTips ? "" : changed ||
-        (first ? (i === 1 ? "Tap Cinema to send Kit." : "Tap a building to move Jo.") : advice().line);
-      $("suggestion").textContent = practice ? "Follow the highlighted step." : alertText || tip;
+        (first ? (i === 1 ? "Send Kit to Cinema." : "Pick Jo’s job.") : advice().line);
+      $("suggestion").textContent = practice ? "" : alertText || tip;
       $("hint").classList.toggle("urgent", !!alertText);
       promptEl.classList.toggle("bad", !!danger && after < 0);
       if (!practice) placeFinger(null);
@@ -5006,7 +5101,8 @@
       choices.forEach(([label, fn, tag]) => {
         const b = document.createElement("button");
         b.append(document.createTextNode(label));
-        if (tag) b.insertAdjacentHTML("beforeend", `<span class="tag">${tag}</span>`);
+        // A wrapped line should never open with the separator.
+        if (tag) b.insertAdjacentHTML("beforeend", `<span class="tag">${tag.replaceAll(" · ", "\u00a0· ")}</span>`);
         b.onclick = () => {
           $("modal").close();
           // Only decisions on the street belong to the comparison. Exclude menus and notices.
@@ -5051,18 +5147,15 @@
     };
     function openMenu() {
       if ($("menuBtn")) $("menuBtn").classList.remove("has-news");
-      const latest = historyLog[0] || "";
       popup(
         country.name + " · Menu",
-        `<h2>Bell Street</h2>
-        ${latest ? `<div class="menu-latest"><b>Latest Gazette</b>${latest}</div>` : ""}
-        <div class="menu-grid">
-          <button id="menuRules" onclick="$('modal').close(); help()">Rules<small>Pay, rent &amp; win goals</small></button>
-          <button id="menuTeach" onclick="$('modal').close(); tutorial()">How to Play<small>Guided practice turn</small></button>
-          <button id="menuNews" onclick="$('modal').close(); archive()">Gazette<small>${s.lastReceipt ? "Reports &amp; street notes" : historyLog.length + " street notes"}</small></button>
-          <button id="menuCities" onclick="$('modal').close(); restart()">Cities<small>Switch city or restart</small></button>
-        </div><label class="toggleTips"><input id="showTips" type="checkbox" ${showTips ? "checked" : ""} onchange="showTips=this.checked"> Show hints on the street</label>${replayLinks()}`,
-        [["Back to the street"]],
+        `<div class="menu-grid">
+          <button id="menuRules" onclick="$('modal').close(); help()">Rules</button>
+          <button id="menuTeach" onclick="$('modal').close(); tutorial()">Practice turn</button>
+          <button id="menuNews" onclick="$('modal').close(); archive()">${s.lastReceipt ? "Gazette &amp; reports" : "Gazette"}</button>
+          <button id="menuCities" onclick="$('modal').close(); restart()">Change city</button>
+        </div><label class="toggleTips"><input id="showTips" type="checkbox" ${showTips ? "checked" : ""} onchange="showTips=this.checked"> Show street hints</label>${replayLinks()}`,
+        [["Resume"]],
       );
     }
     function archive() {
@@ -5082,8 +5175,7 @@
       ]);
     }
     function help() {
-      const cup = '<svg width="13" height="13" viewBox="0 0 17 17" fill="none" stroke="#7c2416" stroke-width="1.8" style="vertical-align:-2px"><path d="M1 5H12V9Q12 14 7 14H6Q1 14 1 9ZM12 6H14Q17 10 12 10M4 3L3 1M8 3L7 1M1 16H13"/></svg>';
-      const wrench = '<svg width="13" height="13" viewBox="0 0 17 17" fill="none" stroke="#7c2416" stroke-width="1.8" style="vertical-align:-2px"><path d="M14 7A5 5 0 0 1 9 8L4 14A2 2 0 0 1 1 11L7 6Q6 1 11 1L9 4L12 7L15 4Z"/></svg>';
+      const cup = stampIcon("cup"), wrench = stampIcon("spanner");
       const rent = ["Jan–Jun 2028", "Jul–Dec 2028", "Jan–Jun 2029", "Jul–Dec 2029"]
         .map((label, i) => `<span class="${i > 1 ? "warn" : ""}"><small>${label}</small>${money(rentAt(6 * i))} a month</span>`).join("");
       const lab = labClosed() ? jobTip(1, LAB).slice(1).join(" ")
@@ -5091,47 +5183,42 @@
       popup(
         country.name + " · Rules",
         `<div id="rules">
-          <h2>How to play</h2>
-          <p>Tap a person, then a building, or drag them. Try a <b>Hint</b>. <b>Undo</b> works until you finish the month.</p>
-          <ul class="rules-list">
-            <li><b>Keep the flat.</b> Avoid ending two months in a row below $0.</li>
-            <li><b>Win.</b> Finish 18 repairs by December 2029 with at least $0 left.</li>
-            <li><b>Happiest ending.</b> Spend three evenings together.</li>
-          </ul>
-          <details><summary>Who’s good at which job?</summary>
+          <p>Tap a person, then a building, or drag them. ${stampIcon("undo")} Undo works until payday.</p>
+          ${goals()}
+          <details><summary>Job bonuses</summary>
             <ul>
               <li>${cup} <b>Jo</b> earns $1 extra at Care and the Market. Each month in a row at Care raises her pay by $2, up to ${money(14 + country.careBonus)}. Skipping a month resets it.${country.careBonus ? ' Care pays both partners $1 extra in Avel.' : ''}</li>
               <li>${wrench} <b>Kit</b> earns $1 extra at the Lab and Garage. Every fourth shift he spends fixing the cinema counts for two repairs.</li>
-              <li>The gold card marks the person you’re moving. Each building shows what that person would earn this month.</li>
+              <li>Job offers are for the person in gold. A matching cup or wrench marks the $1 bonus.</li>
             </ul>
           </details>
-          <details><summary>How can they take an evening off?</summary>
-            <p>Open <b>Work hours</b> to change either shift for one month.</p>
+          <details><summary>Work hours &amp; evenings</summary>
+            <p>Choose <b>Both leave early</b> in <b>Work hours</b> to share an evening.</p>
             <ul>
-              <li><b>Work late</b> pays $3 extra. A tired worker earns $1 less each month until they rest.</li>
-              <li><b>Leave early</b> costs $3 in wages and clears tiredness. Choose it for both to spend an evening together.</li>
-              <li>Once the cinema opens, they can rest by seeing a film. Send both for an evening together. They won’t earn wages.</li>
+              <li><b>Work late</b> pays $3 extra. Until they rest, they earn $1 less and can’t work late.</li>
+              <li><b>Leave early</b> costs $3 in wages and clears tiredness.</li>
+              <li>Seeing a film counts as rest. Send both for an evening together without pay.</li>
             </ul>
           </details>
-          <details><summary>Which jobs will change?</summary>
+          <details><summary>Jobs &amp; training</summary>
             <ul>
-              <li>Machines replace one baker in November 2028 and the other in September 2029. Each new oven adds $2 to Garage pay.</li>
+              <li>Machines replace one baker in November 2028 and the other in September 2029. Each adds $2 to Garage pay.</li>
               <li>Rain brings more work to the Garage and fewer customers to the Market. ${country.labRisk ? "Both jobs pay $1 extra in Neral." : ""}</li>
               <li>${lab}${country.labRisk && !labClosed() ? (s.m < opens[LAB] ? " The Lab may never open or may close for good after a flood." : " A flood can close the Lab for good.") : ""}</li>
               <li>Cinema repairs are unpaid. Once it opens, tickets bring in ${money(3 + s.ticketBonus)} a month even if both work elsewhere.</li>
             </ul>
           </details>
-          <details><summary>How much are the bills?</summary>
-            <p>Open <b>Budget</b> to check the plan. Find past reports there or in the <b>Gazette</b>. Each report shows what came in, what they spent and what they fixed.</p>
+          <details><summary>Rent, food &amp; aid</summary>
+            <p>Tap the ${stampIcon("wallet")} cash totals for your budget and past reports.</p>
             <div class="rules-bar">${rent}</div>
             <p>Food starts at $7 a month and gets cheaper as bread prices fall. A private clinic visit costs ${money(country.bill)}.</p>
             <p>${country.name} pays ${money(country.aid)} in aid each July. ${s.basicIncome ? "Basic income adds $1 per person every month." : "Basic income is off for this game."}</p>
           </details>
           <details><summary>Keyboard controls</summary>
-            <p>J selects Jo. K selects Kit. Use the left and right arrows to browse jobs, then Enter to assign. Tab moves between buttons. M switches sound on or off.</p>
+            <p><b>J / K</b> select Jo or Kit. <b>← / →</b> browse jobs. <b>Enter</b> assigns. <b>Tab</b> moves between controls. <b>M</b> toggles sound.</p>
           </details>
         </div>`,
-        [["Back to the street"]],
+        [["Back"]],
       );
     }
     function compareIncome() {
@@ -5147,8 +5234,8 @@
       const repairs = missing === 1 ? "one more repair" : missing + " more repairs";
       if (s.debt === 2) return {
         title: "Jo and Kit lost the flat",
-        reason: "They couldn’t pay their bills two months in a row.",
-        tip: "If they end a month below $0, try two paid jobs the next month.",
+        reason: "They ended two months in a row below $0.",
+        tip: "Below $0? Try two paid jobs next month.",
         scene: `Kit leaves the keys with ${neighborName()}. Jo goes back upstairs for the kettle.`,
       };
       if (s.cash < 0) return {
@@ -5156,24 +5243,24 @@
         reason: missing
           ? `Jo and Kit couldn’t cover December’s bills. The cinema still needed ${repairs}.`
           : "Jo and Kit opened the cinema but couldn’t cover December’s bills.",
-        tip: s.cash >= -6 ? "In Work hours, a rested worker can work late for $3 extra."
+        tip: s.cash >= -6 ? "A late shift adds $3 if they’re rested."
           : `Save for the last six months. Rent alone costs ${money(rentAt(18))} a month.`,
         scene: "Kit writes the amount in pencil. Jo asks the landlord for one more week.",
       };
       if (missing) return {
         title: "The cinema is unfinished",
-        reason: `Jo and Kit kept the flat. They needed ${repairs} by the end of December.`,
-        tip: "Send Kit to the cinema. Every fourth repair shift counts twice.",
+        reason: `They kept the flat and needed ${repairs}.`,
+        tip: "Kit’s fourth repair shift counts twice.",
         scene: "Jo unscrews the brass numbers from their two seats and takes them home.",
       };
       const nights = s.together === 1 ? "one evening" : s.together + " evenings";
       return {
         title: "They opened the cinema",
         reason: s.together >= 3
-          ? `Jo and Kit kept the flat and spent ${nights} together. That’s the happiest ending.`
-          : s.together ? `Jo and Kit kept the flat, but they had only ${nights} together.`
-          : "Jo and Kit kept the flat, but they never took an evening off together.",
-        tip: s.together >= 3 ? "" : `${s.together === 2 ? "One more evening" : s.together ? "Two more evenings" : "Three evenings"} for the happiest ending. In Work hours, have both leave early.`,
+          ? `They kept the flat and shared ${nights}. The happiest ending.`
+          : s.together ? `They kept the flat and shared just ${nights}.`
+          : "They kept the flat but never took an evening off together.",
+        tip: s.together >= 3 ? "" : `${s.together === 2 ? "One more evening" : s.together ? "Two more evenings" : "Three evenings"} for the happiest ending. Try Both leave early.`,
         scene: s.together >= 3
           ? "The last reel ends at eleven. Jo and Kit stay in the back row until everyone else has gone."
           : s.together ? "Kit puts two tickets on the fridge. Jo circles next Friday on the calendar."
@@ -5231,7 +5318,7 @@
       return `<table class="verdict" aria-label="How Jo and Kit did">
         ${s.previous ? '<thead><tr><td></td><th scope="col">This time</th><th scope="col">Last time</th></tr></thead>' : ""}
         <tbody>
-        ${row("Months played", r => r.m + " of 24")}
+        ${row("Months", r => r.m + " of 24")}
         ${row("Basic income", r => r.basicIncome ? money(2 * r.m) : "None")}
         ${row("Cash after bills", r => r.cash < 0 ? money(-r.cash) + " short" : money(r.cash), r => r.cash < 0 ? "shortfall" : "")}
         ${row("Repairs", r => r.film === 18 ? "18 · Open" : r.film + " of 18", r => r.film === 18 ? "met" : "")}
@@ -5247,7 +5334,7 @@
       sound(s.win && !s.tragicWin ? "win" : "lose");
       const { title, reason, tip, scene } = endingText();
       const comparison = comparePlans();
-      const nextTip = tip ? `<p class="tip"><b>Next time</b> · ${tip}</p>` : "";
+      const nextTip = tip ? `<p class="tip">${stampIcon("idea")} ${tip}</p>` : "";
       const opened = s.film === 18 && s.openedAt != null
         ? `Opened in ${months[s.openedAt % 12]} ${2028 + Math.floor(s.openedAt / 12)}` : "";
       const deal = s.share ? money(s.shareTotal) + " in monthly payments"
@@ -5323,7 +5410,7 @@
             ? "Only one paid bakery shift remains."
             : "No paid bakery shifts remain."
           : people[lost] +
-            " loses the job and moves to the cinema for now. There’s no pay there.";
+            " moves to an unpaid cinema shift.";
       // Update pay immediately, but wait for the player to close the offer
       // before the displaced partner walks across the street.
       if (lost !== null) {
@@ -5363,8 +5450,8 @@
           ]
         : [["Back to the street", move, "No bakery jobs left"]];
       const ovenBody = first
-        ? `<p>The new oven loads the trays and bakes the bread on its own. ${lost !== null ? change : ""}</p><p>Take the money now or get 14 monthly payments worth $28 in all, even if they work elsewhere.</p>`
-        : `<p>The second oven takes over. ${lost !== null ? change : ""}${s.share ? " The $2 monthly payments continue through December." : ""}</p><p>The lights still come on at four. Nobody’s there to see them.</p>`;
+        ? `<p>The new oven loads its own trays. ${lost !== null ? change : ""}</p><p>The monthly offer pays $28 over 14 months, even if they leave.</p>`
+        : `<p>The second oven takes over. ${lost !== null ? change : ""}${s.share ? " Payments continue through December." : ""}</p><p>The lights still come on at four. Nobody’s there to see them.</p>`;
       popup(
         country.name + " · " + (first ? "November 2028" : "September 2029"),
         `<h2>${first ? "One bakery job left" : "The last bakery job ends"}</h2>${ovenBody}${progressLine()}`,
@@ -5378,13 +5465,13 @@
       const openNow = repairs > 0 && s.film + repairs === 18;
       const install = sell - 15 + (openNow ? 3 + s.ticketBonus + (s.roles.includes(MARKET) ? 3 : 0) : 0);
       const stakes = s.debt && install < 0 && sell >= 0
-        ? "With these jobs, selling keeps the flat. If you install it, you’ll need more income this month."
-        : s.debt && sell < 0 ? "Even selling leaves them short. Look for better pay this month."
-        : "Here’s what they’ll have left if they keep these jobs.";
+        ? "With these jobs, selling keeps the flat. Installing leaves them short."
+        : s.debt && sell < 0 ? "Even selling leaves them short."
+        : "";
       popup(
         country.name + " · Family mail",
         `<h2>Dad’s projector</h2><p>Kit’s dad sends his old projector. “I tested it on your school play. Sorry I kept filming the curtain.”</p>
-        <p>The film school will pay $15 for it. ${stakes}</p>${progressLine()}`,
+        ${stakes ? `<p>${stakes}</p>` : ""}${progressLine()}`,
         [
           [
             "Install it",
@@ -9599,7 +9686,7 @@
       const earned = ["roof","three","opening"].filter(name =>
         name === "opening" ? s.film === 18 : s.together >= (name === "three" ? 3 : 1));
       return earned.length
-        ? `<details class="replays"><summary>Watch again</summary>${earned.map(name =>
+        ? `<details class="replays"><summary>${stampIcon("ticket")} Watch again</summary>${earned.map(name =>
           `<button onclick="playNight('${name}')">${nights[name][0]}</button>`).join("")}</details>` : "";
     }
     function earnedNight(run, film, evenings, afterFilm=s.film, afterEvenings=s.together) {
@@ -10851,29 +10938,24 @@
       clearFocus();
       lessonEvents = new AbortController();
       const pages = [
-        ["project bond quick", "How to win",
-          `<ul class="tut-goals">
-            <li><b>Make 18 repairs</b> in 24 months to open the cinema. Finish with at least $0.</li>
-            <li><b>Keep the flat.</b> Avoid two months in a row below $0.</li>
-            <li>For the happiest ending, share <b>three evenings</b>.</li>
-          </ul>`, "Start practice ▸"],
+        ["project bond quick", "Reopen the cinema", goals(), "Start practice ▸"],
         ["who1 walker1", "Meet Kit",
-          "Kit is good with tools. He earns <b>$1 more</b> at the Lab and Garage. Every fourth cinema shift, he makes <b>two repairs</b>.",
+          "He earns <b>$1 extra</b> at the Lab and Garage. Every fourth cinema shift counts for <b>two repairs</b>.",
           null, "Tap Kit or his card"],
         ["dest2", "Fix the cinema",
-          "Kit can give up <b>$11</b> at the bakery to make <b>one repair</b>. Once the cinema opens, tickets bring in $3 a month.",
+          "Kit gives up <b>$11</b> for <b>one repair</b>. Once open, tickets earn $3 a month.",
           null, "Tap Cinema"],
-        ["month", "Finish January",
-          "Jo earns <b>$11</b> at the bakery. Rent and food cost <b>$16</b>. They’ll finish January with <b>$21</b> and <b>1 repair</b> done.",
+        ["month", "Payday",
+          "Jo earns <b>$11</b>. Bills cost <b>$16</b>. That leaves <b>$21</b> and one repair.",
           null, "Tap Finish January"],
         ["who0 walker0", "Meet Jo",
-          "Jo earns <b>$1 extra</b> at Care and the Market.",
+          "She earns <b>$1 extra</b> at Care and Market.",
           null, "Tap Jo or her card"],
         ["dest1", "Visit " + neighborName(),
-          `Jo earns <b>${money(pay(CARE, 0))}</b> this month. Each month she comes back, she earns <b>$2 more</b>, up to ${money(14 + country.careBonus)}. Missing a month resets her pay.`,
+          `Jo earns <b>${money(pay(CARE, 0))}</b>. Each return visit adds <b>$2</b>, up to ${money(14+country.careBonus)}. Miss a month and pay resets.`,
           null, "Tap Care"],
         ["hours", "An evening together",
-          "Kit’s back at the bakery. Try <b>Work hours</b> → <b>Both leave early</b> now or later. They’ll earn $3 less each and share an evening.",
+          "Kit’s back at the bakery. Choose <b>Both leave early</b> in <b>Work hours</b>. It costs $3 each.",
           fromHome ? "Choose a city ▸" : "Back to my game ▸"],
       ];
       const [ids, title, copy, action, cue] = pages[n];
@@ -10886,8 +10968,8 @@
         practice.onHours = () => {
           const off = togetherThisMonth(s.roles);
           guide.querySelector("section p").innerHTML = off
-            ? `They’ll have <b>${money(s.cash+calc().net)} after bills</b> and their first evening together. In the real game, <b>Hint</b> can help you plan the next one.`
-            : "For an evening together, choose <b>Both leave early</b> in Work hours. Or start the game and try it later.";
+            ? `<b>${money(s.cash+calc().net)} after bills</b> and their first evening together.`
+            : "Try <b>Both leave early</b> in Work hours.";
           place();
         };
         show();
@@ -12292,21 +12374,14 @@
         // The switch describes the user's setting, including before the first gesture.
         const playing = !muted && !failed;
         for (const button of document.querySelectorAll("[data-music]")) {
-          const compact = !!button.closest("nav");
-          button.textContent = failed
-            ? (compact ? "×" : "No audio")
-            : compact
-              ? (playing ? "♪" : "♪×")
-              : playing
-                ? "♪ Sound: On"
-                : "♪ Sound: Off";
+          button.innerHTML = stampIcon(playing ? "sound" : "muted");
           button.title = failed
             ? "Audio unavailable in this browser"
             : playing
               ? "Mute sound (M)"
               : "Turn sound on (M)";
           button.disabled = failed;
-          button.setAttribute("aria-label", "Sound");
+          button.setAttribute("aria-label", failed ? "Audio unavailable" : "Sound");
           button.setAttribute("aria-pressed", String(!!playing));
           button.setAttribute("aria-keyshortcuts", "M");
         }
