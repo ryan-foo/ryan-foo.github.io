@@ -4,7 +4,9 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>The Last Shift · Bell Street</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&amp;display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;display=swap" />
   <style>
     :root {
       --cream: #efe8d8;
@@ -26,7 +28,11 @@
       background: #0c1018;
       color: var(--cream);
       font: 14px/1.35 var(--sans);
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
+    h1, h2 { text-wrap: balance }
     main {
       max-width: min(1380px, 95vw);
       width: clamp(675px, calc((100dvh - 365px) * 2.21 + 36px), 100%);
@@ -862,8 +868,8 @@
     }
     .pin b {
       display: block;
-      font: 700 9.5px var(--sans);
-      letter-spacing: 0.16em;
+      font: 700 10.5px var(--sans);
+      letter-spacing: 0.12em;
       margin: 0;
       color: #7a2c1e;
     }
@@ -882,42 +888,18 @@
     #atlas .pin:hover:enabled b {
       color: #101522;
     }
-    #brief {
-      color: #e6decb;
-      padding: 12px 22px 18px;
-    }
-    #brief > b {
-      display: block;
-      font: 700 14px var(--sans);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #f2c886;
-    }
-    #briefing {
-      border-block: var(--rule);
-      padding: 12px 0;
-      margin: 8px 0 14px;
-    }
     #cityPreview {
       display: block;
       width: 100%;
-      height: clamp(92px, 13.5dvh, 122px);
+      height: clamp(60px, 12dvh, 118px);
       object-fit: cover;
-      margin: 6px 0 6px;
+      margin: 0;
       border: 1px solid rgba(239, 232, 216, 0.28);
       background: #0d1620;
     }
     #sea:has(#cover[hidden]) > svg {
-      max-height: clamp(220px, 34dvh, 290px);
-    }
-    #briefing strong {
-      color: var(--cream);
-      font: 400 32px/1.08 var(--serif);
-    }
-    #briefing p {
-      margin: 6px 0 12px;
-      font: 20px/1.44 var(--sans);
-      color: #f8f2e4;
+      min-height: 132px;
+      max-height: clamp(132px, 33dvh, 290px);
     }
     #advance,
     #choices button:only-child,
@@ -984,13 +966,6 @@
       #sea svg {
         min-height: 150px;
         max-height: 195px;
-      }
-      #cityPreview {
-        height: 54px;
-      }
-      #briefing p {
-        font-size: 13px;
-        line-height: 1.32;
       }
       #guide header {
         font-size: 14px;
@@ -1180,6 +1155,7 @@
     .timeline .paid { background: #476274 }
     .timeline .repair { background: var(--gold) }
     .timeline .off { background: #c84b36 }
+    .timeline .class { background: #13706b }
     #modal #rules details { margin: 0; border-top: 1px solid #10152238; font: 15px/1.4 var(--sans) }
     #rules summary { padding: 10px 0; font-weight: 700; color: #2b4c5e }
     #rules summary:hover { text-decoration: underline }
@@ -1249,7 +1225,6 @@
     #atlas button { border-radius: 0 }
     #cover div { font: 400 clamp(16px, 2.2vw, 20px)/1.38 var(--sans) }
     #atlas .row button { font: 600 15px var(--sans) }
-    #briefing b { font-family: var(--sans); font-size: 16.5px }
     #feed p { font-family: var(--sans); font-size: 14px }
     @container (max-width: 875px) {
       article > header {
@@ -1404,7 +1379,7 @@
       .dest span { min-height: 49px; padding-block: 5px 4px }
       #atlas section { padding-block: 8px 14px }
       #sea > svg { max-height: calc(96dvh - 498px) }
-      #sea:has(#cover[hidden]) > svg { max-height: calc(96dvh - 498px) }
+      #sea:has(#cover[hidden]) > svg { max-height: clamp(132px, 96dvh - 510px, 290px) }
       #sea:has(#cover:not([hidden])) > svg { max-height: calc(96dvh - 140px) }
     }
     .short { display: none }
@@ -1470,28 +1445,6 @@
     }
     .memories ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px }
     .memories li::before { content: "▪ "; color: #c84b36; font-weight: 700 }
-    .city-cmp {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .city-cmp button {
-      border: 1px solid #10152236;
-      background: #e8dfcb;
-      color: #2c3849;
-      padding: 4px 8px;
-      text-align: left;
-      font: 500 11px/1.25 var(--sans);
-      cursor: pointer;
-    }
-    .city-cmp button b { display: block; font: 700 12.5px/1.2 var(--serif); color: #101522 }
-    .city-cmp button[aria-pressed="true"] {
-      background: #f5efe0;
-      border-color: #101522;
-      border-left: 3.5px solid #c84b36;
-      color: #101522;
-    }
     .rules-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1676,30 +1629,59 @@
       color: #101522;
       border-top: 2px solid #c84b36;
     }
-    #briefing { border-block: 1px solid #10152228 }
-    #briefing { margin-bottom:0 }
-    #briefing .cityTerms { display:flex; align-items:baseline; gap:1em }
-    #briefing .cityTerms strong { margin-right:auto; color:var(--ink) }
-    #briefing .cityTerms span, #briefing > span { color:#314657; font:500 clamp(13px,2vw,16px)/1.3 var(--sans) }
-    #briefing .cityTerms span b { font-size:1em }
-    #briefing .cityTerms span:first-of-type b { color:#14604c }
-    #briefing .cityTerms span:last-of-type b { color:#953f2d }
-    #briefing p { color:#243040; margin-bottom:5px }
-    #compareCities { margin:0 0 6px; color:#2b4c5e }
-    #compareCities summary { font:650 14px/1.25 var(--sans); padding:10px 0; cursor:pointer; width:max-content }
-    #compareCities summary:hover { text-decoration:underline }
-    #compareCities button { font:500 14px/1.3 var(--sans); align-content:start }
-    #compareCities button b { margin-bottom:6px; font-size:17px }
-    #compareCities button span { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 4px }
-    #compareCities button:enabled:hover { background:#f5e4bc }
-    #compareCities button:focus-visible, #compareCities summary:focus-visible { outline:2px solid #872f1f }
-    @media (max-width:620px) {
-      #briefing .cityTerms { gap:.6em }
-      #compareCities .city-cmp { grid-template-columns:1fr }
-      #compareCities button { font-size:13px }
-      #compareCities button b { font-size:16px }
-      #compareCities button span { display:inline; margin-right:.5em }
+    /* The summary occupies the empty corner of the table while expanded on wider screens. */
+    #brief :is(#compareCities,#briefing) {
+      max-width:960px; margin-inline:auto; font:500 clamp(14.5px,1.4vw,17px)/1.3 var(--sans);
+      color:#243040; overflow-wrap:anywhere;
     }
+    #compareCities { --labels:30%; margin-top:10px }
+    #compareCities summary {
+      position:relative; z-index:1; min-height:44px; align-content:center;
+      font-weight:650; padding:5px 0; cursor:pointer; width:fit-content; color:#2b4c5e;
+    }
+    #compareCities[open] > summary { width:calc(var(--labels) - 6px); margin-bottom:-44px }
+    #compareCities summary:hover { text-decoration:underline }
+    #compareCities table { width:100%; table-layout:fixed; border-spacing:0; color:inherit; text-align:center }
+    #compareCities thead td { width:var(--labels) }
+    #compareCities thead th { padding:0 2px }
+    #compareCities tbody :is(th,td) { border-bottom:1px solid #10152238; padding:8px 6px; height:42px }
+    #compareCities tbody th { text-align:left; font-weight:550; padding-left:0 }
+    #compareCities tbody td { font-weight:700; cursor:pointer; font-variant-numeric:tabular-nums }
+    #compareCities tbody td.selected { background:#fae4ae; color:var(--ink) }
+    #compareCities tbody td:hover { box-shadow:inset 0 -2px #872f1f }
+    #compareCities button {
+      display:block; width:100%; min-height:44px; padding:4px 2px;
+      border:1px solid #10152280; background:#f8f2e4; color:var(--ink);
+      font:600 clamp(17px,1.85vw,22px)/1.12 var(--serif);
+    }
+    #compareCities button[aria-pressed="true"] {
+      background:var(--gold); border-color:var(--ink); box-shadow:inset 0 -3px #872f1f;
+    }
+    #compareCities button[aria-pressed="true"]::before {
+      content:""; display:inline-block; width:.46em; height:.23em; margin:0 .32em .26em 0;
+      border:solid currentColor; border-width:0 0 2px 2px; transform:rotate(-45deg);
+    }
+    #compareCities button:enabled:hover { color:var(--ink); background:var(--lit); border-color:var(--ink) }
+    #compareCities :is(button,summary):focus-visible { outline:3px solid var(--ink); outline-offset:-3px }
+    #compareCities summary:focus-visible { outline-offset:1px }
+    #atlas .pin { min-height:44px; justify-content:center }
+    #atlas .pin:focus-visible { outline:2px solid var(--ink); outline-offset:1px; box-shadow:0 0 0 5px #fff8df }
+    #brief :is(.aid td,.aid dd,.raise) { color:#14573f }
+    #brief :is(.fee td,.fee dd) { color:#873722 }
+    #labTerms { margin:10px 0 0; text-align:center }
+    #compareCities[open] + #briefing .citySingle,
+    #compareCities:not([open]) + #briefing .citySelected { display:none }
+    #briefing .citySelected {
+      position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden;
+    }
+    .citySingle { max-width:620px; margin:auto }
+    .citySingle h2 { font:500 27px/1.1 var(--serif); margin:0; color:var(--ink) }
+    .citySingle p { margin:5px 0 10px }
+    .citySingle dl { margin:0; border-top:1px solid #10152238 }
+    .citySingle dl div { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid #10152238; padding:6px 0 }
+    .citySingle dd { margin:0; font-weight:700; flex:none; font-variant-numeric:tabular-nums }
+    #brief .row { margin-top:14px }
+    #brief .row button { min-height:44px; font-size:15px; padding:8px 14px }
     #brief .row button:not(.primary) {
       background: #f5efe0;
       color: #101522;
@@ -1794,10 +1776,118 @@
     #modal:has(#ubi) #choices { grid-template-columns: 1fr; margin-top: 9px }
     #modal:has(#ubi) #choices button { min-height: 46px; padding: 9px 12px }
     @media (max-width: 680px) {
-      #briefing p { font: 15px/1.32 var(--sans); margin: 5px 0 8px }
-      #briefing { padding-block: 8px; margin-block: 6px 10px }
-      #atlas #brief { padding: 9px 12px 14px }
+      #atlas #brief { padding: 8px 10px 12px }
       #cityPreview { height: 54px }
+      #compareCities { --labels:33%; margin-top:8px }
+      #compareCities thead th { padding:0 1px }
+      #compareCities tbody :is(th,td) { padding:7px 3px }
+      #compareCities tbody th { padding-left:0; padding-right:4px }
+      #compareCities button { font-size:16px }
+      #labTerms { text-align:left }
+      #brief .row { margin-top:10px }
+    }
+    @media (max-width:480px) {
+      #atlas:has(#brief:not([hidden])) {
+        overflow-y:auto; overscroll-behavior:contain; scroll-padding-bottom:76px;
+      }
+      #atlas #brief { padding:6px 10px 0 }
+      #brief :is(#compareCities,#briefing) { font-size:15px; line-height:1.3 }
+      #compareCities { margin-top:4px }
+      #compareCities[open] > summary { width:fit-content; margin-bottom:2px }
+      #compareCities tbody :is(th,td) { padding:6px 5px; height:44px }
+      #compareCities tbody th { padding-left:0; padding-right:6px }
+      #compareCities tbody td { border-left:1px solid #10152230 }
+      #compareCities tbody td.selected {
+        border-left-color:#10152266;
+        box-shadow:inset -1px 0 #1015224d;
+      }
+      #compareCities tbody td.selected:hover {
+        box-shadow:inset 0 -2px #872f1f, inset -1px 0 #1015224d;
+      }
+      #compareCities tr.training td { font-weight:500 }
+      #compareCities tr.training td .raise { font-weight:700 }
+      #labTerms { font-size:14px; line-height:1.32; margin:6px 0 0 }
+      .citySingle dl div { padding-block:6px }
+      #brief .row {
+        position:sticky; bottom:0; z-index:3;
+        margin:8px -10px 0;
+        padding:16px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+        background:#efe8d8;
+        border-top:1px solid #10152238;
+      }
+      #atlas[data-more] #brief .row {
+        border-top-color:#10152288;
+        box-shadow:0 -10px 18px -6px rgba(16,21,34,.28);
+      }
+      #atlas[data-more] #brief .row::after {
+        content:"";
+        position:absolute; left:0; right:0; bottom:calc(100% + 1px); height:28px;
+        background:linear-gradient(to bottom, #efe8d800, #efe8d8f2 78%, #efe8d8);
+        pointer-events:none;
+      }
+      #atlas[data-more] #brief .row::before {
+        content:"▾ Scroll for more";
+        content:"▾ Scroll for more" / "";
+        position:absolute; left:50%; top:0; transform:translate(-50%,-44%);
+        padding:3px 14px; background:#f8f2e4; color:var(--ink);
+        border:1.5px solid var(--ink); box-shadow:0 2px 0 var(--ink);
+        font:700 14px/1.2 var(--sans); letter-spacing:.01em;
+        white-space:nowrap; pointer-events:none; z-index:1;
+      }
+    }
+    @media (max-width:480px) and (max-height:660px) {
+      #atlas #brief { padding-top:4px }
+      #sea:has(#cover[hidden]) > svg { height:132px }
+    }
+    @media (max-width:450px) {
+      #compareCities button { position:relative; padding:6px 2px }
+      #compareCities button[aria-pressed="true"] { padding-top:15px; padding-bottom:5px }
+      #compareCities button[aria-pressed="true"]::before {
+        position:absolute; top:5px; left:50%; margin:0;
+        transform:translateX(-50%) rotate(-45deg);
+      }
+    }
+    @media (max-width:420px) {
+      #atlas:has(#brief:not([hidden])) {
+        width:100vw; max-width:100vw; max-height:100dvh; border:0;
+      }
+      #atlas #brief { padding-inline:8px }
+      #brief .row { margin-inline:-8px; padding-inline:8px }
+    }
+    @media (max-width:355px) {
+      #compareCities { --labels:29% }
+      #compareCities tr.training td .raise { display:block; margin-bottom:2px }
+    }
+    @media (min-width:481px) and (max-height:680px) {
+      #brief :is(#compareCities,#briefing) { font-size:14px; line-height:1.28 }
+      #compareCities tbody :is(th,td) { padding-block:6px }
+      #labTerms { font-size:13.5px; margin-top:8px }
+    }
+    @media (max-width:680px) and (max-height:660px) {
+      #sea:has(#cover[hidden]) > svg { max-height:clamp(132px,26dvh,290px) }
+      #cityPreview { height:36px }
+    }
+    @media (min-width:481px) and (max-height:635px) {
+      #brief :is(#compareCities,#briefing) { font-size:13px; line-height:1.22 }
+      #labTerms { font-size:12.5px; line-height:1.25; margin-top:5px }
+      #atlas #brief { padding:4px 8px 10px }
+      #compareCities tbody :is(th,td) { padding-block:4px; height:36px }
+      #brief .row { margin-top:7px }
+    }
+    @media (max-height:635px) {
+      #cityPreview { height:36px }
+      #sea:has(#cover[hidden]) > svg { height:132px }
+    }
+    @media (max-height:850px) {
+      .citySingle h2 { font-size:24px }
+      .citySingle p { margin:4px 0 7px }
+    }
+    @media (min-width:481px) and (max-height:850px) {
+      .citySingle dl div { padding-block:4px }
+    }
+    @media (max-width:480px) and (max-height:700px), (max-width:600px) and (max-height:635px) {
+      #brief:has(#compareCities[open]) #cityPreview { display:none }
+      #compareCities[open] { margin-top:0 }
     }
     @media (max-height: 660px) and (max-width: 460px) {
       #modal:has(#ubi) section, #modal:has(.hint-title) section { padding: 10px 14px 12px }
@@ -1831,9 +1921,6 @@
       #modal:has(#rules) #choices button { padding: 7px 0; min-height: 44px }
     }
     @media (max-height: 600px) and (max-width: 360px) {
-      #briefing p { font-size: 14px }
-      #briefing strong { font-size: 26px }
-      #sea:has(#cover[hidden]) > svg { min-height: 136px; max-height: 146px }
       #modal:has(#vignette) p { font-size: 15px }
     }
     #turningPoint { padding-bottom: 16px; border-bottom: 2px solid var(--print) }
@@ -2264,7 +2351,7 @@
     #modal:is(:has(#schedule),:has(#advice)) #choices button { padding:9px 4px; min-height:43px; font-size:17px }
     #modal:is(:has(#schedule),:has(#advice)) #choices button:first-child { background:var(--gold) }
     #modal:has(#advice) #choices button:only-child { grid-column:1/-1 }
-    #modal:has(#advice) #choices .tag { font-size:12px }
+    #modal:has(#advice) #choices .tag { font-size:13px }
     @container (max-width:875px) {
       #arcbar { width:90px }
     }
@@ -2316,15 +2403,16 @@
       #places { padding:0 3px; gap:4px; margin-top:3px }
       #places .dest span { min-height:44px; padding:5px 1px; font-size:16px }
       #places .dest small { font-size:12px !important }
-      #inspect:not([hidden]) { font-size:13px; top:4px; padding:6px 9px; line-height:1.16; width:min(310px,calc(100% - 12px)) }
+      #inspect:not([hidden]) { font-size:14px; top:4px; padding:6px 9px; line-height:1.24; width:min(310px,calc(100% - 12px)) }
       #inspect:not([hidden]) header { font-size:16px }
-      #inspect:not([hidden]) div,#inspect:not([hidden]) strong { font-size:13px; line-height:1.23; margin-top:2px }
+      #inspect:not([hidden]) div,#inspect:not([hidden]) strong { font-size:14px; line-height:1.28; margin-top:2px }
       #modal:is(:has(#schedule),:has(#advice)) section { padding:10px 13px 16px }
-      #schedule button,.focusOptions button { font-size:13px }
+      #schedule button,.focusOptions button { font-size:14px }
       .focusOptions { grid-template-columns:repeat(2,minmax(0,1fr)) }
-      .shiftRow,#modal .shiftRow small { font-size:13px }
+      .shiftRow { font-size:14px }
+      #modal .shiftRow small { font-size:13px }
       .shiftRow { grid-template-columns:55px repeat(3,minmax(0,1fr)); gap:4px }
-      #advice p,#schedule p { font-size:14px; margin:8px 0 }
+      #advice p,#schedule p { font-size:15px; line-height:1.38; margin:8px 0 }
       #modal:is(:has(#schedule),:has(#advice)) #choices { padding-top:10px }
       #modal:is(:has(#schedule),:has(#advice)) #choices button { font-size:15px; padding-inline:2px }
     }
@@ -2622,7 +2710,7 @@
       #cover h1 { font-size:clamp(27px,8vw,44px) }
     }
     @media(max-width:380px) {
-      #cover small { font-size:9px; margin:5px 9px 14px }
+      #cover small { font-size:11px; margin:5px 9px 14px }
       #cover h1 { margin-bottom:8px }
     }
     /* An earned, full-bleed reel. The return key and Escape always work. */
@@ -2640,7 +2728,7 @@
       background:linear-gradient(transparent, #060a13d6);
     }
     #nightName { display:block; font:italic 500 clamp(18px,2.2vw,30px)/1.06 var(--serif) }
-    #nightNote { display:block; margin-top:3px; color:#ffe1a2; font:500 clamp(12px,1.45vw,16px)/1.25 var(--sans) }
+    #nightNote { display:block; margin-top:3px; color:#ffe1a2; font:500 clamp(13.5px,1.5vw,16px)/1.28 var(--sans) }
     #nightNote:empty { display:none }
     #nightDone, #nightPlay {
       padding:6px 14px; min-height:44px; border:1px solid #ffedbf66; border-radius:1px;
@@ -2695,7 +2783,7 @@
     #paid .adjusted { margin:10px 0 0; color:#374656; font:600 14px/1.25 var(--sans) }
     #paid .shortfall { color:#922411; font-weight:700 }
     .workLine, .moneyLine { display:flex; align-items:center; gap:6px; min-height:29px; padding-block:2px }
-    .payNote { color:#414f5a; margin:0 0 5px 28px; font:500 13px/1.25 var(--sans) }
+    .payNote { color:#414f5a; margin:0 0 5px 28px; font:500 13.5px/1.28 var(--sans) }
     .workLine .mini-icon { flex:0 0 22px; width:22px; height:22px; margin:0 }
     :is(.moneyLine,.workLine) strong { margin-left:auto; color:#604004; white-space:nowrap; font-weight:700 }
     :is(.moneyLine,.workLine) .earned { color:#14604c }
@@ -2757,12 +2845,12 @@
       }
     }
     @media (max-width:424px), (max-height:550px) {
-      #paid, #budgetBook { font-size:14px }
-      .receipt { font-size:12px; gap:4px }
+      #paid, #budgetBook { font-size:15px }
+      .receipt { font-size:13px; gap:4px }
       #paid header { padding-block:13px 8px }
-      #paid header span { font-size:12px }
+      #paid header span { font-size:13.5px }
       #paid .reportBody { padding-top:12px }
-      #paid .bottomLine, #paid .resultsLine { font-size:14px }
+      #paid .bottomLine, #paid .resultsLine { font-size:15px }
       #paid footer { padding-block:10px 14px }
       .workLine,.moneyLine { min-height:26px }
       #modal:has(#budgetBook) section { padding:12px 13px 15px }
@@ -2792,14 +2880,16 @@
     #places .dest:disabled small .ink { color:#ddb978 }
     /* These three open something, so they get the same ink edge as every other key. */
     #summary .in { box-shadow:0 2px var(--ink) }
-    /* The open table repeats these terms. Drop them so Start stays on screen. */
-    #briefing:has(+ #compareCities[open]) :is(.cityTerms span, .labTerm) { display:none }
-    #compareCities button .risk { white-space:nowrap }
-    @media (min-width:621px) {
-      #compareCities button { display:grid }
-    }
     #modal:has(#ubi) #choices { margin-top:16px }
     @media (max-width:520px) { #cityChip { margin-right:4px } }
+    #quick em { position:relative }
+    #quick.fresh em::after { content:""; position:absolute; top:-3px; right:-3px; width:9px; height:9px; border-radius:50%; background:#c84b36; border:1.5px solid var(--cream) }
+    .goods { display:flex; align-items:center; gap:6px; padding:7px 0; border-bottom:1px dashed #10152260 }
+    .goods span { flex:1; min-width:0 }
+    .goods small { display:block; margin-top:2px; color:#414f5a; font:500 13.5px/1.28 var(--sans) }
+    .goods button { flex:none; min-width:48px; min-height:44px; padding:6px 10px; color:var(--ink); background:#ffe2a8; border:1px solid var(--ink); font:700 15px/1 var(--sans) }
+    .goods button:disabled { color:#5b6570; background:none; border-color:#10152250 }
+    .goods button:focus-visible { outline:3px solid #13706b; outline-offset:2px }
     /* 320 x 568: the shop signs sit right behind the arrows. Keep the tap area, show less of it. */
     @media (max-width:325px) and (min-height:566px) and (max-height:600px) {
       #blockBar { top:0 }
@@ -2807,6 +2897,11 @@
         display:flex; justify-content:center; align-items:flex-start;
         border:0; box-shadow:none; font-size:18px; line-height:17px;
         background:linear-gradient(#0b121d,#0b121d) top/100% 18px no-repeat;
+      }
+      /* Light the tab itself: a ring round the tap area would cross the sign. */
+      #blockBar button:focus-visible {
+        outline-color:transparent; color:#101522;
+        background-image:linear-gradient(#f5d07a,#f5d07a);
       }
     }
     @media (max-width:520px) and (min-height:720px) {
@@ -3163,7 +3258,7 @@
           <use href="#isles" onclick="pick(0)" />
         </g>
       </svg>
-      <div id="pins"></div>
+      <div id="pins" role="group" aria-label="Cities on the map"></div>
       <div id="cover">
         <canvas id="coverArt" width="1040" height="460" aria-hidden="true"></canvas>
         <small>BELL STREET · 2028</small>
@@ -3179,8 +3274,11 @@
     </section>
     <section id="brief" hidden>
       <canvas id="cityPreview" width="960" height="128" aria-hidden="true"></canvas>
+      <details id="compareCities" open>
+        <summary>Compare cities</summary>
+        <div class="city-cmp"></div>
+      </details>
       <div id="briefing" aria-live="polite" aria-atomic="true"></div>
-      <details id="compareCities"><summary>Compare cities</summary><div class="city-cmp"></div></details>
       <div class="row">
         <button onclick="home()">◂ Back</button
         ><button class="primary" id="depart" onclick="startCountry()"></button>
@@ -3235,8 +3333,9 @@
         aid: 10,
         bill: 4,
         policy: "Housing Credit",
-        trait: "The port shares its profits. Trained Lab workers earn $1 extra.",
+        trait: "Lab after training",
         labBonus: 1,
+        skill: 3,
         careBonus: 0,
         hustleBonus: 0,
         headline: "Port dividend paid early. Cooling notices by Friday.",
@@ -3251,8 +3350,9 @@
         aid: 6,
         bill: 8,
         policy: "Neighbor Care",
-        trait: "The last tram leaves early. Neighbors pay $1 extra for Care.",
+        trait: "Home care",
         labBonus: 0,
+        skill: 4,
         careBonus: 1,
         hustleBonus: 0,
         headline: "Cathedral clock runs four minutes slow. Council prints a tram timetable for the old hour.",
@@ -3268,8 +3368,9 @@
         aid: 2,
         bill: 12,
         policy: "Street Fund",
-        trait: "Market and Garage pay $1 extra. The Lab may never open. A flood can close it for good.",
+        trait: "Market or Garage",
         labBonus: 0,
+        skill: 4,
         careBonus: 0,
         hustleBonus: 1,
         headline: "Third transformer this month. Generator rota taped to every door.",
@@ -3288,37 +3389,89 @@
       $("landing").querySelector(".primary").focus({preventScroll:true});
       refreshSoundscape();
     }
+    // Both views quote the same city terms. Reading them must not start or reroll a game.
+    function cityTerms(c) {
+      const extra = money(c.labBonus || c.careBonus || c.hustleBonus);
+      // basePay pays 8 while training (wages earned, no fee), then 12 plus the city's bonus.
+      // The comparison shows the full raise, not a second bonus.
+      const raise = 12 + c.labBonus - 8;
+      const period = c.need + (c.need === 1 ? " month" : " months");
+      const offer = c.labBonus ? `Trained Lab workers earn an extra ${extra} per shift (included in the ${plus(raise)} raise).`
+        : c.careBonus ? `Caring for Mr. Kori pays an extra ${extra} per shift.`
+        : `A shift at the Market or Garage pays ${extra} extra.`;
+      const risk = c.labRisk ? `${c.name}’s Lab may never open, or flood later. A flood ends all training.` : "";
+      const riskShort = c.labRisk ? `${c.name}’s Lab may never open, or flood later.` : "";
+      return {
+        offer, risk, riskShort,
+        rows: [
+          [`${extra} shift bonus`, c.trait, "job"],
+          ["Household aid each July", plus(c.aid), "aid"],
+          ["Private clinic visit", money(-c.bill), "fee"],
+          ["Lab training (earn wages)", `<span class="raise">${plus(raise)}</span> after ${period}`, "training"],
+        ],
+      };
+    }
+    function cityTable() {
+      const terms = countries.map(cityTerms);
+      const heads = countries.map((c,i) => `<th scope="col">
+        <button type="button" aria-label="${c.name}, ${c.level}" aria-describedby="offer${i}" onclick="pick(${i}, true)">${c.name}</button>
+      </th>`);
+      const rows = terms[0].rows.map(([label,,key], row) => `<tr class="${key}">
+        <th scope="row">${label}</th>${terms.map(t=>`<td>${t.rows[row][1]}</td>`).join("")}
+      </tr>`);
+      const labCity = countries.find(c => c.labBonus);
+      const note = [
+        labCity ? `${labCity.name}’s ${money(12 + labCity.labBonus - 8)} raise includes the ${money(labCity.labBonus)} bonus.` : "",
+        terms.find(t => t.riskShort)?.riskShort || "",
+      ].filter(Boolean).join(" ");
+      const descriptions = terms.map((t,i) =>
+        `<span hidden id="offer${i}">${t.offer}${t.risk ? " " + t.risk : ""}</span>`).join("");
+      return `${descriptions}<table aria-label="City pay, costs and training">
+        <thead><tr><td></td>${heads.join("")}</tr></thead>
+        <tbody>${rows.join("")}</tbody>
+      </table>${note ? `<p id="labTerms">${note}</p>` : ""}`;
+    }
+    function cityBrief(c) {
+      const {offer, risk, rows} = cityTerms(c);
+      return `<span class="citySelected">${c.name} selected.</span>
+        <div class="citySingle"><h2>${c.name}</h2>
+          <p>${offer}${risk ? " " + risk : ""}</p>
+          <dl>${rows.slice(1).map(([label,value,key])=>
+            `<div class="${key}"><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
+        </div>`;
+    }
+    let atlasScrollWired = false;
+    function syncAtlasScroll() {
+      const atlas = $("atlas");
+      if (!atlas || typeof atlas.toggleAttribute !== "function") return;
+      const more = !$("brief").hidden && (atlas.scrollHeight - atlas.scrollTop - atlas.clientHeight > 4);
+      atlas.toggleAttribute("data-more", more);
+    }
     function world() {
       home();
       $("landing").hidden = $("cover").hidden = true;
       $("pins").hidden = $("brief").hidden = false;
       if ($("atlasTitle")) $("atlasTitle").textContent = "Choose a city";
-      $("pins").innerHTML = countries
-        .map(
-          (c, i) =>
-            '<button class=pin style="left:' +
-            c.x +
-            "%;top:" +
-            c.y +
-            '%" onclick="pick(' +
-            i +
-            ', true)">' +
-            c.name +
-            "<b>" +
-            c.level.toUpperCase() +
-            "</b></button>",
-        )
-        .join("");
+      $("pins").innerHTML = countries.map((c,i) =>
+        `<button type="button" class="pin" aria-label="${c.name}, ${c.level}" aria-describedby="offer${i}"
+          style="left:${c.x}%;top:${c.y}%" onclick="pick(${i}, true)">${c.name}<b>${c.level.toUpperCase()}</b></button>`
+      ).join("");
       const compare = $("compareCities");
-      compare.open = false;
-      compare.querySelector(".city-cmp").innerHTML = countries.map((c,i) =>
-        `<button type="button" onclick="pick(${i}, true)">
-          <b>${c.name} · ${c.level}</b>
-          <span>July aid <strong>${plus(c.aid)}</strong></span>
-          <span>Clinic <strong>${money(-c.bill)}</strong></span>
-          <span>Lab training <strong>${c.need} mo</strong></span>
-          ${c.labRisk ? '<span class="risk">Lab at risk</span>' : ""}
-        </button>`).join("");
+      compare.open = true;
+      compare.querySelector(".city-cmp").innerHTML = cityTable();
+      // The whole column is a pointer target. Its native header button works by keyboard.
+      compare.querySelector("tbody").onclick = e => {
+        const cell = e.target.closest("td");
+        if (cell) pick(cell.cellIndex - 1, true);
+      };
+      if (!atlasScrollWired) {
+        atlasScrollWired = true;
+        const atlas = $("atlas");
+        atlas.addEventListener?.("scroll", syncAtlasScroll, { passive: true });
+        compare.addEventListener?.("toggle", syncAtlasScroll);
+        if (typeof addEventListener === "function") addEventListener("resize", syncAtlasScroll, { passive: true });
+        if (typeof document !== "undefined") document.fonts?.ready?.then?.(syncAtlasScroll);
+      }
       pick(chosen, false);
       $("pins").children[chosen].focus();
     }
@@ -3329,17 +3482,18 @@
       Array.from($("pins").children).forEach((p, j) =>
         p.setAttribute("aria-pressed", j === i),
       );
-      $("compareCities").querySelectorAll("button").forEach((button, j) =>
+      const compare = $("compareCities");
+      compare.querySelectorAll("button").forEach((button, j) =>
         button.setAttribute("aria-pressed", j === i));
-      $("briefing").innerHTML = `
-        <div class="cityTerms"><strong>${c.name}</strong>
-          <span>July aid <b>${plus(c.aid)}</b></span><span>Clinic <b>${money(-c.bill)}</b></span></div>
-        <p>${c.trait}</p>
-        <span class="labTerm">Lab training · ${c.need} ${c.need===1?"month":"months"}</span>`;
+      compare.querySelectorAll("tbody td").forEach(cell =>
+        cell.classList.toggle("selected", cell.cellIndex === i + 1));
+      $("briefing").innerHTML = cityBrief(c);
       $("depart").textContent = "Start in " + c.name + " ▸";
       drawCityPreview(lastFrame || 0);
       refreshSoundscape();
       if (clicked) sound("city:" + i);
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(syncAtlasScroll);
+      else syncAtlasScroll();
     }
     function goals() {
       return `<ul class="tut-goals">
@@ -3551,7 +3705,7 @@
       // Tie events closely to where Jo and Kit are actually working right now!
       const atBakery = s.roles.includes(BAKERY);
       const atCare = s.roles.includes(CARE);
-      const atCinema = s.roles.includes(CINEMA);
+      const atCinema = s.roles.some((job, i) => job === CINEMA && !studying(i));
       const atMarket = s.roles.includes(MARKET);
       const atLab = s.roles.includes(LAB);
       const atGarage = s.roles.includes(GARAGE);
@@ -3580,7 +3734,7 @@
         ...cityCards,
         ["fever", 5, 11, risk],
         ["surplus", 2, 21, atBakery && capacity(BAKERY) ? 7 : 1],
-        ["permit", 4, 21, atMarket ? 7 : s.months[MARKET] ? 2 : 1],
+        ["permit", 4, 21, s.canopy ? 0 : atMarket ? 7 : s.months[MARKET] ? 2 : 1],
         ["trunk", 11, 21, s.m < 16 && s.events.includes("subcontract") ? 0 : atCinema ? 6 : 1],
         ["vale", 8, 21, s.months[CARE] >= 2 ? (atCare ? 6 : 2) : 0],
         ["crew", 9, 21, building && s.film >= 6 ? (atCinema ? 6 : 1) : 0],
@@ -3697,7 +3851,7 @@
         retrain: [
           "Bakery workers",
           "A Saturday class",
-          "The port covers Lab training, except for books. Skip class and they can spend Saturday together.",
+          "The port covers a Saturday Lab class, except $3 for books. Take the $9 stipend instead and they keep the day together.",
           [
             "Take the Lab course",
             () => {
@@ -3895,9 +4049,9 @@
             "Buy a new cover",
             () => {
               s.cash -= 5;
-              s.stallUpgrade += 2;
+              s.canopy = true;
             },
-            "−$5 now · Market shifts pay $2 more",
+            "−$5 now · Market shifts pay $2 more, rain or shine",
           ],
           [
             "Shut the stall",
@@ -3938,12 +4092,12 @@
             () => {
               s.cash += 10;
               s.ticketBonus += 1;
-              s.memories.push(`Screwed ${elder}'s brass nameplate onto row D, aisle seat.`);
+              s.memories.push(`Screwed ${elder}’s brass nameplate onto row D, aisle seat.`);
             },
             "+$10 now · " + ticketBonus(1),
           ],
           fix("Call the grandson", 2, "", () => {
-            s.memories.push(`${elder}'s grandson spent Sunday wiring the cinema speakers.`);
+            s.memories.push(`${elder}’s grandson spent Sunday wiring the cinema speakers.`);
           }),
         ],
         crew: [
@@ -4049,6 +4203,7 @@
         pace: [0, 0], tired: [false, false], tiredFrom: ["", ""],
         kitRepairs: 0, rentDiscount: 0, boilerMonths: 0,
         stallUpgrade: 0, stallClosedUntil: 0, bakeryClosedUntil: 0, fatigue: 0, ticketBonus: 0,
+        canopy: false, course: null, mechanic: null, bought: [],
         m: 0,
         seen: 0,
         cuts,
@@ -4085,7 +4240,7 @@
       news(country.name + " · " + country.headline);
       news("Cinema needs 18 repairs by December 2029 · Volunteers welcome");
       news("A machine will take over one bakery job in November 2028 and the other in September 2029.");
-      news("Jo and Kit move in above the bakery. Across the river, the new compute hall lights up.");
+      news("Jo and Kit move in above the bakery. Across the river, the new Lab lights up.");
       resetMotion();
       clearPendingAudio();
       show();
@@ -4119,13 +4274,13 @@
         },
         {
           1: "Canal Lock No. 4 reopens after eleven months. Barge owners request an apology in writing.",
-          7: "Cathedral clock runs four minutes slow. City council prints a timetable for the old hour.",
+          7: "Canal railings repainted green. Three signs warn against leaning until Thursday.",
           13: "Tram 9 sheds a wheel on the cobbles. Passengers praised for orderly walking.",
           19: "Letter from the transit committee regrets to inform residents that evenings are under review.",
         },
         {
           1: "Auto-rickshaw fares are up again. The drivers say the meter is at fault, not them.",
-          7: "Three generators on one lane, one working. Residents have drawn up a rota.",
+          7: "Three generators on one lane, only one running. Shopkeepers split the fuel bill by the hour.",
           13: "The sealing drive reaches Bell Street. Shopkeepers hold up their licenses like tickets.",
           19: "Monsoon water reaches knee height by the tea stall, which stays open.",
         },
@@ -4136,7 +4291,7 @@
         15: "The lab computer can now name the street cat in every photo but one.",
         16: "The one it missed was a glove.",
         21: "The Bell Street library has now lent out 100 ladders.",
-        23: neighborName() + " asks for two aisle seats on New Year's Eve.",
+        23: neighborName() + " asks for two aisle seats on New Year’s Eve.",
       };
       if (labClosed() && (s.m === 15 || s.m === 16)) return;
       if (cityLines[s.m]) news(cityLines[s.m]);
@@ -4153,12 +4308,13 @@
         ["Festival", 5, 0],
         ["Lunch rush", 1, 2],
       ][s.weather[Math.min(m, 23)]];
+      const cover = s.canopy ? 2 + Math.max(0, -trade) : 0;
       const growth = Math.floor(m / 10), machines = 2 * ovens(m);
       const crowd = s.film === 18 ? 3 : 0;
       const hustle = country.hustleBonus || 0;
       return {
         weather, trade, calls, growth, machines, crowd, hustle,
-        food: marketBase + hustle + trade + growth + crowd + s.stallUpgrade,
+        food: marketBase + hustle + trade + growth + crowd + s.stallUpgrade + cover,
         service: garageBase + hustle + machines + calls,
       };
     }
@@ -4200,10 +4356,49 @@
       if (job === BAKERY) return 2 - ovens(s.m);
       return job === CARE || job === MARKET || job === GARAGE ? 1 : 2;
     }
+    // Two things to buy, each once. Windows close before a purchase stops paying for itself.
+    const goods = {
+      canopy: { price: 12, from: 2, to: 9 },
+      course: { price: 14, from: 0, to: 6, months: 2 },
+    };
+    // Which goods this run has already looked at. Kept off the run: opening Budget changes nothing.
+    let browsed = { run: null, items: [] };
+    const owned = item => item === "canopy" ? s.canopy : !!s.course || s.mechanic !== null;
+    const onSale = () => practice || s.end ? [] : Object.keys(goods).filter(item =>
+      s.m >= goods[item].from && s.m <= goods[item].to && !owned(item));
+    // A student keeps an unpaid slot so every payday rule still sees two people.
+    const studying = i => s.course?.who === i;
+    const placeOf = i => studying(i) ? GARAGE : s.roles[i];
+    const monthsLeft = n => n + (n === 1 ? " month" : " months");
+    function buy(item, i) {
+      if (!onSale().includes(item) || s.cash < goods[item].price) return false;
+      rememberPlan();
+      changeNote = null;
+      s.cash -= goods[item].price;
+      if (item === "canopy") {
+        s.canopy = true;
+        s.cashSource = "Market canopy";
+        mobileBlockOverride = 1;
+      } else {
+        s.course = { who: i, left: goods.course.months };
+        s.roles[i] = CINEMA;
+        s.pace[i] = 0;
+        s.selected = 1 - i;
+        s.moved = true;
+        s.cashSource = people[i] + "’s course";
+        mobileBlockOverride = 1;
+      }
+      s.bought = [...s.bought, item];
+      s.notice = "";
+      sound("paper");
+      show();
+      return true;
+    }
     function available(job, i) {
-      return capacity(job) > Number(s.roles[1 - i] === job);
+      return !studying(i) && capacity(job) > Number(s.roles[1 - i] === job);
     }
     const knack = (i, job) => Number(i ? job === GARAGE || job === LAB : job === CARE || job === MARKET);
+    const skill = (i, job) => s.mechanic === i && (job === GARAGE || job === LAB) ? country.skill : 0;
     function pips(i, job) {
       if (job !== CARE) return "";
       return '<svg class="pip" width="9" height="11" viewBox="0 0 8 10" aria-hidden="true"><path d="M4 0L8 5L4 10L0 5Z"/></svg>'.repeat(s.streak[i]);
@@ -4216,7 +4411,7 @@
     }
     function hours() {
       // The shortcut previews the same paid pair as Hint. Nothing is booked until Apply.
-      const repairs = s.film < 18 && s.roles.includes(CINEMA);
+      const repairs = s.film < 18 && !s.course && s.roles.includes(CINEMA);
       const alternative = repairs ? advice(3).offer : null;
       const canSwitch = alternative?.evening;
       const draft = [...s.pace];
@@ -4224,7 +4419,7 @@
       const labels = ["Early", "Regular", "Late"];
       const shift = (job,i) => {
         const name = people[i];
-        const who = `<b>${name}<small>${places[job]}</small></b>`;
+        const who = `<b>${name}<small>${studying(i) ? "Course" : places[job]}</small></b>`;
         const options = labels.map((label,n) => {
           const pace = n - 1, blocked = pace === 1 && s.tired[i];
           const amount = blocked ? "Tired" : money(payAt(job,i,pace));
@@ -4233,7 +4428,7 @@
           return `<button data-hours="${i}" data-pace="${pace}" aria-label="${name} · ${label} · ${amount}${note ? ". " + note : ""}" ${blocked?"disabled":""}>${amount}</button>`;
         }).join("");
         return `<div class="shiftRow">${who}${job === CINEMA ?
-          `<span>${s.film === 18 ? "Film · rest" : "Repairs · unpaid"}</span>` : options}</div>`;
+          `<span>${studying(i) ? "Unpaid" : s.film === 18 ? "Film · rest" : "Repairs · unpaid"}</span>` : options}</div>`;
       };
       popup(date() + " · Work hours", `<div id="schedule">
         <div id="shifts"></div>
@@ -4282,11 +4477,11 @@
           draft[key.dataset.hours] = +key.dataset.pace;
           preview();
         };
-        const early = paid === 1 ? people[roles.findIndex(j=>j!==CINEMA)] + " leaves early" : "Both leave early";
+        const early = paid === 1 ? people[roles.findIndex(j=>j!==CINEMA)] + " leaves early" : "Evening off together";
         $("choices").firstElementChild.textContent = roles === s.roles ? "Apply hours" : "Apply plan";
-        pair.hidden = repairs ? !canSwitch : !paid;
+        pair.hidden = !!s.course || (repairs ? !canSwitch : !paid);
         pair.innerHTML = roles !== s.roles ? stampIcon("undo") + "Restore jobs"
-          : stampIcon("night") + (repairs ? "Switch jobs & leave early" : early) + "<b>+1 evening</b>";
+          : stampIcon("night") + (repairs ? "Switch jobs for an evening off" : early) + "<b>+1 evening</b>";
         preview();
       }
       pair.onclick = () => {
@@ -4308,7 +4503,7 @@
     }
     function payAt(job, i, pace) {
       if (!capacity(job)) return 0;
-      return basePay(job, i) + knack(i, job) + hoursPay(job, i, pace) + (job === s.extraJob ? s.extraPay : 0);
+      return basePay(job, i) + knack(i, job) + skill(i, job) + hoursPay(job, i, pace) + (job === s.extraJob ? s.extraPay : 0);
     }
     function basePay(job, i) {
       switch (job) {
@@ -4335,7 +4530,8 @@
     }
     const soloRepairs = i => i && s.kitRepairs % 4 === 3 ? 2 : 1;
     function repairCount(i, roles = s.roles) {
-      const left = 18 - s.film - Number(i === 1 && roles[0] === CINEMA);
+      if (studying(i)) return 0;
+      const left = 18 - s.film - Number(i === 1 && roles[0] === CINEMA && !studying(0));
       return Math.max(0, Math.min(left, soloRepairs(i)));
     }
     function togetherThisMonth(roles, pace = s.pace) {
@@ -4379,6 +4575,7 @@
       for (const jo of places.keys()) for (const kit of places.keys()) {
         if (!capacity(jo) || capacity(kit) <= Number(jo === kit)) continue;
         const roles = [jo, kit];
+        if (roles.some((job, i) => studying(i) && job !== CINEMA)) continue;
         const cash = s.cash + b.net - b.wages + pay(jo, 0) + pay(kit, 1);
         const repairs = plannedRepairs(roles);
         const evening = togetherThisMonth(roles);
@@ -4463,7 +4660,7 @@
         : "Bills covered. Repairs underway.";
       const line = offer.cash<0 ? "Even the best pay falls short."
         : same ? planLine
-        : offer.evening ? moves.length ? "Try two early shifts." : "Both can leave early."
+        : offer.evening ? moves.length ? "Try two early shifts." : "Take an evening off together."
         : offer.pace.some((h,i)=>h===1 && h!==s.pace[i]) ? offer.repairs ? "Work late to finish the cinema." : "Work late to cover the bills."
         : moves.length === 1 ? "Try " + moves[0].replace(" → ", " at ") + " · " + money(offer.cash) + " left"
         : moves.length ? moves.join(" · ") : "Change shifts to cover the bills.";
@@ -4475,7 +4672,7 @@
         const job=p.roles[i], paid=job!==CINEMA;
         const shift=paid?["early","regular","late"][p.pace[i]+1] : s.film===18?"film":"repairs";
         const pay=paid ? plus(payAt(job,i,p.pace[i])) : "Unpaid";
-        return `<div class="hintJob"><b>${name}</b><span>${places[job]} · ${shift}</span><b>${pay}</b></div>`;
+        return `<div class="hintJob"><b>${name}</b><span>${studying(i) ? "Course" : places[job] + " · " + shift}</span><b>${pay}</b></div>`;
       }).join("");
       const goal = p.evening ? "An evening together" : p.repairs ? "Fix the cinema" :
         p.cash < 0 ? "Still short" : s.debt || chosen.cash < 0 ? "Cover the bills" : "Save for next month";
@@ -4531,14 +4728,14 @@
       return {
         ...b, m:s.m, offer:s.offer, start:s.cash, month:months[s.m % 12], year:2028 + Math.floor(s.m/12),
         shifts:s.roles.map((job,i)=>({
-          job, name:job === LAB ? (s.xp[i] >= country.need ? "Checking AI" : "Tagging photos") : places[job],
+          job, study:studying(i), name:studying(i) ? "Course" : job === LAB ? (s.xp[i] >= country.need ? "Checking AI" : "Tagging photos") : places[job],
           pay:b.earnings[i], note:payNote(job,i), repair:job===CINEMA ? repairCount(i) : 0,
           film:job===CINEMA && s.film===18, pace:job===CINEMA ? 0 : s.pace[i]
         })),
         film:s.film + b.repairs, evening:togetherThisMonth(s.roles), together:s.together,
         extraCost:s.extraCost, extraIncome:s.extraIncome,
         feeName:s.feeName, overnight:s.overnight, aidName:`July aid from ${country.name}`, extraName:s.change?.title,
-        since:last ? s.cash - last.start - last.net : 0, source:s.cashSource, lastMonth:last?.month
+        bought:s.bought, since:last ? s.cash - last.start - last.net : 0, source:s.cashSource, lastMonth:last?.month
       };
     }
     function cashAdjustment(r) {
@@ -4629,6 +4826,7 @@
       // step() can open the verdict or the next offer synchronously.
       if (!practice) s.reports[s.m] = r;
       s.offer = null;
+      s.bought = [];
       s.edits.length = 0;
       step();
       if (practice) return;
@@ -4662,13 +4860,28 @@
       const r = monthBook();
       popup(
         r.month + " · Budget",
-        `<div id="budgetBook">${totals(r,true)}${cashAdjustment(r)}${bookRows(r)}
+        `<div id="budgetBook">${totals(r,true)}${cashAdjustment(r)}${goodsRows()}${bookRows(r)}
           ${lastTime(r)}${reportLinks("budget")}</div>` +
           (s.previous ? `<details><summary>Last time on this street</summary><p>${s.previous.basicIncome ? "With basic income" : "Without basic income"}, they finished month ${s.previous.m} with ${money(s.previous.cash)}, ${s.previous.film} repairs and ${s.previous.together} ${s.previous.together===1?"evening":"evenings"} together.</p></details>` : ""),
         [["Back"]],
       );
+      browsed = { run: s, items: [...(browsed.run === s ? browsed.items : []), ...onSale()] };
+      for (const key of $("budgetBook").querySelectorAll("[data-buy]")) key.onclick = () => {
+        $("modal").close();
+        buy(key.dataset.buy, +key.dataset.who);
+      };
+      updatePlan(r);
+    }
+    function goodsRows() {
+      const row = (item, name, effect, keys) => `<div class="goods"><span><b>${name}</b><small><b>${money(goods[item].price)}</b>${effect}</small></span>${
+        keys.map(([label, who, spoken]) => `<button data-buy="${item}" data-who="${who}" aria-label="${spoken}" ${s.cash < goods[item].price ? "disabled" : ""}>${label}</button>`).join("")}</div>`;
+      return onSale().map(item => item === "canopy"
+        ? row(item, "Market canopy", ". Adds $2 a shift. Rain won’t cut pay.", [["Buy", 0, "Buy the market canopy for " + money(goods.canopy.price)]])
+        : row(item, "Mechanic’s course", ` and ${monthsLeft(goods.course.months)} unpaid. Then +${money(country.skill)} at the Garage or Lab.`,
+          people.map((name, i) => [name, i, `Send ${name} on the mechanic’s course for ${money(goods.course.price)}`]))).join("");
     }
     function destination(job, i) {
+      if (studying(i)) return "In class";
       if (job === s.outage) return "No power";
       if (job === LAB && country.labRisk && s.m < opens[LAB]) return "May?";
       if (job === LAB && labClosed()) return labReason();
@@ -4691,6 +4904,8 @@
       const who = people[i], other = people[1-i], here = s.roles[i] === job;
       const payday = `${who} ${here ? "earns" : "would earn"} ${money(pay(job,i))}`;
       const lastMonth = s.m === 23;
+      if (studying(i))
+        return [`${who} is in class`, `${monthsLeft(s.course.left)} left, unpaid.`, `Then +${money(country.skill)} at the Garage and Lab.`];
       if (job === s.outage)
         return ["No power", "No shifts this month.", lastMonth ? "Pick another job for December." : "Reopens next month."];
       if (job === LAB && labClosed())
@@ -4702,8 +4917,8 @@
         if (job === MARKET) return [opensIn, "Sell food at the stalls.", "Rain −$3 · Festival +$5"];
         if (job === GARAGE) return [opensIn, "Repair machines around town.", "Each new bakery oven adds $2."];
         if (country.labRisk) return ["May opening at risk", "Without power, the Lab may never open.", "Floods can close it for good."];
-        return [opensIn, `${who} starts at ${money(8+i)} tagging photos.`,
-          `After ${country.need===1?"one month":country.need+" months"}, ${money(12+country.labBonus+i)} checking AI answers.`];
+        return [opensIn, `${who} starts at ${money(8+i+skill(i,LAB))} tagging photos.`,
+          `After ${country.need===1?"one month":country.need+" months"}, ${money(12+country.labBonus+i+skill(i,LAB))} checking AI answers.`];
       }
       if (!capacity(job)) {
         if (job === BAKERY && s.m >= 20)
@@ -4717,7 +4932,7 @@
       switch (job) {
         case BAKERY:
           return s.m >= 10 ? [payday, "One shift left.", "Machines take over in September 2029."] :
-            [payday, s.m < 5 ? "Two shifts. Pay falls to $10 in June." : "Two shifts available.",
+            [payday, s.m < 5 ? "Two shifts. Pay falls to $10 in June." : "Two shifts. Pay falls to $8 in November.",
               "A machine replaces one baker in November."];
         case CARE: {
           const start = 7 + country.careBonus + knack(i,job);
@@ -4736,7 +4951,7 @@
                 `${other} can join in by leaving early.`];
           }
           const left = 18-s.film;
-          const both = s.roles[1-i] === CINEMA;
+          const both = s.roles[1-i] === CINEMA && !studying(1-i);
           if (both && left <= soloRepairs(1-i))
             return [`${other} can finish`, `Only ${repairWords(left)} left.`,
               `${who} can take a paid shift.`];
@@ -4757,7 +4972,7 @@
         case MARKET: {
           const {weather, trade, crowd} = market();
           const boost = job === s.extraJob ? `Extra orders add ${money(s.extraPay)} this month.` :
-            trade < 0 ? "Rain cuts pay by $3." :
+            trade < 0 ? s.canopy ? "The canopy keeps the rain off." : "Rain cuts pay by $3." :
             trade > 0 ? `${weather} adds ${money(trade)}.` : "Quiet day at the stalls.";
           return [payday, boost, crowd ? "Moviegoers add $3." : "Add $3 once the cinema opens."];
         }
@@ -4766,13 +4981,13 @@
           const work = need > 0 ? "Tag photos to train." : `${who} checks AI answers.`;
           if (s.m+1 === s.labStop) return [payday, "This is the last month of Lab work.", "Flooding ends training next month."];
           if (need > 0) return [payday, work,
-            `After ${need===1?"one more month":need+" more months"}, earn ${money(12+country.labBonus+i)} checking AI answers.`];
+            `After ${need===1?"one more month":need+" more months"}, earn ${money(12+country.labBonus+i+skill(i,LAB))} checking AI answers.`];
           return [payday, work, country.labRisk ? "A flood could still close the Lab for good." : "You keep your training if you switch jobs."];
         }
         case GARAGE: {
           const {calls, machines} = market();
           const service = job === s.extraJob ? `Extra work adds ${money(s.extraPay)} this month.` :
-            calls ? `${calls===3?"Rain":"The lunch rush"} adds ${money(calls)} in calls.` : "Take repair calls.";
+            calls ? `${calls===3?"Rain":"The lunch rush"} adds ${money(calls)} in calls.` : skill(i,job) ? `The course adds ${money(country.skill)}.` : "Take repair calls.";
           return [payday, service, machines ? `Bakery repairs add ${money(machines)}.` :
             "Each new bakery oven adds $2."];
         }
@@ -4793,7 +5008,7 @@
       const [outcome,description,detail] = jobTip(i,job);
       card.innerHTML = person == null
         ? `<header>${places[job]}<span>${outcome}</span></header><div>${description}</div><strong>${detail}</strong>`
-        : `<header>${people[i]}<span>${places[job]} · ${destination(job, i)}</span></header>
+        : `<header>${people[i]}<span>${studying(i) ? "Course · " + monthsLeft(s.course.left) + " left" : places[job] + " · " + destination(job, i)}</span></header>
           <div>“${line}”</div><strong>${i ? "Lab &amp; Garage +$1. Every fourth cinema shift counts twice." : "Care &amp; Market +$1."}</strong>`;
       if (matchMedia("(any-pointer:coarse)").matches) {
         const close = document.createElement("button");
@@ -4844,11 +5059,11 @@
       s.notice = "";
       show();
     }
-    // Only draft changes are reversible. An offer, a purchase or a payday is never an edit.
+    // Jobs, hours and Budget purchases can be undone until payday. An offer or a payday can’t.
     function rememberPlan() {
       if (practice) return;
-      const {roles, pace, selected, moved, notice} = s;
-      s.edits.push({roles:[...roles], pace:[...pace], selected, moved, notice});
+      const {roles, pace, selected, moved, notice, cash, cashSource, canopy, course, bought} = s;
+      s.edits.push({roles:[...roles], pace:[...pace], selected, moved, notice, cash, cashSource, canopy, course, bought});
     }
     function undoPlan() {
       if (practice || s.end || !s.edits.length || document.querySelector("dialog[open]")) return;
@@ -4920,7 +5135,9 @@
       $("balance").textContent = money(left);
       $("quick").classList.toggle("bad", left < 0);
       const label = `Cash now ${money(cash)}. Income ${money(book.income)}. Bills ${money(book.cost)}. ${money(left)} left.`;
-      $("quick").setAttribute("aria-label", "Budget. " + label);
+      const fresh = onSale().some(item => !(browsed.run === s && browsed.items.includes(item)) && s.cash >= goods[item].price);
+      $("quick").classList.toggle("fresh", fresh);
+      $("quick").setAttribute("aria-label", "Budget. " + label + (fresh ? " Something new to buy." : ""));
       $("quick").title = "Budget and past reports";
       function progress(id, count, extra, max) {
         $(id).innerHTML = Array.from({length:max},(_,n)=>
@@ -4985,7 +5202,7 @@
       const loseFlat = !s.end && s.debt === 1 && after < 0;
       $("month").textContent = "Finish " + months[s.m % 12];
       if (loseFlat) $("month").insertAdjacentHTML("beforeend","<small>Lose the flat</small>");
-      const schedule = s.roles.map((job,p) => people[p] + " · " + (job === CINEMA
+      const schedule = s.roles.map((job,p) => people[p] + " · " + (studying(p) ? "In class" : job === CINEMA
         ? (s.film === 18 ? "Film" : "Repairs")
         : s.pace[p] > 0 ? "Late +$3" : s.pace[p] < 0 ? "Early −$3" : s.tired[p] ? "Tired −$1" : "Regular"));
       $("hours").setAttribute("aria-label", "Work hours. " + schedule.join(". "));
@@ -4994,7 +5211,7 @@
       for (const [p, job] of s.roles.entries()) {
         $("who" + p).setAttribute("aria-pressed", i === p);
         $("plan" + p).textContent =
-          job === LAB
+          studying(p) ? "Course" : job === LAB
             ? s.xp[p] === country.need
               ? "Check AI"
               : "Tag photos"
@@ -5013,7 +5230,7 @@
         }
         if (p === 1 && job === CINEMA && repairCount(p) === 2)
           $("plan1").innerHTML = 'Cinema · 4th<i class="shiftWord"> shift</i>';
-        $("pay" + p).textContent = destination(job, p);
+        $("pay" + p).textContent = studying(p) ? monthsLeft(s.course.left) : destination(job, p);
       }
       $("places").setAttribute("aria-label", `Choose a shift for ${people[i]}. Pay and repairs are for ${people[i]}.`);
       for (const [job, name] of places.entries()) {
@@ -5021,9 +5238,9 @@
           value = destination(job, i);
         btn.disabled = !available(job, i);
         btn.dataset.taken = String(capacity(job) > 0 && !available(job, i));
-        btn.setAttribute("aria-pressed", s.roles[i] === job);
+        btn.setAttribute("aria-pressed", s.roles[i] === job && !studying(i));
         // Name the current worker once. Disambiguate a shared door if their quotes differ.
-        const otherHere = s.roles[1 - i] === job;
+        const otherHere = s.roles[1 - i] === job && !studying(1 - i);
         const identify = !btn.disabled && value !== "Together" &&
           (s.roles[i] === job || otherHere && value !== destination(job, 1 - i));
         const mark = !capacity(job) && s.m < opens[job] ? stampIcon("lock") :
@@ -5179,7 +5396,7 @@
       const rent = ["Jan–Jun 2028", "Jul–Dec 2028", "Jan–Jun 2029", "Jul–Dec 2029"]
         .map((label, i) => `<span class="${i > 1 ? "warn" : ""}"><small>${label}</small>${money(rentAt(6 * i))} a month</span>`).join("");
       const lab = labClosed() ? jobTip(1, LAB).slice(1).join(" ")
-        : `Kit earns $9 a month at the Lab while training. After ${country.need} ${country.need === 1 ? "month" : "months"}, he earns ${money(13 + country.labBonus)}.`;
+        : `Lab training pays wages ($8 for Jo, $9 for Kit). After ${country.need} ${country.need === 1 ? "month" : "months"}, trained pay rises by ${money(4 + country.labBonus)}.`;
       popup(
         country.name + " · Rules",
         `<div id="rules">
@@ -5189,21 +5406,22 @@
             <ul>
               <li>${cup} <b>Jo</b> earns $1 extra at Care and the Market. Each month in a row at Care raises her pay by $2, up to ${money(14 + country.careBonus)}. Skipping a month resets it.${country.careBonus ? ' Care pays both partners $1 extra in Avel.' : ''}</li>
               <li>${wrench} <b>Kit</b> earns $1 extra at the Lab and Garage. Every fourth shift he spends fixing the cinema counts for two repairs.</li>
-              <li>Job offers are for the person in gold. A matching cup or wrench marks the $1 bonus.</li>
+              <li>Building pay shows what the person in gold earns. A cup or wrench marks their $1 bonus.</li>
             </ul>
           </details>
           <details><summary>Work hours &amp; evenings</summary>
-            <p>Choose <b>Both leave early</b> in <b>Work hours</b> to share an evening.</p>
+            <p>Choose <b>Evening off together</b> in <b>Work hours</b> to share an evening.</p>
             <ul>
               <li><b>Work late</b> pays $3 extra. Until they rest, they earn $1 less and can’t work late.</li>
               <li><b>Leave early</b> costs $3 in wages and clears tiredness.</li>
-              <li>Seeing a film counts as rest. Send both for an evening together without pay.</li>
+              <li>Once the cinema opens, seeing a film counts as rest. Send both for an unpaid evening together.</li>
             </ul>
           </details>
           <details><summary>Jobs &amp; training</summary>
             <ul>
               <li>Machines replace one baker in November 2028 and the other in September 2029. Each adds $2 to Garage pay.</li>
-              <li>Rain brings more work to the Garage and fewer customers to the Market. ${country.labRisk ? "Both jobs pay $1 extra in Neral." : ""}</li>
+              <li>The <b>mechanic’s course</b> is open until July, the <b>market canopy</b> from March to October. Buy them in Budget.</li>
+              <li>Rain brings more work to the Garage and fewer customers to the Market. ${country.hustleBonus ? "Both jobs pay $1 extra in Neral." : ""}</li>
               <li>${lab}${country.labRisk && !labClosed() ? (s.m < opens[LAB] ? " The Lab may never open or may close for good after a flood." : " A flood can close the Lab for good.") : ""}</li>
               <li>Cinema repairs are unpaid. Once it opens, tickets bring in ${money(3 + s.ticketBonus)} a month even if both work elsewhere.</li>
             </ul>
@@ -5260,7 +5478,7 @@
           ? `They kept the flat and shared ${nights}. The happiest ending.`
           : s.together ? `They kept the flat and shared just ${nights}.`
           : "They kept the flat but never took an evening off together.",
-        tip: s.together >= 3 ? "" : `${s.together === 2 ? "One more evening" : s.together ? "Two more evenings" : "Three evenings"} for the happiest ending. Try Both leave early.`,
+        tip: s.together >= 3 ? "" : `${s.together === 2 ? "One more evening" : s.together ? "Two more evenings" : "Three evenings"} for the happiest ending. Try Evening off together in Work hours.`,
         scene: s.together >= 3
           ? "The last reel ends at eleven. Jo and Kit stay in the back row until everyone else has gone."
           : s.together ? "Kit puts two tickets on the fridge. Jo circles next Friday on the calendar."
@@ -5281,7 +5499,7 @@
       if (!s.previous?.reports) return "";
       const length = Math.min(s.m, s.previous.m);
       const note = (title, text) => `<p id="comparison"><b>${title}</b> ${text}</p>`;
-      const shift = x => x.job === CINEMA ? x.film ? "a film" : "cinema repairs" :
+      const shift = x => x.study ? "the course" : x.job === CINEMA ? x.film ? "a film" : "cinema repairs" :
         `${x.pace < 0 ? "an early" : x.pace > 0 ? "a late" : "a regular"} ${places[x.job]} shift`;
       const offerName = offer => offer ? "“" + offer.title + "”" : "No offer";
       for (let m=0; m<length; m++) {
@@ -5294,9 +5512,12 @@
           return note(`Different offers · ${when}`, `${offerName(a)} last time. ${offerName(b)} this time.`);
         if (a?.label !== b?.label)
           return note(`First change · ${when}`, `${b.title} · “${a.label}” last time, “${b.label}” this time.`);
+        const was = old.bought || [], got = now.bought.find(x => !was.includes(x)), missed = was.find(x => !now.bought.includes(x));
+        if (got || missed)
+          return note(`First change · ${when}`, `They bought the ${got || missed} ${got ? "this" : "last"} time.`);
         for (const [i,work] of now.shifts.entries()) {
           const prior = old.shifts[i];
-          if (prior.job !== work.job || prior.pace !== work.pace)
+          if (prior.job !== work.job || prior.pace !== work.pace || prior.study !== work.study)
             return note(`First change · ${when}`, `${people[i]} went from ${shift(prior)} to ${shift(work)}.`);
         }
       }
@@ -5340,7 +5561,7 @@
       const deal = s.share ? money(s.shareTotal) + " in monthly payments"
         : s.payout ? money(s.payout) + " up front" : "No offer yet";
       const count = kind => s.timeline.filter(x => x === kind).length;
-      const shifts = count("paid"), work = count("repair"), offCount = count("off");
+      const shifts = count("paid"), work = count("repair"), offCount = count("off"), classes = count("class");
       const trained = people.filter((_, i) => s.xp[i] >= country.need);
       const labLabel = s.m > s.labStop ? labReason() : trained.join(" and ") || "Neither finished training";
       const careerBreakdown = places
@@ -5352,6 +5573,7 @@
         ["#476274", shifts, shifts === 1 ? "paid shift" : "paid shifts"],
         ["#e7a948", work, work === 1 ? "repair shift" : "repair shifts"],
         ...(offCount ? [["#c84b36", offCount, offCount === 1 ? "cinema visit" : "cinema visits"]] : []),
+        ...(classes ? [["#13706b", classes, classes === 1 ? "month in class" : "months in class"]] : []),
         ...(unplayed ? [["#b8b0a0", unplayed, "unplayed"]] : []),
       ];
       const projector = s.projectorChoice === "installed" ? "Installed" : s.projectorChoice === "sold" ? "Sold for $15" : "Not yet delivered";
@@ -5410,7 +5632,7 @@
             ? "Only one paid bakery shift remains."
             : "No paid bakery shifts remain."
           : people[lost] +
-            " moves to an unpaid cinema shift.";
+            " moves to the cinema without pay.";
       // Update pay immediately, but wait for the player to close the offer
       // before the displaced partner walks across the street.
       if (lost !== null) {
@@ -5423,6 +5645,7 @@
         news((first ? "A machine takes over one bakery job" : "Last baker clocks out") + " · " + change);
       };
       const projected = s.cash + calc().net;
+      const short = cash => cash < 0 ? ` · ${money(-cash)} short in November` : "";
       const options = first
         ? [
             [
@@ -5435,26 +5658,26 @@
                 s.memories.push("Took $24 from the bakery in November.");
                 news("Jo and Kit bank the $24 bakery buyout");
               },
-              money(projected + severance) + " after November’s bills",
+              "$24 total" + short(projected + severance),
             ],
             [
-              "Take $2 each month",
+              "Take $2 a month",
               () => {
                 move();
                 s.share = true;
                 s.memories.push("Chose monthly payments from the bakery.");
                 news("Bakery payments · $2/mo for 14 months");
               },
-              money(projected + 2) + " after November’s bills",
+              "$28 by December 2029" + short(projected + 2),
             ],
           ]
         : [["Back to the street", move, "No bakery jobs left"]];
       const ovenBody = first
-        ? `<p>The new oven loads its own trays. ${lost !== null ? change : ""}</p><p>The monthly offer pays $28 over 14 months, even if they leave.</p>`
-        : `<p>The second oven takes over. ${lost !== null ? change : ""}${s.share ? " Payments continue through December." : ""}</p><p>The lights still come on at four. Nobody’s there to see them.</p>`;
+        ? `<p>The other now pays $8, down from $10.${lost !== null ? " " + change : ""}</p><p>The bakery offers a payout.</p>`
+        : `<p>${lost !== null ? change : "Machines bake all the bread now."}${s.share ? " The $2 payments continue." : ""}</p>`;
       popup(
         country.name + " · " + (first ? "November 2028" : "September 2029"),
-        `<h2>${first ? "One bakery job left" : "The last bakery job ends"}</h2>${ovenBody}${progressLine()}`,
+        `<h2>${first ? "A machine takes one bakery job" : "The last bakery job ends"}</h2>${ovenBody}${progressLine()}`,
         options,
         "oven",
       );
@@ -5489,7 +5712,7 @@
               s.projectorChoice = "sold";
               s.cash += 15;
               s.cashSource = "Projector sale";
-              s.memories.push("Sold Kit's dad's 16mm projector to the film school for $15.");
+              s.memories.push("Sold Kit’s dad’s 16mm projector to the film school for $15.");
               news("Film school buys Dad’s projector for $15");
             },
             "+$15 now · " + money(sell) + " after bills",
@@ -5506,7 +5729,7 @@
       const elder = neighborName();
       const regulars = [
         ["The usual seats", "The kids from downstairs save the aisle seats with their coats. They also bring a bowl of peas."],
-        ["A request", `${elder} asks to see last week's film again, saying the ending went too fast, though they stayed for all of it.`],
+        ["A request", `${elder} asks to see last week’s film again, saying the ending went too fast, though they stayed for all of it.`],
         ["Late show", "The mechanics come in after the titles and pass a bag of rolls down the row. Nobody asks where they came from."],
         ["Intermission", "At intermission a boy reads the subtitles out loud to his little sister. Half the row reads along."],
       ];
@@ -5535,6 +5758,7 @@
       const off = s.film === 18;
       for (const job of s.roles)
         s.timeline.push(job !== CINEMA ? "paid" : off ? "off" : "repair");
+      if (s.course) s.timeline[s.timeline.length - 2 + s.course.who] = "class";
       const together = togetherThisMonth(s.roles);
       if (off && s.roles.includes(CINEMA))
         screening(s.roles.filter((j) => j === CINEMA).length);
@@ -5571,6 +5795,10 @@
       s.installments = Math.max(0, s.installments - 1);
       s.notice = "";
       s.roles.forEach((job, i) => {
+        if (studying(i)) {
+          s.streak[i] = 0;
+          return;
+        }
         s.months[job]++;
         if (s.personMonths?.[i]) s.personMonths[i][job]++;
         s.streak[i] = job === CARE ? Math.min(3, s.streak[i] + 1) : 0;
@@ -5587,6 +5815,16 @@
           }
         }
       });
+      if (s.course) {
+        const {who, left} = s.course;
+        s.course = left > 1 ? {who, left: left - 1} : null;
+        if (!s.course) {
+          s.mechanic = who;
+          sound("trained");
+          s.notice = `${people[who]} finished the course. +${money(country.skill)} at the Garage and Lab.`;
+          news(s.notice);
+        }
+      }
       s.change = s.outage = s.extraJob = null;
       s.damage = s.extraCost = s.extraIncome = s.extraPay = 0;
       s.m++;
@@ -5690,7 +5928,7 @@
       matchMedia("(prefers-reduced-motion: reduce)");
     function targetX(i) {
       // Keep both partners cleanly inside their storefront's footprint with generous separation at Cinema & Bakery.
-      return 20 + 70 * s.roles[i] + 30 * i;
+      return 20 + 70 * placeOf(i) + 30 * i;
     }
     function resetMotion() {
       catX = 282;
@@ -5709,8 +5947,8 @@
           ? "Paid " + money(b.earnings[i])
           : s.film === 18
             ? "Off"
-            : ["", "+1 repair", "+2 repairs"][repairCount(i)],
-        row: i && s.roles[0] === s.roles[1],
+            : ["In class", "+1 repair", "+2 repairs"][repairCount(i)],
+        row: i && placeOf(0) === placeOf(1),
         t: lastFrame,
         delay: i ? 0.105 : 0.06,
       }));
@@ -6169,6 +6407,12 @@
         -28,
       );
       stroke(c, ink, 0.45, 1, -28.8, 2.6, -29);
+      if (activity !== "silhouette" && s?.course?.who === i) {
+        // Book bag for the course.
+        stroke(c, light, 1.3, -4, -24, 4.5, -14);
+        shape(c, gold, 1, -15.5, 9, -15.5, 9, -8.5, 1, -8.5);
+        stroke(c, ink, .8, 1, -13, 9, -13);
+      }
       // Earned skillset visual upgrades on Jo & Kit's sprites and portraits!
       if (activity !== "silhouette" && typeof s !== "undefined" && s) {
         if (s.xp?.[i] >= country.need) {
@@ -6891,6 +7135,15 @@
           rect(x + 2, 117, 11, 2, ink);
         }
       }
+      if (s.canopy) {
+        // Bought or won: broad striped canvas over the stalls, the same in every city.
+        for (let k = 0; k < 8; k++) {
+          const col = k % 2 ? paper : red, x = 205 + k * 9.75;
+          shape(c, col, 212 + k * 8, 93, 220 + k * 8, 93, x + 9.75, 104, x, 104);
+          oval(c, col, x + 4.9, 104, 4.9, 3);
+        }
+        rect(211, 91.5, 66, 2, ink);
+      }
       // LAB: distinct architectural massing per city (Orra tall glass AI research tower up to y=34, Avel 19th-century brick canal mill with arched windows, Neral concrete office block with AC units & blue tarp!).
       shape(c, ink, 279, 72, 288, 54, 288, 126, 279, 126);
       if (cityIdx === 0) {
@@ -7372,7 +7625,7 @@
       }
       if (
         !open &&
-        s.roles.includes(CINEMA) &&
+        s.roles.some((job, i) => job === CINEMA && !studying(i)) &&
         !walkers.some((w) => w.waiting)
       ) {
         for (const x of [142, 151]) stroke(c, pale, 1, x, 127, x + 7, 90);
@@ -7880,8 +8133,8 @@
     }
     const activities = ["bake", "care", "repair", "stall", "task", "wrench"];
     function idleFacing(i) {
-      const job = walkers[i]?.waiting ? BAKERY : s.roles[i];
-      if (!walkers[i]?.waiting && !walkers[1 - i]?.waiting && s.roles[0] === s.roles[1])
+      const job = walkers[i]?.waiting ? BAKERY : placeOf(i);
+      if (!walkers[i]?.waiting && !walkers[1 - i]?.waiting && placeOf(0) === placeOf(1))
         return i ? -1 : 1;
       return job <= CINEMA ? 1 : -1;
     }
@@ -7919,7 +8172,7 @@
         const stride = walking ? 4 * u * (1 - u) : 0;
         const settle = !walking && !reduceMotion.matches && w.arrivedAt != null
           ? Math.max(0, 1 - (t - w.arrivedAt) / 0.11) : 0;
-        const job = w.waiting ? BAKERY : s.roles[i];
+        const job = w.waiting ? BAKERY : placeOf(i);
         const activity = walking ? "walk"
           : job === CINEMA && s.film === 18 ? "rest" : activities[job];
         const floor = 147 - (i ? 0 : 5 * stride) + settle * 0.9,
@@ -7956,7 +8209,7 @@
         // Crisp editorial printed paper/ink nameplate cleanly BELOW the boots (zero foot overlap!).
         const narrowPill = canvas?.clientWidth > 0 && canvas.clientWidth < 460;
         const pw = narrowPill ? 24 : 26, ph = narrowPill ? 11.5 : 10.5;
-        const sep = narrowPill && s.roles[0] === s.roles[1] ? (i ? 4 : -4) : 0;
+        const sep = narrowPill && placeOf(0) === placeOf(1) ? (i ? 4 : -4) : 0;
         const px = Math.max(pw / 2 + 2, Math.min(418 - pw / 2, x + sep));
         const py = floor + 4.5;
         if (selected) {
@@ -9279,7 +9532,7 @@
       ctx.save();
       if (mobileCam) {
         // Exact 3-building block framing: compute scale dynamically so West Block is EXACTLY x=0..213 (Bakery·Care·Cinema, zero Market peek!) and East Block is x=207..420 (Market·Lab·Garage)!
-        const activeBlock = mobileBlockOverride !== null ? mobileBlockOverride : (s.roles[s.selected] >= 3 ? 1 : 0);
+        const activeBlock = mobileBlockOverride !== null ? mobileBlockOverride : (placeOf(s.selected) >= 3 ? 1 : 0);
         if ($("blkWest")) {
           $("blkWest").setAttribute("aria-pressed", String(activeBlock === 0));
           $("blkEast").setAttribute("aria-pressed", String(activeBlock === 1));
@@ -9708,7 +9961,7 @@
       $("nightName").textContent = nights[name][0];
       const evenings = s.openingEvenings ?? s.together;
       const backRow = evenings >= 3 ? "Jo leans on Kit’s shoulder in the back row."
-        : evenings ? "Jo and Kit watch side by side." : "The hall is full except for Jo and Kit’s two empty seats.";
+        : "Jo and Kit watch side by side.";
       $("nightFilm").setAttribute("aria-label", (name === "opening" ? backRow + " " : "") + nights[name][1]);
       $("nightNote").textContent = name !== "opening" ? "" : s.end && s.openedAt === 23
         ? "The lights go down on the last night of December." : money(3+s.ticketBonus) + " a month in ticket sales";
@@ -10736,14 +10989,14 @@
         }
         c.restore();
         // Stagger the rows. An occasional neighbor shifts in their seat.
-        const seat=(x,y,w,h,r,reserved=false)=>{
+        const seat=(x,y,w,h,r)=>{
           c.save();c.translate(x,y);c.scale(w/88,h/82);
           paint("M-42 82 L-42 18 Q-41 -1 0 0 Q41 -1 42 18 L42 82Z",
-            reserved ? "#63222b" : ["#25313a","#18202b","#160f1a","#090b15"][r],"#080b13",3);
-          paint("M-40 19 Q-38 1 0 2 Q38 1 40 19",null,reserved ? "#f4c48c" : ["#967866","#64545b","#744039","#915442"][r],2.6);
+            ["#25313a","#18202b","#160f1a","#090b15"][r],"#080b13",3);
+          paint("M-40 19 Q-38 1 0 2 Q38 1 40 19",null,["#967866","#64545b","#744039","#915442"][r],2.6);
           if (r>1){
             for(const q of [-27,-15,15,27])line("#43212b99",1.25,q,10+q*q*.006,q,77);
-            rect(reserved ? "#f6bf65" : "#8b5b39",-8,11,16,6);
+            rect("#8b5b39",-8,11,16,6);
           }
           c.restore();
         };
@@ -10774,22 +11027,9 @@
         }
         const size=Math.min(W/820,H/670)*1.29;
         const w=size*91;
-        if (evenings) couple(mid,H*.77,size);
-        else {
-          // Fill the last row up to the two seats they saved for themselves.
-          for (let j=-Math.ceil(mid/w);j<Math.ceil(mid/w);j++) {
-            if(j===-1 || j===0)continue;
-            const x=mid+(j+.5)*w, y=H*.84-w*(.39+.19*noise(j+50))+sin(t+j)*1.3;
-            const head=w*(.24+.05*noise(j+22));
-            dot("#060c17",x,y+head*2.35,w*.5,head*1.39);
-            dot(tones[5]+"aa",x,y-2,head,head*1.12);
-            dot(voidInk,x,y,head*1.03,head*1.13);
-            if (j%3===0) dot(voidInk,x+head*.68,y-head*.81,head*.51);
-          }
-          glow(mid,H*.855,1.6*w,"#f8ae64",.32);
-        }
+        couple(mid,H*.77,size);
         for(let j=-Math.ceil(mid/w);j<Math.ceil(mid/w);j++)
-          seat(mid+(j+.5)*w,H*.84,w,w*1.6,3,!evenings && (j===-1 || j===0));
+          seat(mid+(j+.5)*w,H*.84,w,w*1.6,3);
         rect(band(H*.86,H*.14,"#06091200","#060912f7"),0,H*.86,W,H*.14);
       }
       c.save(); c.scale(scale,scale);
@@ -10955,7 +11195,7 @@
           `Jo earns <b>${money(pay(CARE, 0))}</b>. Each return visit adds <b>$2</b>, up to ${money(14+country.careBonus)}. Miss a month and pay resets.`,
           null, "Tap Care"],
         ["hours", "An evening together",
-          "Kit’s back at the bakery. Choose <b>Both leave early</b> in <b>Work hours</b>. It costs $3 each.",
+          "Kit’s back at the bakery. Choose <b>Evening off together</b> in <b>Work hours</b>. It costs $3 each.",
           fromHome ? "Choose a city ▸" : "Back to my game ▸"],
       ];
       const [ids, title, copy, action, cue] = pages[n];
@@ -10969,7 +11209,7 @@
           const off = togetherThisMonth(s.roles);
           guide.querySelector("section p").innerHTML = off
             ? `<b>${money(s.cash+calc().net)} after bills</b> and their first evening together.`
-            : "Try <b>Both leave early</b> in Work hours.";
+            : "Try <b>Evening off together</b> in Work hours.";
           place();
         };
         show();
@@ -12606,6 +12846,10 @@
       requestAnimationFrame(frame);
       home();
     }
+    document.fonts?.ready?.then?.(() => {
+      draw(lastFrame || 0);
+      if (!$("brief").hidden) drawCityPreview(lastFrame || 0);
+    });
   </script>
 <script>
 addEventListener('message',e=>{
