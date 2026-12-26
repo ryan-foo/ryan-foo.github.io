@@ -533,7 +533,7 @@
 <p>Cash-transfer studies point in the same direction. The 2024 OpenResearch three-year randomized trial tracked 3,000 low-income adults across Texas and Illinois, giving 1,000 of them $1,000 a month unconditionally, and recipients kept working. They trimmed paid hours by 1.3 to 1.4 hours a week and spent that margin on caregiving, bills, and longer job searches. Switching on basic income on Bell Street ($1 per person a month) works the same way. It will not rescue a reckless budget, but it gives Jo and Kit enough room to keep Dad's projector instead of pawning it and to spend three evenings together before the marriage wears thin.</p>
 <h2>Run your own timeline simulations</h2>
 <p>Open the <a href="#read-lab">Policy Lab</a> to adjust four policy levers yourself (basic income, public clinic bills, retraining speed, and rent caps). It recalculates 100 simulated Bell Street timelines across four household strategies, and Play Seed loads that exact block and policy set into the game.</p>
-<p>The other notes here cover <a href="#read-essay">the design</a>, <a href="#read-results">a postmortem from 4,200 simulated runs</a>, and <a href="#read-paper">a paper version</a> you can play in ten minutes.</p>
+<p>The other notes here cover <a href="#read-essay">the design</a>, <a href="#read-results">a postmortem from the latest simulated runs</a>, and <a href="#read-paper">a paper version</a> you can play in ten minutes.</p>
 </article>
 <article id="essay" hidden><div class="byline">Design notes &nbsp; / &nbsp; Ryan Foo</div>
 <h1>A Life After Labor</h1>
@@ -556,45 +556,61 @@
 </article>
 <article id="results" hidden><div class="byline">Postmortem &nbsp; / &nbsp; Ryan Foo</div>
 <h1>The month after opening night</h1>
-<p>In one playtest, Jo and Kit opened the cinema in August with $1 of unpaid bills and had $12 in the bank by September.</p>
-<p>Running the same two years again with the same street, weather, and jobs, I had them take the bakery's higher-value offer instead. They finished the last repair on the same day in August and lost the flat that evening.</p>
+<p>In one test run on Neral, Jo and Kit opened the cinema in April 2029 with $0 left after bills, climbed to $2 in May, and finished December with $71.</p>
+<p>Running the same two years again with the same street, weather, jobs, and event answers, I had them take the bakery's higher-value offer instead. They finished the last repair on the same night in April and lost the flat that evening.</p>
 <h2>What fits in a player's head</h2>
 <p>An earlier version asked you to pick from five businesses to invest in, alongside council votes, training-data royalties, and a chart. Players had a hard time telling what anyone in the game was actually doing.</p>
 <p>Tynan Sylvester's <a href="https://tynansylvester.com/2013/06/the-simulation-dream/">The Simulation Dream</a> pushed me to focus on actions a player can picture. It was easy to picture Kit walking to the cinema with a hammer, and much harder to keep track of depot share prices even though I wrote the formula myself.</p>
 <p>So I put Jo and Kit directly on the street. You drag Kit over to the cinema while Jo stays at the bakery, and you see the drop in monthly cash before you commit to the turn. If you change your mind, Kit walks back.</p>
 <p>The first automatic oven arrives in November. If both Jo and Kit are still at the bakery, Kit loses the shift, and that is the only time the game asks about ownership.</p>
 <figure><button class="zoom" aria-label="Enlarge screenshot"><img src="shift.png" alt="The offer arrives when the bakery cuts a shift."></button><figcaption>The offer arrives when the bakery cuts a shift.</figcaption></figure>
-<h2>The missing dollar</h2>
-<p>Here is what happened in those two runs in Neral. Kit started early, repairing seats in January, March, May, and July, then went back full time after the layoff while Jo took the highest-paying job available each month.</p>
+<h2>Zero dollars to spare</h2>
+<p>Here is what happened in those two Neral runs on seed 3428989595. Kit started early, repairing seats in January, March, May, and July, then went back full time after the layoff while Jo took the highest-paying job available each month. Every other card took the same answer.</p>
 <p>The bakery offered $24 up front or $2 a month, which pays $28 over the fourteen months left.</p>
 <div class="scroll"><table>
 <tr><th>Cash after bills</th><th>$24 now</th><th>$2 a month</th></tr>
-<tr><td>July 2029</td><td>$4</td><td>-$2</td></tr>
-<tr><td>August, opening night</td><td>-$1</td><td>-$5</td></tr>
-<tr><td>September</td><td>$12</td><td>Moved out</td></tr>
-<tr><td>December</td><td>$40</td><td>Moved out</td></tr>
+<tr><td>February 2029</td><td>$19</td><td>$3</td></tr>
+<tr><td>March 2029</td><td>$10</td><td>-$4</td></tr>
+<tr><td>April, opening night</td><td>$0</td><td>-$12</td></tr>
+<tr><td>May 2029</td><td>$2</td><td>Moved out</td></tr>
+<tr><td>December 2029</td><td>$71</td><td>Moved out</td></tr>
 </table></div>
-<p>The landlord allows one month in arrears. In the second run they were already behind in July, so another negative month in August triggered eviction before ticket sales started in September.</p>
-<p>In a third run I kept the share, sent Kit to label data at the lab in July for $8, and went back to the cinema the next month. They opened in September and finished the year with $37.</p>
-<h2>What I tested</h2>
-<p>I ran seven plans in three countries, each on the same 100 seeds, with both bakery offers. That gives <a href="street.jsonl.gz">4,200 simulated games</a>. The opening story is seed 2654435761 on the early plan. The scripts verify cash and repairs against the UI preview every month.</p>
+<p>The landlord allows one month in arrears, and a zero balance counts as current. On the share path they were already behind in March, so ending April at -$12 triggered eviction on opening night. Even with every other event answer held fixed, switching from the buyout to the share cuts Neral early-plan wins from 36 out of 100 down to 18.</p>
+<h2>The quiet-street check</h2>
+<p>To check cash previews and the base job economy without warnings or crates, I run seven fixed plans in three cities on the same 100 seeds. Each seed runs across two decision branches: taking $24 with the first answer on event cards, or taking the $2 share with the second answer so every event branch gets covered. That gives <a href="street.jsonl.gz">4,200 simulated games</a> on the current build.</p>
 <p>Out of 100 attempts in Neral, here is how often the family opened the cinema and kept the flat.</p>
 <div class="scroll"><table>
-<tr><th>Jo's plan</th><th>Take $24</th><th>Take the share</th></tr>
+<tr><th>Jo's plan</th><th>$24 + first answers</th><th>Share + second answers</th></tr>
 <tr><td>Wait for bakery shifts</td><td>0</td><td>0</td></tr>
-<tr><td>Visit Mrs. Vale</td><td>23</td><td>80</td></tr>
-<tr><td>Fix machines</td><td>13</td><td>69</td></tr>
-<tr><td>Run the food stall</td><td>22</td><td>56</td></tr>
-<tr><td>Label data, then write AI tasks</td><td>23</td><td>80</td></tr>
-<tr><td>Pick the best paying job each month</td><td>100</td><td>100</td></tr>
-<tr><td>Start the cinema early</td><td>92</td><td>46</td></tr>
+<tr><td>Visit Mrs. Vale</td><td>69</td><td>29</td></tr>
+<tr><td>Fix machines</td><td>1</td><td>1</td></tr>
+<tr><td>Run the food stall</td><td>57</td><td>7</td></tr>
+<tr><td>Label data, then write AI tasks</td><td>0</td><td>0</td></tr>
+<tr><td>Pick the best paying job each month</td><td>75</td><td>23</td></tr>
+<tr><td>Start the cinema early</td><td>36</td><td>9</td></tr>
 </table></div>
-<p>In the first six plans, Jo starts looking for other work in June and Kit waits until November to start repairs. Everyone splits the hospital bill and installs Dad's projector. The early plan buys a few months of ticket sales if the family lasts until opening night.</p>
-<p>The result that worries me is the sixth row. Chasing the biggest paycheck every month wins every time in this test. In Orra and Avel, all six plans that leave the bakery win with either offer. Orra leaves more room for mistakes, and Avel is still forgiving once you know when the oven is coming.</p>
+<p>Earlier runs had a glaring flaw: chasing the biggest paycheck each month won 100 out of 100 times in Neral, and every non-bakery plan swept Orra and Avel. After the later balance passes, that is gone. In Neral, the Lab now closes randomly mid-run and wipes out sunk training, which drops the single-track data plan to 0. Even in Orra and Avel, rigid plans can fail. Fixing machines all year wins only 26 and 31 times in Orra, and 6 and 6 in Avel.</p>
+<p>A paired check across all 100 seeds per city tests a cautious hint-following strategy with and without basic income ($2 a month for the household). Turning basic income on raises wins from 97 to 100 in Orra, 95 to 100 in Avel, and 79 to 100 in Neral. In Neral it drops evictions from 3 to 0 and lifts happiest endings (at least three evenings together) from 53 to 93.</p>
+<h2>Testing the full street</h2>
+<p>After that quiet-street check, three larger systems landed in the live game. Newspaper warnings now pair with monthly crate trading, Jo gets a one-time pick in March (a mechanic's course, a market stall, or a weekend repair crew), and opening night adds a format choice (snack counter, late shows, or free Fridays). Players can also buy the cinema building in three rising payments ($45, $60, then $75) and finish early once it is paid off.</p>
+<p>To test those systems together after the latest merges, we run 1,000 scripted players across ten habits and seventeen matched modes (17,000 games in all). Playing their own way, Orra hits a 75% win rate (9% evicted, 58% happiest), Avel hits 67% (16% evicted, 51% happiest), and Neral hits 54% (24% evicted, 39% happiest). Careful players win 91% and hint-takers win 90%. Cinephiles who start repairing in January lose the flat 75% of the time.</p>
+<p>Newspaper odds hold over 3,000 runs. One-in-three warnings came true 2,947 times in 9,009 (32.7%), and two-in-three warnings came true 9,871 times in 14,755 (66.9%). Reading the warnings beats every fixed crate habit in all three cities: 78% wins in Orra (+$31 average crate profit), 70% in Avel (+$26), and 59% in Neral (+$25, cutting Neral evictions from 30% with no crates down to 21%).</p>
+<p>Here are the matched win rates when the same 1,000 players replay the street with each fixed March pick for Jo.</p>
+<div class="scroll"><table>
+<tr><th>City</th><th>None</th><th>Course</th><th>Stall</th><th>Crew</th></tr>
+<tr><td>Orra</td><td>79%</td><td>76%</td><td>78%</td><td>90%</td></tr>
+<tr><td>Avel</td><td>80%</td><td>75%</td><td>76%</td><td>86%</td></tr>
+<tr><td>Neral</td><td>59%</td><td>64%</td><td>65%</td><td>64%</td></tr>
+</table></div>
+<p>Every pick breaks the old pattern of parking Jo at Care for 11 to 13 months, pulling it down to 4 to 8 months, and each one rescues some streets while ruining others (in Neral, the course saves 51 runs and ruins 37).</p>
+<p>For the endgame, players who read warnings and aim to open by September make the deadline 71% of the time in Orra, 63% in Avel, and 48% in Neral. Of those who open in time, 53% buy the building in Orra, 31% in Avel, and 24% in Neral. Paying every month without checking rent drops total wins to 18% in Orra, 9% in Avel, and 13% in Neral.</p>
+<h2>What still worries me</h2>
+<p>Two balance gaps remain in the latest runs. In the March pick, the weekend crew still beats the course by 14 points in Orra (90% against 76%) and 11 points in Avel (86% against 75%), while pushing Neral evictions from 9% up to 29% and cutting happiest endings by 15 to 20 points.</p>
+<p>On opening night, scripted players choose Free Fridays only 4% of the time on their own. Between 65% and 73% pick Late Shows and 24% to 31% pick the Snack Counter, even though Free Fridays produces the highest share of happiest endings (86% to 92%).</p>
 <h2>Earlier versions</h2>
 <p>I kept the <a href="baseline.jsonl.gz">first 1,800 runs</a> and <a href="tuned.jsonl.gz">the next 1,800</a>. Those builds had the investment screen and council votes. I spent a long time tuning four careers to land within three percentage points of each other in Neral, even though the UI never showed Kit actually leaving for work.</p>
 <h2>The next human test</h2>
-<p>Next, I want to pause the game in October and ask players where they expect Kit to be standing next month, and see whether people send both Jo and Kit to the cinema once they get a little ahead on rent.</p>
+<p>Scripts catch broken arithmetic, not whether a month feels tense or flat. Next, real players need to try the March pick, the $45, $60, and $75 building payments, and the choice to finish early once the marquee is theirs.</p>
 </article>
 <article id="paper" hidden><div class="byline">Paper game &nbsp; / &nbsp; Ryan Foo</div>
 <h1>The Last Shift</h1>
