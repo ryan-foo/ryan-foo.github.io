@@ -2914,13 +2914,6 @@
     #modal:has(#ubi) #choices { margin-top:16px }
     @media (max-width:520px) { #cityChip { margin-right:4px } }
     #quick em { position:relative }
-    #quick.fresh em::after { content:""; position:absolute; top:-3px; right:-3px; width:9px; height:9px; border-radius:50%; background:#c84b36; border:1.5px solid var(--cream) }
-    .goods { display:flex; align-items:center; gap:6px; padding:7px 0; border-bottom:1px dashed #10152260 }
-    .goods span { flex:1; min-width:0 }
-    .goods small { display:block; margin-top:2px; color:#414f5a; font:500 13.5px/1.28 var(--sans) }
-    .goods button { flex:none; min-width:48px; min-height:44px; padding:6px 10px; color:var(--ink); background:#ffe2a8; border:1px solid var(--ink); font:700 15px/1 var(--sans) }
-    .goods button:disabled { color:#5b6570; background:none; border-color:#10152250 }
-    .goods button:focus-visible { outline:3px solid #13706b; outline-offset:2px }
     /* 320 x 568: the shop signs sit right behind the arrows. Keep the tap area, show less of it. */
     @media (max-width:325px) and (min-height:566px) and (max-height:600px) {
       #blockBar { top:0 }
@@ -3367,7 +3360,7 @@
         policy: "Housing Credit",
         trait: "Lab after training",
         labBonus: 1,
-        skill: 3,
+        skill: 5,
         careBonus: 0,
         hustleBonus: 0,
         headline: "Port dividend paid early. Cooling notices by Friday.",
@@ -3384,7 +3377,7 @@
         policy: "Neighbor Care",
         trait: "Home care",
         labBonus: 0,
-        skill: 4,
+        skill: 6,
         careBonus: 1,
         hustleBonus: 0,
         headline: "Cathedral clock runs four minutes slow. Council prints a tram timetable for the old hour.",
@@ -3402,7 +3395,7 @@
         policy: "Street Fund",
         trait: "Market or Garage",
         labBonus: 0,
-        skill: 4,
+        skill: 6,
         careBonus: 0,
         hustleBonus: 1,
         headline: "Third transformer this month. Generator rota taped to every door.",
@@ -3715,9 +3708,11 @@
     // One card at a time, in this order. Closing a card or a film night asks again.
     function askNext() {
       if ($("night").open || $("modal").open || !trading || practice || s.end) return;
+      if (s.m === marchAt && !s.first) return marchPick();
       if (s.film === 18 && !s.kind && s.m <= lastStart) return cinemaKind();
       if (s.film < 18 && s.m >= saleFrom && s.m <= lastStart && !s.told) return forSale();
       if (selling() && s.deedAsked < s.m) return deedCard();
+      if (canFinish() && !s.finishAsked) return finishCard();
       if (!trader() || s.asked >= s.m) return;
       s.asked = s.m;
       sellNext();
@@ -3742,7 +3737,7 @@
         Object.keys(kinds).map(kind => [kinds[kind].name, pick(kind), kinds[kind].tag]), "cinemaKind");
     }
     // The building: three payments, one a month, once the cinema is open. Each costs more than the last, and is charged on payday with the other bills.
-    const deedPrices = [35, 45, 55];
+    const deedPrices = [45, 60, 75];
     const deedPrice = () => deedPrices[s.deeds], deedRaise = 2, deedCount = 3, saleFrom = 13, lastStart = 24 - deedCount;
     const deedTerms = () => `three payments: ${money(deedPrices[0])}, ${money(deedPrices[1])}, then ${money(deedPrices[2])}`;
     const selling = () => trading && !practice && !s.end && s.film === 18 && s.deeds < deedCount && 24 - s.m >= deedCount - s.deeds;
@@ -3770,10 +3765,23 @@
         [[`Pay ${money(deedPrice())}` + (s.paying ? " ✓" : ""), decide(true), `+${money(deedRaise)} a month from tickets · ${left(plan - deedPrice())}`],
           ["Not this month", decide(false), left(plan)]]);
     }
-    // The Cinema total: a repair plan, then the building, then opening night again.
+    // Once the building is theirs they can stop there, or play on to December. Not while they owe money.
+    const canFinish = () => trading && !practice && !s.end && s.deeds === deedCount && s.cash >= 0;
+    function finishCard(again = false) {
+      s.finishAsked = true;
+      const left = 24 - s.m, dates = s.together === 1 ? "1 evening" : s.together + " evenings";
+      popup(date() + " · The building",
+        `<div id="early"><h2>Finish the story here?</h2>
+        <p>They have ${money(s.cash)} and ${dates} together. ${s.together >= 3 ? "That’s enough for the best ending." : `The best ending needs three.${noEvenings() ? " " + eveningNote() : ""}`}</p></div>`,
+        [["Finish now", () => { s.early = true; finish(); }, "You win · Go to the ending"],
+          ["Keep playing", null, `${left} ${left === 1 ? "month" : "months"} left · They still need $0 or more in December`],
+          ...(again ? [["Watch opening night", () => playNight("opening")]] : [])]);
+    }
+    // The Cinema total: a repair plan, then the building, then the ending or opening night again.
     function cinemaCard() {
       if (s.film < 18) hint(2);
       else if (selling()) deedCard();
+      else if (canFinish()) finishCard(true);
       else playNight("opening");
     }
     function sellNext() {
@@ -3924,8 +3932,8 @@
           credit("A meter read backwards", "The power company sends a check and a very short apology.", size + 2);
           break;
         case "meal":
-          if (s.kind === "late") {
-            credit("A pot at the ticket booth", `${neighborName()} sends supper down to the late show. They skip a week of shopping.`, 4);
+          if (noEvenings()) {
+            credit(s.kind === "late" ? "A pot at the ticket booth" : "A pot for the crew", `${neighborName()} sends supper down to the ${s.kind === "late" ? "late show" : "cinema"}. They skip a week of shopping.`, 4);
             break;
           }
           title = "Two places at supper";
@@ -3965,22 +3973,22 @@
                 ["buscut", 2, 21, atCare || atMarket ? 6 : 3],
                 ["typhoon", 4, 16, building && s.film >= 2 ? (atCinema ? 7 : 2) : 0],
                 ["seismic", 5, 19, building && s.film >= 3 ? (atCinema ? 7 : 2) : 0],
-                ["subcontract", 6, 21, s.kind === "late" ? 0 : atLab || atGarage ? 6 : s.cash < 16 ? 4 : 2],
+                ["subcontract", 6, 21, noEvenings() ? 0 : atLab || atGarage ? 6 : s.cash < 16 ? 4 : 2],
               ]
             : [
                 ["bakerylockout", 2, 8, s.m < 9 && (atBakery || s.months[BAKERY] >= 2) ? (atBakery ? 8 : 2) : 0],
-                ["brownout", 4, 21, s.kind === "late" ? 0 : atMarket || atGarage ? 6 : 3],
+                ["brownout", 4, 21, noEvenings() ? 0 : atMarket || atGarage ? 6 : 3],
                 ["shakedown", 5, 19, building && s.film >= 3 ? (atCinema ? 8 : 2) : 0],
                 ["riot", 8, 20, building && s.film >= 4 ? (atCinema ? 7 : 2) : 0],
               ];
       const cards = [
         ...cityCards,
         ["fever", 5, 11, risk],
-        ["surplus", 2, 21, s.kind === "late" ? 0 : atBakery && capacity(BAKERY) ? 7 : 1],
+        ["surplus", 2, 21, noEvenings() ? 0 : atBakery && capacity(BAKERY) ? 7 : 1],
         ["permit", 4, 21, s.canopy ? 0 : atMarket ? 7 : s.months[MARKET] ? 2 : 1],
         ["trunk", 11, 21, s.m < 16 && s.events.includes("subcontract") ? 0 : atCinema ? 6 : 1],
         ["vale", 8, 21, s.months[CARE] >= 2 ? (atCare ? 6 : 2) : 0],
-        ["crew", 9, 21, building && s.film >= 6 ? (atCinema ? 6 : 1) : 0],
+        ["crew", 9, 21, !noEvenings() && building && s.film >= 6 ? (atCinema ? 6 : 1) : 0],
         ["developer", 13, 21, building && s.film >= 8 ? (atCinema ? risk + 3 : risk) : 0],
         ["van", 3, 21, s.cash < 15 ? 7 : 3],
         ["rebate", 6, 21, slot === s.deck.at(-1) ? 3 : 0],
@@ -4112,9 +4120,9 @@
             "Take the cash",
             () => {
               s.cash += 9;
-              if (s.kind !== "late") s.together += 1;
+              if (!noEvenings()) s.together += 1;
             },
-            "+$9 now" + (s.kind === "late" ? "" : " · +1 evening together"),
+            "+$9 now" + (noEvenings() ? "" : " · +1 evening together"),
           ],
         ],
         // --- AVEL (aging coastal canal town events) ---
@@ -4450,9 +4458,9 @@
         pace: [0, 0], tired: [false, false], tiredFrom: ["", ""],
         kitRepairs: 0, rentDiscount: 0, boilerMonths: 0,
         stallUpgrade: 0, stallClosedUntil: 0, bakeryClosedUntil: 0, fatigue: 0, ticketBonus: 0,
-        canopy: false, course: null, mechanic: null, bought: [],
+        canopy: false, first: null, course: null, mechanic: null,
         order: null, incoming: null, sold: null, asked: 0, traded: false, haul: null,
-        kind: null, told: false, deeds: 0, paying: false, deedAsked: 0,
+        kind: null, told: false, deeds: 0, paying: false, deedAsked: 0, finishAsked: false, early: false,
         m: 0,
         seen: 0,
         cuts,
@@ -4606,51 +4614,50 @@
       if (job === BAKERY) return 2 - ovens(s.m);
       return job === CARE || job === MARKET || job === GARAGE ? 1 : 2;
     }
-    // Two things to buy, each once. Windows close before a purchase stops paying for itself.
-    const goods = {
-      canopy: { price: 12, from: 2, to: 9 },
-      course: { price: 14, from: 0, to: 6, months: 2 },
+    // March 2028: Jo takes on one lasting thing. Each one pays at a different door.
+    const marchAt = 2, coursePrice = 6, stallPay = 6;
+    const ventures = {
+      course: {name: "Mechanic’s course", tag: () => `−${money(coursePrice)} and no pay this month · Then +${money(country.skill)} a shift at the Garage and Lab`},
+      stall: {name: "A stall at the Market", bill: 2, billName: "Stall rent", tag: () => `+${money(stallPay)} a shift at the Market, rain or shine · −$2 a month`},
+      crew: {name: "A weekend crew", bill: 1, billName: "Supper for the crew", tag: () => "Jo’s repairs count twice · −$1 a month, no evenings off until opening"},
+      none: {name: "None of these", tag: () => "Keep things as they are"},
     };
-    // Which goods this run has already looked at. Kept off the run: opening Budget changes nothing.
-    let browsed = { run: null, items: [] };
-    const owned = item => item === "canopy" ? s.canopy : !!s.course || s.mechanic !== null;
-    const onSale = () => practice || s.end ? [] : Object.keys(goods).filter(item =>
-      s.m >= goods[item].from && s.m <= goods[item].to && !owned(item));
+    const crewOn = () => s.first === "crew" && s.film < 18;
+    const upkeep = () => s.first === "crew" && !crewOn() ? null : ventures[s.first]?.bill ? ventures[s.first] : null;
+    // Late shows and the weekend crew both fill every evening.
+    const noEvenings = () => s.kind === "late" || crewOn();
+    const eveningNote = () => s.kind === "late" ? "Late shows fill every evening." : "The crew fills every evening until the cinema opens.";
+    function marchPick() {
+      const pick = first => () => {
+        s.first = first;
+        const {name, tag} = ventures[first];
+        if (first === "course") {
+          s.cash -= coursePrice;
+          s.cashSource = name;
+          s.course = {who: 0, left: 1, from: s.roles[0]};
+          s.roles[0] = CINEMA;
+          s.pace[0] = 0;
+          s.selected = 1;
+        } else if (first !== "none") s.selected = 0;
+        if (first !== "none") news(name + " · " + tag());
+      };
+      popup(date() + " · Pick one",
+        `<h2>What will Jo take on?</h2>${progressLine()}`,
+        Object.entries(ventures).map(([first, v]) => [v.name, pick(first), v.tag()]), "march");
+    }
     // A student keeps an unpaid slot so every payday rule still sees two people.
     const studying = i => s.course?.who === i;
     const away = i => studying(i) || s.haul?.who === i;
     const awayName = i => studying(i) ? "Course" : s.haul.name;
     const placeOf = i => studying(i) ? GARAGE : s.roles[i];
     const monthsLeft = n => n + (n === 1 ? " month" : " months");
-    function buy(item, i) {
-      if (!onSale().includes(item) || s.cash < goods[item].price) return false;
-      rememberPlan();
-      changeNote = null;
-      s.cash -= goods[item].price;
-      if (item === "canopy") {
-        s.canopy = true;
-        s.cashSource = "Market canopy";
-        mobileBlockOverride = 1;
-      } else {
-        s.course = { who: i, left: goods.course.months };
-        s.roles[i] = CINEMA;
-        s.pace[i] = 0;
-        s.selected = 1 - i;
-        s.moved = true;
-        s.cashSource = people[i] + "’s course";
-        mobileBlockOverride = 1;
-      }
-      s.bought = [...s.bought, item];
-      s.notice = "";
-      sound("paper");
-      show();
-      return true;
-    }
     function available(job, i) {
       return !away(i) && capacity(job) > Number(s.roles[1 - i] === job);
     }
     const knack = (i, job) => Number(i ? job === GARAGE || job === LAB : job === CARE || job === MARKET);
     const skill = (i, job) => s.mechanic === i && (job === GARAGE || job === LAB) ? country.skill : 0;
+    // Jo's own stall has a roof, so rain never cuts the pay there.
+    const stall = (i, job) => s.first === "stall" && !i && job === MARKET ? stallPay + (s.canopy ? 0 : Math.max(0, -market().trade)) : 0;
     function pips(i, job) {
       if (job !== CARE) return "";
       return '<svg class="pip" width="9" height="11" viewBox="0 0 8 10" aria-hidden="true"><path d="M4 0L8 5L4 10L0 5Z"/></svg>'.repeat(s.streak[i]);
@@ -4663,7 +4670,7 @@
     }
     function hours() {
       // The shortcut previews the same paid pair as Hint. Nothing is booked until Apply.
-      const repairs = s.film < 18 && !s.course && !s.haul && s.roles.includes(CINEMA);
+      const repairs = s.film < 18 && !noEvenings() && !s.course && !s.haul && s.roles.includes(CINEMA);
       const alternative = repairs ? advice(3).offer : null;
       const canSwitch = alternative?.evening;
       const draft = [...s.pace];
@@ -4712,7 +4719,7 @@
         const tired = s.tired.some((v,i) => v && paying[i]);
         effect.textContent = (late && s.m < 23) || tired
           ? "Tired workers earn $1 less and can’t work late. Leave early to rest."
-          : repairs && !canSwitch ? "Repairs take a full shift. Two early shifts would leave them short." : "";
+          : noEvenings() ? eveningNote() : repairs && !canSwitch ? "Repairs take a full shift. Two early shifts would leave them short." : "";
         effect.hidden = !effect.textContent;
         pair.setAttribute("aria-pressed", repairs ? roles !== s.roles : evening);
         const changes = roles !== s.roles ? roles.map((j,i)=>j===s.roles[i]?"":people[i]+" at "+places[j]).filter(Boolean).join(", ") : "";
@@ -4731,7 +4738,7 @@
         };
         const early = paid === 1 ? people[roles.findIndex(j=>j!==CINEMA)] + " leaves early" : "Evening off together";
         $("choices").firstElementChild.textContent = roles === s.roles ? "Apply hours" : "Apply plan";
-        pair.hidden = s.kind === "late" || !!s.course || !!s.haul || (repairs ? !canSwitch : !paid);
+        pair.hidden = noEvenings() || !!s.course || !!s.haul || (repairs ? !canSwitch : !paid);
         pair.innerHTML = roles !== s.roles ? stampIcon("undo") + "Restore jobs"
           : stampIcon("night") + (repairs ? "Switch jobs for an evening off" : early) + "<b>+1 evening</b>";
         preview();
@@ -4755,7 +4762,7 @@
     }
     function payAt(job, i, pace) {
       if (!capacity(job)) return 0;
-      return basePay(job, i) + knack(i, job) + skill(i, job) + hoursPay(job, i, pace) + (job === s.extraJob ? s.extraPay : 0);
+      return basePay(job, i) + knack(i, job) + skill(i, job) + stall(i, job) + hoursPay(job, i, pace) + (job === s.extraJob ? s.extraPay : 0);
     }
     function basePay(job, i) {
       switch (job) {
@@ -4780,14 +4787,14 @@
       const base = m < 6 ? 9 : (m < 12 ? 13 : m < 18 ? 16 : 19) - s.rentDiscount;
       return policyOverrides?.rentCap ? Math.min(base, policyOverrides.rentCap) : base;
     }
-    const soloRepairs = i => i && s.kitRepairs % 4 === 3 ? 2 : 1;
+    const soloRepairs = i => (i ? s.kitRepairs % 4 === 3 : s.first === "crew") ? 2 : 1;
     function repairCount(i, roles = s.roles) {
       if (away(i)) return 0;
-      const left = 18 - s.film - Number(i === 1 && roles[0] === CINEMA && !away(0));
+      const left = 18 - s.film - (i === 1 && roles[0] === CINEMA && !away(0) ? soloRepairs(0) : 0);
       return Math.max(0, Math.min(left, soloRepairs(i)));
     }
     function togetherThisMonth(roles, pace = s.pace) {
-      return !s.haul && s.kind !== "late" && roles.every((job, i) => job === CINEMA ? s.film === 18 : pace[i] < 0);
+      return !s.haul && !noEvenings() && roles.every((job, i) => job === CINEMA ? s.film === 18 : pace[i] < 0);
     }
     function plannedRepairs(roles) {
       return roles.reduce((n, job, i) => n + (job === CINEMA ? repairCount(i, roles) : 0), 0);
@@ -4804,12 +4811,12 @@
       const tickets = s.film === 18 ? 3 + s.ticketBonus : 0;
       const boiler = Number(s.boilerMonths > 0), fatigue = s.fatigue;
       const stock = s.order ? cratePrice : 0, sale = s.sold?.price || 0;
-      const deed = s.paying ? deedPrice() : 0;
-      const cost = rent + food + hospital + boiler + fatigue + s.extraCost + stock + deed;
+      const deed = s.paying ? deedPrice() : 0, keep = upkeep()?.bill || 0;
+      const cost = rent + food + hospital + boiler + fatigue + s.extraCost + stock + deed + keep;
       const ubi = policyOverrides?.ubi != null ? policyOverrides.ubi : s.basicIncome ? 2 : 0;
       const income = wages + aid + ubi + div + tickets + s.extraIncome + sale;
       return {
-        earnings, boiler, fatigue, ubi, stock, sale, deed,
+        earnings, boiler, fatigue, ubi, stock, sale, deed, keep,
         wages,
         repairs,
         rent,
@@ -4933,7 +4940,7 @@
       const effect = p.evening ? " · +1 evening" : p.repairs ? " · +" + p.repairs + (p.repairs===1?" repair":" repairs") : "";
       const delta = p.cash-chosen.cash;
       const deadline = !p.repairs && s.film < 18 && 18-s.film >= 24-s.m;
-      const reason = focus === 3 && !p.evening && p.cash >= 0 ? s.kind === "late" ? "Late shows fill every evening." : "An evening off leaves them short."
+      const reason = focus === 3 && !p.evening && p.cash >= 0 ? noEvenings() ? eveningNote() : "An evening off leaves them short."
         : p.cash < 0 ? (s.debt || s.m === 23 ? "They can’t reach $0 this month." : "Get back to $0 next month to keep the flat.")
         : p.pace.some((h,i)=>h>0 && p.roles[i]!==CINEMA) ? (s.m === 23
           ? "Last month. Working late adds $3."
@@ -4987,9 +4994,9 @@
           film:job===CINEMA && s.film===18 && !away(i), pace:job===CINEMA ? 0 : s.pace[i]
         })),
         film:s.film + b.repairs, deeds:s.deeds + Number(s.paying), evening:togetherThisMonth(s.roles), together:s.together,
-        extraCost:s.extraCost, extraIncome:s.extraIncome, order:s.order, soldItem:s.sold?.item,
+        extraCost:s.extraCost, extraIncome:s.extraIncome, order:s.order, keepName:upkeep()?.billName, soldItem:s.sold?.item,
         feeName:s.feeName, overnight:s.overnight, aidName:`July aid from ${country.name}`, extraName:s.change?.title,
-        bought:s.bought, since:last ? s.cash - last.start - last.net : 0, source:s.cashSource, lastMonth:last?.month
+        since:last ? s.cash - last.start - last.net : 0, source:s.cashSource, lastMonth:last?.month
       };
     }
     function cashAdjustment(r) {
@@ -5025,7 +5032,7 @@
       const costs = [
         ["Rent",-r.rent],["Food",-r.food],["Clinic visit",-r.hospital],
         [r.feeName || "Monthly charge",-r.boiler],[r.overnight || "Overnight costs",-r.fatigue],[r.extraName,-r.extraCost],
-        [r.order && "Crate of " + crates[r.order].name.toLowerCase(),-r.stock],["Building payment",-r.deed]
+        [r.order && "Crate of " + crates[r.order].name.toLowerCase(),-r.stock],["Building payment",-r.deed],[r.keepName,-r.keep]
       ];
       return `<div class="workLines">${shifts}${extra.map(moneyLine).join("")}</div>
         <div class="billLines">${costs.map(moneyLine).join("")}</div>`;
@@ -5087,7 +5094,6 @@
       // step() can open the verdict or the next offer synchronously.
       if (!practice) s.reports[s.m] = r;
       s.offer = null;
-      s.bought = [];
       s.edits.length = 0;
       step();
       if (practice) return;
@@ -5124,25 +5130,12 @@
       const r = monthBook();
       popup(
         r.month + " · Budget",
-        `<div id="budgetBook">${totals(r,true)}${cashAdjustment(r)}${goodsRows()}${bookRows(r)}
+        `<div id="budgetBook">${totals(r,true)}${cashAdjustment(r)}${bookRows(r)}
           ${lastTime(r)}${reportLinks("budget")}</div>` +
           (s.previous ? `<details><summary>Last time on this street</summary><p>${s.previous.basicIncome ? "With basic income" : "Without basic income"}, they finished month ${s.previous.m} with ${money(s.previous.cash)}, ${s.previous.film} repairs and ${s.previous.together} ${s.previous.together===1?"evening":"evenings"} together.</p></details>` : ""),
         [["Back"]],
       );
-      browsed = { run: s, items: [...(browsed.run === s ? browsed.items : []), ...onSale()] };
-      for (const key of $("budgetBook").querySelectorAll("[data-buy]")) key.onclick = () => {
-        $("modal").close();
-        buy(key.dataset.buy, +key.dataset.who);
-      };
       updatePlan(r);
-    }
-    function goodsRows() {
-      const row = (item, name, effect, keys) => `<div class="goods"><span><b>${name}</b><small><b>${money(goods[item].price)}</b>${effect}</small></span>${
-        keys.map(([label, who, spoken]) => `<button data-buy="${item}" data-who="${who}" aria-label="${spoken}" ${s.cash < goods[item].price ? "disabled" : ""}>${label}</button>`).join("")}</div>`;
-      return onSale().map(item => item === "canopy"
-        ? row(item, "Market canopy", ". Adds $2 a shift. Rain won’t cut pay.", [["Buy", 0, "Buy the market canopy for " + money(goods.canopy.price)]])
-        : row(item, "Mechanic’s course", ` and ${monthsLeft(goods.course.months)} unpaid. Then +${money(country.skill)} at the Garage or Lab.`,
-          people.map((name, i) => [name, i, `Send ${name} on the mechanic’s course for ${money(goods.course.price)}`]))).join("");
     }
     function destination(job, i) {
       if (studying(i)) return "In class";
@@ -5223,9 +5216,9 @@
             return [`${other} can finish`, `Only ${repairWords(left)} left.`,
               `${who} can take a paid shift.`];
           const count = repairCount(i);
-          const shift = count === 2 ? "Kit’s fourth shift counts twice. No pay."
+          const shift = count === 2 ? i ? "Kit’s fourth shift counts twice. No pay." : "The crew helps Jo. Each shift counts twice."
             : i && count === 1 && soloRepairs(i) === 2
-              ? both ? "Jo and Kit finish with one each."
+              ? both ? soloRepairs(0) === 2 ? "Jo’s crew leaves one repair for Kit." : "Jo and Kit finish with one each."
                 : "Only one repair left on Kit’s bonus shift."
             : here ? i ? `Unpaid shift ${s.kitRepairs % 4 + 1}/4. The fourth counts twice.`
               : "Jo fixes the cinema without pay."
@@ -5239,6 +5232,7 @@
         case MARKET: {
           const {weather, trade, crowd} = market();
           const boost = job === s.extraJob ? `Extra orders add ${money(s.extraPay)} this month.` :
+            stall(i,job) ? `Jo’s stall adds ${money(stallPay)}. Rain can’t cut the pay.` :
             trade < 0 ? s.canopy ? "The canopy keeps the rain off." : "Rain cuts pay by $3." :
             trade > 0 ? `${weather} adds ${money(trade)}.` : "Quiet day at the stalls.";
           return [payday, boost, crowd ? "Moviegoers add $3." : "Add $3 once the cinema opens."];
@@ -5326,11 +5320,11 @@
       s.notice = "";
       show();
     }
-    // Jobs, hours and Budget purchases can be undone until payday. An offer or a payday can’t.
+    // Jobs and hours can be undone until payday. An offer or a payday can’t.
     function rememberPlan() {
       if (practice) return;
-      const {roles, pace, selected, moved, notice, cash, cashSource, canopy, course, bought} = s;
-      s.edits.push({roles:[...roles], pace:[...pace], selected, moved, notice, cash, cashSource, canopy, course, bought});
+      const {roles, pace, selected, moved, notice} = s;
+      s.edits.push({roles:[...roles], pace:[...pace], selected, moved, notice});
     }
     function undoPlan() {
       if (practice || s.end || !s.edits.length || document.querySelector("dialog[open]")) return;
@@ -5394,7 +5388,8 @@
       // The report uses these same four amounts, even when the next month brings a surprise.
       const settled = s.end && s.lastReceipt;
       const book = settled || b;
-      const cash = settled ? book.start : s.cash;
+      // An early finish can come after this month's news has changed their cash.
+      const cash = settled ? s.cash - book.net : s.cash;
       const left = cash + book.net;
       $("cashNow").textContent = money(cash);
       $("income").textContent = plus(book.income);
@@ -5402,9 +5397,7 @@
       $("balance").textContent = money(left);
       $("quick").classList.toggle("bad", left < 0);
       const label = `Cash now ${money(cash)}. Income ${money(book.income)}. Bills ${money(book.cost)}. ${money(left)} left.`;
-      const fresh = onSale().some(item => !(browsed.run === s && browsed.items.includes(item)) && s.cash >= goods[item].price);
-      $("quick").classList.toggle("fresh", fresh);
-      $("quick").setAttribute("aria-label", "Budget. " + label + (fresh ? " Something new to buy." : ""));
+      $("quick").setAttribute("aria-label", "Budget. " + label);
       $("quick").title = "Budget and past reports";
       function progress(id, count, extra, max) {
         $(id).innerHTML = Array.from({length:max},(_,n)=>
@@ -5416,7 +5409,7 @@
       $("filmGain").textContent = repairs ? "+"+repairs : s.paying ? "+1" : "";
       $("project").classList.toggle("met",open);
       progress("reel",buying ? s.deeds : s.film,buying ? Number(s.paying) : repairs,buying ? deedCount : 18);
-      const cinema = open ? `Tickets bring in ${money(3+s.ticketBonus)} each month. ${buying ? `${s.deeds} of ${deedCount} payments made on the building. Buy the building.` : "Watch opening night again."}`
+      const cinema = open ? `Tickets bring in ${money(3+s.ticketBonus)} each month. ${buying ? `${s.deeds} of ${deedCount} payments made on the building. Buy the building.` : canFinish() ? "Finish the story, or watch opening night again." : "Watch opening night again."}`
         : `${s.film} of 18 repairs done. ${repairWords(repairs)} planned this month. See a plan for the cinema.`;
       $("project").title = cinema;
       $("project").setAttribute("aria-label","Cinema. " + cinema);
@@ -5425,7 +5418,7 @@
       $("bondGain").textContent = evening ? "+1" : "";
       $("bond").classList.toggle("met",s.together>=3);
       progress("bondDots",s.together,Number(evening),3);
-      const time = evening ? "They’ll have an evening together this month." : s.kind === "late" ? "Late shows fill every evening." : "Plan an evening together in Work hours.";
+      const time = evening ? "They’ll have an evening together this month." : noEvenings() ? eveningNote() : "Plan an evening together in Work hours.";
       $("bond").title = time;
       $("bond").setAttribute("aria-label", `Evenings together. ${s.together} so far. Aim for three. ${time}`);
     }
@@ -5698,7 +5691,7 @@
           <details><summary>Jobs &amp; training</summary>
             <ul>
               <li>Machines replace one baker in November 2028 and the other in September 2029. Each adds $2 to Garage pay.</li>
-              <li>The <b>mechanic’s course</b> is open until July, the <b>market canopy</b> from March to October. Buy them in Budget.</li>
+              <li>In March 2028, Jo can take on one of these: ${["course", "stall", "crew"].map(k => `<br><b>${ventures[k].name}</b> · ${ventures[k].tag()}`).join("")}</li>
               <li>Rain brings more work to the Garage and fewer customers to the Market. ${country.hustleBonus ? "Both jobs pay $1 extra in Neral." : ""}</li>
               <li>${lab}${country.labRisk && !labClosed() ? (s.m < opens[LAB] ? " The Lab may never open or may close for good after a flood." : " A flood can close the Lab for good.") : ""}</li>
               <li>Cinema repairs are unpaid. Once it opens, tickets bring in ${money(3 + s.ticketBonus)} a month even if both work elsewhere.</li>
@@ -5712,7 +5705,7 @@
           <details><summary>After opening night</summary>
             <p>Open by ${months[(lastStart - 1) % 12]} 2029 to pick what kind of cinema it is. They can only pick one.</p>
             <ul>${Object.values(kinds).map(k => `<li><b>${k.name}</b> · ${k.tag}</li>`).join("")}</ul>
-            <p>The building takes ${deedTerms()}. They can make one a month once the cinema is open, due on payday. Each adds ${money(deedRaise)} a month in tickets. Open by ${months[(lastStart - 1) % 12]} 2029 to have time for all three. Tap the ${stampIcon("reel")} Cinema total to pay.</p>
+            <p>The building takes ${deedTerms()}. They can make one a month once the cinema is open, due on payday. Each adds ${money(deedRaise)} a month in tickets. Open by ${months[(lastStart - 1) % 12]} 2029 to have time for all three. Tap the ${stampIcon("reel")} Cinema total to pay. Once it’s theirs, they can finish early.</p>
           </details>
           <details><summary>Rent, food &amp; aid</summary>
             <p>Tap the ${stampIcon("wallet")} cash totals for your budget and past reports.</p>
@@ -5728,8 +5721,8 @@
       );
     }
     function compareIncome() {
-      const {basicIncome, cash, film, together, m, reports, deeds} = s;
-      const previous = {basicIncome, cash, film, together, m, reports, deeds};
+      const {basicIncome, cash, film, together, m, reports, deeds, early} = s;
+      const previous = {basicIncome, cash, film, together, m, reports, deeds, early};
       priority = 0;
       reset(seed, !s.basicIncome, previous);
       s.notice = s.basicIncome ? "Same street · $2 basic income a month" : "Same street · no basic income";
@@ -5809,9 +5802,6 @@
           return note(`Different offers · ${when}`, `${offerName(a)} last time. ${offerName(b)} this time.`);
         if (a?.label !== b?.label)
           return note(`First change · ${when}`, `${b.title} · “${a.label}” last time, “${b.label}” this time.`);
-        const was = old.bought || [], got = now.bought.find(x => !was.includes(x)), missed = was.find(x => !now.bought.includes(x));
-        if (got || missed)
-          return note(`First change · ${when}`, `They bought the ${got || missed} ${got ? "this" : "last"} time.`);
         if (old.order !== now.order) {
           const crate = r => r.order ? crates[r.order].name.toLowerCase() : "no crate";
           return note(`First change · ${when}`, `They bought ${crate(old)} last time, ${crate(now)} this time.`);
@@ -5833,7 +5823,10 @@
           ? `With basic income they owed ${money(Math.abs(delta))} ${delta>0?"less":"more"}.`
           : `They had ${money(Math.abs(delta))} ${delta>0?"more":"less"} with basic income.`;
       return note(`Same jobs, hours and choices for ${both ? "" : "the first "}${length} ${length===1?"month":"months"}.`,
-        both ? savings : `They lasted longer ${withIncome.m > without.m ? "with" : "without"} basic income.`);
+        both ? savings : s.early || s.previous.early
+          ? `${s.early && s.previous.early ? `They finished ${Math.abs(s.m - s.previous.m) === 1 ? "a month" : Math.abs(s.m - s.previous.m) + " months"} sooner ${withIncome.m < without.m ? "with" : "without"} basic income.`
+            : `They finished early ${s.early ? "this" : "last"} time.`}`
+          : `They lasted longer ${withIncome.m > without.m ? "with" : "without"} basic income.`);
     }
     function resultsTable() {
       const runs = s.previous ? [s, s.previous] : [s];
@@ -5844,7 +5837,7 @@
         <tbody>
         ${row("Months", r => r.m + " of 24")}
         ${row("Basic income", r => r.basicIncome ? money(2 * r.m) : "None")}
-        ${row("Cash after bills", r => r.cash < 0 ? money(-r.cash) + " short" : money(r.cash), r => r.cash < 0 ? "shortfall" : "")}
+        ${row(runs.some(r => r.early) ? "Cash at the end" : "Cash after bills", r => r.cash < 0 ? money(-r.cash) + " short" : money(r.cash), r => r.cash < 0 ? "shortfall" : "")}
         ${row("Repairs", r => r.film === 18 ? "18 · Open" : r.film + " of 18", r => r.film === 18 ? "met" : "")}
         ${runs.some(r => r.deeds) ? row("Building", r => r.deeds === deedCount ? "Bought" : `${r.deeds || 0} of ${deedCount} paid`, r => r.deeds === deedCount ? "met" : "") : ""}
         ${row("Evenings together", r => r.together, r => r.together >= 3 ? "met" : "")}
@@ -5853,7 +5846,7 @@
     function finish() {
       s.end = true;
       milestone();
-      s.win = s.film === 18 && s.cash >= 0 && s.m === 24;
+      s.win = s.film === 18 && s.cash >= 0 && (s.m === 24 || s.early);
       s.tragicWin = s.win && s.together === 0;
       s.moment = null;
       sound(s.win && !s.tragicWin ? "win" : "lose");
@@ -5906,7 +5899,7 @@
           ${replayLinks()}
           <div class="recap">
             <div class="ledger-line">${opened ? `<span><b>Cinema</b> · ${opened}</span>` : ""}
-              <span><b>Bakery</b> · ${deal}</span><span><b>Projector</b> · ${projector}</span><span><b>Lab</b> · ${labLabel}</span></div>
+              <span><b>Bakery</b> · ${deal}</span><span><b>Projector</b> · ${projector}</span>${ventures[s.first]?.bill || s.first === "course" ? `<span><b>Jo</b> · ${ventures[s.first].name}</span>` : ""}<span><b>Lab</b> · ${labLabel}</span></div>
             ${careerBreakdown ? `<div class="career-line">Paid shifts · ${careerBreakdown}</div>` : ""}
             <div class="timeline-wrap">
               <div class="timeline-years"><span></span><span>2028</span><span>2029</span></div>
@@ -6030,7 +6023,7 @@
       sound("screening", count);
       const host = people[s.roles.indexOf(CINEMA)];
       s.nights += count;
-      const evening = count === 2 && s.kind !== "late";
+      const evening = count === 2 && !noEvenings();
       if (evening) s.together++;
       const elder = neighborName();
       const regulars = [
@@ -6121,11 +6114,13 @@
           }
         }
       });
+      let classOver;
       if (s.course) {
-        const {who, left} = s.course;
-        s.course = left > 1 ? {who, left: left - 1} : null;
+        const {who, left, from} = s.course;
+        s.course = left > 1 ? {who, left: left - 1, from} : null;
         if (!s.course) {
           s.mechanic = who;
+          classOver = from;
           sound("trained");
           s.notice = `${people[who]} finished the course. +${money(country.skill)} at the Garage and Lab.`;
           news(s.notice);
@@ -6145,6 +6140,7 @@
       const back = s.haul;
       s.haul = null;
       s.m++;
+      if (classOver != null && available(classOver, 0)) s.roles[0] = classOver;
       if (back && available(back.from, back.who)) s.roles[back.who] = back.from;
       if (s.debt === 2 || s.m === 24) return finish();
       if (s.film === 18 && s.openedAt != null && s.m === s.openedAt + 2 && s.together === 0)
@@ -6954,6 +6950,8 @@
           c.fillStyle = gold; c.fillRect(1, -1.1, 6.2, 5.4);
           stroke(c, ink, .7, 1, 1.1, 7.2, 1.1);
         }
+        // The course is done: a spanner in the coat pocket.
+        if (s.mechanic === i) { stroke(c, ink, 2.2, 2.4, -1.6, 3.4, -6.4); stroke(c, ice, 1.2, 2.4, -1.6, 3.4, -6.2); oval(c, ice, 3.6, -7, 1.2); }
         // Trusted caregiver: woven gold shawl at the collar.
         if ((s.peakCare?.[i] || 0) >= 2 || s.streak?.[i] >= 2)
           cutout(c, light, "M-4.4 -8.6 Q-3.6 -10.8 -1 -11.2 L2.4 -11 Q4.2 -10 4.2 -8.2 Q0 -6.4 -4.4 -8.6Z");
@@ -8484,6 +8482,34 @@
       rect(x - 1, y - 9, 21, 9, ink);
       for (const dy of [-8, -4]) rect(x, y + dy, 19, 3, gold);
     }
+    // What Jo took on in March stays on the street: a stall by the Market, or the crew's ladder outside the cinema.
+    function marchOnStreet() {
+      const c = ctx;
+      if (s.first === "stall") {
+        const x = 238, y = 151;
+        for (const dx of [2, 32]) stroke(c, ink, 1.4, x + dx, y - 27, x + dx, y);
+        rect(x, y - 11, 34, 9, ink);
+        rect(x + 1, y - 10, 32, 7, slate);
+        for (let k = 0; k < 8; k++) oval(c, k % 3 ? gold : red, x + 4 + k * 3.7, y - 12.5, 2.2);
+        for (let k = 0; k < 6; k++) {
+          const col = k % 2 ? paper : red;
+          rect(x - 2 + k * 6.33, y - 30, 6.4, 5, col);
+          oval(c, col, x + 1.2 + k * 6.33, y - 25, 3.2, 2.2);
+        }
+        rect(x - 2, y - 31, 38, 1.4, ink);
+        rect(x + 6, y - 9.5, 22, 7, paper);
+        sign(x + 17, y - 4.2, "JO’S", ink, 5);
+      } else if (crewOn()) {
+        const x = 201, y = 146;
+        stroke(c, ink, 1.8, x - 7, y, x - 1, y - 48);
+        stroke(c, ink, 1.8, x + 2, y, x + 5, y - 48);
+        for (let k = 0; k < 8; k++) stroke(c, gold, 1.3, x - 6 + k * .72, y - 6 - k * 5.7, x + 2.4 + k * .36, y - 6 - k * 5.7);
+        rect(x - 17, y - 3, 14, 1.8, gold);
+        rect(x - 15, y - 5, 14, 1.8, gold);
+        rect(x + 6, y - 7, 7, 7, red);
+        stroke(c, ink, .9, x + 6, y - 7, x + 9.5, y - 11, x + 13, y - 7);
+      }
+    }
     // The sale sign stands on the pavement. A red stamp goes on it for every payment.
     function saleSign() {
       if (!selling() || s.m === 23 && !s.deeds) return;
@@ -9554,6 +9580,46 @@
           partner(c, 1, 168, 92, t, "worry", "pockets", 1.84, -1);
           break;
         }
+        case "march": {
+          // The tenants' noticeboard in the stairwell. Three notices, three different doors.
+          box(shadow, 0, 0, 320, 56);
+          box(slate, 0, 56, 320, 18);
+          box(dusk, 0, 38, 320, 18);
+          for (let x = 10; x < 320; x += 20) line(ink + "55", 0.8, x, 38, x, 55);
+          box(gold, 0, 37, 320, 1.5);
+          cut(light + "2e", 142, 0, 178, 0, 238, 74, 82, 74);
+          box(ink, 92, 4, 136, 47);
+          box(gold, 95, 7, 130, 41);
+          for (const [k, x] of [102, 143, 184].entries()) {
+            const m = x + 17, sway = Math.sin(t * .8 + k * 2) * .5;
+            box(ink + "55", x + 1.5, 12.5, 34, 32);
+            box(paper, x, 11, 34, 32);
+            dot(red, m, 11.5, 1.6);
+            if (!k) {
+              // A spanner across a nut.
+              line(ink, 4.4, m - 7, 36, m + 6, 21);
+              dot(ink, m + 7.4, 19.4, 5); dot(paper, m + 9.4, 17, 2.7);
+              dot(ink, m - 7.6, 36.6, 3); dot(paper, m - 7.6, 36.6, 1.2);
+            } else if (k === 1) {
+              // A striped awning over a tray of peaches.
+              for (let j = 0; j < 6; j++) {
+                const col = j % 2 ? pale : red, a = m - 12 + j * 4;
+                box(col, a, 17, 4, 7); dot(col, a + 2, 24, 2, 1.7);
+              }
+              line(ink, 1.2, m - 11, 24, m - 11, 39); line(ink, 1.2, m + 11, 24, m + 11, 39);
+              for (let j = 0; j < 5; j++) dot(j % 2 ? red : gold, m - 7 + j * 3.5, 32 - (j % 2), 2.3);
+              box(ink, m - 11, 33, 22, 4);
+            } else {
+              // A ladder, with a lamp hung from the top.
+              line(ink, 1.7, m - 6, 39, m - 2, 16); line(ink, 1.7, m + 5, 39, m + 3, 16);
+              for (let j = 0; j < 5; j++) line(ink, 1.3, m - 5.4 + j * .7, 36 - j * 4.4, m + 4.6 - j * .35, 36 - j * 4.4);
+              line(ink, .8, m + 3, 17, m + 9, 17); dot(red, m + 9 + sway, 21, 2.9);
+            }
+          }
+          partner(c, 0, 62, 73, t, "cheer", "point", 1.42, 1);
+          partner(c, 1, 262, 73, t, "cheer", "pockets", 1.42, -1);
+          break;
+        }
         case "cinemaKind": {
           // The empty lobby on opening night, with three posters still to choose from.
           box(shadow, 0, 0, 320, 56);
@@ -10559,6 +10625,7 @@
       skyline(t, wet);
       storefronts(t, wet);
       neighbors(t, wet);
+      marchOnStreet();
       crateOnStreet();
       saleSign();
       foreground(t, wet, weather === "Festival");
@@ -13558,6 +13625,9 @@
           switch (id) {
             case "leasehold":
               tap("seat", 50, 0, 0.085, 0.2); tap("paper", 64, 0.12, 0.085, 0.26); tap("wood", 46, 0.28, 0.11, 0.18);
+              break;
+            case "march":
+              tap("paper", 64, 0, 0.085, 0.26); tap("wood", 55, 0.14, 0.08, 0.14); tap(bellVoice, 72, 0.28, 0.045, 0.4);
               break;
             case "heatwave":
               tap("fan", 44, 0, 0.095, 0.36); tap("fan", 36, 0.22, 0.078, 0.34); tap("steel", 72, 0.38, 0.052, 0.12);
